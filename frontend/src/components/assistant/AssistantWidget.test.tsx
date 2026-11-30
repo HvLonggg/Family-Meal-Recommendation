@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import type * as AssistantApi from '@/features/assistant/assistantApi';
 import { I18nProvider } from '@/features/i18n/I18nContext';
+import * as networkToast from '@/features/system/networkToastStore';
 
 const api = vi.hoisted(() => ({
   getAssistantStatus: vi.fn(),
@@ -153,6 +154,25 @@ describe('AssistantWidget', () => {
     } finally {
       delete (proto as { scrollTo?: unknown }).scrollTo;
       if (original) Object.defineProperty(HTMLElement.prototype, 'scrollHeight', original);
+    }
+  });
+
+  it('opens offline but keeps the message and shows an offline notice when sending', () => {
+    const toastSpy = vi.spyOn(networkToast, 'showNetworkToast');
+    const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
+    try {
+      renderWidget();
+      fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+      const input = screen.getByRole('textbox', { name: 'Nhập tin nhắn cho Chú Rồng' });
+      expect(input).toHaveFocus();
+      fireEvent.change(input, { target: { value: 'Tối nay ăn gì?' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(toastSpy).toHaveBeenCalledWith('offline', 'assistant');
+      expect(api.sendAssistantMessage).not.toHaveBeenCalled();
+      expect(input).toHaveValue('Tối nay ăn gì?');
+    } finally {
+      onLine.mockRestore();
+      toastSpy.mockRestore();
     }
   });
 

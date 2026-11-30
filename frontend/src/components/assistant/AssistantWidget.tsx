@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { requireOnline } from '@/features/system/networkToastStore';
+import { isOffline, showNetworkToast } from '@/features/system/networkToastStore';
 import {
   useCallback,
   useEffect,
@@ -237,8 +237,6 @@ export function AssistantWidget() {
   }, []);
 
   const openPanel = (seed?: string) => {
-    // Chú Rồng cần mạng: ngoại tuyến thì báo bằng thẻ nổi và không mở khung chat.
-    if (!requireOnline('assistant')) return;
     // Vẽ khung chat ngay trong cú chạm để cuộn và focus còn nằm trong thao tác của người dùng
     // (điện thoại chỉ bật bàn phím khi focus xảy ra trong chính sự kiện chạm).
     flushSync(() => {
@@ -297,6 +295,11 @@ export function AssistantWidget() {
     async (rawText: string, pending: PendingAttachment[] = files) => {
       const text = rawText.trim();
       if ((!text && !pending.length) || sending) return null;
+      // Như các ứng dụng chat: ngoại tuyến thì không gửi, giữ nguyên nội dung đang gõ và báo ngoại tuyến.
+      if (isOffline()) {
+        showNetworkToast('offline', 'assistant');
+        return null;
+      }
       setNotice(null);
       const tempId = localId();
       const optimistic: AssistantMessage = {

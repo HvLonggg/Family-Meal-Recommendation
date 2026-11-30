@@ -17,6 +17,7 @@ const TEXT = {
   vi: {
     offlineTitle: 'Bạn đang ngoại tuyến',
     offlineBody: 'Món đã xem vẫn mở được. Tính năng cần mạng sẽ dùng lại khi có kết nối.',
+    offlineSendBody: 'Tin nhắn chưa được gửi. Hãy kết nối mạng rồi gửi lại.',
     onlineTitle: 'Đã kết nối lại',
     onlineBody: 'Mọi tính năng đã sẵn sàng.',
     needsTitle: '{feature} cần kết nối mạng',
@@ -37,6 +38,7 @@ const TEXT = {
   en: {
     offlineTitle: 'You are offline',
     offlineBody: 'Dishes you have viewed still open. Online features return when you reconnect.',
+    offlineSendBody: 'Your message was not sent. Reconnect and send it again.',
     onlineTitle: 'Back online',
     onlineBody: 'Everything is available again.',
     needsTitle: '{feature} needs a connection',
@@ -122,7 +124,9 @@ export function NetworkToast() {
         : text.needsTitle.replace('{feature}', text.features[feature]);
   const body =
     toast.kind === 'offline'
-      ? text.offlineBody
+      ? toast.feature === 'assistant'
+        ? text.offlineSendBody
+        : text.offlineBody
       : toast.kind === 'online'
         ? text.onlineBody
         : text.needsBody;
