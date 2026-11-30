@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { requireOnline } from '@/features/system/networkToastStore';
 import {
   useCallback,
   useEffect,
@@ -236,6 +237,8 @@ export function AssistantWidget() {
   }, []);
 
   const openPanel = (seed?: string) => {
+    // Chú Rồng cần mạng: ngoại tuyến thì báo bằng thẻ nổi và không mở khung chat.
+    if (!requireOnline('assistant')) return;
     // Vẽ khung chat ngay trong cú chạm để cuộn và focus còn nằm trong thao tác của người dùng
     // (điện thoại chỉ bật bàn phím khi focus xảy ra trong chính sự kiện chạm).
     flushSync(() => {

@@ -17,6 +17,10 @@ Khi CSDL đã có dữ liệu và chỉ muốn bổ sung món mới mà không g
 
 Chế độ này giữ nguyên các món đã có và trạng thái chỉnh sửa của chúng; món thử nghiệm `thit-kho-trung-qa` được chuyển sang ẩn để không xuất hiện trong kho công khai.
 
+### Tự nạp món mới lên production
+
+Workflow `.github/workflows/import-recipes.yml` chạy lệnh `--only-missing` vào CSDL production mỗi khi `main` có thay đổi trong `backend/app/data/curated_recipe_batches/` (chờ khoảng 4 phút cho API deploy xong), hoặc chạy tay tại tab **Actions → Import new recipes → Run workflow**. Cần secret `BEP_VIET_DATABASE_URL` (chuỗi kết nối Neon) trong **Settings → Secrets and variables → Actions**; thiếu secret thì workflow bỏ qua, không báo lỗi.
+
 Có thể truyền `--source` và `--document` để dùng đường dẫn khác. Hai tệp đầu vào mặc định nằm ở thư mục gốc dự án. Tài liệu Word là tệp tài liệu cục bộ được bỏ qua trong Git; cần giữ tệp này để trích xuất lại ảnh.
 
 Lệnh kiểm tra đủ ID, trường nội dung, tổng thời gian và liên kết món ăn kèm trước khi nhập. Ảnh trong Word được ghép theo ID hồ sơ và lưu vào `frontend/public/images/recipes`; ảnh minh họa mới nằm trong `frontend/public/images/recipes/edited`. Lệnh cập nhật theo ID hoặc slug và giữ UUID món cũ; chạy lại không tạo bản ghi trùng. Các ảnh Bếp Việt và ảnh có giấy phép đang dùng cho món cũ được giữ nguyên.

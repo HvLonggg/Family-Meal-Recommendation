@@ -1,0 +1,96 @@
+/* Thông báo mạng kiểu ứng dụng: thẻ nổi giữa màn hình, không chặn thao tác phía sau. */
+.network-toast-layer {
+  position: fixed;
+  z-index: 290;
+  inset: 0;
+  display: grid;
+  padding: 16px;
+  place-items: center;
+  pointer-events: none;
+}
+
+.network-toast {
+  display: flex;
+  width: min(360px, 100%);
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 18px;
+  padding: 14px 10px 14px 16px;
+  color: #fffaf4;
+  background: rgb(43 30 22 / 94%);
+  box-shadow: 0 18px 48px -12px rgb(30 18 10 / 45%);
+  pointer-events: auto;
+  animation: network-toast-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.network-toast__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  place-items: center;
+  color: #ffd6a8;
+  background: rgb(255 255 255 / 10%);
+}
+
+.network-toast--online .network-toast__icon {
+  color: #b9f0c4;
+}
+
+.network-toast__text {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 2px;
+}
+
+.network-toast__text strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.network-toast__text span {
+  color: rgb(255 250 244 / 78%);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.network-toast__close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  place-items: center;
+  color: rgb(255 250 244 / 80%);
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.network-toast__close:focus-visible {
+  outline: 2px solid #ffd6a8;
+  outline-offset: 1px;
+}
+
+@keyframes network-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-toast {
+    animation: none;
+  }
+}

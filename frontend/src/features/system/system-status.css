@@ -119,13 +119,6 @@
   line-height: 1.4;
 }
 
-.system-banner--offline {
-  border-color: #d9dde3;
-  padding-right: 16px;
-  color: #334155;
-  background: #f5f7fa;
-}
-
 .system-banner--busy {
   padding-right: 16px;
 }
@@ -148,11 +141,6 @@
   border-radius: 50%;
   background: #d9822b;
   animation: system-pulse 1.6s ease-in-out infinite;
-}
-
-.system-banner--offline .system-banner__dot {
-  background: #94a3b8;
-  animation: none;
 }
 
 .system-banner button {

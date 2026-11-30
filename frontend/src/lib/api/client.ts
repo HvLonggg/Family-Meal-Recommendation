@@ -1,4 +1,9 @@
 import {
+  featureForApiPath,
+  isOffline,
+  showNetworkToast,
+} from '@/features/system/networkToastStore';
+import {
   reportBusy,
   reportMaintenance,
   reportReachable,
@@ -35,6 +40,9 @@ export function setSessionHandlers(handlers: SessionHandlers | null) {
 
 // Các endpoint xác thực tự xử lý 401 (sai mật khẩu, hết phiên) nên không tự gia hạn.
 const isAuthEndpoint = (path: string) => path.startsWith('/auth/');
+
+/** Mã lỗi khi chặn ghi dữ liệu lúc thiết bị ngoại tuyến (không gửi yêu cầu đi). */
+export const OFFLINE_CODE = 'OFFLINE';
 
 export class ApiError extends Error {
   readonly code: string;
@@ -79,6 +87,18 @@ async function errorCode(response: Response) {
 }
 
 async function send(path: string, init?: RequestInit) {
+  // Ghi dữ liệu luôn cần mạng: báo ngay bằng thẻ nổi thay vì chờ hết thời gian chờ.
+  // Đọc dữ liệu (GET) vẫn đi tiếp để service worker / bản lưu sẵn trả lời được.
+  const method = (init?.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD' && isOffline()) {
+    showNetworkToast('needs-network', featureForApiPath(path));
+    throw new ApiError(0, {
+      code: OFFLINE_CODE,
+      message: 'Bạn đang ngoại tuyến. Tính năng này cần kết nối mạng.',
+      field_errors: {},
+      trace_id: '',
+    });
+  }
   let response: Response;
   try {
     response = await rawSend(path, init);

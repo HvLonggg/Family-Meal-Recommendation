@@ -1,0 +1,56 @@
+name: Import new recipes
+
+# Nạp món mới (batch trong backend/app/data/curated_recipe_batches) vào CSDL production.
+# Chỉ thêm món chưa có (--only-missing): không ghi đè món đang dùng hay chỉnh sửa của quản trị.
+# Cần secret BEP_VIET_DATABASE_URL (chuỗi kết nối Neon); thiếu secret thì bỏ qua, không lỗi.
+on:
+  push:
+    branches: [main]
+    paths:
+      - backend/app/data/curated_recipe_batches/**
+      - BEP_VIET_300_recipes.json
+  workflow_dispatch:
+
+concurrency:
+  group: import-recipes
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BEP_VIET_DATABASE_URL: ${{ secrets.BEP_VIET_DATABASE_URL }}
+    steps:
+      - name: Check secret
+        id: secret
+        run: |
+          if [ -z "$BEP_VIET_DATABASE_URL" ]; then
+            echo "::notice::Chưa có secret BEP_VIET_DATABASE_URL, bỏ qua bước nạp món."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.secret.outputs.ready == 'true'
+      - uses: actions/setup-python@v6
+        if: steps.secret.outputs.ready == 'true'
+        with:
+          python-version: "3.12.14"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install backend
+        if: steps.secret.outputs.ready == 'true'
+        working-directory: backend
+        run: python -m pip install -e .
+      # Render chạy migration khi khởi động; chờ một lúc để bản API mới (nếu có migration) lên trước.
+      - name: Wait for API deploy
+        if: steps.secret.outputs.ready == 'true' && github.event_name == 'push'
+        run: sleep 240
+      - name: Import missing recipes
+        if: steps.secret.outputs.ready == 'true'
+        working-directory: backend
+        run: python -m app.scripts.import_recipe_catalog --only-missing

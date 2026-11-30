@@ -26,7 +26,6 @@ const TEXT = {
     busy: 'Bếp Việt đang đông khách, hệ thống đang xử lý chậm. Vui lòng thử lại sau ít giây.',
     busyCountdown: 'Tự thử lại sau',
     seconds: 'giây',
-    offline: 'Bạn đang ngoại tuyến. Món đã xem vẫn mở được, thay đổi mới cần có mạng.',
   },
   en: {
     eyebrow: 'Scheduled maintenance',
@@ -42,7 +41,6 @@ const TEXT = {
     busy: 'Bep Viet is very busy right now. Please try again in a few seconds.',
     busyCountdown: 'Retrying in',
     seconds: 's',
-    offline: 'You are offline. Dishes you have viewed still open; new changes need a connection.',
   },
 } as const;
 
@@ -177,16 +175,15 @@ export function SystemStatusNotice() {
     );
   }
 
-  if (status.kind === 'outage' || status.kind === 'offline') {
+  // Ngoại tuyến được báo bằng thẻ nổi giữa màn hình (NetworkToast), không dùng dải cố định.
+  if (status.kind === 'outage') {
     return (
-      <div className={`system-banner system-banner--${status.kind}`} role="status">
+      <div className="system-banner system-banner--outage" role="status">
         <span aria-hidden="true" className="system-banner__dot" />
-        <span>{status.kind === 'offline' ? text.offline : text.outage}</span>
-        {status.kind === 'outage' ? (
-          <button disabled={checking} onClick={() => void checkNow()} type="button">
-            {checking ? text.checking : text.retry}
-          </button>
-        ) : null}
+        <span>{text.outage}</span>
+        <button disabled={checking} onClick={() => void checkNow()} type="button">
+          {checking ? text.checking : text.retry}
+        </button>
       </div>
     );
   }
