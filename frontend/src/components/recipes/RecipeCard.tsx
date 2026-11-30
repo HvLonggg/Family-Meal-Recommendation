@@ -3,12 +3,14 @@ import { Link, useNavigate } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
 import { CatalogSkeletonCard } from '@/components/recipes/CatalogGate';
+import { useRecipeImagePrefetch } from '@/components/recipes/useRecipeImagePrefetch';
 import { formatMinutes, recipeMinutes, type Recipe } from '@/data/recipes';
 import { useAuth } from '@/features/auth/AuthContext';
 import { loginHref } from '@/features/auth/landing';
 import { favoriteRecipesQueryKey, type FavoriteRecipe } from '@/features/favorites/favoritesApi';
 import { apiPost, apiRequest } from '@/lib/api/client';
 import { fitDishCutout } from '@/lib/fitDishCutout';
+import { rememberCardImage } from '@/lib/imagePrefetch';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { useRecipeCatalogReady } from '@/features/i18n/recipeContent';
 import './recipe-card-rounded.css';
@@ -26,6 +28,7 @@ function LoadedRecipeCard({ recipe, eager = false }: RecipeCardProps) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const prefetch = useRecipeImagePrefetch<HTMLElement>(recipe);
   const favoritesQuery = useQuery({
     queryKey: favoriteRecipesQueryKey(user?.id),
     queryFn: () => apiRequest<FavoriteRecipe[]>('/favorites'),
@@ -47,7 +50,7 @@ function LoadedRecipeCard({ recipe, eager = false }: RecipeCardProps) {
   });
 
   return (
-    <article className="recipe-card">
+    <article className="recipe-card" {...prefetch}>
       <div className="recipe-card__media">
         <Link
           aria-label={t('Xem chi tiết {name}', { name: recipe.name })}
@@ -59,7 +62,10 @@ function LoadedRecipeCard({ recipe, eager = false }: RecipeCardProps) {
             decoding="async"
             fetchPriority={eager ? 'high' : undefined}
             height={400}
-            onLoad={(event) => fitDishCutout(event.currentTarget)}
+            onLoad={(event) => {
+              fitDishCutout(event.currentTarget);
+              rememberCardImage(recipe.slug, event.currentTarget.currentSrc);
+            }}
             loading={eager ? 'eager' : 'lazy'}
             sizes="(min-width: 1320px) 390px, (min-width: 960px) 30vw, (min-width: 680px) 45vw, 90vw"
             src={recipe.image}

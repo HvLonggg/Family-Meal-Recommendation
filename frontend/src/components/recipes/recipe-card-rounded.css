@@ -33,6 +33,22 @@
     linear-gradient(145deg, #fffdf9, #f8f1e8);
 }
 
+/* Slide trang chủ: ảnh món bắt đầu dưới một dải riêng chứa nhãn vùng, nên món không che chữ
+ * ("Duyên hải Nam Trung Bộ"...). Ảnh cao hơn một chút để món vẫn to; mọi thẻ cùng một tỉ lệ nên cùng chiều cao. */
+.home-today .showcase-carousel .recipe-card__media {
+  aspect-ratio: 1.28 / 1;
+  padding-top: 42px;
+}
+
+.home-today .recipe-card__region {
+  z-index: 3;
+  max-width: calc(100% - 72px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
 .home-today .recipe-card__body,
 .recipe-grid--catalog .recipe-card__body {
   display: flex;

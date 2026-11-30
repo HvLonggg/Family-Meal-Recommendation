@@ -57,6 +57,9 @@ const CHICKEN_PATTERN = /(?:^| )(?:ga|chicken|poultry)(?=$| )/;
 const EGG_PATTERN = /(?:^| )(?:trung|egg|eggs)(?=$| )/;
 const CONDIMENT_PATTERN =
   /(?:gia vi|nuoc cham|nuoc sot|mam tom|mam ruoc|seasoning|sauce|dressing|fish sauce|shrimp paste|oyster sauce)/;
+// Gia vị, nước chấm: không tính là nguyên liệu chính khi tìm (“fish soup” ≠ món có fish sauce).
+const SEARCH_CONDIMENT_PATTERN =
+  /\b(?:gia vi|nuoc (?:cham|sot|mam|tuong)|mam|hat nem|bot nem|bot ngot|dau hao|seasoning|sauce|dressing|shrimp paste|stock powder)\b/;
 const LIGHT_TAGS = [
   'thanh đạm',
   'thanh mát',
@@ -240,7 +243,8 @@ function isBeefRecipe(recipe: Recipe) {
 function isDuckRecipe(recipe: Recipe) {
   return hasIngredientOrName(
     recipe,
-    /\b(?:vit|ngan|duck|muscovy)\b/,
+    // “Bombay duck” là tên tiếng Anh của cá khoai, không phải vịt.
+    /\b(?<!bombay )(?:vit|ngan|duck|muscovy)\b/,
     englishRecipes[recipe.slug]?.names,
   );
 }
@@ -528,12 +532,19 @@ function accentSearchText(value: string) {
 /*
  * Tìm kiếm chặt theo tên món:
  * - Mỗi từ khóa phải khớp NGUYÊN TỪ trong cùng một tên món (tên chính, tên tiếng Anh hoặc tên gọi
- *   khác). Từ có dấu so đúng dấu (“cà” ≠ “cá”, “cua” có dấu ≠ “của”); từ không dấu khớp mọi dấu.
- * - Nguyên liệu/thẻ chỉ được tính cho đúng MỘT từ khóa kiểu nguyên liệu (cá, gà, bò, tôm…) khi
- *   mọi từ còn lại đã khớp tên, hoặc khi cả cụm từ khóa nằm liền trong một nguyên liệu/thẻ/vùng
- *   (“lá trà xanh”, “thịt bò”, “Hà Nội”). Một từ đơn (“gà”) vẫn tìm cả theo nguyên liệu.
+ *   khác). Từ có dấu so đúng dấu (“cà” ≠ “cá”, “cua” có dấu ≠ “của”); từ không dấu khớp mọi dấu,
+ *   nhưng tên viết theo dấu phổ biến nhất trong kho (“kho” → kho, “bo” → bò) xếp trước
+ *   (“khô”, “Nam Bộ”, “Bánh bó”).
+ * - Nguyên liệu chính (không tính gia vị như nước mắm, “fish sauce”) chỉ được tính cho đúng MỘT
+ *   từ khóa kiểu nguyên liệu (cá, gà, bò, tôm…) khi mọi từ còn lại đã khớp tên, hoặc khi cả cụm
+ *   từ khóa nằm liền trong một nguyên liệu/vùng (“lá trà xanh”, “thịt bò”, “Hà Nội”). Một từ đơn
+ *   kiểu nguyên liệu (“gà”) vẫn tìm cả theo nguyên liệu.
+ * - Khớp yếu: chỉ nằm trong loại món/thẻ (“Bún, phở, mì và miến”, “bữa cơm gia đình”), gia vị,
+ *   hoặc từ đơn không phải nguyên liệu nằm trong nguyên liệu (“bún” ăn kèm). Bị bỏ khi danh mục
+ *   đã có ≥ WEAK_DROP_MIN món khớp mạnh; chỉ còn làm dự phòng khi gần như không có món khớp tên.
  * - Bậc dự phòng chỉ dùng khi bậc chặt hơn không có món nào trong danh mục:
- *   bậc 1: tiền tố của từ cuối đang gõ (≥3 ký tự; ≥2 nếu đã có từ trước, ví dụ “bun bo hu”),
+ *   bậc 1: tiền tố của từ cuối đang gõ (≥3 ký tự; ≥1 nếu đã có từ trước, ví dụ “bun bo hu”,
+ *          “bánh x”),
  *          trừ khi từ cuối đã là một từ trọn vẹn trong tên món (“kho” không mở rộng thành “khoai”);
  *   bậc 2: bỏ qua dấu và chấp nhận sai một ký tự với từ ≥5 chữ (“phơ bo”, “ca cheep”);
  *   bậc 3: như bậc 2, thêm tiền tố của từ cuối.
@@ -548,19 +559,22 @@ type SearchIndex = {
   names: SearchField[];
   aliases: SearchField[];
   allNames: SearchField[];
+  vietnameseNameTokens: SearchToken[];
   vietnameseNameKeys: string[];
   /** Mọi từ của món (không trùng): loại nhanh món không thể khớp ở bậc dự phòng. */
   vocabulary: SearchToken[];
   vocabularyNorms: Set<string>;
   vocabularyKeys: Set<string>;
-  /** Chỉ tên nguyên liệu: dùng cho một từ kiểu nguyên liệu khi các từ còn lại khớp tên. */
+  /** Nguyên liệu chính (bỏ gia vị): dùng cho một từ kiểu nguyên liệu (“gà”, “bò”). */
   ingredient: SearchField;
-  /** Nguyên liệu, thẻ, loại món: dùng khi từ khóa chỉ có một từ (“gà”). */
+  /** Nguyên liệu, thẻ, loại món: từ đơn chỉ nằm ở đây là khớp yếu. */
   broad: SearchField;
   broadNorms: Set<string>;
   broadKeys: Set<string>;
-  /** Nguyên liệu, thẻ, loại món, vùng miền: chỉ khớp khi cả cụm nằm liền trong một mục. */
+  /** Nguyên liệu chính, vùng miền, tỉnh: cả cụm nằm liền trong một mục là khớp đủ mạnh. */
   phrases: SearchField[];
+  /** Loại món, thẻ, gia vị: cả cụm nằm liền trong một mục chỉ là khớp yếu. */
+  weakPhrases: SearchField[];
 };
 /** `exact`: câu tìm có dấu nên mọi từ so đúng dấu, kể cả từ gõ không dấu (“thịt kho” ≠ “khổ”). */
 type QueryTerm = SearchToken & { ingredientLike: boolean; exact: boolean };
@@ -646,41 +660,42 @@ function recipeSearchIndex(recipe: Recipe): SearchIndex {
     ...recipe.ingredients.flatMap((group) => group.items.map((ingredient) => ingredient.name)),
     ...(english?.ingredients ?? []),
   ];
-  const ingredientTexts = [
-    recipe.category,
-    recipe.ingredientCategory ?? '',
-    ...recipe.tags,
-    ...ingredientNames,
-  ].filter(Boolean);
-  const broad = searchField(ingredientTexts.join(' · '));
+  // “fish sauce”, “nước mắm”, “hạt nêm” không làm món thành món cá / món nấm.
+  const isCondiment = (name: string) => SEARCH_CONDIMENT_PATTERN.test(normalizeSearchText(name));
+  const mainIngredients = ingredientNames.filter((name) => !isCondiment(name));
+  const labels = [recipe.category, recipe.ingredientCategory ?? '', ...recipe.tags];
+  const broad = searchField([...labels, ...ingredientNames].filter(Boolean).join(' · '));
   const names = primary.map(searchField).filter((field) => field.tokens.length > 0);
   const aliasFields = aliases.map(searchField).filter((field) => field.tokens.length > 0);
+  const toFields = (values: string[]) =>
+    values.map(searchField).filter((field) => field.tokens.length > 0);
+  // Tên tiếng Anh viết không dấu (“Hu tieu”) không được làm “hu” thành từ trọn vẹn.
+  const vietnameseNameTokens = [recipe.name, ...(recipe.aliases ?? [])]
+    .filter((name) => !englishNames.includes(name))
+    .flatMap((name) => searchField(name).tokens);
   const data: SearchIndex = {
     names,
     aliases: aliasFields,
     allNames: [...names, ...aliasFields],
-    // Tên tiếng Anh viết không dấu (“Hu tieu”) không được làm “hu” thành từ trọn vẹn.
-    vietnameseNameKeys: [recipe.name, ...(recipe.aliases ?? [])]
-      .filter((name) => !englishNames.includes(name))
-      .flatMap((name) => searchField(name).keys),
+    vietnameseNameTokens,
+    vietnameseNameKeys: vietnameseNameTokens.map((token) => token.key),
     vocabulary: [],
     vocabularyNorms: new Set(),
     vocabularyKeys: new Set(),
-    ingredient: searchField(ingredientNames.join(' · ')),
+    ingredient: searchField(mainIngredients.join(' · ')),
     broad,
     broadNorms: new Set(broad.norms),
     broadKeys: new Set(broad.keys),
-    phrases: [
-      ...ingredientTexts,
+    phrases: toFields([
+      ...mainIngredients,
       recipe.region,
       ...(recipe.regions ?? []),
       ...(recipe.provinces ?? []),
-    ]
-      .map(searchField)
-      .filter((field) => field.tokens.length > 0),
+    ]),
+    weakPhrases: toFields([...labels, ...ingredientNames.filter(isCondiment)]),
   };
   const unique = new Map<string, SearchToken>();
-  for (const field of [...data.allNames, broad, ...data.phrases])
+  for (const field of [...data.allNames, broad, ...data.phrases, ...data.weakPhrases])
     for (const token of field.tokens) unique.set(token.key, token);
   data.vocabulary = [...unique.values()];
   data.vocabularyNorms = new Set(data.vocabulary.map((token) => token.norm));
@@ -716,7 +731,81 @@ function isSynonym(term: string, word: string) {
 }
 
 function prefixAllowed(term: QueryTerm, isLast: boolean, termCount: number) {
-  return isLast && term.norm.length >= (termCount > 1 ? 2 : 3);
+  return isLast && term.norm.length >= (termCount > 1 ? 1 : 3);
+}
+
+/*
+ * Dấu ưu tiên cho từ gõ không dấu: các cách viết có dấu chiếm ≥ 40% so với cách viết phổ biến
+ * nhất trong tên món của kho (“bo” → bò, không phải bộ/bó/bơ; “kho” → kho, không phải khô).
+ * Không có dữ liệu (món ngoài kho, từ tiếng Anh) hoặc mọi cách viết đều phổ biến: không ưu tiên.
+ */
+const PREFERRED_ACCENT_SHARE = 0.4;
+let accentPreferenceCache: {
+  catalog: readonly Recipe[];
+  version: number;
+  counts: Map<string, Map<string, number>>;
+  preferred: Map<string, Set<string> | null>;
+} | null = null;
+
+function preferredAccentKeys(norm: string): Set<string> | null {
+  const catalog = getRecipeCatalog();
+  if (
+    accentPreferenceCache?.catalog !== catalog ||
+    accentPreferenceCache.version !== englishIndexVersion
+  ) {
+    const counts = new Map<string, Map<string, number>>();
+    for (const recipe of catalog) {
+      const seen = new Set<string>();
+      for (const token of recipeSearchIndex(recipe).vietnameseNameTokens) {
+        if (seen.has(token.key)) continue;
+        seen.add(token.key);
+        let variants = counts.get(token.norm);
+        if (!variants) counts.set(token.norm, (variants = new Map<string, number>()));
+        variants.set(token.key, (variants.get(token.key) ?? 0) + 1);
+      }
+    }
+    accentPreferenceCache = { catalog, version: englishIndexVersion, counts, preferred: new Map() };
+  }
+  const cache = accentPreferenceCache.preferred;
+  if (cache.has(norm)) return cache.get(norm)!;
+  const variants = accentPreferenceCache.counts.get(norm);
+  let preferred: Set<string> | null = null;
+  if (variants && variants.size > 1) {
+    const top = Math.max(...variants.values());
+    const keys = [...variants].filter(([, count]) => count >= top * PREFERRED_ACCENT_SHARE);
+    if (keys.length < variants.size) preferred = new Set(keys.map(([key]) => key));
+  }
+  cache.set(norm, preferred);
+  return preferred;
+}
+
+/** Trường chứa từ khóa (không dấu) chỉ qua một cách viết dấu ít gặp (“Nam Bộ” cho “bo”). */
+function usesRareAccent(field: SearchField, terms: QueryTerm[]) {
+  return terms.some((term) => {
+    if (term.exact) return false;
+    const preferred = preferredAccentKeys(term.norm);
+    if (!preferred) return false;
+    let found = false;
+    for (const token of field.tokens) {
+      if (token.norm !== term.norm) continue;
+      if (preferred.has(token.key)) return false;
+      found = true;
+    }
+    return found;
+  });
+}
+
+/** Từ khóa nằm trong nguyên liệu chính; từ không dấu phải đúng cách viết dấu ưu tiên. */
+function ingredientHasTerm(
+  term: QueryTerm,
+  field: SearchField,
+  tier: Tier,
+  isLast: boolean,
+  n: number,
+) {
+  if (!termInField(term, field, tier, isLast, n)) return false;
+  const preferred = term.exact || tier > 0 ? null : preferredAccentKeys(term.norm);
+  return !preferred || field.tokens.some((token) => preferred.has(token.key));
 }
 
 /** Một từ khóa có khớp một từ của món ở bậc `tier` không. */
@@ -785,7 +874,10 @@ function broadHasTerm(index: SearchIndex, term: QueryTerm, tier: Tier) {
   return termInField(term, index.broad, tier, true, 1);
 }
 
-type TextMatch = 'name' | 'alias' | 'mixed' | 'phrase' | 'ingredient';
+type TextMatch = 'name' | 'alias' | 'mixed' | 'phrase' | 'ingredient' | 'weak';
+
+/** Số món khớp mạnh tối thiểu để bỏ các món chỉ khớp yếu (loại món, thẻ, gia vị). */
+const WEAK_DROP_MIN = 3;
 
 function hasWordExactly(index: SearchIndex, term: QueryTerm) {
   if (term.exact) return index.vocabularyKeys.has(term.key);
@@ -818,23 +910,38 @@ function textMatchAt(
     )
   )
     return null;
-  if (index.names.some((field) => fieldHasTerms(field, terms, tier))) return 'name';
-  if (index.aliases.some((field) => fieldHasTerms(field, terms, tier))) return 'alias';
+  // Từ cuối mới gõ 1–2 chữ (“bánh x”, “bun bo hu”): phải nối liền ngay sau các từ trước,
+  // không nhận “x” ở bất kỳ đâu trong tên (“Bánh canh bột xắt”).
+  const shortPrefix = usesPrefix(tier) && terms.length > 1 && terms[last]!.norm.length < 3;
+  const nameHasTerms = (field: SearchField) =>
+    shortPrefix ? fieldHasPhrase(field, terms, tier) : fieldHasTerms(field, terms, tier);
+  if (index.names.some(nameHasTerms)) return 'name';
+  if (index.aliases.some(nameHasTerms)) return 'alias';
   // Khớp qua nguyên liệu/thẻ không dùng tiền tố đang gõ dở: tránh “gà ran” → “Cơm rang”.
   if (terms.length === 1 && !namesOnly) {
-    return broadHasTerm(index, terms[0]!, tier) ? 'ingredient' : null;
+    const term = terms[0]!;
+    if (term.ingredientLike && ingredientHasTerm(term, index.ingredient, tier, true, 1))
+      return 'ingredient';
+    return broadHasTerm(index, term, tier) ? 'weak' : null;
   }
   if (usesPrefix(tier) || terms.length === 1) return null;
   for (let skip = 0; skip < terms.length; skip += 1) {
     const term = terms[skip]!;
     if (namesOnly || !term.ingredientLike) continue;
-    if (!termInField(term, index.ingredient, tier, skip === last, terms.length)) continue;
+    if (!ingredientHasTerm(term, index.ingredient, tier, skip === last, terms.length)) continue;
     if (index.allNames.some((field) => fieldHasTerms(field, terms, tier, skip))) return 'mixed';
   }
-  return index.phrases.some((field) => fieldHasPhrase(field, terms, tier)) ? 'phrase' : null;
+  if (index.phrases.some((field) => fieldHasPhrase(field, terms, tier))) return 'phrase';
+  return index.weakPhrases.some((field) => fieldHasPhrase(field, terms, tier)) ? 'weak' : null;
 }
 
-type ActiveTier = { pool: readonly Recipe[]; version: number; tiers: readonly Tier[] };
+type ActiveTier = {
+  pool: readonly Recipe[];
+  version: number;
+  tiers: readonly Tier[];
+  /** Đã đủ món khớp mạnh: bỏ món chỉ khớp yếu. */
+  dropWeak: boolean;
+};
 
 // Từ vựng tên món của danh mục (khóa có dấu), để biết từ cuối đã là một từ trọn vẹn chưa.
 let vocabularyCache: { pool: readonly Recipe[]; version: number; keys: Set<string> } | null = null;
@@ -876,23 +983,31 @@ function activeTiers(
 ) {
   const cacheKey = `${namesOnly ? 'n' : 'a'}|${query}`;
   const cache = activeTierCache.get(cacheKey);
-  if (cache?.pool === pool && cache.version === englishIndexVersion) return cache.tiers;
+  if (cache?.pool === pool && cache.version === englishIndexVersion) return cache;
   const lastTerm = terms[terms.length - 1]!;
   // So bằng khóa có dấu: “hu” không dấu chưa phải từ trọn vẹn dù tên có “Hủ”, “Huế”.
   const lastIsWord = nameVocabulary(pool).has(lastTerm.key);
   const allowed = lastIsWord ? WHOLE_WORD_TIERS : TIERS;
   let tiers: readonly Tier[] = [];
+  let strong = 0;
   for (const [position, candidate] of allowed.entries()) {
-    if (
-      pool.some((recipe) => textMatchAt(recipeSearchIndex(recipe), terms, candidate, namesOnly))
-    ) {
+    let matched = false;
+    for (const recipe of pool) {
+      const match = textMatchAt(recipeSearchIndex(recipe), terms, candidate, namesOnly);
+      if (!match) continue;
+      matched = true;
+      if (match !== 'weak') strong += 1;
+      if (strong >= WEAK_DROP_MIN) break;
+    }
+    if (matched) {
       tiers = allowed.slice(0, position + 1);
       break;
     }
   }
+  const active = { pool, version: englishIndexVersion, tiers, dropWeak: strong >= WEAK_DROP_MIN };
   if (activeTierCache.size > 50) activeTierCache.clear();
-  activeTierCache.set(cacheKey, { pool, version: englishIndexVersion, tiers });
-  return tiers;
+  activeTierCache.set(cacheKey, active);
+  return active;
 }
 
 function matchesSearchText(
@@ -907,8 +1022,12 @@ function matchesSearchText(
   // Chỉ thử đến bậc đang dùng: bậc dự phòng (tốn hơn) hầu như không phải chạy.
   // Danh sách đang lọc không nằm trong `pool` (dữ liệu riêng của trang/test): xét từng món.
   const active = activeTiers(query, terms, pool, namesOnly);
-  const tiers = active.length > 0 || poolMembers(pool).has(recipe) ? active : TIERS;
-  return tiers.some((tier) => textMatchAt(index, terms, tier, namesOnly));
+  const tiers = active.tiers.length > 0 || poolMembers(pool).has(recipe) ? active.tiers : TIERS;
+  for (const tier of tiers) {
+    const match = textMatchAt(index, terms, tier, namesOnly);
+    if (match) return !(active.dropWeak && match === 'weak');
+  }
+  return false;
 }
 
 function termsInOrder(field: SearchField, terms: QueryTerm[], tier: Tier) {
@@ -948,7 +1067,11 @@ function nameScore(field: SearchField, terms: QueryTerm[], tier: Tier) {
   else score = termsInOrder(field, terms, tier) ? 680 : 640;
   // Từ không dấu khớp cả “cá” lẫn “cà”: ưu tiên tên viết đúng dấu như từ khóa.
   if (tier > 0 && terms.some((term) => term.exact) && fieldHasTerms(field, terms, 0)) score += 20;
-  return score - Math.min(9, Math.max(0, length - terms.length));
+  score -= Math.min(9, Math.max(0, length - terms.length));
+  // Từ không dấu chỉ khớp cách viết ít gặp (“bo” → “Nam Bộ”, “kho” → “khô”): xếp sau tên viết
+  // theo dấu phổ biến. Một từ: xuống cuối nhóm tên (vẫn trên nguyên liệu); nhiều từ: lùi một bậc.
+  if (usesRareAccent(field, terms)) score -= terms.length === 1 ? 300 : 60;
+  return score;
 }
 
 function textScore(index: SearchIndex, terms: QueryTerm[], tier: Tier) {
@@ -961,6 +1084,7 @@ function textScore(index: SearchIndex, terms: QueryTerm[], tier: Tier) {
   if (best) return best;
   const match = textMatchAt(index, terms, tier);
   if (match === 'mixed') return 310;
+  if (match === 'weak') return 260;
   if (match === 'phrase') {
     const exact = index.phrases.some(
       (field) => field.tokens.length === terms.length && fieldHasPhrase(field, terms, tier),

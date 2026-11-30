@@ -39,10 +39,23 @@ function comparable(preferences: UserPreferences) {
 
 type SettingsTab = 'general' | 'meals' | 'notify' | 'assistant' | 'admin';
 
-const SETTINGS_TABS: { id: SettingsTab; label: string; icon: IconName; admin?: boolean }[] = [
+const SETTINGS_TABS: {
+  id: SettingsTab;
+  label: string;
+  /** Nhãn ngắn thay cho nhãn đầy đủ trên điện thoại để cả hàng tab vừa một màn hình. */
+  shortLabel?: string;
+  icon: IconName;
+  admin?: boolean;
+}[] = [
   { id: 'general', label: 'Chung', icon: 'globe' },
   { id: 'meals', label: 'Bữa ăn', icon: 'plate', admin: false },
-  { id: 'notify', label: 'Thông báo & riêng tư', icon: 'calendar', admin: false },
+  {
+    id: 'notify',
+    label: 'Thông báo & riêng tư',
+    shortLabel: 'Cá nhân',
+    icon: 'calendar',
+    admin: false,
+  },
   { id: 'assistant', label: 'Chú Rồng', icon: 'sparkles' },
   { id: 'admin', label: 'Quản trị', icon: 'shield', admin: true },
 ];
@@ -154,14 +167,24 @@ export function SettingsPage() {
           item.admin === undefined ? true : item.admin === isAdmin,
         ).map((item) => (
           <button
+            aria-label={item.shortLabel ? t(item.label) : undefined}
             aria-selected={tab === item.id}
             className={tab === item.id ? 'is-active' : ''}
             key={item.id}
             onClick={() => setTab(item.id)}
             role="tab"
+            title={item.shortLabel ? t(item.label) : undefined}
             type="button"
           >
-            <AppIcon name={item.icon} size={15} /> {t(item.label)}
+            <AppIcon name={item.icon} size={15} />
+            <span className={item.shortLabel ? 'settings-tabs__full' : undefined}>
+              {t(item.label)}
+            </span>
+            {item.shortLabel ? (
+              <span aria-hidden="true" className="settings-tabs__short">
+                {t(item.shortLabel)}
+              </span>
+            ) : null}
           </button>
         ))}
       </div>

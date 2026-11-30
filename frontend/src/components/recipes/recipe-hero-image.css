@@ -1,0 +1,53 @@
+/* Ảnh chính trang chi tiết món: ảnh thẻ (đã có trong bộ nhớ đệm) nằm dưới, ảnh nét hiện dần lên trên. */
+.recipe-hero {
+  position: relative;
+}
+
+.recipe-detail__image .recipe-hero__image.is-entering {
+  animation: recipe-hero-in 260ms ease-out both;
+}
+
+.recipe-detail .recipe-detail__image img.recipe-hero__placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  pointer-events: none;
+}
+
+.recipe-detail__image .recipe-hero__placeholder.is-leaving {
+  animation: recipe-hero-out 260ms ease-in both;
+}
+
+@keyframes recipe-hero-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes recipe-hero-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-detail__image .recipe-hero__image.is-entering,
+  .recipe-detail__image .recipe-hero__placeholder.is-leaving {
+    animation: none;
+  }
+
+  .recipe-detail__image .recipe-hero__placeholder.is-leaving {
+    opacity: 0;
+  }
+}

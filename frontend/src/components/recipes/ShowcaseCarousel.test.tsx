@@ -248,15 +248,68 @@ describe('showcase carousel', () => {
     expectPosition(2);
   });
 
-  it('holds still while a finger touches the rail', () => {
+  it('keeps moving while a finger rests on the rail (press-and-hold does not pause)', () => {
     const carousel = renderCarousel().getByRole('region', { name: 'Món ăn' });
     const track = document.querySelector<HTMLElement>('.showcase-carousel__track');
     fireEvent.pointerDown(carousel, { pointerType: 'touch', clientX: 120 });
     const transformOnTouch = track?.style.transform;
-    advanceFrames(15_000);
-    expect(track?.style.transform).toBe(transformOnTouch);
+    advanceFrames(2_000);
+    expect(track?.style.transform).not.toBe(transformOnTouch);
+    advanceFrames(9_000);
+    expectPosition(2);
     fireEvent.pointerUp(carousel, { pointerType: 'touch', clientX: 120 });
-    advanceFrames(11_000);
+    expectPosition(2);
+    advanceFrames(9_000);
+    expectPosition(3);
+  });
+
+  it('follows the finger during a real swipe, then lets automatic motion continue', () => {
+    const carousel = renderCarousel().getByRole('region', { name: 'Món ăn' });
+    const track = document.querySelector<HTMLElement>('.showcase-carousel__track');
+    advanceFrames(1_000);
+    fireEvent.pointerDown(carousel, { pointerType: 'touch', clientX: 200 });
+    advanceFrames(1_000);
+    fireEvent.pointerMove(carousel, { pointerType: 'touch', clientX: 160 });
+    const transformWhileSwiping = track?.style.transform;
+    advanceFrames(2_000);
+    expect(track?.style.transform).toBe(transformWhileSwiping);
+    fireEvent.pointerUp(carousel, { pointerType: 'touch', clientX: 160 });
+    advanceFrames(1_000);
+    expect(track?.style.transform).not.toBe(transformWhileSwiping);
+  });
+
+  it('moves one card right away when an arrow is tapped while it is auto-advancing', () => {
+    renderCarousel();
+    advanceFrames(3_000);
+    expectPosition(1);
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Món ăn tiếp' }), {
+      pointerType: 'touch',
+      clientX: 300,
+    });
+    fireEvent.pointerUp(screen.getByRole('button', { name: 'Món ăn tiếp' }), {
+      pointerType: 'touch',
+      clientX: 300,
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Món ăn tiếp' }));
+    advanceFrames(540);
+    expectPosition(2);
+  });
+
+  it('queues rapid arrow taps instead of ignoring them', () => {
+    renderCarousel();
+    const next = screen.getByRole('button', { name: 'Món ăn tiếp' });
+    fireEvent.click(next);
+    fireEvent.click(next);
+    advanceFrames(300);
+    fireEvent.click(next);
+    advanceFrames(540);
+    expectPosition(2);
+    advanceFrames(1_100);
+    expectPosition(4);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Món ăn trước' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Món ăn trước' }));
+    advanceFrames(1_200);
     expectPosition(2);
   });
 

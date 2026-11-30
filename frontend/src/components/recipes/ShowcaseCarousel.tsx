@@ -28,7 +28,11 @@ type Direction = 'next' | 'previous';
 
 const CARD_GAP = 22;
 const AUTO_SPEED = 40;
-const MANUAL_DURATION = 900;
+// Bấm mũi tên/vuốt: trượt một thẻ trong ~0,5 giây (đoạn còn lại ngắn thì nhanh hơn, tối thiểu MANUAL_MIN_DURATION).
+const MANUAL_DURATION = 520;
+const MANUAL_MIN_DURATION = 280;
+// Bấm liên tiếp lúc đang trượt thì xếp hàng (tối đa vài lần) thay vì bỏ qua.
+const MAX_QUEUED_MOVES = 3;
 const SWIPE_THRESHOLD = 55;
 // Rê chuột lướt qua thì băng chuyền vẫn chạy; giữ chuột yên trên thẻ khoảng 3 giây mới dừng lại để đọc.
 const HOVER_PAUSE_DELAY = 3000;
@@ -64,11 +68,14 @@ function LoadedShowcaseCarousel<Item>({
     () => typeof window === 'undefined' || typeof IntersectionObserver === 'undefined',
   );
   const [pausedForFocus, setPausedForFocus] = useState(false);
-  // Dừng khi người dùng giữ chuột trên băng chuyền (sau HOVER_PAUSE_DELAY) hoặc đang chạm.
+  // Dừng khi người dùng giữ chuột trên băng chuyền (sau HOVER_PAUSE_DELAY) hoặc đang kéo bằng chuột.
+  // Màn cảm ứng: chạm/giữ ngón tay không dừng băng chuyền; chỉ lúc vuốt ngang thật (swipingRef) thẻ mới theo ngón tay.
   const [pausedForPointer, setPausedForPointer] = useState(false);
   // Chỉ thông báo vị trí cho trình đọc màn hình khi người dùng tự chuyển thẻ.
   const [announce, setAnnounce] = useState(false);
   const [manualDirection, setManualDirection] = useState<Direction | null>(null);
+  // Tăng mỗi lần bắt đầu một lượt trượt để hiệu ứng chạy lại kể cả khi hai lượt cùng hướng nối nhau.
+  const [moveSeq, setMoveSeq] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [trackOffset, setTrackOffset] = useState(0);
   const carouselRef = useRef<HTMLElement>(null);
@@ -82,6 +89,10 @@ function LoadedShowcaseCarousel<Item>({
   const draggedRef = useRef(false);
   useEffect(() => () => window.clearTimeout(hoverTimerRef.current), []);
   const dragBaseRef = useRef(0);
+  // Vị trí băng chuyền lúc bắt đầu kéo (để trả về khi vuốt quá ngắn) và cờ đang vuốt (tạm khựng tự chạy).
+  const dragOriginRef = useRef(0);
+  const swipingRef = useRef(false);
+  const queuedMovesRef = useRef<Direction[]>([]);
 
   const paintTrack = () => {
     if (trackRef.current) {
@@ -162,29 +173,37 @@ function LoadedShowcaseCarousel<Item>({
     let manualStartTime: number | null = null;
     const destination = manualDirection === 'next' ? stepRef.current : 0;
     const start = offsetRef.current;
+    // Đoạn còn lại càng ngắn thì trượt càng nhanh, nên bấm lúc thẻ sắp tới vị trí vẫn phản hồi ngay.
+    const duration = Math.max(
+      MANUAL_MIN_DURATION,
+      MANUAL_DURATION * Math.min(1, Math.abs(destination - start) / stepRef.current),
+    );
 
     const animate = (time: number) => {
       if (manualDirection) {
         if (manualStartTime === null) manualStartTime = time;
-        const progress = Math.min(1, (time - manualStartTime) / MANUAL_DURATION);
+        const progress = Math.min(1, (time - manualStartTime) / duration);
         const eased = progress * progress * (3 - 2 * progress);
         offsetRef.current = start + (destination - start) * eased;
         if (progress >= 1) {
-          offsetRef.current = 0;
+          // Còn lần bấm đang xếp hàng thì nối tiếp ngay, không khựng giữa hai lượt.
+          const queued = queuedMovesRef.current.shift() ?? null;
+          offsetRef.current = queued === 'previous' ? stepRef.current : 0;
           // Đổi thẻ và vị trí cùng lúc để tránh nháy thẻ cũ.
           flushSync(() => {
-            setTrackOffset(0);
+            setTrackOffset(offsetRef.current);
             setCurrentIndex((index) =>
               modulo(index + (manualDirection === 'next' ? 1 : -1), items.length),
             );
-            setManualDirection(null);
+            setManualDirection(queued);
+            if (queued) setMoveSeq((seq) => seq + 1);
           });
           if (trackRef.current) {
-            trackRef.current.style.transform = 'translate3d(0, 0, 0)';
+            trackRef.current.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
           }
           return;
         }
-      } else if (previousTime !== null) {
+      } else if (previousTime !== null && !swipingRef.current) {
         const elapsed = Math.min(time - previousTime, 50);
         offsetRef.current += (elapsed * AUTO_SPEED) / 1000;
         if (offsetRef.current >= stepRef.current) {
@@ -211,6 +230,7 @@ function LoadedShowcaseCarousel<Item>({
     isInView,
     items.length,
     manualDirection,
+    moveSeq,
     pausedForFocus,
     pausedForPointer,
     reducedMotion,
@@ -228,9 +248,7 @@ function LoadedShowcaseCarousel<Item>({
   const shownStart = items.length ? currentIndex + 1 : 0;
   const shownEnd = items.length ? modulo(currentIndex + visibleCount - 1, items.length) + 1 : 0;
 
-  const move = (direction: Direction) => {
-    // Đang trượt dở thì bỏ qua lần bấm, không khóa nút (tránh trạng thái "tắt" giả).
-    if (!canMove || manualDirection) return;
+  const startMove = (direction: Direction) => {
     setAnnounce(true);
     if (reducedMotion) {
       setCurrentIndex((index) => modulo(index + (direction === 'next' ? 1 : -1), items.length));
@@ -244,7 +262,22 @@ function LoadedShowcaseCarousel<Item>({
     }
     setTrackOffset(offsetRef.current);
     setManualDirection(direction);
+    setMoveSeq((seq) => seq + 1);
   };
+
+  const move = (direction: Direction) => {
+    if (!canMove) return;
+    if (manualDirection) {
+      // Đang trượt dở: xếp hàng lần bấm để thẻ vẫn chuyển ngay sau đó, không bỏ qua, không khóa nút.
+      if (queuedMovesRef.current.length < MAX_QUEUED_MOVES) queuedMovesRef.current.push(direction);
+      return;
+    }
+    startMove(direction);
+  };
+
+  // Vị trí băng chuyền khi kéo: kéo trái đi theo ngón tay tối đa một thẻ, kéo phải chỉ nhích nhẹ (đàn hồi).
+  const dragOffset = (delta: number) =>
+    delta < 0 ? Math.min(-delta, stepRef.current) : -delta * PREVIOUS_DRAG_RESISTANCE;
 
   return (
     <section
@@ -268,15 +301,17 @@ function LoadedShowcaseCarousel<Item>({
       onPointerDown={(event) => {
         setPausedForFocus(false);
         draggedRef.current = false;
-        const isTouch = event.pointerType === 'touch';
+        swipingRef.current = false;
+        const target = event.target as HTMLElement;
         // Chuột: chỉ kéo bằng nút trái, bỏ qua khi bấm vào nút (mũi tên, tim lưu món).
         const isMouseDrag =
-          event.pointerType === 'mouse' &&
-          event.button === 0 &&
-          !(event.target as HTMLElement).closest('button');
-        if (isTouch || isMouseDrag) setPausedForPointer(true);
+          event.pointerType === 'mouse' && event.button === 0 && !target.closest('button');
+        // Ngón tay: chạm/giữ không dừng băng chuyền; riêng mũi tên bấm là chuyển thẻ ngay, không tính là vuốt.
+        const isTouchSwipe =
+          event.pointerType === 'touch' && !target.closest('.showcase-carousel__arrow');
+        if (isMouseDrag) setPausedForPointer(true);
         swipeStartXRef.current =
-          (isTouch || isMouseDrag) && !manualDirection ? event.clientX : null;
+          (isTouchSwipe || isMouseDrag) && !manualDirection ? event.clientX : null;
         dragBaseRef.current = offsetRef.current;
       }}
       onPointerMove={(event) => {
@@ -284,35 +319,40 @@ function LoadedShowcaseCarousel<Item>({
         if (startX === null || !canMove) return;
         // Băng chuyền đi theo ngón tay/chuột; trình duyệt vẫn lo phần cuộn dọc (touch-action: pan-y).
         const delta = event.clientX - startX;
-        if (!draggedRef.current && Math.abs(delta) > 6) {
+        if (!draggedRef.current) {
+          if (Math.abs(delta) <= 6) return;
           draggedRef.current = true;
+          // Từ lúc này mới là vuốt thật: tạm khựng tự chạy. Ngón tay có thể đã giữ trên thẻ một lúc khi băng chuyền
+          // vẫn chạy, nên lấy vị trí hiện tại làm gốc để thẻ không giật về chỗ cũ.
+          swipingRef.current = true;
+          dragOriginRef.current = offsetRef.current;
+          dragBaseRef.current = offsetRef.current - dragOffset(delta);
           if (event.pointerType === 'mouse')
             event.currentTarget.setPointerCapture?.(event.pointerId);
         }
-        const drag =
-          delta < 0 ? Math.min(-delta, stepRef.current) : -delta * PREVIOUS_DRAG_RESISTANCE;
-        offsetRef.current = dragBaseRef.current + drag;
+        offsetRef.current = Math.min(stepRef.current, dragBaseRef.current + dragOffset(delta));
         paintTrack();
       }}
       onPointerUp={(event) => {
         const startX = swipeStartXRef.current;
-        if (event.pointerType === 'touch' || (event.pointerType === 'mouse' && startX !== null)) {
-          setPausedForPointer(false);
-        }
+        swipeStartXRef.current = null;
+        swipingRef.current = false;
         if (event.pointerType === 'mouse' && startX !== null) {
           // Chuột vẫn nằm trên băng chuyền: đếm lại 3 giây rồi mới dừng.
+          setPausedForPointer(false);
           window.clearTimeout(hoverTimerRef.current);
           hoverTimerRef.current = window.setTimeout(
             () => setPausedForPointer(true),
             HOVER_PAUSE_DELAY,
           );
         }
-        swipeStartXRef.current = null;
         if (startX === null) return;
         if (Math.abs(event.clientX - startX) < SWIPE_THRESHOLD) {
-          // Vuốt quá ngắn: trả thẻ về chỗ cũ.
-          offsetRef.current = dragBaseRef.current;
-          paintTrack();
+          // Vuốt quá ngắn: trả thẻ về chỗ cũ (chạm/giữ không kéo thì không đụng tới vị trí đang chạy).
+          if (draggedRef.current) {
+            offsetRef.current = dragOriginRef.current;
+            paintTrack();
+          }
           return;
         }
         move(event.clientX < startX ? 'next' : 'previous');
@@ -326,12 +366,13 @@ function LoadedShowcaseCarousel<Item>({
         event.stopPropagation();
       }}
       onPointerCancel={(event) => {
-        if (event.pointerType !== 'pen') setPausedForPointer(false);
-        if (swipeStartXRef.current !== null) {
-          offsetRef.current = dragBaseRef.current;
+        if (event.pointerType === 'mouse') setPausedForPointer(false);
+        if (swipeStartXRef.current !== null && draggedRef.current) {
+          offsetRef.current = dragOriginRef.current;
           paintTrack();
         }
         swipeStartXRef.current = null;
+        swipingRef.current = false;
       }}
       onFocusCapture={(event) => {
         if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) {

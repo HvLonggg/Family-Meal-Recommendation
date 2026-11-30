@@ -42,6 +42,8 @@ function preload(recipe: Recipe) {
   image.sizes = IMAGE_SIZES;
   if (recipe.imageSrcSet) image.srcset = recipe.imageSrcSet;
   image.src = recipe.image;
+  // Trình duyệt cũ (và jsdom khi test) không có decode(): coi như đã sẵn sàng.
+  if (typeof image.decode !== 'function') return Promise.resolve();
   return image.decode().catch(() => undefined);
 }
 

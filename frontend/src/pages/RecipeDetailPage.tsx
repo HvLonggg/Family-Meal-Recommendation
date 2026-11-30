@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { AppIcon } from '@/components/common/AppIcon';
 import { CookedMark } from '@/components/recipes/CookedMark';
 import { RecipeCard } from '@/components/recipes/RecipeCard';
+import { RecipeHeroImage } from '@/components/recipes/RecipeHeroImage';
 import { RecipeNarrator } from '@/components/recipes/RecipeNarrator';
 import {
   formatMinutes,
@@ -30,7 +31,6 @@ import { useNarration } from '@/features/narration/useNarration';
 import { useRecipeCatalog } from '@/features/i18n/recipeContent';
 import { apiDelete, apiPost, apiRequest } from '@/lib/api/client';
 import { usePageMeta } from '@/features/seo/usePageMeta';
-import { fitDishCutout } from '@/lib/fitDishCutout';
 import {
   formatIngredientQuantity,
   isGenericIngredientNote,
@@ -119,16 +119,12 @@ function RecipeDetails({ recipe }: { recipe: Recipe }) {
       </div>
       <section className="container recipe-detail__hero" ref={heroRef}>
         <figure className="recipe-detail__image">
-          <img
+          <RecipeHeroImage
             alt={recipe.imageAlt}
-            decoding="async"
-            fetchPriority="high"
-            height={557}
-            onLoad={(event) => fitDishCutout(event.currentTarget)}
-            sizes="(min-width: 1320px) 640px, (min-width: 960px) 55vw, 90vw"
+            key={recipe.slug}
+            slug={recipe.slug}
             src={recipe.image}
             srcSet={recipe.imageSrcSet}
-            width={640}
           />
           <figcaption className="recipe-detail__source">
             <strong>

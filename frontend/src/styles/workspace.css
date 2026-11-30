@@ -4457,3 +4457,43 @@ html[data-reduce-motion='true'] *::after {
   gap: 6px;
   white-space: nowrap;
 }
+
+.settings-tabs__short {
+  display: none;
+}
+
+/* Điện thoại: 4 tab gọn, dàn đều trên một hàng để người dùng thấy ngay còn tab khác (không cuộn ngang). */
+@media (max-width: 760px) {
+  .settings-tabs {
+    display: flex;
+    width: 100%;
+    gap: 2px;
+    padding: 3px;
+  }
+  .settings-tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .settings-tabs button svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .settings-tabs__short {
+    display: inline;
+  }
+  .settings-tabs__full {
+    display: none;
+  }
+}
+
+/* Màn rất hẹp (≤ 360px): bỏ biểu tượng để vẫn đủ chỗ cho cả 4 nhãn. */
+@media (max-width: 360px) {
+  .settings-tabs button svg {
+    display: none;
+  }
+}

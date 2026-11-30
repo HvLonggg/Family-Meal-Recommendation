@@ -497,32 +497,59 @@
     line-height: 1.75;
   }
 
-  /* ---------- Đăng món: hero thấp, các bước cuộn ngang ---------- */
+  /* ---------- Đăng món: hero thấp, 3 bước chia đều vừa một hàng ---------- */
   .submit-page .submit-hero {
     padding-block: 18px 20px;
   }
 
   .submit-page .submit-steps {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    margin: 14px -12px 0;
-    padding: 0 12px 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .submit-page .submit-steps::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 0;
   }
 
   .submit-page .submit-steps li {
-    flex: none;
+    min-width: 0;
   }
 
   .submit-page .submit-steps a {
+    width: 100%;
     min-height: 40px;
-    padding-right: 12px;
-    font-size: 13px;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 4px;
+    font-size: 11.5px;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .submit-page .submit-steps span {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    font-size: 11.5px;
+  }
+
+  /* Chip lựa chọn (vùng miền, loại món): nhỏ gọn, cách đều, tự xuống dòng. */
+  .submit-page .submit-chips {
+    gap: 8px;
+  }
+
+  .submit-page .submit-chip span {
+    min-height: 40px;
+    gap: 5px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+
+  .submit-page .submit-chip span svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
   }
 
   .submit-page .submit-body {
@@ -852,12 +879,12 @@
 
   .page-wrap.planner-page .planner-day__header {
     min-height: 0;
-    padding: 8px 10px !important;
+    padding: 6px 8px !important;
   }
 
   /* Ô bữa: chiều cao cố định đặt ở planner-page.css (--planner-slot-height) để các hàng thẳng nhau. */
   .page-wrap.planner-page .planner-meal {
-    padding: 6px 8px;
+    padding: 4px 6px;
   }
 
   /* Thẻ tổng kết tuần. */

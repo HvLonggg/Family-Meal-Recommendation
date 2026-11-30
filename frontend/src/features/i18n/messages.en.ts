@@ -2697,4 +2697,5 @@ export const en: Record<string, string> = {
     'Get an email at 9 pm on Sunday to plan meals for the new week.',
   'Đổi món ngẫu nhiên': 'Shuffle dishes',
   '{rows} hàng': '{rows} rows',
+  'Cá nhân': 'Personal',
 };

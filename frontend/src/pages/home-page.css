@@ -181,54 +181,72 @@
 }
 
 @media (max-width: 760px) {
-  /* ---------- Món xoay vòng trên điện thoại: ảnh món ở giữa, hai thẻ thông tin xếp gọn bên dưới, không đè lên món ---------- */
+  /* Khẩu hiệu cách ô tìm kiếm tối thiểu 30px ở cả tiếng Việt và tiếng Anh (câu dài xuống dòng, chữ nghiêng có đuôi).
+   * Khoảng này nằm ở tiêu đề nên vẫn đúng khi đoạn giới thiệu bị ẩn trên điện thoại; chữ gõ dần luôn giữ chỗ
+   * đủ dòng nên khối không nhảy khi chữ hiện ra. */
+  .home-hero .home-hero__copy > h1 {
+    margin-bottom: 30px;
+    padding-bottom: 0.12em;
+  }
+
+  .home-hero .home-hero__copy > p {
+    margin-top: 14px;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Món xoay vòng trên điện thoại: hai thẻ nổi ở lề quanh món, không đè lên món ---------- */
   .home-hero .home-hero__visual {
     width: 100%;
     max-width: 440px;
     margin-inline: auto;
   }
 
+  /* Khung có lề trên/dưới riêng: thẻ tên món nổi ở lề trên (góc trái), thẻ thời gian nổi ở lề dưới (góc phải). */
   .home-hero .hero-dish {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: stretch;
-    gap: 6px 10px;
+    padding: 58px 0 42px;
   }
 
   .home-hero .hero-dish__glow {
-    inset: 2% 6% 76px;
+    inset: 14% 6% 12%;
   }
 
   .home-hero .hero-dish__stage {
-    grid-column: 1 / -1;
-    justify-self: center;
     width: min(78%, 330px);
+    margin-inline: auto;
   }
 
   .home-hero .hero-float {
-    position: static;
     min-width: 0;
     gap: 9px;
     border-radius: 16px;
     padding: 9px 13px;
-    box-shadow: 0 6px 18px rgb(74 47 27 / 10%);
+    box-shadow: 0 6px 18px rgb(74 47 27 / 12%);
   }
 
   .home-hero .hero-float--top {
-    grid-row: 2;
-    grid-column: 1;
-    justify-content: center;
+    top: 0;
+    left: 2px;
+    max-width: min(68%, 250px);
   }
 
   .home-hero .hero-float--bottom {
-    grid-row: 2;
-    grid-column: 2;
+    right: 2px;
+    bottom: 0;
   }
 
   .home-hero .hero-float strong {
     margin-top: 2px;
     font-size: 13.5px;
     line-height: 1.3;
+  }
+
+  /* Tên món dài tối đa hai dòng; tên đầy đủ vẫn nằm trong nhãn truy cập của liên kết. */
+  .home-hero a.hero-float strong {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .home-hero .hero-float__swap small {
@@ -262,7 +280,7 @@
   }
 
   .home-hero .home-hero__copy > p {
-    margin: 14px 0 22px;
+    margin: 14px 0 24px;
     font-size: 15px;
     line-height: 1.6;
   }
@@ -448,9 +466,16 @@
     font-size: 13px;
   }
 
-  /* Thẻ món trong slide thấp hơn: ảnh dẹt lại, mô tả một dòng. */
+  /* Thẻ món trong slide gọn hơn: mô tả một dòng; ảnh vẫn có dải nhãn vùng phía trên (không bị món che). */
   .home-today .showcase-carousel .recipe-card__media {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1.34 / 1;
+    padding-top: 38px;
+  }
+
+  .home-today .recipe-card__region {
+    top: 10px;
+    left: 11px;
+    max-width: calc(100% - 68px);
   }
 
   .home-today .showcase-carousel .recipe-card h3 {

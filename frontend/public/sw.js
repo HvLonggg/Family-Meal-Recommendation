@@ -14,7 +14,12 @@ const DATA_CACHE = 'bep-viet-data-v1';
 // Kho món trang tự lưu (src/data/recipeApi.ts) để lần mở sau hiện ngay: không được dọn khi cập nhật.
 const CATALOG_CACHE = 'bep-viet-catalog-v1';
 const KEEP = [SHELL_CACHE, ASSET_CACHE, IMAGE_CACHE, DATA_CACHE, CATALOG_CACHE];
-const MAX_IMAGES = 150;
+// Ảnh món: giữ tối đa 250 ảnh (khoảng 25-40 MB với ảnh 480-960 px), bỏ ảnh dùng lâu nhất khi đầy.
+// Ảnh quá lớn (> 1,5 MB) không lưu để khỏi chiếm chỗ của hàng chục ảnh khác.
+const MAX_IMAGES = 250;
+const MAX_IMAGE_BYTES = 1_500_000;
+// Tên tệp ảnh không có hash nên bản lưu quá 7 ngày được kiểm tra lại ở nền (khớp max-age ở vercel.json).
+const IMAGE_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_ASSETS = 80;
 const OFFLINE_URL = '/offline.html';
 const SHELL_URLS = [
@@ -37,10 +42,10 @@ async function openCache(name) {
   }
 }
 
-async function matchCache(name, request) {
+async function matchCache(name, request, options) {
   try {
     const cache = await openCache(name);
-    return cache ? await cache.match(request) : undefined;
+    return cache ? await cache.match(request, options) : undefined;
   } catch {
     return undefined;
   }
@@ -136,24 +141,66 @@ function cacheable(response) {
   return response && response.ok && response.type === 'basic';
 }
 
-async function staleWhileRevalidate(event, cacheName, max) {
+function isFreshImage(response) {
+  const stored = Date.parse(response.headers.get('date') || '');
+  return stored > 0 && Date.now() - stored < IMAGE_REVALIDATE_MS;
+}
+
+function cacheableImage(response) {
+  if (!cacheable(response) || response.status !== 200) return false;
+  const length = Number(response.headers.get('content-length'));
+  return !(length > MAX_IMAGE_BYTES);
+}
+
+// Cache API không có thời điểm truy cập: ảnh vừa dùng mà đang ở nửa cũ của hàng thì ghi lại để
+// chuyển xuống cuối (cache.keys() trả về theo thứ tự thêm vào), nhờ đó ảnh hay xem không bị dọn trước.
+async function promoteImage(request) {
+  try {
+    const cache = await openCache(IMAGE_CACHE);
+    if (!cache) return;
+    const keys = await cache.keys();
+    const index = keys.findIndex((key) => key.url === request.url);
+    if (index < 0 || index >= keys.length - Math.floor(MAX_IMAGES / 2)) return;
+    const entry = await cache.match(request, { ignoreVary: true });
+    if (!entry) return;
+    await cache.delete(request, { ignoreVary: true });
+    await cache.put(request, entry);
+  } catch {
+    // Bỏ qua: chỉ ảnh hưởng thứ tự dọn cache.
+  }
+}
+
+async function refreshImage(request) {
+  try {
+    // no-cache: hỏi lại máy chủ (ETag, thường trả 304 rất nhẹ) thay vì tin bản trong cache HTTP.
+    const response = await fetch(new Request(request, { cache: 'no-cache' }));
+    if (cacheableImage(response)) await putCache(IMAGE_CACHE, request, response, MAX_IMAGES);
+  } catch {
+    // Mất mạng: giữ bản đang có.
+  }
+}
+
+// Ảnh món: cache-first. Có bản lưu thì trả ngay (không chờ mạng); bản quá 7 ngày được làm mới ở nền.
+async function imageStrategy(event) {
   const { request } = event;
-  const cached = await matchCache(cacheName, request);
-  const network = fetch(request)
-    .then((response) => {
-      if (cacheable(response)) storeInBackground(event, cacheName, request, response.clone(), max);
-      return response;
-    })
-    .catch(() => undefined);
+  const cached = await matchCache(IMAGE_CACHE, request, { ignoreVary: true });
   if (cached) {
     try {
-      event.waitUntil(network);
+      event.waitUntil(isFreshImage(cached) ? promoteImage(request) : refreshImage(request));
     } catch {
       // Bỏ qua.
     }
     return cached;
   }
-  return (await network) || Response.error();
+  try {
+    const response = await fetch(request);
+    if (cacheableImage(response)) {
+      storeInBackground(event, IMAGE_CACHE, request, response.clone(), MAX_IMAGES);
+    }
+    return response;
+  } catch {
+    return Response.error();
+  }
 }
 
 async function networkFirst(event, cacheName) {
@@ -219,7 +266,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.pathname.startsWith('/images/')) {
-    event.respondWith(staleWhileRevalidate(event, IMAGE_CACHE, MAX_IMAGES));
+    event.respondWith(imageStrategy(event));
     return;
   }
   if (url.pathname.startsWith('/data/')) {

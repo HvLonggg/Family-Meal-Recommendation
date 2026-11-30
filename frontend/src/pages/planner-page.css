@@ -628,7 +628,8 @@
 /* ---------- Điện thoại / máy tính bảng dọc (≤ 760px) ---------- */
 @media (max-width: 760px) {
   .planner-page {
-    --planner-slot-height: 156px;
+    /* Ô bữa thấp hơn: một ô vừa khoảng 2 món (ảnh 32px), nhiều món thì cuộn bên trong ô. */
+    --planner-slot-height: 118px;
   }
 
   .planner-page .page-hero--planner {
@@ -702,7 +703,7 @@
     min-width: 0;
   }
 
-  /* Lưới tuần: mỗi cột gần bằng màn hình, cuộn ngang có điểm dừng theo ngày. */
+  /* Lưới tuần: cột hẹp (~2,5 ngày trên một màn hình), cuộn ngang có điểm dừng theo ngày. */
   .planner-page .planner-week-scroll {
     position: relative;
     scroll-snap-type: x proximity;
@@ -711,7 +712,81 @@
   .planner-page .planner-grid--personal {
     width: max-content;
     min-width: 0;
-    grid-template-columns: repeat(7, min(80vw, 300px));
+    grid-template-columns: repeat(7, clamp(132px, 38vw, 176px));
+  }
+
+  /* Đầu ngày gọn: thứ | số ngày + âm lịch | nút lá; nút lá nhỏ, vùng chạm 44px nới bằng ::after. */
+  .planner-page .planner-day__header {
+    min-height: 0;
+    gap: 3px;
+    padding: 6px 6px !important;
+  }
+
+  .planner-page .planner-day__moon {
+    padding: 0 5px;
+    line-height: 16px;
+  }
+
+  .planner-page .planner-grid .planner-day__dates strong {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .planner-page .planner-day__dates {
+    gap: 1px;
+  }
+
+  .planner-page .planner-day__dates small {
+    line-height: 1.2;
+  }
+
+  .planner-page .planner-day__weekday {
+    gap: 2px;
+  }
+
+  .planner-page .planner-veg-toggle {
+    position: relative;
+    width: 28px;
+    height: 28px;
+  }
+
+  .planner-page .planner-veg-toggle::after {
+    position: absolute;
+    inset: -8px;
+    content: '';
+  }
+
+  .planner-page .planner-day__veg-banner {
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .planner-page .planner-meal {
+    padding: 4px 6px;
+  }
+
+  /* Màn rất hẹp: thu nhỏ thêm đầu ngày để chip Mùng 1/Rằm không tràn sang cột bên. */
+  @media (max-width: 360px) {
+    .planner-page .planner-day__dates small {
+      font-size: 11px;
+    }
+
+    .planner-page .planner-grid .planner-day__dates strong,
+    .planner-page .planner-veg-toggle {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .planner-page .planner-meal__heading {
+    min-height: 24px;
+    margin-bottom: 2px;
+  }
+
+  .planner-page .planner-dish-list {
+    gap: 1px;
   }
 
   .planner-page .planner-day {
@@ -723,19 +798,25 @@
   }
 
   .planner-page .planner-dish__open {
-    min-height: 44px;
-    grid-template-columns: 40px minmax(0, 1fr);
-    font-size: 13px;
+    min-height: 38px;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 6px;
+    padding: 2px 3px 2px 1px;
+    font-size: 12px;
+    line-height: 1.25;
   }
 
   .planner-page .planner-dish__open img {
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
   }
 
   .planner-page .planner-dish__done,
   .planner-page .planner-dish__veg-dot {
-    left: 32px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
   }
 
   /* Hộp thoại thành trang toàn màn hình; thanh lưu dính đáy, chừa vùng an toàn. */
@@ -752,7 +833,7 @@
     max-height: none;
     border: 0;
     border-radius: 0;
-    padding: max(14px, env(safe-area-inset-top)) 14px 0;
+    padding: max(10px, env(safe-area-inset-top)) 12px 0;
   }
 
   /* Bảng chi tiết bữa ít nội dung: dạng tấm trượt từ đáy, cao vừa đủ. */
@@ -765,10 +846,100 @@
     padding-top: 16px;
   }
 
-  .planner-page .planner-add-dialog .planner-dialog__controls {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 76px;
+  /* Hộp thoại thêm món gọn: bỏ dòng nhãn nhỏ, tiêu đề + ô nhập thấp hơn, hàng món thấp (ảnh 36px). */
+  .planner-page .planner-add-dialog .planner-dialog__header {
+    align-items: center;
     gap: 8px;
-    margin-block: 10px 8px;
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__header .section-label {
+    display: none;
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__header h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__controls {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 72px;
+    gap: 6px;
+    margin-block: 8px 6px;
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__controls label {
+    gap: 3px;
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__lunar {
+    line-height: 1.2;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-search {
+    min-height: 42px;
+    border-radius: 10px;
+    padding-inline: 11px;
+  }
+
+  /* Chip "Chỉ món chay" và ghi chú ngày chay chung một hàng; vùng chạm chip vẫn 44px nhờ ::after. */
+  .planner-page .planner-add-dialog .planner-dialog__veg {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 6px 0 0;
+  }
+
+  .planner-page .planner-add-dialog .planner-veg-filter {
+    position: relative;
+    flex: none;
+    min-height: 36px;
+    padding: 0 12px;
+  }
+
+  .planner-page .planner-add-dialog .planner-veg-filter::after {
+    position: absolute;
+    inset: -4px -2px;
+    content: '';
+  }
+
+  .planner-page .planner-add-dialog .planner-dialog__veg-note {
+    min-width: 0;
+    flex: 1 1 auto;
+    line-height: 1.3;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results {
+    margin-top: 6px;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results article {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results article > img,
+  .planner-page .planner-add-dialog .planner-recipe-results article > img.dish-cutout {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results article > div {
+    gap: 0;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results .button {
+    position: relative;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .planner-page .planner-add-dialog .planner-recipe-results .button::after {
+    position: absolute;
+    inset: -4px -2px;
+    content: '';
   }
 
   .planner-page .planner-add-dialog .planner-dialog__controls label:last-child {
@@ -779,17 +950,17 @@
   .planner-page .planner-add-dialog .planner-dialog__controls select {
     width: 100%;
     min-width: 0;
-    height: 44px;
-    min-height: 44px;
+    height: 40px;
+    min-height: 40px;
     padding-inline: 8px;
   }
 
   .planner-page .planner-dialog .planner-dialog__footer {
     align-items: center;
     flex-direction: row;
-    margin-inline: -14px;
+    margin-inline: -12px;
     border-top: 1px solid #f0e8df;
-    padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
     background: #fffdfa;
     box-shadow: 0 -6px 18px rgb(54 37 24 / 6%);
   }
