@@ -1,0 +1,186 @@
+{
+  "batch": 104,
+  "description": "Hai món gia đình Việt được biên tập từ nguồn tham khảo; ảnh Bếp Việt nền alpha. Nội dung chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV840",
+      "slug": "canh-ngao-rau-cai-xanh",
+      "name": "Canh ngao nấu rau cải xanh",
+      "aliases": ["Canh ngao rau cải xanh", "Canh nghêu nấu cải xanh"],
+      "region": ["Ba miền"],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": ["bữa trưa", "bữa tối"],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một nồi canh dùng cho khoảng 4 người ăn kèm; lượng thịt ngao thu được tùy cỡ và độ đầy của ngao.",
+      "prep_time": 20,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Nước ngao trong, ngọt dịu nấu cùng cải xanh vừa chín tới và vài sợi gừng ấm thơm. Bát canh nhẹ vị, hợp dùng với cơm trắng trong bữa cơm gia đình.",
+      "finished_dish": "Nước canh trong vị ngọt tự nhiên, thịt ngao chín mềm, cải xanh còn màu tươi và gừng thơm nhẹ.",
+      "serving": "Múc nóng ra bát, dùng cùng cơm trắng và món mặn. Có thể thêm hành lá thái nhỏ; nêm dè chừng vì nước ngao vốn có vị mặn tự nhiên.",
+      "tips": [
+        "Giữ ngao lạnh đến lúc nấu; bỏ con vỏ nứt, có mùi lạ hoặc không khép khi gõ nhẹ.",
+        "Luộc ngao đến khi vỏ mở, bỏ những con vẫn đóng; lọc nước luộc qua rây mịn để loại cát.",
+        "Cho phần cọng cải vào trước, lá vào sau; nấu vừa chín để rau giữ màu và không bị nồng."
+      ],
+      "dish_type": ["Món canh", "Món hải sản", "Món gia đình"],
+      "main_ingredient": ["ngao", "cải xanh", "gừng"],
+      "cooking_method": ["luộc ngao", "nấu canh"],
+      "search_terms": ["canh ngao rau cải", "canh nghêu cải xanh", "canh ngao nấu gừng", "món canh hải sản", "canh ăn với cơm"],
+      "spicy_level": 0,
+      "image_alt": "Bát canh ngao rau cải xanh với thịt ngao chín, lá cải và gừng; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời lượng khoảng 40 phút là ước tính biên tập cho lượng gia đình; cỡ ngao và tốc độ làm sạch ảnh hưởng thời gian. Chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": ["Cơm trắng", "Thịt rang cháy cạnh", "Rau muống luộc"],
+      "ingredients": [
+        {"name": "Ngao sống còn vỏ", "quantity": 1000, "unit": "g", "role": "seafood", "notes": "Chọn ngao còn sống, vỏ nguyên và không có mùi lạ.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Cải xanh", "quantity": 300, "unit": "g", "role": "vegetable", "notes": "Nhặt bỏ lá dập, rửa sạch và cắt khúc vừa ăn.", "scaling_rule": "linear", "sequence": 2},
+        {"name": "Gừng tươi", "quantity": 15, "unit": "g", "role": "aromatic", "notes": "Gọt vỏ, thái sợi mảnh.", "scaling_rule": "linear", "sequence": 3},
+        {"name": "Nước lọc", "quantity": 1200, "unit": "ml", "role": "liquid", "notes": "Dùng để luộc ngao và điều chỉnh lượng nước canh.", "scaling_rule": "linear", "sequence": 4},
+        {"name": "Nước mắm", "quantity": 10, "unit": "ml", "role": "condiment", "notes": "Nêm sau cùng, điều chỉnh theo độ mặn của nước ngao.", "scaling_rule": "taste_adjusted", "sequence": 5},
+        {"name": "Muối", "quantity": 2, "unit": "g", "role": "seasoning", "notes": "Có thể giảm hoặc bỏ nếu nước ngao đã đậm.", "scaling_rule": "taste_adjusted", "sequence": 6},
+        {"name": "Tiêu xay", "quantity": 0.5, "unit": "g", "role": "seasoning", "notes": "Rắc tùy khẩu vị.", "scaling_rule": "taste_adjusted", "sequence": 7},
+        {"name": "Hành lá", "quantity": 10, "unit": "g", "role": "garnish", "notes": "Thái nhỏ, dùng tùy chọn.", "scaling_rule": "linear", "sequence": 8}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Giữ ngao lạnh đến khi sơ chế. Rửa và chà sạch vỏ, bỏ con vỏ nứt, có mùi lạ hoặc không khép khi gõ nhẹ."},
+        {"step": 2, "instruction": "Nhặt cải xanh, rửa nhiều lần rồi cắt khúc vừa ăn; tách phần cọng dày khỏi lá. Gọt gừng và thái sợi mảnh."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Cho ngao vào nồi cùng một ít nước, đậy nắp và đun đến khi vỏ mở. Gắp bỏ con không mở, tách thịt ngao; lọc nước luộc qua rây mịn để giữ lại cát."},
+        {"step": 2, "instruction": "Đun sôi nước ngao đã lọc cùng phần nước sạch còn lại và gừng. Cho cọng cải vào trước, sau đó thêm lá cải khi cọng gần mềm."},
+        {"step": 3, "instruction": "Khi rau vừa chín, cho thịt ngao đã luộc vào đun sôi lại cho nóng đều. Nêm nước mắm, muối và tiêu từ từ, thêm hành lá nếu dùng rồi tắt bếp."}
+      ],
+      "sources": [
+        {"url": "https://amp.vtcnews.vn/meo-de-nau-mon-canh-ngao-rau-cai-thom-ngon-ca-nha-deu-me-ar199990.html", "publisher": "VTC News", "title": "Mẹo để nấu món canh ngao rau cải, thơm ngon cả nhà đều mê", "use": "Đối chiếu tên món, ngao, cải xanh, gừng và cách dùng nước luộc ngao làm nước canh. Bếp Việt biên tập lại thao tác làm chín theo hướng dẫn an toàn hiện hành.", "accessed_at": "2026-11-29", "type": "editorial_reference"},
+        {"url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely", "publisher": "U.S. Food and Drug Administration", "title": "Selecting and Serving Fresh and Frozen Seafood Safely", "use": "Đối chiếu việc giữ lạnh hải sản, nấu nghêu/ngao đến khi vỏ mở và bỏ con không mở.", "accessed_at": "2026-11-29", "type": "food_safety_reference"}
+      ],
+      "total_time": 40,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-ngao-rau-cai-xanh",
+      "keywords": ["canh ngao", "cải xanh", "gừng", "món canh gia đình"],
+      "tags": {
+        "region": ["Ba miền"],
+        "province": [],
+        "meal_type": ["bữa trưa", "bữa tối"],
+        "dish_type": ["Món canh", "Món hải sản"],
+        "main_ingredient": ["ngao", "cải xanh"],
+        "cooking_method": ["luộc ngao", "nấu canh"],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Cơm trắng", "Thịt rang cháy cạnh"],
+        "keywords": ["canh ngao rau cải", "canh nghêu cải xanh", "món canh hải sản"]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {"servings": 2, "main_factor": 0.5, "seasoning_start_factor": 0.5, "instruction": "Giảm lượng ngao, rau và nước tương ứng; nêm gia vị sau khi nếm nước ngao."},
+          {"servings": 4, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo lượng cơ sở của công thức."},
+          {"servings": 6, "main_factor": 1.5, "seasoning_start_factor": 1.5, "instruction": "Nấu ngao thành nhiều lượt nếu nồi nhỏ; giữ nguyên thao tác lọc nước luộc."}
+        ]
+      },
+      "media": [
+        {"image_url": "/images/recipes/edited/canh-ngao-rau-cai-xanh-960.webp", "page_url": "https://amp.vtcnews.vn/meo-de-nau-mon-canh-ngao-rau-cai-thom-ngon-ca-nha-deu-me-ar199990.html", "source": "Bếp Việt", "author": "Bếp Việt", "license": null, "rights_status": "project", "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.", "width": 3840, "height": 2160, "orientation": "landscape", "preferred_width_met": true, "alt_text": "Bát canh ngao rau cải xanh với thịt ngao chín, lá cải và gừng; ảnh Bếp Việt trên nền trong suốt.", "verified_dish_match": true, "visual_review_date": "2026-11-29", "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."}
+      ],
+      "editorial": {"status": "editorial_draft", "production_ready": false, "test_cook_status": "not_tested", "variant_note": "VTC News cung cấp nguyên liệu và cách nấu cơ bản; lượng cho bốn người là mẻ biên tập. Thao tác luộc đến khi vỏ mở, bỏ con không mở và lọc nước đã được chuẩn hóa theo hướng dẫn an toàn FDA. Chưa thử bếp.", "seed_recipe": null, "reviewed_at": "2026-11-29", "needs": ["Thử mẻ gia đình để chốt lượng nước, độ mặn và thời gian nấu cải."]}
+    },
+    {
+      "id": "BV841",
+      "slug": "ca-bac-ma-nuong-sa-ot",
+      "name": "Cá bạc má nướng sả ớt",
+      "aliases": ["Cá bạc má nướng", "Cá bạc má nướng than"],
+      "region": ["Trung", "Nam"],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": ["bữa trưa", "bữa tối"],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khoảng 4–5 con cá nhỏ cho 4 người dùng trong mâm cơm; lượng ăn tùy các món ăn kèm.",
+      "prep_time": 20,
+      "cook_time": 20,
+      "passive_time": 20,
+      "description": "Cá bạc má nguyên con được ướp sả, tỏi và ớt rồi nướng đến khi da vàng xém nhẹ, thịt chín thơm. Món cá biển bình dân này hợp ăn với cơm nóng hoặc dùng cùng rau và bánh tráng.",
+      "finished_dish": "Cá chín tới xương, da vàng thơm mùi sả tỏi, thịt trắng đục và vẫn mọng; gia vị bám mỏng, không phủ sốt dày.",
+      "serving": "Dọn nóng cùng cơm trắng. Có thể ăn cuốn bánh tráng với rau sống và nước mắm gừng; phần ăn kèm là tùy chọn.",
+      "tips": [
+        "Chọn cá được giữ lạnh, mắt trong, thịt săn và không có mùi chua hoặc khai; giữ lạnh đến lúc sơ chế.",
+        "Cạo sạch màng đen và phần máu dọc xương sống, thấm khô rồi khứa nông hai bên để gia vị bám đều.",
+        "Nướng trên than hồng không còn lửa ngọn hoặc dùng lò/nồi chiên; tránh lửa quá lớn làm cháy da khi phần thịt cạnh xương chưa chín."
+      ],
+      "dish_type": ["Món mặn", "Món cá", "Món nướng"],
+      "main_ingredient": ["cá bạc má", "sả", "tỏi"],
+      "cooking_method": ["ướp", "nướng than", "nướng lò"],
+      "search_terms": ["cá bạc má nướng sả ớt", "cá bạc má nướng than", "cá biển nướng sả", "món cá ăn với cơm", "cá bạc má nướng lò"],
+      "spicy_level": 1,
+      "image_alt": "Đĩa cá bạc má nướng sả ớt nguyên con, da vàng xém nhẹ và gia vị bám mỏng; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời lượng khoảng 60 phút gồm 20 phút ướp thụ động; thời gian nướng thay đổi theo cỡ cá và thiết bị. Nấu đến khi thịt cá đục hoàn toàn, dễ tách bằng nĩa hoặc đạt 63°C tại phần dày nhất. Chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": ["Cơm trắng", "Canh ngao chua", "Rau muống luộc"],
+      "ingredients": [
+        {"name": "Cá bạc má đã làm sạch", "quantity": 800, "unit": "g", "role": "seafood", "notes": "Khoảng 4–5 con nhỏ; giữ lạnh đến khi sơ chế.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Sả băm", "quantity": 30, "unit": "g", "role": "aromatic", "notes": "Dùng phần non, băm nhỏ.", "scaling_rule": "linear", "sequence": 2},
+        {"name": "Tỏi băm", "quantity": 10, "unit": "g", "role": "aromatic", "notes": "Bóc vỏ và băm nhỏ.", "scaling_rule": "linear", "sequence": 3},
+        {"name": "Ớt đỏ băm", "quantity": 5, "unit": "g", "role": "vegetable", "notes": "Dùng tùy chọn, gia giảm theo khẩu vị.", "scaling_rule": "taste_adjusted", "sequence": 4},
+        {"name": "Nước mắm", "quantity": 15, "unit": "ml", "role": "condiment", "notes": "Dùng để ướp cá.", "scaling_rule": "taste_adjusted", "sequence": 5},
+        {"name": "Đường", "quantity": 5, "unit": "g", "role": "sweetener", "notes": "Cân bằng vị mặn của nước mắm.", "scaling_rule": "linear", "sequence": 6},
+        {"name": "Muối", "quantity": 2, "unit": "g", "role": "seasoning", "notes": "Có thể giảm theo độ mặn của nước mắm.", "scaling_rule": "taste_adjusted", "sequence": 7},
+        {"name": "Tiêu xay", "quantity": 1, "unit": "g", "role": "seasoning", "notes": "Dùng trong phần ướp.", "scaling_rule": "taste_adjusted", "sequence": 8},
+        {"name": "Dầu ăn", "quantity": 10, "unit": "ml", "role": "oil", "notes": "Dùng một phần để trộn gia vị, phần còn lại quét mỏng lên vỉ hoặc cá.", "scaling_rule": "linear", "sequence": 9}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Giữ cá lạnh đến lúc sơ chế. Bỏ mang và ruột, cạo màng đen trong bụng cùng phần máu dọc xương sống, rửa nhanh rồi thấm khô; khứa vài đường nông mỗi bên thân."},
+        {"step": 2, "instruction": "Trộn sả, tỏi, ớt nếu dùng, nước mắm, đường, muối, tiêu và dầu. Xoa đều lên thân và trong bụng cá, đậy kín rồi ướp trong ngăn mát khoảng 20 phút."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Làm nóng lò ở 200°C hoặc chuẩn bị bếp than đến khi than đỏ hồng, không còn lửa ngọn. Quét một lớp dầu mỏng lên vỉ để hạn chế cá dính."},
+        {"step": 2, "instruction": "Nướng cá và lật một lần. Với cá nhỏ, thời gian lò khoảng 15–18 phút là mốc tham khảo; điều chỉnh theo kích cỡ và thiết bị, tránh để lớp da cháy đen."},
+        {"step": 3, "instruction": "Kiểm tra phần thịt dày cạnh xương: thịt phải đục hoàn toàn, dễ tách bằng nĩa hoặc đạt 63°C. Dọn cá khi còn nóng."}
+      ],
+      "sources": [
+        {"url": "https://cenfood.vn/ca-bac-ma-nuong", "publisher": "CenFood", "title": "Công thức và cách làm món cá bạc má nướng sả ớt", "use": "Đối chiếu loài cá, nguyên liệu, định lượng cho bốn người, cách ướp và nướng. Câu chữ Bếp Việt được biên tập lại.", "accessed_at": "2026-11-29", "type": "editorial_reference"},
+        {"url": "https://thanhnien.vn/bac-ma-nhung-khong-bac-long-185801132.htm", "publisher": "Báo Thanh Niên", "title": "Bạc má nhưng không bạc lòng", "use": "Đối chiếu cá bạc má trong bữa ăn vùng biển và cách nướng cá nguyên con trên than hồng.", "accessed_at": "2026-11-29", "type": "editorial_reference"},
+        {"url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures", "publisher": "FoodSafety.gov", "title": "Cook to a Safe Minimum Internal Temperature", "use": "Đối chiếu nhiệt độ tối thiểu 63°C cho cá hoặc dấu hiệu thịt cá đục và tách dễ bằng nĩa.", "accessed_at": "2026-11-29", "type": "food_safety_reference"}
+      ],
+      "total_time": 60,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ca-bac-ma-nuong-sa-ot",
+      "keywords": ["cá bạc má", "sả ớt", "cá nướng", "món mặn miền biển"],
+      "tags": {
+        "region": ["Trung", "Nam"],
+        "province": [],
+        "meal_type": ["bữa trưa", "bữa tối"],
+        "dish_type": ["Món mặn", "Món cá", "Món nướng"],
+        "main_ingredient": ["cá bạc má", "sả"],
+        "cooking_method": ["nướng than", "nướng lò"],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Cơm trắng", "Canh ngao chua"],
+        "keywords": ["cá bạc má nướng", "cá nướng sả ớt", "món cá biển"]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {"servings": 2, "main_factor": 0.5, "seasoning_start_factor": 0.5, "instruction": "Chọn 2–3 con cá nhỏ; gia vị có thể cần điều chỉnh theo kích cỡ cá."},
+          {"servings": 4, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo lượng cơ sở của công thức."},
+          {"servings": 6, "main_factor": 1.5, "seasoning_start_factor": 1.5, "instruction": "Nướng thành nhiều lượt nếu vỉ nhỏ để cá chín đều."}
+        ]
+      },
+      "media": [
+        {"image_url": "/images/recipes/edited/ca-bac-ma-nuong-sa-ot-960.webp", "page_url": "https://cenfood.vn/ca-bac-ma-nuong", "source": "Bếp Việt", "author": "Bếp Việt", "license": null, "rights_status": "project", "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.", "width": 3840, "height": 2160, "orientation": "landscape", "preferred_width_met": true, "alt_text": "Đĩa cá bạc má nướng sả ớt nguyên con, da vàng xém nhẹ và gia vị bám mỏng; ảnh Bếp Việt trên nền trong suốt.", "verified_dish_match": true, "visual_review_date": "2026-11-29", "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."}
+      ],
+      "editorial": {"status": "editorial_draft", "production_ready": false, "test_cook_status": "not_tested", "variant_note": "Dựa trên nguồn công thức cá bạc má nướng sả ớt và tài liệu về món nướng vùng biển. Thời lượng phụ thuộc kích thước cá và thiết bị; chưa thử bếp.", "seed_recipe": null, "reviewed_at": "2026-11-29", "needs": ["Thử mẻ bốn người để chốt độ mặn, thời gian ướp và cách nướng theo cỡ cá thường bán."]}
+    }
+  ]
+}

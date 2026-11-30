@@ -1,0 +1,2535 @@
+{
+  "batch": 108,
+  "description": "Chín món cơm nhà và món rong biển được rà trùng, đối chiếu nguồn, biên tập song ngữ Việt–Anh và tạo ảnh riêng cho Bếp Việt. Công thức là bản biên tập, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV848",
+      "slug": "thit-kho-dua",
+      "name": "Thịt kho dừa",
+      "aliases": [
+        "Thịt ba chỉ kho dừa",
+        "Thịt kho cùi dừa"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần bốn người ăn cùng cơm; lượng nước và gia vị có thể điều chỉnh theo độ mặn của nước mắm.",
+      "prep_time": 30,
+      "cook_time": 45,
+      "passive_time": 25,
+      "description": "Thịt ba chỉ kho mềm cùng những lát cùi dừa bánh tẻ, thấm nước mắm và nước màu. Nước kho sánh nhẹ, vị mặn ngọt vừa phải, hợp dùng với cơm nóng và rau luộc.",
+      "finished_dish": "Miếng thịt mềm nhưng còn nguyên khối, cùi dừa thấm màu cánh gián và nước kho bóng nhẹ; không để dừa nát hoặc nước kho cạn khét.",
+      "serving": "Múc thịt và dừa cùng ít nước kho ra đĩa, dùng nóng với cơm trắng. Có thể dọn thêm rau luộc hoặc dưa muối để cân vị.",
+      "tips": [
+        "Cắt cùi dừa dày vừa để miếng giữ hình sau khi kho.",
+        "Ướp thịt trong ngăn mát; không để thịt sống ở nhiệt độ phòng trong thời gian dài.",
+        "Kho lửa nhỏ và châm thêm ít nước nếu nồi cạn trước khi thịt mềm."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món kho",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "thịt ba chỉ",
+        "cùi dừa",
+        "nước mắm"
+      ],
+      "cooking_method": [
+        "kho",
+        "áp chảo"
+      ],
+      "search_terms": [
+        "thịt kho dừa",
+        "thịt ba chỉ kho dừa",
+        "thịt kho cùi dừa",
+        "món kho ăn cơm"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Thịt kho dừa với thịt ba chỉ, cùi dừa, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi thời gian chuẩn bị 30 phút; phần hướng dẫn nêu ướp 20–30 phút và kho 30–45 phút, dài hơn mốc nấu tóm tắt đầu bài. Bếp Việt lấy theo bước nấu chi tiết; thời gian kho tùy miếng thịt và nồi. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau muống luộc",
+        "Dưa muối"
+      ],
+      "ingredients": [
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Cắt khối vuông khoảng 3 cm.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Cùi dừa",
+          "quantity": 150,
+          "unit": "g",
+          "role": "fruit",
+          "notes": "Gọt lớp vỏ nâu, thái lát dày vừa; lượng theo nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 2,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Thái nhỏ để rắc khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Chia một phần để ướp, phần còn lại nêm khi kho.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường vàng",
+          "quantity": 22,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Khoảng 1,5 muỗng canh; điều chỉnh theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Khoảng 1 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Muối",
+          "quantity": 2.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng vừa đủ; cân nhắc giảm nếu nước mắm mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chia một phần để ướp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi hành tỏi và làm săn thịt.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Nước dừa tươi hoặc nước lọc",
+          "quantity": 200,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Nước dừa là lựa chọn tùy có; thêm lượng vừa xâm xấp thịt.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Nước hàng",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Có thể thay bằng nước màu tự thắng.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Tùy chọn, bỏ hạt nếu muốn giảm cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa thịt, để ráo rồi cắt miếng khoảng 3 cm. Gọt sạch lớp vỏ nâu của cùi dừa, rửa và thái lát dày vừa; băm hành tím, tỏi."
+        },
+        {
+          "step": 2,
+          "instruction": "Ướp thịt với một phần nước mắm, đường, hạt nêm, tiêu và một nửa hành tỏi trong khoảng 20–25 phút ở ngăn mát."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu, phi thơm phần hành tỏi còn lại rồi cho thịt vào đảo đến khi săn các mặt. Thêm cùi dừa và đảo nhẹ."
+        },
+        {
+          "step": 2,
+          "instruction": "Chuyển vào nồi, thêm nước hàng và nước dừa hoặc nước lọc vừa xâm xấp. Đun sôi, hớt bọt rồi hạ lửa nhỏ."
+        },
+        {
+          "step": 3,
+          "instruction": "Kho liu riu khoảng 30–45 phút đến khi thịt mềm và nước kho sánh nhẹ. Nêm lại bằng phần nước mắm còn lại; thêm ớt nếu dùng."
+        },
+        {
+          "step": 4,
+          "instruction": "Rắc hành lá và tiêu, tắt bếp rồi dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bluestone.com.vn/blogs/vao-bep/thit-kho-dua",
+          "publisher": "BlueStone",
+          "title": "Hướng dẫn làm thịt kho dừa béo ngậy ngon cơm",
+          "use": "Đối chiếu tên món, nguyên liệu thịt ba chỉ và cùi dừa, nước dừa tùy chọn, thời gian ướp và trình tự kho. Bếp Việt biên tập lại bằng lời riêng; thời gian trong phần hướng dẫn của nguồn dài hơn mốc tóm tắt đầu bài nên lấy theo bước nấu cụ thể.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 100,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "thit-kho-dua",
+      "keywords": [
+        "thịt kho dừa",
+        "cùi dừa",
+        "thịt ba chỉ",
+        "món kho"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món kho",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "thịt ba chỉ",
+          "cùi dừa",
+          "nước mắm"
+        ],
+        "cooking_method": [
+          "kho",
+          "áp chảo"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 45,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau muống luộc",
+          "Dưa muối"
+        ],
+        "keywords": [
+          "thịt kho dừa",
+          "cùi dừa",
+          "thịt ba chỉ",
+          "món kho"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/thit-kho-dua-960.webp",
+          "page_url": "https://www.bluestone.com.vn/blogs/vao-bep/thit-kho-dua",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Thịt kho dừa với thịt ba chỉ, cùi dừa, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV849",
+      "slug": "trung-hap-nam-huong-moc-nhi",
+      "name": "Trứng hấp nấm hương mộc nhĩ",
+      "aliases": [
+        "Trứng hấp mộc nhĩ nấm hương",
+        "Trứng hấp nấm mèo"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 2,
+      "serving_basis": "Hai phần ăn nhỏ; nguồn gốc ghi hai trứng cho một phần. Bếp Việt tăng lượng trứng cho hai phần và ước tính lượng nấm vì nguồn không định lượng nấm.",
+      "prep_time": 10,
+      "cook_time": 15,
+      "passive_time": 10,
+      "description": "Trứng đánh nhẹ rồi hấp cùng nấm hương, mộc nhĩ và hành lá. Món mềm, thơm nấm, hợp bữa cơm gia đình hoặc dùng như món trứng ăn kèm.",
+      "finished_dish": "Mặt trứng vàng nhạt, vừa đông mềm; nấm hương và mộc nhĩ phân bố đều, không đọng nước trên mặt.",
+      "serving": "Dùng nóng ngay trong bát hấp hoặc úp nhẹ ra đĩa. Ăn cùng cơm và món rau; thêm nước mắm ở bàn ăn nếu cần.",
+      "tips": [
+        "Ngâm nấm khô đến khi nở mềm, rửa kỹ và để ráo trước khi thái.",
+        "Đánh trứng vừa hòa quyện, không đánh bông để mặt hấp mịn hơn.",
+        "Hấp lửa vừa và tránh để nước ngưng tụ nhỏ nhiều vào bát trứng."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món trứng",
+        "Món hấp"
+      ],
+      "main_ingredient": [
+        "trứng gà",
+        "nấm hương",
+        "mộc nhĩ"
+      ],
+      "cooking_method": [
+        "hấp"
+      ],
+      "search_terms": [
+        "trứng hấp nấm",
+        "trứng hấp mộc nhĩ",
+        "trứng hấp nấm hương",
+        "món trứng hấp"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Trứng hấp nấm hương mộc nhĩ với trứng gà, nấm hương, mộc nhĩ; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút cho một phần và không định lượng nấm. Bếp Việt tăng lượng trứng thành bốn quả cho hai phần, ước tính lượng nấm khô và tính thêm thời gian ngâm nấm; thời gian hấp phụ thuộc độ sâu của bát. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Trứng gà",
+          "quantity": 4,
+          "unit": "quả",
+          "role": "protein",
+          "notes": "Nguồn ghi 2 quả cho một phần; lượng tăng cho hai phần.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nước đun sôi để nguội",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Tỷ lệ tăng theo lượng trứng của nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nấm hương khô",
+          "quantity": 5,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; ngâm nở và thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Mộc nhĩ khô",
+          "quantity": 5,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Lượng gợi ý của Bếp Việt; ngâm nở, bỏ gốc cứng và thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 2,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Muối",
+          "quantity": 1.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Lượng gợi ý nhỏ; có thể bỏ qua nếu ăn kèm nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm nấm hương và mộc nhĩ trong nước ấm đến khi nở mềm. Rửa sạch, để ráo, bỏ chân cứng rồi thái nhỏ; thái hành lá."
+        },
+        {
+          "step": 2,
+          "instruction": "Đập trứng vào bát, thêm nước nguội, muối và tiêu. Khuấy nhẹ cho lòng đỏ và lòng trắng vừa hòa quyện; trộn nấm cùng hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun sôi nước trong xửng hấp. Đặt bát trứng vào xửng, đậy nắp xửng; có thể phủ lỏng miệng bát để hạn chế nước đọng rơi vào trứng."
+        },
+        {
+          "step": 2,
+          "instruction": "Hấp lửa vừa khoảng 15 phút đến khi trứng đông mềm và xiên thử không còn hỗn hợp lỏng bám vào que. Lấy bát ra cẩn thận và dùng nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cookpad.com/vn/cong-thuc/14777173",
+          "publisher": "Cookpad — tiệm nhà Nấm",
+          "title": "Trứng hấp",
+          "use": "Đối chiếu cách kết hợp trứng với nấm hương, mộc nhĩ, hành lá và hấp khoảng 15 phút. Nguồn không định lượng nấm; lượng nấm và khẩu phần trong bản Bếp Việt được ghi rõ là ước tính. Không đưa xúc xích trong tùy chọn của nguồn vào công thức này.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 35,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "trung-hap-nam-huong-moc-nhi",
+      "keywords": [
+        "trứng hấp",
+        "nấm hương",
+        "mộc nhĩ",
+        "món hấp"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món trứng",
+          "Món hấp"
+        ],
+        "main_ingredient": [
+          "trứng gà",
+          "nấm hương",
+          "mộc nhĩ"
+        ],
+        "cooking_method": [
+          "hấp"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 2,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc",
+          "Canh rau"
+        ],
+        "keywords": [
+          "trứng hấp",
+          "nấm hương",
+          "mộc nhĩ",
+          "món hấp"
+        ]
+      },
+      "scaling": {
+        "base_servings": 2,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 4,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 6,
+            "main_factor": 3,
+            "seasoning_start_factor": 3,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/trung-hap-nam-huong-moc-nhi-960.webp",
+          "page_url": "https://cookpad.com/vn/cong-thuc/14777173",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Trứng hấp nấm hương mộc nhĩ với trứng gà, nấm hương, mộc nhĩ; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV850",
+      "slug": "canh-ga-nuong-ngu-vi-noi-chien-khong-dau",
+      "name": "Cánh gà nướng ngũ vị nồi chiên không dầu",
+      "aliases": [
+        "Cánh gà nướng nồi chiên không dầu",
+        "Cánh gà ngũ vị nồi chiên"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 3,
+      "serving_basis": "Khoảng ba phần ăn với 500 g cánh gà; nguồn khuyến nghị ướp trong khoảng 1–2 giờ.",
+      "prep_time": 15,
+      "cook_time": 24,
+      "passive_time": 60,
+      "description": "Cánh gà ướp ngũ vị hương, gừng, hành tỏi và dầu màu điều rồi nướng bằng nồi chiên không dầu. Da lên màu vàng nâu, thịt thơm gia vị và dùng được cùng cơm hoặc rau sống.",
+      "finished_dish": "Cánh gà chín tới, lớp da vàng nâu khô ráo, có mùi ngũ vị hương và tỏi; phần thịt bên trong còn ẩm.",
+      "serving": "Xếp cánh gà ra đĩa, dùng nóng cùng cơm trắng hoặc rau sống. Có thể dọn tương ớt riêng cho người thích cay.",
+      "tips": [
+        "Thấm khô cánh trước khi ướp để gia vị bám đều.",
+        "Không xếp chồng cánh trong giỏ; chia mẻ nếu cần để khí nóng lưu thông.",
+        "Thời gian có thể đổi theo kích thước cánh và nồi; kiểm tra phần sát khớp đã chín hoàn toàn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món gà",
+        "Món nướng"
+      ],
+      "main_ingredient": [
+        "cánh gà",
+        "ngũ vị hương",
+        "dầu màu điều"
+      ],
+      "cooking_method": [
+        "nướng nồi chiên không dầu"
+      ],
+      "search_terms": [
+        "cánh gà nướng ngũ vị",
+        "cánh gà nồi chiên không dầu",
+        "cánh gà nướng nồi chiên",
+        "gà nướng ngũ vị"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Cánh gà nướng ngũ vị nồi chiên không dầu với cánh gà, ngũ vị hương, dầu màu điều; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi ướp 1–2 giờ, làm nóng nồi 5–10 phút và nướng 7 phút mỗi mặt ở 180°C. Bếp Việt tính 60 phút ướp và 9 phút làm nóng vào tổng thời gian tham khảo; cánh lớn có thể cần thêm thời gian. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Dưa leo",
+        "Rau sống"
+      ],
+      "ingredients": [
+        {
+          "name": "Cánh gà",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Làm sạch, để ráo và khía nhẹ phần dày.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi băm",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Khoảng 2 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím băm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Khoảng 1 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Bột gừng",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Khoảng 1/2 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Ngũ vị hương",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Khoảng 1 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Khoảng 2 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Khoảng 1 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa đủ theo loại hạt nêm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Muối",
+          "quantity": 2.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo độ mặn của hạt nêm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa sạch cánh gà, nhặt lông tơ còn sót, thấm thật khô. Có thể khía nhẹ phần thịt dày để gia vị thấm."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn tỏi, hành tím, bột gừng, ngũ vị hương, dầu màu điều, đường, hạt nêm và muối. Xoa đều lên cánh rồi ướp trong ngăn mát ít nhất 60 phút."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng nồi chiên không dầu ở 180°C khoảng 5–10 phút. Xếp cánh thành một lớp, không chồng lên nhau."
+        },
+        {
+          "step": 2,
+          "instruction": "Nướng ở 180°C khoảng 7 phút, lật mặt và nướng thêm khoảng 7 phút đến khi cánh vàng đều và chín hoàn toàn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-nuong-canh-ga-bang-noi-chien-khong-dau-157403",
+          "publisher": "FPT Shop",
+          "title": "Cách nướng cánh gà bằng nồi chiên không dầu cực dễ",
+          "use": "Đối chiếu lượng cánh gà 500 g, nhóm gia vị ngũ vị hương và cách nướng ở 180°C khoảng 7 phút mỗi mặt sau khi ướp. Bếp Việt diễn đạt lại và ghi rõ thời gian ướp được chọn để tính tổng là 60 phút trong khoảng nguồn khuyến nghị 1–2 giờ.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 99,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-ga-nuong-ngu-vi-noi-chien-khong-dau",
+      "keywords": [
+        "cánh gà",
+        "ngũ vị hương",
+        "nồi chiên không dầu",
+        "món gà"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món gà",
+          "Món nướng"
+        ],
+        "main_ingredient": [
+          "cánh gà",
+          "ngũ vị hương",
+          "dầu màu điều"
+        ],
+        "cooking_method": [
+          "nướng nồi chiên không dầu"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 24,
+        "servings": 3,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Dưa leo",
+          "Rau sống"
+        ],
+        "keywords": [
+          "cánh gà",
+          "ngũ vị hương",
+          "nồi chiên không dầu",
+          "món gà"
+        ]
+      },
+      "scaling": {
+        "base_servings": 3,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.6667,
+            "seasoning_start_factor": 0.6667,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1.3333,
+            "seasoning_start_factor": 1.3333,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 6,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-ga-nuong-ngu-vi-noi-chien-khong-dau-960.webp",
+          "page_url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-nuong-canh-ga-bang-noi-chien-khong-dau-157403",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Cánh gà nướng ngũ vị nồi chiên không dầu với cánh gà, ngũ vị hương, dầu màu điều; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV851",
+      "slug": "dui-ga-chien-nuoc-mam-noi-chien-khong-dau",
+      "name": "Đùi gà chiên nước mắm nồi chiên không dầu",
+      "aliases": [
+        "Đùi gà chiên mắm bằng nồi chiên không dầu",
+        "Đùi gà nướng nước mắm nồi chiên"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn nhỏ từ khoảng 500 g đùi gà; số miếng tùy kích thước đùi.",
+      "prep_time": 10,
+      "cook_time": 35,
+      "passive_time": 0,
+      "description": "Đùi gà được làm chín bằng nồi chiên không dầu rồi áo lớp nước mắm, tỏi và hành thơm. Da vàng bóng, vị mặn ngọt rõ, tiện cho bữa cơm ngày thường.",
+      "finished_dish": "Đùi gà chín sát xương, da vàng nâu bóng nhẹ; lớp xốt mắm tỏi bám mỏng, không đọng thành vũng dầu.",
+      "serving": "Dọn đùi gà nóng cùng cơm, dưa leo hoặc rau luộc. Rưới phần xốt còn lại vừa đủ lên gà.",
+      "tips": [
+        "Thấm khô da gà để bề mặt lên màu đều.",
+        "Xếp đùi cách nhau và lật giữa chừng để nhiệt lưu thông.",
+        "Điều chỉnh thời gian theo độ lớn của đùi và hướng dẫn thiết bị; kiểm tra phần sát xương đã chín."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món gà",
+        "Món nồi chiên không dầu"
+      ],
+      "main_ingredient": [
+        "đùi gà",
+        "nước mắm",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "nồi chiên không dầu",
+        "chiên"
+      ],
+      "search_terms": [
+        "đùi gà chiên nước mắm",
+        "đùi gà nồi chiên không dầu",
+        "gà chiên mắm",
+        "đùi gà chiên mắm nồi chiên"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Đùi gà chiên nước mắm nồi chiên không dầu với đùi gà, nước mắm, tỏi; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn hướng dẫn nồi chiên 200°C trong 20 phút, lật mặt và nấu thêm 15 phút; lượng đùi là 500 g. Thời gian thực tế phụ thuộc kích thước đùi, công suất nồi và phần xương; cần kiểm tra gà chín hoàn toàn. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Dưa leo",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Đùi gà",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Rửa sạch, thấm khô; chọn đùi có kích thước gần nhau.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 0.5,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái múi cau mỏng; dùng cùng xốt.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 3,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Ớt hiểm",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Tùy chọn; bỏ hạt nếu muốn giảm cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Giấm ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Dùng để làm sạch gà; rửa lại và thấm khô.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Quét một lớp mỏng lên da gà.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Lượng nguồn; điều chỉnh theo độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Đường",
+          "quantity": 8,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Lượng gợi ý để cân vị xốt.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng vừa đủ khi làm sạch.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa đùi gà với muối và giấm loãng, xả sạch rồi thấm thật khô. Khứa nhẹ phần dày để gà chín đều."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm tỏi, hành tím, ớt nếu dùng; thái hành tây. Khuấy nước mắm với đường để chuẩn bị xốt."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Quét dầu mỏng lên đùi gà, xếp vào nồi chiên không dầu một lớp. Chiên ở 200°C khoảng 20 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Lật mặt gà, tiếp tục chiên ở 200°C khoảng 15 phút hoặc đến khi chín sát xương. Điều chỉnh thời gian theo cỡ đùi và nồi."
+        },
+        {
+          "step": 3,
+          "instruction": "Phi thơm hành tím và tỏi, cho hành tây vào đảo vừa mềm. Rót hỗn hợp nước mắm đường, đun sôi nhẹ rồi cho gà vào đảo áo xốt; dùng nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dui-ga-chien-nuoc-mam-bang-noi-chien-khong-dau-khong-11069",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm gà chiên nước mắm bằng nồi chiên không dầu",
+          "use": "Đối chiếu nguyên liệu đùi gà và nước mắm, tỏi, hành, cùng thời gian nồi chiên 200°C khoảng 20 phút rồi lật mặt nướng thêm 15 phút. Bếp Việt biên tập lại thao tác làm xốt và ghi chú điều chỉnh theo kích thước đùi, công suất nồi.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dui-ga-chien-nuoc-mam-noi-chien-khong-dau",
+      "keywords": [
+        "đùi gà",
+        "nước mắm",
+        "nồi chiên không dầu",
+        "món gà"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món gà",
+          "Món nồi chiên không dầu"
+        ],
+        "main_ingredient": [
+          "đùi gà",
+          "nước mắm",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "nồi chiên không dầu",
+          "chiên"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 35,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Dưa leo",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "đùi gà",
+          "nước mắm",
+          "nồi chiên không dầu",
+          "món gà"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dui-ga-chien-nuoc-mam-noi-chien-khong-dau-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dui-ga-chien-nuoc-mam-bang-noi-chien-khong-dau-khong-11069",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đùi gà chiên nước mắm nồi chiên không dầu với đùi gà, nước mắm, tỏi; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV852",
+      "slug": "suon-nuong-noi-chien-khong-dau",
+      "name": "Sườn nướng nồi chiên không dầu",
+      "aliases": [
+        "Sườn nướng mật ong nồi chiên không dầu",
+        "Sườn non nướng nồi chiên"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn từ khoảng 500 g sườn non; nguồn khuyến nghị ướp khoảng một giờ.",
+      "prep_time": 20,
+      "cook_time": 30,
+      "passive_time": 60,
+      "description": "Sườn non ướp mật ong, nước mắm, hành tỏi và dầu màu điều, sau đó nướng bằng nồi chiên không dầu. Miếng sườn lên màu nâu bóng, thơm và tiện dọn cùng cơm trắng.",
+      "finished_dish": "Miếng sườn chín đều, màu nâu vàng bóng nhẹ, cạnh hơi xém thơm; phần thịt vẫn mềm và bám quanh xương.",
+      "serving": "Xếp sườn ra đĩa và dùng nóng với cơm trắng. Dọn thêm rau luộc hoặc dưa leo để bữa ăn cân vị.",
+      "tips": [
+        "Chặt sườn thành miếng tương đương để chín đều.",
+        "Ướp trong ngăn mát khoảng một giờ; để sườn ráo bớt xốt trước khi nướng để hạn chế cháy đường.",
+        "Lật sườn giữa chừng và điều chỉnh nhiệt theo độ dày cùng từng loại nồi."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món heo",
+        "Món nướng"
+      ],
+      "main_ingredient": [
+        "sườn non",
+        "mật ong",
+        "nước mắm"
+      ],
+      "cooking_method": [
+        "nướng nồi chiên không dầu"
+      ],
+      "search_terms": [
+        "sườn nướng nồi chiên không dầu",
+        "sườn non nướng mật ong",
+        "sườn nướng nồi chiên",
+        "sườn nướng ăn cơm"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Sườn nướng nồi chiên không dầu với sườn non, mật ong, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi ướp khoảng một giờ, nướng 15 phút ở 180°C rồi lật và nướng thêm 15 phút ở 160°C. Lượng hành tỏi trong bản Bếp Việt là ước tính vì nguồn không định lượng; thời gian thực tế tùy độ dày sườn và nồi. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc",
+        "Dưa leo"
+      ],
+      "ingredients": [
+        {
+          "name": "Sườn non",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Chặt miếng vừa ăn; chọn đoạn có cả nạc và chút mỡ.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Mật ong",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "sweetener",
+          "notes": "Khoảng 2 muỗng canh.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 2.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Khoảng 1/2 muỗng canh theo cách đo của nguồn; dùng vừa đủ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Khoảng 1 muỗng canh.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Mì chính",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn, lượng Bếp Việt điều chỉnh giảm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Dầu màu điều",
+          "quantity": 7.5,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Khoảng 1/2 muỗng canh.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 22.5,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Khoảng 1,5 muỗng canh.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 3,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Lượng gợi ý của Bếp Việt; bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 3,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Lượng gợi ý của Bếp Việt; bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng để chà rửa sườn, xả sạch sau đó.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Chặt sườn miếng vừa ăn, chà với chút muối, rửa kỹ và để ráo. Băm nhuyễn hành tím và tỏi."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn mật ong, hạt nêm, nước mắm, mì chính nếu dùng, dầu màu điều, dầu ăn, hành và tỏi. Ướp sườn trong ngăn mát khoảng một giờ."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng nồi chiên theo hướng dẫn của thiết bị. Lót giấy bạc phù hợp và an toàn cho nồi nếu cần, xếp sườn một lớp."
+        },
+        {
+          "step": 2,
+          "instruction": "Nướng ở 180°C khoảng 15 phút. Lật mặt, giảm còn 160°C và nướng tiếp khoảng 15 phút đến khi sườn chín; kiểm tra và tăng thời gian nếu miếng dày."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/lam-suon-nuong-don-gian-bang-noi-chien-khong-dau-4402914.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Làm sườn nướng đơn giản bằng nồi chiên không dầu",
+          "use": "Đối chiếu lượng sườn non 500 g, mật ong, nước mắm, hành tỏi, thời gian ướp một giờ và hai chặng nướng 180°C/160°C. Bếp Việt biên tập câu chữ và điều chỉnh lượng hành tỏi theo khẩu phần.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 110,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "suon-nuong-noi-chien-khong-dau",
+      "keywords": [
+        "sườn non",
+        "mật ong",
+        "nồi chiên không dầu",
+        "món sườn"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món heo",
+          "Món nướng"
+        ],
+        "main_ingredient": [
+          "sườn non",
+          "mật ong",
+          "nước mắm"
+        ],
+        "cooking_method": [
+          "nướng nồi chiên không dầu"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 30,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc",
+          "Dưa leo"
+        ],
+        "keywords": [
+          "sườn non",
+          "mật ong",
+          "nồi chiên không dầu",
+          "món sườn"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/suon-nuong-noi-chien-khong-dau-960.webp",
+          "page_url": "https://vnexpress.net/lam-suon-nuong-don-gian-bang-noi-chien-khong-dau-4402914.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Sườn nướng nồi chiên không dầu với sườn non, mật ong, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV853",
+      "slug": "cai-ngong-luoc-cham-mam-trung",
+      "name": "Cải ngồng luộc chấm mắm trứng",
+      "aliases": [
+        "Ngồng cải luộc chấm trứng",
+        "Cải ngồng chấm trứng dầm nước mắm"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 2,
+      "serving_basis": "Hai phần ăn kèm cơm; lượng rau và nước mắm là định lượng biên tập cho một bó nhỏ.",
+      "prep_time": 10,
+      "cook_time": 5,
+      "passive_time": 0,
+      "description": "Cải ngồng xanh giòn được luộc nhanh rồi ăn với trứng gà luộc dầm nước mắm. Vị rau hơi đắng nhẹ hòa cùng chén chấm béo mặn, quen thuộc trong bữa cơm nhà.",
+      "finished_dish": "Cọng cải xanh, chín tới nhưng còn giòn; chén mắm có lòng đỏ trứng dầm và ớt, không quá loãng.",
+      "serving": "Xếp cải ngồng ra đĩa, dọn cùng chén mắm trứng. Ăn ngay khi rau còn ấm với cơm trắng.",
+      "tips": [
+        "Tước xơ ở cọng già và chẻ đôi cọng to để rau chín đều.",
+        "Thả phần gốc xuống nước trước, sau đó cho lá vào để giữ độ giòn.",
+        "Bắt đầu với ít nước mắm rồi thêm từ từ khi dầm trứng."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món luộc",
+        "Món ăn kèm"
+      ],
+      "main_ingredient": [
+        "cải ngồng",
+        "trứng gà",
+        "nước mắm"
+      ],
+      "cooking_method": [
+        "luộc"
+      ],
+      "search_terms": [
+        "cải ngồng luộc",
+        "cải ngồng chấm mắm trứng",
+        "ngồng cải luộc chấm trứng",
+        "rau luộc chấm trứng"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Cải ngồng luộc chấm mắm trứng với cải ngồng, trứng gà, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn mô tả luộc rau nhanh và dùng trứng luộc dầm nước mắm, nhưng thời gian phụ thuộc độ non của cải. Bếp Việt ước tính phần sơ chế và chọn một quả trứng cho hai người; chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Thịt kho",
+        "Cá kho"
+      ],
+      "ingredients": [
+        {
+          "name": "Cải ngồng",
+          "quantity": 300,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nhặt bỏ phần già, rửa sạch; chẻ đôi cọng lớn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "protein",
+          "notes": "Luộc chín, bóc vỏ; dùng dầm nước chấm.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Lượng khởi điểm của Bếp Việt; thêm dần theo độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Thái lát; tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng một phần cho nước luộc rau.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Nhặt cải ngồng, tước phần xơ ở cọng già, rửa sạch và để ráo. Chẻ đôi cọng lớn."
+        },
+        {
+          "step": 2,
+          "instruction": "Luộc trứng trong nước sôi đến khi lòng đỏ đông, để nguội bớt rồi bóc vỏ."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun nồi nước rộng có chút muối. Thả phần gốc cải vào trước khoảng 30 giây, dìm cả phần lá xuống và luộc thêm khoảng 1–2 phút đến khi vừa mềm giòn."
+        },
+        {
+          "step": 2,
+          "instruction": "Vớt rau để ráo. Dầm trứng luộc với nước mắm và ớt trong chén nhỏ; dọn cùng rau khi còn ấm."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://giadinh.suckhoedoisong.vn/cai-ngong-lam-mon-gi-ngon-mach-ban-cach-che-bien-cai-ngong-gion-ngon-chuan-vi-cho-phu-nu-ngoai-40-172261014133601095.htm",
+          "publisher": "Gia đình & Xã hội",
+          "title": "Cải ngồng làm món gì ngon? Cải ngồng luộc chấm nước mắm trứng gà dầm",
+          "use": "Đối chiếu cách luộc cải ngồng trong nước sôi có muối và làm chén nước mắm dầm trứng luộc. Bếp Việt biên tập thành khẩu phần hai người và dùng lượng nước mắm khởi điểm vừa phải để người nấu tự điều chỉnh.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 15,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "cai-ngong-luoc-cham-mam-trung",
+      "keywords": [
+        "cải ngồng",
+        "mắm trứng",
+        "rau luộc",
+        "món ăn kèm"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món luộc",
+          "Món ăn kèm"
+        ],
+        "main_ingredient": [
+          "cải ngồng",
+          "trứng gà",
+          "nước mắm"
+        ],
+        "cooking_method": [
+          "luộc"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 5,
+        "servings": 2,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Thịt kho",
+          "Cá kho"
+        ],
+        "keywords": [
+          "cải ngồng",
+          "mắm trứng",
+          "rau luộc",
+          "món ăn kèm"
+        ]
+      },
+      "scaling": {
+        "base_servings": 2,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 4,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 6,
+            "main_factor": 3,
+            "seasoning_start_factor": 3,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/cai-ngong-luoc-cham-mam-trung-960.webp",
+          "page_url": "https://giadinh.suckhoedoisong.vn/cai-ngong-lam-mon-gi-ngon-mach-ban-cach-che-bien-cai-ngong-gion-ngon-chuan-vi-cho-phu-nu-ngoai-40-172261014133601095.htm",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Cải ngồng luộc chấm mắm trứng với cải ngồng, trứng gà, nước mắm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV854",
+      "slug": "canh-mong-toi-thit-bam",
+      "name": "Canh mồng tơi thịt băm",
+      "aliases": [
+        "Canh rau mồng tơi nấu thịt băm",
+        "Canh mồng tơi nấu thịt heo"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 2,
+      "serving_basis": "Hai tô canh nhỏ; lượng nước được Bếp Việt cân đối từ hướng dẫn một bát tô nước của nguồn.",
+      "prep_time": 10,
+      "cook_time": 5,
+      "passive_time": 0,
+      "description": "Rau mồng tơi nấu nhanh cùng thịt heo băm đã xào hành. Nước canh ngọt dịu, lá rau mềm mà còn xanh, là món canh quen thuộc cho bữa cơm hằng ngày.",
+      "finished_dish": "Nước canh trong nhẹ, thịt băm chín tơi và lá mồng tơi vừa mềm, không nấu quá lâu đến nhũn.",
+      "serving": "Múc canh ra tô và dùng nóng với cơm trắng. Tắt bếp ngay khi rau vừa chín để giữ màu xanh.",
+      "tips": [
+        "Xào thịt đến khi hết màu sống trước khi thêm nước.",
+        "Cho rau vào khi nước sôi và chỉ nấu thêm khoảng 2–3 phút.",
+        "Nêm từng ít nước mắm để giữ vị ngọt nhẹ của rau."
+      ],
+      "dish_type": [
+        "Món canh",
+        "Món heo",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "rau mồng tơi",
+        "thịt heo băm"
+      ],
+      "cooking_method": [
+        "nấu canh",
+        "xào"
+      ],
+      "search_terms": [
+        "canh mồng tơi thịt băm",
+        "canh rau mồng tơi nấu thịt",
+        "canh mồng tơi thịt heo",
+        "canh rau nấu thịt băm"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Canh mồng tơi thịt băm với rau mồng tơi, thịt heo băm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi món có thể nấu trong khoảng 15 phút, dùng 200 g rau và 100 g thịt băm; lượng nước thay đổi theo số người. Bếp Việt ước tính 600 ml cho hai tô canh. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Thịt kho",
+        "Cá chiên"
+      ],
+      "ingredients": [
+        {
+          "name": "Rau mồng tơi",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nhặt bỏ cọng già, rửa sạch và thái vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Thịt heo băm",
+          "quantity": 100,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Thịt nạc vai hoặc thịt có chút mỡ để canh ngọt hơn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng phi hành và xào thịt.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 600,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lượng gợi ý cho hai tô canh; gia giảm theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm từng chút.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn; dùng lượng vừa phải.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Nhặt rau, bỏ cọng già, rửa sạch và để ráo; thái khúc vừa ăn. Băm hành khô."
+        },
+        {
+          "step": 2,
+          "instruction": "Nếu dùng thịt mua nguyên miếng, băm hoặc xay thô. Trộn thịt với một ít nước mắm và hạt nêm."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu, phi thơm hành khô. Cho thịt băm vào đảo đến khi tơi và vừa chín."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm nước, đun sôi và hớt bọt nếu có. Nêm vừa ăn, rồi cho mồng tơi vào nồi."
+        },
+        {
+          "step": 3,
+          "instruction": "Nấu thêm khoảng 2–3 phút từ khi nước sôi lại đến khi lá vừa mềm. Tắt bếp và múc ra tô."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-nau-canh-mong-toi-voi-thit-174302",
+          "publisher": "FPT Shop",
+          "title": "Cách nấu canh mồng tơi với thịt thơm ngon đơn giản tại nhà",
+          "use": "Đối chiếu lượng rau mồng tơi, thịt băm, hành khô và trình tự xào thịt, thêm nước rồi cho rau vào nấu ngắn. Bếp Việt điều chỉnh lượng nước cho hai tô canh và biên tập lại.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 15,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-mong-toi-thit-bam",
+      "keywords": [
+        "mồng tơi",
+        "thịt băm",
+        "canh rau",
+        "món cơm nhà"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món canh",
+          "Món heo",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "rau mồng tơi",
+          "thịt heo băm"
+        ],
+        "cooking_method": [
+          "nấu canh",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 5,
+        "servings": 2,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Thịt kho",
+          "Cá chiên"
+        ],
+        "keywords": [
+          "mồng tơi",
+          "thịt băm",
+          "canh rau",
+          "món cơm nhà"
+        ]
+      },
+      "scaling": {
+        "base_servings": 2,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 4,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 6,
+            "main_factor": 3,
+            "seasoning_start_factor": 3,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-mong-toi-thit-bam-960.webp",
+          "page_url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-nau-canh-mong-toi-voi-thit-174302",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Canh mồng tơi thịt băm với rau mồng tơi, thịt heo băm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV855",
+      "slug": "canh-rong-bien-tom-tuoi",
+      "name": "Canh rong biển nấu tôm tươi",
+      "aliases": [
+        "Canh rong biển tôm tươi",
+        "Canh tôm rong biển"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 2,
+      "serving_basis": "Hai tô canh; định lượng 15 g rong biển khô và 200 g tôm theo nguồn.",
+      "prep_time": 15,
+      "cook_time": 10,
+      "passive_time": 20,
+      "description": "Rong biển khô nở mềm được nấu cùng tôm tươi đã xào săn. Nước canh thanh, có vị ngọt từ tôm và mùi hành lá, giúp bữa cơm thêm một món canh nhẹ.",
+      "finished_dish": "Tô canh có nước trong nhẹ, tôm chín cong hồng và rong biển mềm dai vừa, không bị nấu nhũn.",
+      "serving": "Múc canh nóng ra tô, rắc hành lá và tiêu. Dùng cùng cơm trắng.",
+      "tips": [
+        "Ngâm rong biển theo thời gian trên bao bì rồi rửa sạch; một số loại nở nhiều sau khi ngâm.",
+        "Xào tôm vừa săn trước khi thêm nước để nước canh thơm hơn.",
+        "Cho rong biển vào cuối và nấu ngắn để giữ kết cấu."
+      ],
+      "dish_type": [
+        "Món canh",
+        "Món hải sản",
+        "Món rong biển"
+      ],
+      "main_ingredient": [
+        "rong biển khô",
+        "tôm tươi"
+      ],
+      "cooking_method": [
+        "nấu canh",
+        "xào"
+      ],
+      "search_terms": [
+        "canh rong biển tôm tươi",
+        "canh tôm rong biển",
+        "canh rong biển nấu tôm",
+        "món canh rong biển"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Canh rong biển nấu tôm tươi với rong biển khô, tôm tươi; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi 15 phút chuẩn bị, 10 phút nấu, trong khi hướng dẫn ngâm rong biển 15 phút và ướp tôm khoảng 20 phút. Bếp Việt tính 20 phút chờ song song vào tổng thời gian; lượng nước 800 ml là ước tính điều chỉnh từ 1 lít nguồn. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Đậu hũ sốt cà chua",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Rong biển khô nấu canh",
+          "quantity": 15,
+          "unit": "g",
+          "role": "seaweed",
+          "notes": "Ngâm nở, rửa sạch và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tôm tươi",
+          "quantity": 200,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Bỏ đầu, bóc vỏ, rút chỉ lưng; băm nhỏ hoặc để nguyên con tùy kích thước.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 3,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 7.5,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Khoảng 1/2 muỗng canh.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 800,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lượng gợi ý giảm từ 1 lít nguồn cho hai người; có thể điều chỉnh.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Muối",
+          "quantity": 2.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chia một phần để ướp tôm, phần còn lại nêm canh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm từng chút theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Mì chính",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc sau cùng.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm rong biển trong nước sạch cho nở theo hướng dẫn trên bao bì, rửa lại và để ráo. Bỏ đầu, vỏ, chỉ lưng tôm; rửa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Ướp tôm với một ít muối và hạt nêm khoảng 15–20 phút. Thái nhỏ hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu trong nồi, cho tôm vào xào đến khi vừa săn và chuyển màu."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm nước, đun sôi và hớt bọt. Nêm vừa ăn rồi cho rong biển vào nấu khoảng 2–3 phút."
+        },
+        {
+          "step": 3,
+          "instruction": "Tắt bếp, rắc hành lá và tiêu. Múc ra tô, dùng nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-rong-bien-nau-tom-tuoi-ngot-mat-khong-tanh-de-11965",
+          "publisher": "Điện máy XANH",
+          "title": "Canh rong biển nấu tôm tươi",
+          "use": "Đối chiếu công thức cho hai người với rong biển khô, tôm tươi, hành lá; quy trình ngâm rong biển, ướp và xào tôm rồi nấu canh. Bếp Việt biên tập lại và ghi thời gian ngâm/ướp riêng để tổng thời gian minh bạch.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-rong-bien-tom-tuoi",
+      "keywords": [
+        "rong biển",
+        "tôm tươi",
+        "canh hải sản",
+        "món canh"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món canh",
+          "Món hải sản",
+          "Món rong biển"
+        ],
+        "main_ingredient": [
+          "rong biển khô",
+          "tôm tươi"
+        ],
+        "cooking_method": [
+          "nấu canh",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 10,
+        "servings": 2,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Đậu hũ sốt cà chua",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "rong biển",
+          "tôm tươi",
+          "canh hải sản",
+          "món canh"
+        ]
+      },
+      "scaling": {
+        "base_servings": 2,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 4,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 6,
+            "main_factor": 3,
+            "seasoning_start_factor": 3,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-rong-bien-tom-tuoi-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-rong-bien-nau-tom-tuoi-ngot-mat-khong-tanh-de-11965",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Canh rong biển nấu tôm tươi với rong biển khô, tôm tươi; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    },
+    {
+      "id": "BV856",
+      "slug": "goi-rong-bien-tom-thit",
+      "name": "Gỏi rong biển tôm thịt",
+      "aliases": [
+        "Gỏi rong biển tôm thịt ngó sen",
+        "Nộm rong biển tôm thịt"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món ăn kèm",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Bốn phần khai vị; nguồn ghi 300 g rong biển tươi, 200 g ngó sen, 100 g cà rốt và cho phép thêm tôm, thịt luộc. Khẩu phần đạm là lượng ước tính của Bếp Việt.",
+      "prep_time": 20,
+      "cook_time": 15,
+      "passive_time": 30,
+      "description": "Rong biển tươi trộn cùng ngó sen giòn, cà rốt và cần, điểm thêm tôm luộc và thịt heo thái mỏng. Nước trộn chua ngọt nhẹ giúp món gỏi giòn mát, hợp ăn kèm mâm cơm.",
+      "finished_dish": "Rong biển và ngó sen còn độ giòn, cà rốt màu tươi; tôm và thịt phân bố vừa phải, nước trộn bám nhẹ chứ không đọng dưới đĩa.",
+      "serving": "Trộn và dọn ngay sau khi nêm lại vị chua ngọt. Có thể thêm rau răm nếu thích; dùng như món khai vị hoặc ăn kèm cơm.",
+      "tips": [
+        "Rửa rong biển nhiều lần và để thật ráo trước khi trộn.",
+        "Dùng nước trộn từ từ để giữ rau củ giòn và không làm gỏi ra nhiều nước.",
+        "Tôm và thịt phải được luộc chín, làm nguội rồi mới trộn; giữ lạnh nếu chưa dùng ngay."
+      ],
+      "dish_type": [
+        "Món ăn kèm",
+        "Món gỏi",
+        "Món rong biển"
+      ],
+      "main_ingredient": [
+        "rong biển tươi",
+        "ngó sen",
+        "tôm",
+        "thịt heo"
+      ],
+      "cooking_method": [
+        "luộc",
+        "trộn gỏi"
+      ],
+      "search_terms": [
+        "gỏi rong biển tôm thịt",
+        "nộm rong biển tôm thịt",
+        "gỏi rong biển ngó sen",
+        "món gỏi rong biển"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Gỏi rong biển tôm thịt với rong biển tươi, ngó sen, tôm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi thành phần rau củ nhưng không định lượng tôm và thịt, cũng không nêu thời gian tổng. Bếp Việt ước tính khẩu phần đạm, lượng nước trộn và giảm lượng đường để nêm từ từ; phần ngâm rong biển tùy loại. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Món kho",
+        "Món nướng"
+      ],
+      "ingredients": [
+        {
+          "name": "Rong biển tươi",
+          "quantity": 300,
+          "unit": "g",
+          "role": "seaweed",
+          "notes": "Rửa lại nhiều lần với nước sạch, vẩy và để thật ráo; lượng theo nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Ngó sen",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, thái đoạn 5 cm rồi chẻ đôi hoặc ba.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, thái sợi lớn.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cọng cần",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái khúc khoảng 5 cm; lượng gợi ý của Bếp Việt.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tôm tươi",
+          "quantity": 150,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Lượng gợi ý của Bếp Việt; luộc chín, bóc vỏ và bỏ chỉ lưng.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Thịt ba chỉ",
+          "quantity": 100,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Lượng gợi ý của Bếp Việt; luộc chín và thái lát mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường",
+          "quantity": 35,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Lượng giảm so với cách ngâm đường dài trong nguồn; dùng nêm chua ngọt từ từ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Giấm",
+          "quantity": 60,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Pha loãng với nước, rưới từng ít để điều chỉnh độ chua.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 120,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Để pha nước trộn; lượng gợi ý, có thể không dùng hết.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm theo vị mặn mong muốn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng một phần nhỏ để nêm nước trộn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Băm nhỏ hoặc thái lát; tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa rong biển tươi nhiều lần, vẩy ráo. Gọt ngó sen, cắt khúc 5 cm và chẻ; thái cà rốt, cọng cần."
+        },
+        {
+          "step": 2,
+          "instruction": "Luộc tôm đến khi vừa chín, bóc vỏ và bỏ chỉ lưng. Luộc thịt ba chỉ chín, để nguội rồi thái lát mỏng."
+        },
+        {
+          "step": 3,
+          "instruction": "Hòa giấm với nước, nước mắm, đường, muối, tiêu, tỏi và ớt. Nếm rồi chỉnh chua ngọt; chỉ dùng lượng vừa đủ để trộn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Nếu ngó sen còn cứng, chần nhanh trong nước sôi rồi làm nguội và để ráo. Không luộc mềm."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho rong biển, ngó sen, cà rốt, cần, tôm và thịt vào tô lớn. Rưới nước trộn từng ít, đảo nhẹ để nguyên liệu phủ đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Để gỏi thấm khoảng 5 phút, nếm lại rồi dọn ngay để giữ độ giòn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/goi-rong-bien-2827548.html",
+          "publisher": "VnExpress Đời sống",
+          "title": "Gỏi rong biển",
+          "use": "Đối chiếu thành phần rong biển tươi, ngó sen, cà rốt, cần và cách trộn chua ngọt; nguồn cho phép chọn tôm luộc cùng thịt heo luộc làm phần ăn kèm. Lượng tôm/thịt, khẩu phần và cách pha giảm độ ngọt trong bản Bếp Việt là ước tính biên tập, không sao chép văn bản nguồn.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 65,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "goi-rong-bien-tom-thit",
+      "keywords": [
+        "rong biển tươi",
+        "ngó sen",
+        "tôm luộc",
+        "gỏi chua ngọt"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món ăn kèm",
+          "Món gỏi",
+          "Món rong biển"
+        ],
+        "main_ingredient": [
+          "rong biển tươi",
+          "ngó sen",
+          "tôm",
+          "thịt heo"
+        ],
+        "cooking_method": [
+          "luộc",
+          "trộn gỏi"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Món kho",
+          "Món nướng"
+        ],
+        "keywords": [
+          "rong biển tươi",
+          "ngó sen",
+          "tôm luộc",
+          "gỏi chua ngọt"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Nhân lượng nguyên liệu chính theo khẩu phần; tăng gia vị từ từ và nếm trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/goi-rong-bien-tom-thit-960.webp",
+          "page_url": "https://vnexpress.net/goi-rong-bien-2827548.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Gỏi rong biển tôm thịt với rong biển tươi, ngó sen, tôm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; công thức chưa được thử nấu. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt định lượng và thời gian theo thiết bị gia đình; rà lại ảnh và công thức trước khi gắn trạng thái đã nghiệm thu."
+        ]
+      }
+    }
+  ]
+}

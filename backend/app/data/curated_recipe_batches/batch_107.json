@@ -1,0 +1,853 @@
+{
+  "batch": 107,
+    "description": "Một món bún chay miền Nam và một món cỗ Tết Hà Nội được đối chiếu nguồn, biên tập song ngữ Việt–Anh và tạo ảnh riêng cho Bếp Việt. Công thức ở trạng thái nháp, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV846",
+      "slug": "bun-mam-chay-mien-nam",
+      "name": "Bún mắm chay miền Nam",
+      "aliases": [
+        "Bún mắm chay miền Tây",
+        "Bún mắm đậu nành chay"
+      ],
+      "region": [
+        "Nam"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi bốn tô nước lèo; lượng bún tươi 600 g là ước tính biên tập cho bốn phần.",
+      "prep_time": 25,
+      "cook_time": 30,
+      "passive_time": 0,
+      "description": "Tô bún miền Nam chan nước dùng nấu từ mắm đậu nành, thơm và sả ớt, ăn cùng nấm rơm, cà tím, đậu bắp, đậu hũ và các loại thực phẩm chay tạo hình tôm, cá. Rau ghém, chanh và ớt giúp cân bằng vị đậm của nước lèo.",
+      "finished_dish": "Nước lèo nâu hổ phách thơm mùi sả, thơm và mắm đậu; cà tím mềm, đậu bắp xanh, nấm và topping chay giữ được hình dáng, bún tươi không nát.",
+      "serving": "Cho bún vào tô, xếp topping và rau ghém, chan nước lèo nóng. Dùng thêm chanh và ớt tùy khẩu vị. Chọn mắm đậu, nước mắm và topping có nhãn thuần chay nếu ăn chay nghiêm ngặt.",
+      "tips": [
+        "Phi thơm sả ớt, hành và tỏi trước; cho thơm vào xào đến khi dậy mùi rồi mới thêm mắm đậu để nước dùng thơm và dịu hơn.",
+        "Mắm đậu có độ mặn khác nhau; hòa tan và nêm từng phần, sau đó điều chỉnh bằng nước hoặc nước mắm chay.",
+        "Cho cà tím, đậu bắp và nấm vào gần cuối để rau củ vừa chín; kiểm tra nhãn của tôm, cá và thịt chay để bảo đảm không có nguyên liệu động vật."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món bún",
+        "Món nước"
+      ],
+      "main_ingredient": [
+        "bún tươi",
+        "mắm đậu nành chay",
+        "nấm rơm",
+        "đậu hũ"
+      ],
+      "cooking_method": [
+        "nấu nước lèo",
+        "xào thơm",
+        "chiên sơ"
+      ],
+      "search_terms": [
+        "bún mắm chay",
+        "bún mắm chay miền Tây",
+        "bún mắm chay miền Nam",
+        "bún mắm đậu nành",
+        "món bún chay"
+      ],
+      "spicy_level": 2,
+      "image_alt": "Tô bún mắm chay miền Nam với nước lèo mắm đậu nành, bún tươi, đậu hũ, nấm rơm, cà tím, đậu bắp và topping chay; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn không ghi thời lượng; 55 phút gồm 25 phút sơ chế và 30 phút nấu là ước tính biên tập. Khẩu phần bốn phần dựa trên lượng nước lèo nguồn ghi; lượng bún và rau ghém được Bếp Việt cân đối. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Rau ghém miền Tây",
+        "Chanh tươi",
+        "Ớt tươi"
+      ],
+      "ingredients": [
+        {
+          "name": "Bún tươi",
+          "quantity": 600,
+          "unit": "g",
+          "role": "staple",
+          "notes": "Lượng ước tính cho bốn tô; trụng nhanh và để ráo nếu cần làm nóng.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Mắm đậu nành chay",
+          "quantity": 200,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Nguồn ghi 200 g mắm đậu; hòa tan trong nước dùng. Chọn loại thuần thực vật.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 2
+        },
+        {
+          "name": "Thơm (dứa)",
+          "quantity": 0.5,
+          "unit": "quả lớn",
+          "role": "fruit",
+          "notes": "Nguồn ghi nửa trái thơm lớn; băm một phần để nấu nước dùng.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Nấm rơm",
+          "quantity": 300,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt bỏ gốc, rửa nhanh và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Cà tím",
+          "quantity": 3,
+          "unit": "trái",
+          "role": "vegetable",
+          "notes": "Nguồn ghi ba trái; cắt khúc vừa ăn, ngâm nước sạch để hạn chế thâm.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Đậu bắp",
+          "quantity": 10,
+          "unit": "trái",
+          "role": "vegetable",
+          "notes": "Rửa sạch, cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Tôm chay",
+          "quantity": 100,
+          "unit": "g",
+          "role": "plant_protein",
+          "notes": "Nguồn ghi 100 g; dùng sản phẩm làm hoàn toàn từ thực vật.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Ba rọi chay",
+          "quantity": 100,
+          "unit": "g",
+          "role": "plant_protein",
+          "notes": "Nguồn ghi 100 g; kiểm tra nhãn để xác nhận thành phần thuần chay.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Cá thu chay",
+          "quantity": 2,
+          "unit": "miếng",
+          "role": "plant_protein",
+          "notes": "Nguồn ghi hai khứa cá thu chay; lượng theo kích thước sản phẩm, chiên sơ trước khi nấu.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Đậu hũ trắng",
+          "quantity": 2,
+          "unit": "miếng",
+          "role": "tofu",
+          "notes": "Nguồn ghi hai miếng; cắt tư và chiên sơ.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 4,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Băm nhỏ; dùng một phần để phi thơm.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Sả ớt băm",
+          "quantity": 2,
+          "unit": "thìa canh",
+          "role": "aromatic",
+          "notes": "Nguồn ghi hai muỗng sả ớt băm; gia giảm ớt theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        },
+        {
+          "name": "Nước mắm chay",
+          "quantity": 80,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nguồn ghi một phần ba chén; chọn loại thuần chay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 45,
+          "unit": "ml",
+          "role": "cooking_fat",
+          "notes": "Nguồn ghi khoảng ba muỗng súp để phi thơm và chiên sơ topping.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 15
+        },
+        {
+          "name": "Đường",
+          "quantity": 10,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Nguồn ghi gia giảm theo khẩu vị; 10 g là lượng khởi điểm biên tập, nêm từ từ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 16
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1000,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Bếp Việt quy đổi bốn tô nước nguồn ghi thành khoảng 1 lít; điều chỉnh theo độ đậm của mắm đậu.",
+          "scaling_rule": "linear",
+          "sequence": 17
+        },
+        {
+          "name": "Rau muống bào",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Lượng gợi ý; rửa và ngâm nước sạch trước khi ăn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 18
+        },
+        {
+          "name": "Bắp chuối bào",
+          "quantity": 80,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Lượng gợi ý; ngâm nước pha chanh để giữ màu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 19
+        },
+        {
+          "name": "Chuối cây bào",
+          "quantity": 60,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Lượng gợi ý; thái mỏng và rửa sạch.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 20
+        },
+        {
+          "name": "Rau đắng",
+          "quantity": 30,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rau ăn ghém; nhặt lá non, rửa sạch.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 21
+        },
+        {
+          "name": "Kèo nèo",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Lượng gợi ý; rửa sạch và cắt khúc vừa ăn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 22
+        },
+        {
+          "name": "Giá hẹ",
+          "quantity": 80,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, để ráo.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 23
+        },
+        {
+          "name": "Rau thơm",
+          "quantity": 40,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Chọn rau ăn bún, nhặt rửa sạch.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 24
+        },
+        {
+          "name": "Chanh",
+          "quantity": 0.5,
+          "unit": "quả",
+          "role": "fruit",
+          "notes": "Cắt miếng để vắt vào tô khi ăn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 25
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 2,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Thái lát hoặc để riêng cho người ăn tự thêm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 26
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa nhanh nấm rơm và để ráo. Cắt cà tím thành khúc, ngâm nước sạch; cắt đậu bắp. Băm nhỏ thơm, hành tím, tỏi và sả ớt."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt đậu hũ thành tư; chiên sơ cùng cá thu chay. Chuẩn bị tôm chay và ba rọi chay theo hướng dẫn trên bao bì, bảo đảm sản phẩm thuần thực vật."
+        },
+        {
+          "step": 3,
+          "instruction": "Rửa sạch rau muống bào, bắp chuối, chuối cây, rau đắng, kèo nèo, giá hẹ và rau thơm; để ráo. Chuẩn bị bún, chanh và ớt ăn kèm."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu, phi thơm hành tím, tỏi và sả ớt. Cho thơm băm cùng đường vào đảo đến khi thơm dậy mùi; thêm mắm đậu nành và nước mắm chay, khuấy đều."
+        },
+        {
+          "step": 2,
+          "instruction": "Rót khoảng 1 lít nước vào nồi, khuấy tan phần mắm đậu và đun sôi. Nếm thử rồi điều chỉnh độ đậm bằng nước hoặc nước mắm chay."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho nấm rơm, cá thu chay, tôm chay, ba rọi chay, đậu hũ, đậu bắp và cà tím vào nồi. Nấu đến khi rau củ vừa mềm và nước lèo sôi trở lại; tắt bếp."
+        },
+        {
+          "step": 4,
+          "instruction": "Chia bún vào tô, xếp topping và rau ghém lên trên, chan nước lèo nóng. Dùng ngay cùng chanh và ớt."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thuvienhactrang.vn/uploads/T%C3%A0i%20li%E1%BB%87u/Cao%20%C4%90%C3%A0i%20Gi%C3%A1o%20L%C3%BD/CDGL%2091.pdf",
+          "publisher": "Cơ quan Phổ thông Giáo lý Đại đạo – Nội san Cao Đài Giáo lý",
+          "title": "Bún mắm chay – Trang Nữ Chung Hòa, Gia chánh, số 91",
+          "use": "Đối chiếu cách gọi bún mắm chay miền Nam, mắm đậu nành thay mắm cá, danh sách topping chay, rau ghém và trình tự phi sả ớt, nấu nước dùng, thêm nấm, cà tím, đậu bắp, đậu hũ cùng các sản phẩm chay. Bếp Việt biên tập lại bằng lời riêng; lượng bún, rau ghém, nước quy đổi và thời gian được ghi rõ là ước tính.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 55,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bun-mam-chay",
+      "keywords": [
+        "bún mắm chay",
+        "mắm đậu nành",
+        "nấm rơm",
+        "đậu hũ",
+        "món chay miền Nam"
+      ],
+      "tags": {
+        "region": [
+          "Nam"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món bún",
+          "Món nước"
+        ],
+        "main_ingredient": [
+          "bún tươi",
+          "mắm đậu nành chay",
+          "nấm rơm"
+        ],
+        "cooking_method": [
+          "nấu nước lèo",
+          "xào thơm"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 25,
+        "cook_time": 30,
+        "servings": 4,
+        "spicy_level": 2,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Rau ghém miền Tây",
+          "Chanh tươi"
+        ],
+        "keywords": [
+          "bún mắm chay",
+          "bún mắm miền Nam",
+          "mắm đậu nành"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm mắm đậu trước, nếm rồi điều chỉnh độ mặn; giữ rau ghém riêng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; bún và rau ghém là lượng gợi ý của Bếp Việt."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Nấu nước lèo trong nồi rộng, cho rau củ thành từng lượt và nêm mắm đậu sau khi pha loãng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bun-mam-chay-mien-nam-960.webp",
+          "page_url": "https://thuvienhactrang.vn/uploads/T%C3%A0i%20li%E1%BB%87u/Cao%20%C4%90%C3%A0i%20Gi%C3%A1o%20L%C3%BD/CDGL%2091.pdf",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô bún mắm chay miền Nam với nước lèo mắm đậu nành, bún tươi, đậu hũ, nấm rơm, cà tím, đậu bắp và topping chay; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Bếp Việt biên tập theo công thức chay đã công bố; lượng bún, nước quy đổi, rau ghém và thời gian là ước tính. Các topping chế biến sẵn cần kiểm tra nhãn thuần thực vật; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt lượng nước lèo và độ mặn theo từng loại mắm đậu; xác minh các topping chay và khẩu phần bốn người."
+        ]
+      }
+    },
+    {
+      "id": "BV847",
+      "slug": "moc-van-am-ha-noi",
+      "name": "Mọc vân ám Hà Nội",
+      "aliases": [
+        "Mọc đông ngũ sắc",
+        "Mọc ngũ sắc ngày Tết"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [
+        "Hà Nội"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 6,
+      "serving_basis": "VnExpress ghi khẩu phần 4–6 người; Bếp Việt chuẩn hóa thành 6 phần từ 500 g giò sống, 500 g xương và 200 g bì. Nguồn không định lượng các nguyên liệu tạo màu và rau trang trí; lượng gợi ý được ghi rõ trong ghi chú từng nguyên liệu.",
+      "prep_time": 20,
+      "cook_time": 40,
+      "passive_time": 360,
+      "description": "Mọc vân ám là món cỗ Tết Hà Nội xưa, biến tấu tinh tế từ món mọc đông. Năm viên giò sống được nhuộm bằng gấc, lá nếp, dành dành và nấm, đặt trong lớp nước đông trong nấu từ xương cùng bì lợn; cà rốt tỉa hoa và đậu Hà Lan tạo điểm nhấn.",
+      "finished_dish": "Bát mọc đông trong veo, năm viên mọc trắng, vàng, đỏ, xanh và đen hiện rõ dưới lớp nước đông, điểm cà rốt tỉa hoa và đậu Hà Lan; vị thanh, thơm nhẹ gừng và tiêu.",
+      "serving": "Để lạnh đến khi đông chắc, úp bát ra đĩa và dọn nguội trong mâm cỗ. Cắt vừa ăn; dùng sớm sau khi lấy khỏi tủ lạnh.",
+      "tips": [
+        "Chia giò sống thành năm phần tương đối đều; lấy màu từng chút để các viên mọc có sắc tự nhiên, không quá đậm.",
+        "Ninh xương và bì ở lửa nhỏ, hớt bọt thường xuyên rồi lọc nước dùng để lớp đông trong. Gừng và rượu dùng để sơ chế bì, không nêm quá tay.",
+        "Hấp riêng từng màu để màu không lem. Làm lạnh đủ thời gian trước khi úp bát; độ đông phụ thuộc lượng collagen và nhiệt độ tủ lạnh."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món ngày Tết",
+        "Món nguội"
+      ],
+      "main_ingredient": [
+        "giò sống",
+        "bì lợn",
+        "xương lợn"
+      ],
+      "cooking_method": [
+        "ninh nước dùng",
+        "hấp",
+        "làm đông"
+      ],
+      "search_terms": [
+        "mọc vân ám Hà Nội",
+        "mọc đông ngũ sắc",
+        "món cỗ Tết Hà Nội",
+        "món giò đông năm màu",
+        "món ngày Tết miền Bắc"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Bát mọc vân ám Hà Nội với năm viên giò sống ngũ sắc trong lớp nước đông trong, trang trí cà rốt tỉa hoa và đậu Hà Lan; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "VnExpress ghi 60 phút cho công đoạn chế biến; Bếp Việt chia thành 20 phút sơ chế và 40 phút nấu. VOV Giao thông ghi món cần để đông khoảng 6 giờ; tổng thời gian dự kiến 7 giờ, chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": [
+        "Bánh chưng",
+        "Dưa hành",
+        "Giò lụa"
+      ],
+      "ingredients": [
+        {
+          "name": "Giò sống",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Nguồn ghi 500 g; chia thành năm phần để tạo năm màu.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Xương lợn",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Nguồn ghi 500 g; chần sạch trước khi ninh nước dùng.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Bì lợn",
+          "quantity": 200,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Nguồn ghi 200 g; cạo sạch, khử mùi bằng rượu và gừng rồi chần.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hạt dành dành",
+          "quantity": 4,
+          "unit": "hạt",
+          "role": "seed",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; ngâm lấy nước tạo màu vàng, dùng từng ít một.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Thịt gấc",
+          "quantity": 30,
+          "unit": "g",
+          "role": "fruit",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; lấy phần thịt đỏ để tạo màu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Lá nếp",
+          "quantity": 6,
+          "unit": "lá",
+          "role": "herb",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; xay hoặc giã với ít nước rồi lọc lấy màu xanh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Mộc nhĩ khô",
+          "quantity": 10,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; ngâm nở, rửa sạch và băm nhỏ cho phần mọc màu đen.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Nấm hương khô",
+          "quantity": 10,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; ngâm nở và băm nhỏ cùng mộc nhĩ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Tỉa hoa, chần vừa chín để trang trí.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Đậu Hà Lan",
+          "quantity": 50,
+          "unit": "g",
+          "role": "legume",
+          "notes": "Lượng gợi ý của Bếp Việt vì nguồn không định lượng; chần sơ và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Lượng khởi điểm biên tập; nêm nhẹ vì giò sống vốn đã có vị mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Lượng khởi điểm biên tập để nêm nước dùng; gia giảm theo độ mặn của xương và giò.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nguồn có nêu hạt nêm nhưng không ghi lượng; Bếp Việt dùng lượng khởi điểm nhỏ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        },
+        {
+          "name": "Tiêu đen xay",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nguồn không ghi lượng; nêm vừa phải để không lấn mùi của mọc.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        },
+        {
+          "name": "Rượu trắng",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Dùng xát khử mùi bì lợn rồi rửa sạch.",
+          "scaling_rule": "linear",
+          "sequence": 15
+        },
+        {
+          "name": "Gừng tươi",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Đập dập; dùng một phần sơ chế bì và phần còn lại tạo hương nước dùng.",
+          "scaling_rule": "linear",
+          "sequence": 16
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Đập dập để ninh cùng xương và bì.",
+          "scaling_rule": "linear",
+          "sequence": 17
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "cooking_fat",
+          "notes": "Thoa một lớp mỏng lên tay khi vê mọc để nhân không dính.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 18
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1500,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lượng ước tính của Bếp Việt cho nồi nước dùng; điều chỉnh để đủ ngập xương và bì.",
+          "scaling_rule": "linear",
+          "sequence": 19
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cạo sạch bì, xát với rượu trắng và gừng đập dập rồi rửa kỹ. Chần xương và bì trong nước sôi, vớt ra rửa sạch bọt và tạp chất."
+        },
+        {
+          "step": 2,
+          "instruction": "Ngâm nở mộc nhĩ, nấm hương rồi băm nhỏ. Lấy màu đỏ từ gấc, màu xanh từ lá nếp và màu vàng từ hạt dành dành; giữ một phần giò sống nguyên màu trắng. Chần cà rốt tỉa hoa và đậu Hà Lan."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm giò sống với một ít hạt nêm, tiêu và nước mắm; quết đều rồi chia thành năm phần. Trộn lần lượt màu gấc, nước lá nếp, nước dành dành và nấm vào bốn phần; để riêng một phần màu trắng."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Vê từng phần giò thành viên tròn bằng tay đã thoa chút dầu. Hấp riêng từng màu ở lửa vừa đến khi mọc chín hoàn toàn; lấy ra để nguội."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho xương, bì, hành khô, phần gừng còn lại và nước vào nồi. Đun sôi rồi hạ lửa nhỏ, thường xuyên hớt bọt; ninh đến khi bì mềm và nước dùng có độ sánh nhẹ."
+        },
+        {
+          "step": 3,
+          "instruction": "Lọc nước dùng cho trong, nêm nhẹ với muối, hạt nêm và nước mắm. Để nguội bớt, hớt phần mỡ nổi nếu có."
+        },
+        {
+          "step": 4,
+          "instruction": "Xếp năm viên mọc cùng cà rốt và đậu Hà Lan vào bát. Chan nước dùng ngập mặt, để nguội rồi làm lạnh ít nhất 6 giờ đến khi đông. Khi dùng, úp bát ra đĩa và dọn nguội."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/doi-song-cooking-moc-van-am-4556979.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Cách làm mọc vân ám – món thất truyền của Tết Hà Nội xưa",
+          "use": "Đối chiếu định lượng giò sống, xương và bì; cách tạo năm màu tự nhiên, hấp riêng từng màu, ninh nước đông và trình bày. Bếp Việt biên tập lại bằng lời riêng; các lượng màu, gia vị, nước và thời gian chia bước được ghi là ước tính.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.qdnd.vn/van-hoa/doi-song/cau-ky-moc-van-am-716677",
+          "publisher": "Báo Quân đội nhân dân",
+          "title": "Cầu kỳ mọc vân ám",
+          "use": "Đối chiếu vị trí món mọc vân ám trong mâm cỗ Tết Hà Nội và các màu tự nhiên từ lá nếp, gấc, dành dành, mộc nhĩ cùng nấm.",
+          "accessed_at": "2026-11-30",
+          "type": "cultural_reference"
+        },
+        {
+          "url": "https://vovgiaothong.vn/newsaudio/chuyen-ve-nhung-mon-an-tao-nen-mam-co-tet-cua-nguoi-ha-noi-d31598.html",
+          "publisher": "VOV Giao thông",
+          "title": "Chuyện về những món ăn tạo nên mâm cỗ Tết của người Hà Nội",
+          "use": "Đối chiếu cách làm đông tự nhiên từ collagen của bì lợn và thời gian để món đông khoảng sáu giờ.",
+          "accessed_at": "2026-11-30",
+          "type": "cultural_reference"
+        }
+      ],
+      "total_time": 420,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "moc-van-am",
+      "keywords": [
+        "mọc vân ám",
+        "mọc đông ngũ sắc",
+        "món Tết Hà Nội",
+        "giò sống",
+        "món đông"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [
+          "Hà Nội"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món ngày Tết",
+          "Món nguội"
+        ],
+        "main_ingredient": [
+          "giò sống",
+          "bì lợn",
+          "xương lợn"
+        ],
+        "cooking_method": [
+          "ninh nước dùng",
+          "hấp",
+          "làm đông"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 40,
+        "servings": 6,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Bánh chưng",
+          "Dưa hành"
+        ],
+        "keywords": [
+          "mọc vân ám",
+          "món Tết Hà Nội",
+          "món đông"
+        ]
+      },
+      "scaling": {
+        "base_servings": 6,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.3333,
+            "seasoning_start_factor": 0.3333,
+            "instruction": "Ninh trong nồi nhỏ; gia giảm nước dùng theo lượng xương và bì. Thời gian làm đông không đổi."
+          },
+          {
+            "servings": 4,
+            "main_factor": 0.6667,
+            "seasoning_start_factor": 0.6667,
+            "instruction": "Dùng khoảng hai phần ba lượng cơ sở; nêm nhẹ và thử độ đông trước khi úp bát."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; giữ nguyên khoảng thời gian làm lạnh để nước đông chắc."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/moc-van-am-ha-noi-960.webp",
+          "page_url": "https://vnexpress.net/doi-song-cooking-moc-van-am-4556979.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Bát mọc vân ám Hà Nội với năm viên giò sống ngũ sắc trong lớp nước đông trong, trang trí cà rốt tỉa hoa và đậu Hà Lan; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Bếp Việt biên tập từ các nguồn mô tả mọc đông ngũ sắc ngày Tết Hà Nội. Nguồn không ghi lượng chất tạo màu, rau trang trí, gia vị và nước; các lượng này được gắn nhãn ước tính. Thời gian làm lạnh sáu giờ được đối chiếu nguồn; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử bếp để chốt độ trong và độ đông của nước dùng, lượng màu tự nhiên cùng thời gian hấp viên mọc theo kích thước thực tế."
+        ]
+      }
+    }
+  ]
+}

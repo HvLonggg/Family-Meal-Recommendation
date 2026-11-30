@@ -1,0 +1,149 @@
+{
+  "batch": 101,
+  "description": "Một món canh cá miền nhà đã đối chiếu nguồn và rà ảnh Bếp Việt; công thức còn ở trạng thái bản thảo, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV834",
+      "slug": "canh-ca-thac-lac-nau-hoa",
+      "name": "Canh cá thác lác nấu hoa",
+      "aliases": ["Canh cá thác lác bông bí, bông hẹ", "Canh chả cá thác lác nấu hoa"],
+      "region": [],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": ["bữa trưa", "bữa tối"],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Nguồn tham khảo ghi 4 người; khẩu phần thực tế cần thử bếp để xác nhận.",
+      "prep_time": 5,
+      "cook_time": 15,
+      "passive_time": 0,
+      "description": "Viên cá thác lác dai mềm nấu trong nước me chua dịu, thêm cà chua và ba loại hoa ăn được. Hoa được cho vào cuối để giữ màu tươi và độ giòn nhẹ.",
+      "finished_dish": "Nước canh chua thanh, viên cá chín mềm, bông bí vàng cùng bông hẹ và hoa thiên lý vừa chín tới.",
+      "serving": "Múc nóng ra tô, dùng với cơm hoặc bún. Có thể đặt thêm chén nước mắm ớt riêng.",
+      "tips": [
+        "Quết cá đến khi dẻo kết dính để viên cá giữ hình khi thả vào nồi.",
+        "Cho bông bí, bông hẹ và hoa thiên lý vào sau cùng; nấu vừa chín để hoa không nhũn."
+      ],
+      "dish_type": ["Món canh", "Món mặn", "Món có cá và rau"],
+      "main_ingredient": ["cá thác lác", "bông bí", "bông hẹ", "hoa thiên lý"],
+      "cooking_method": ["quết cá", "vo viên", "nấu canh"],
+      "search_terms": [
+        "canh cá thác lác nấu hoa",
+        "canh chả cá thác lác",
+        "canh cá bông bí",
+        "canh cá bông hẹ",
+        "canh cá hoa thiên lý",
+        "món canh cá dễ nấu"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Tô canh cá thác lác viên nấu với cà chua, bông bí, bông hẹ và hoa thiên lý; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút cho 4 người; thời gian Bếp Việt chưa được thử tại bếp.",
+      "suggested_pairings": ["Cơm trắng", "Bún tươi"],
+      "ingredients": [
+        {"name": "Cá thác lác nạo", "quantity": 150, "unit": "g", "role": "seafood", "notes": "Chọn cá đã lọc xương.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Cà chua", "quantity": 1, "unit": "quả", "role": "vegetable", "notes": "Bổ múi cau.", "scaling_rule": "linear", "sequence": 2},
+        {"name": "Bông bí", "quantity": 50, "unit": "g", "role": "vegetable", "notes": "Nhặt bỏ phần già, rửa nhẹ tay.", "scaling_rule": "linear", "sequence": 3},
+        {"name": "Bông hẹ", "quantity": 50, "unit": "g", "role": "vegetable", "notes": "Cắt khúc vừa ăn.", "scaling_rule": "linear", "sequence": 4},
+        {"name": "Hoa thiên lý", "quantity": 50, "unit": "g", "role": "vegetable", "notes": "Nhặt cuống già, rửa nhẹ tay.", "scaling_rule": "linear", "sequence": 5},
+        {"name": "Me vắt", "quantity": 50, "unit": "g", "role": "acid", "notes": "Lượng tham khảo; dầm với nước nóng rồi lọc, gia giảm theo độ chua.", "scaling_rule": "taste_adjusted", "sequence": 6},
+        {"name": "Nước lọc", "quantity": 1000, "unit": "ml", "role": "liquid", "notes": "Có thể dùng nước dùng cá nhạt.", "scaling_rule": "linear", "sequence": 7},
+        {"name": "Hành lá", "quantity": 4, "unit": "đầu hành", "role": "aromatic", "notes": "Băm nhỏ phần đầu trắng để trộn cá.", "scaling_rule": "linear", "sequence": 8},
+        {"name": "Nước mắm", "quantity": 20, "unit": "ml", "role": "condiment", "notes": "Chia một phần trộn cá, phần còn lại nêm canh.", "scaling_rule": "taste_adjusted", "sequence": 9},
+        {"name": "Tiêu xay", "quantity": 2, "unit": "g", "role": "seasoning", "notes": "Chia một phần trộn cá.", "scaling_rule": "taste_adjusted", "sequence": 10},
+        {"name": "Muối", "quantity": 3, "unit": "g", "role": "seasoning", "notes": "Nêm từ ít đến vừa.", "scaling_rule": "taste_adjusted", "sequence": 11},
+        {"name": "Đường", "quantity": 20, "unit": "g", "role": "seasoning", "notes": "Điều chỉnh theo độ chua của me.", "scaling_rule": "taste_adjusted", "sequence": 12},
+        {"name": "Dầu phi tỏi", "quantity": 10, "unit": "ml", "role": "cooking_fat", "notes": "Trộn một ít vào cá, phần còn lại dùng hoàn thiện.", "scaling_rule": "taste_adjusted", "sequence": 13},
+        {"name": "Tỏi phi", "quantity": 5, "unit": "g", "role": "garnish", "notes": "Rắc khi dọn.", "scaling_rule": "taste_adjusted", "sequence": 14},
+        {"name": "Rau om", "quantity": 10, "unit": "g", "role": "herb", "notes": "Thái nhỏ.", "scaling_rule": "taste_adjusted", "sequence": 15},
+        {"name": "Ngò gai", "quantity": 10, "unit": "g", "role": "herb", "notes": "Thái nhỏ.", "scaling_rule": "taste_adjusted", "sequence": 16},
+        {"name": "Ớt sừng", "quantity": 0.25, "unit": "quả", "role": "garnish", "notes": "Tùy chọn, bỏ hạt và thái lát.", "scaling_rule": "taste_adjusted", "sequence": 17}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Dầm me với một ít nước nóng, lọc lấy nước cốt. Rửa cà chua và các loại hoa; cắt cà chua, bông hẹ và rau thơm theo phần ăn."},
+        {"step": 2, "instruction": "Trộn cá thác lác với đầu hành băm, một phần nước mắm, tiêu và dầu phi tỏi. Quết đến khi hỗn hợp dẻo rồi vo viên nhỏ."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Đun sôi nước cùng nước me và cà chua. Nêm muối, đường, nước mắm; nếm để vị chua dịu và cân bằng."},
+        {"step": 2, "instruction": "Thả từng viên cá vào nồi đang sôi nhẹ. Nấu đến khi viên cá chín hoàn toàn và săn lại."},
+        {"step": 3, "instruction": "Cho bông bí, bông hẹ và hoa thiên lý vào nồi, nấu vừa chín. Tắt bếp, thêm rau om, ngò gai, tỏi phi và ớt nếu dùng."}
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/wp-content/uploads/2015/08/BOOKLET-No39.pdf",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "BOOKLET No39 — Canh cá thác lác nấu hoa",
+          "use": "Đối chiếu tên món, khẩu phần, thời gian, các loại hoa, me và trình tự nấu. Công thức Bếp Việt được biên tập lại, bỏ nhãn gia vị thương mại và cần thử bếp.",
+          "accessed_at": "2026-11-28",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://amthucdinhduong.com.vn/mon-an/canh-ca-thac-lac-nau-hoa/",
+          "publisher": "Ẩm thực Dinh dưỡng",
+          "title": "Canh cá thác lác nấu hoa",
+          "use": "Đối chiếu cách hiểu nguyên liệu me ở dòng bị lỗi nhận dạng văn bản trong booklet.",
+          "accessed_at": "2026-11-28",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 20,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-ca-thac-lac-nau-hoa",
+      "keywords": ["cá thác lác", "bông bí", "bông hẹ", "hoa thiên lý", "nước me"],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": ["bữa trưa", "bữa tối"],
+        "dish_type": ["Món canh", "Món mặn"],
+        "main_ingredient": ["cá thác lác", "bông bí", "bông hẹ", "hoa thiên lý"],
+        "cooking_method": ["nấu canh", "vo viên"],
+        "difficulty": "Dễ",
+        "prep_time": 5,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Cơm trắng", "Bún tươi"],
+        "keywords": ["Canh cá thác lác nấu hoa", "Canh cá bông bí", "Canh cá hoa thiên lý"]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {"servings": 2, "main_factor": 0.5, "seasoning_start_factor": 0.5, "instruction": "Nêm nước me và gia vị từ ít đến vừa."},
+          {"servings": 4, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo lượng cơ sở của công thức."},
+          {"servings": 6, "main_factor": 1.5, "seasoning_start_factor": 1.5, "instruction": "Tăng nước và gia vị dần; nếm lại sau khi cá chín."}
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-ca-thac-lac-nau-hoa-960.webp",
+          "page_url": "https://monngonmoingay.com/wp-content/uploads/2015/08/BOOKLET-No39.pdf",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh minh họa được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô canh cá thác lác viên nấu với cà chua, bông bí, bông hẹ và hoa thiên lý; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-28",
+          "photo_variant_note": "PNG nguồn nền alpha 1536 × 1024; WebP 3840 × 2160 được xuất phóng từ ảnh nguồn, không phải render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nguồn ghi một lượng me nhưng lớp chữ PDF bị nhận dạng sai; Bếp Việt đối chiếu cách nấu nước me ở cùng trang và nguồn thành phần thứ hai. Cần thử vị chua và định lượng trước khi phát hành.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-28",
+        "needs": ["Thử bếp để chốt lượng me, độ chua, thời gian nấu cá và độ chín của hoa." ]
+      },
+      "suggested_pairings": ["Cơm trắng", "Bún tươi"]
+    }
+  ]
+}
