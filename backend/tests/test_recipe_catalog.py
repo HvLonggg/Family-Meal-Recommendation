@@ -101,3 +101,11 @@ def test_search_requires_matching_words() -> None:
     assert not matches_search("bau sao trung", "Mướp đắng xào trứng")
     assert not matches_search("muop dang sao trung", "Bầu xào trứng")
     assert not matches_search("bun cha", "Gà rang gừng; gà, bún, mì và chanh")
+
+
+def test_curated_batches_are_read_in_numeric_order() -> None:
+    """batch_100 phải đứng sau batch_99 (không theo thứ tự chữ cái) để ID nối tiếp hợp lệ."""
+    items = importer.read_curated_recipe_batches()
+    ids = [item["id"] for item in items]
+    assert ids == [f"BV{i:03}" for i in range(331, 331 + len(ids))]
+    assert len(ids) > 470

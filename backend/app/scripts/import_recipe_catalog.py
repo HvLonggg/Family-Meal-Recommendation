@@ -235,6 +235,11 @@ def read_supplemental_desserts(source: Path = SUPPLEMENTAL_DESSERT_SOURCE) -> li
     return items
 
 
+def _batch_number(path: Path) -> int:
+    match = re.search(r"\d+", path.stem)
+    return int(match.group()) if match else -1
+
+
 def read_curated_recipe_batches(
     directory: Path = CURATED_RECIPE_BATCH_DIRECTORY,
 ) -> list[dict[str, Any]]:
@@ -246,7 +251,9 @@ def read_curated_recipe_batches(
         for recipe in catalog.get("data", [])
         if recipe.get("catalog_id")
     }
-    for source in sorted(directory.glob("batch_*.json")):
+    # Sắp theo số batch (batch_99 trước batch_100), không theo thứ tự chữ cái.
+    sources = sorted(directory.glob("batch_*.json"), key=_batch_number)
+    for source in sources:
         payload = json.loads(source.read_text(encoding="utf-8"))
         batch = payload.get("recipes", [])
         if not batch:
