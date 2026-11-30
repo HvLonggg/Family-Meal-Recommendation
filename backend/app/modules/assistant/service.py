@@ -293,6 +293,37 @@ def _wants_block(intent: engine.Intent, language: str) -> str:
     )
 
 
+OFF_CATALOG_BLOCK = (
+    "<mon_ngoai_kho>Món người dùng hỏi chưa có trong kho Bếp Việt. Nếu tra được Google Search: "
+    "dựa vào công thức từ nguồn uy tín, viết lại ngắn gọn bằng lời của mình (nguyên liệu chính, "
+    "các bước), không chép nguyên văn, cuối câu trả lời ghi ngắn tên nguồn. Không tra được thì "
+    "trả lời theo hiểu biết chung và nói rõ đây là cách làm tham khảo. Vẫn tránh thứ người dùng "
+    "dị ứng/kiêng.</mon_ngoai_kho>\n"
+)
+
+
+def _turn_block(dishes: bool, restricted: list[str]) -> str:
+    """Chỉ dẫn riêng lượt này: có nên gợi ý món không, có cần nhắc kiêng/dị ứng không."""
+    parts: list[str] = []
+    if not dishes:
+        parts.append(
+            "Người dùng KHÔNG nhờ gợi ý món ở lượt này: trả lời đúng câu hỏi, không tự gợi ý, "
+            "liệt kê hay mời xem món."
+        )
+    if restricted:
+        labels = ", ".join(engine.ingredient_label(word) for word in restricted)
+        parts.append(
+            f"Lượt này nhắc tới {labels} — thứ người dùng không ăn được (dị ứng/kiêng): nhắc ngắn "
+            "một câu và đề xuất món thay thế trong <kho_mon>."
+        )
+    else:
+        parts.append(
+            "Lượt này không liên quan tới thứ người dùng kiêng/dị ứng: lọc âm thầm, KHÔNG nhắc "
+            "tới các ràng buộc đó trong câu trả lời."
+        )
+    return "<luot_nay>" + " ".join(parts) + "</luot_nay>\n"
+
+
 def _quip(kind: str, intent: engine.Intent, payload: ChatRequest) -> str:
     language = payload.language
     return persona.contextual_quip(
@@ -301,7 +332,7 @@ def _quip(kind: str, intent: engine.Intent, payload: ChatRequest) -> str:
         message=payload.message,
         recipe=intent.recipe.name if intent.kind == "recipe" and intent.recipe else None,
         wants=traits.labels(intent.traits, language),
-        avoid=[engine.ingredient_label(word, language) for word in intent.exclude],
+        avoid=[engine.ingredient_label(word, language) for word in intent.said_exclude],
         minutes=intent.max_minutes,
         have=[engine.ingredient_label(word, language) for word in intent.include],
         meal=engine.MEAL_LABEL[intent.meal][language] if intent.meal else None,
@@ -316,6 +347,47 @@ class _Draft:
     ai_args: dict[str, Any] | None = None
     hits: list[rag.Hit] = field(default_factory=list)
     candidates: list[engine.RecipeEntry] = field(default_factory=list)
+    # Người dùng có nhờ gợi ý/tìm món không; không thì câu trả lời không kèm thẻ món.
+    dishes: bool = True
+
+
+def _wants_dishes(message: str, intent: engine.Intent, *, has_files: bool) -> bool:
+    """Chỉ gợi ý món khi được nhờ (ăn gì, gợi ý, tìm món) hoặc đang hỏi về một món cụ thể.
+    Hỏi kỹ thuật nấu, trò chuyện, thời tiết… thì trả lời đúng câu đó, không chèn món."""
+    if has_files or intent.full_meal or intent.kind in ("recipe", "pick"):
+        return True
+    if engine.asks_for_dishes(message):
+        return True
+    return intent.kind == "suggest" and not rag.is_question(message)
+
+
+def _restriction_note(
+    words: list[str],
+    language: str,
+    intent: engine.Intent,
+    catalog: list[engine.RecipeEntry],
+    prefs: engine.Preferences | None,
+) -> tuple[str, engine.RecipeEntry | None]:
+    """Nhắc kiêng/dị ứng chỉ khi lượt này nhắc tới đúng thứ đó; kèm món thay nếu món hỏi vi phạm."""
+    if not words:
+        return "", None
+    en = language == "en"
+    labels = ", ".join(engine.ingredient_label(word, "en" if en else "vi") for word in words[:3])
+    recipe = intent.recipe if intent.kind == "recipe" else None
+    if recipe is not None and not engine.allowed(recipe, prefs):
+        allowed = [e for e in catalog if e.slug != recipe.slug and engine.allowed(e, prefs)]
+        # Ưu tiên món cùng loại (canh thay canh), không có thì món hợp lệ bất kỳ.
+        alt = next((e for e in allowed if e.category == recipe.category), None) or next(
+            iter(allowed), None
+        )
+        if en:
+            tip = f" Try **{alt.name}** instead." if alt else ""
+            return f"Heads-up: this dish has {labels}, which you said you can't eat.{tip}", alt
+        tip = f" Bạn thử **{alt.name}** thay nhé." if alt else ""
+        return f"Lưu ý: món này có {labels} — thứ bạn đã dặn là không ăn được.{tip}", alt
+    if en:
+        return f"Since you don't eat {labels}, I've left those dishes out.", None
+    return f"Bạn không ăn {labels} nên mình đã bỏ các món có {labels}.", None
 
 
 def _draft_reply(
@@ -348,6 +420,7 @@ def _draft_reply(
         hints=periodic,
     )
     show_hints = periodic or local.intent.kind == "fallback"
+    dishes = _wants_dishes(payload.message, local.intent, has_files=bool(files))
     content = local.content
     recipes = local.recipes
     sources: list[dict[str, str]] = []
@@ -362,6 +435,7 @@ def _draft_reply(
             language=payload.language,
             preferences=prefs,
             avoid=avoid,
+            suggest=engine.asks_for_dishes(payload.message),
         )
         if not files and weather.detect(payload.message)
         else None
@@ -370,12 +444,15 @@ def _draft_reply(
         content = forecast.content
         recipes = forecast.recipes
         kind = "weather"
-    talk = (
-        smalltalk.detect(payload.message) if not files and not use_ai and forecast is None else None
-    )
+        dishes = engine.asks_for_dishes(payload.message)
+    talk = smalltalk.detect(payload.message) if not files and forecast is None else None
     if talk is not None:
         chatter = smalltalk.reply(talk, payload.language, sassy=tone == "sassy")
-        if talk.strong or kind in ("fallback", "greeting", "thanks", "help"):
+        chat_only = talk.strong or kind in ("fallback", "greeting", "thanks", "help")
+        if chat_only and use_ai:
+            # Có AI thì để AI đáp; câu soạn sẵn này chỉ dùng khi AI im lặng, không kèm món.
+            content, recipes, dishes = chatter, [], False
+        elif chat_only:
             # Chuyện ngoài lề: đáp như người với người, không chèn gợi ý món hay chip.
             return _Draft(
                 fallback={
@@ -385,11 +462,15 @@ def _draft_reply(
                     "actions": [],
                     "sources": [],
                     "mode": "local",
-                }
+                },
+                dishes=False,
             )
-        # Chủ đề nhẹ ("buồn quá, ăn gì cho vui?"): một câu đồng cảm rồi mới gợi ý.
-        content = f"{chatter}\n\n{content}"
-        tone = "friendly"
+        else:
+            # Chủ đề nhẹ ("buồn quá, ăn gì cho vui?"): một câu đồng cảm rồi mới gợi ý.
+            content = f"{chatter}\n\n{content}"
+            tone = "friendly"
+    asked = [local.intent.recipe] if local.intent.kind == "recipe" and local.intent.recipe else []
+    restricted = engine.restrictions_mentioned(payload.message, prefs, asked)
     hits: list[rag.Hit] = []
     # Không có AI: dùng kho tri thức khi bộ máy nội bộ chưa hiểu, hoặc khi người dùng hỏi
     # chi tiết về một món/tài liệu cụ thể ("phở bò hầm bao lâu?") mà bộ máy chỉ gợi ý chung.
@@ -406,6 +487,17 @@ def _draft_reply(
         hits = rag.retrieve(session, query, k=get_settings().rag_top_k)
     ai_args: dict[str, Any] | None = None
     candidates: list[engine.RecipeEntry] = []
+    # Hỏi cách nấu một món kho Bếp Việt chưa có: cho AI tra nguồn web (Google Search).
+    off_catalog = (
+        not files
+        and forecast is None
+        and local.intent.recipe is None
+        and not local.intent.candidates
+        and engine.asks_how_to(payload.message)
+        and not any(
+            hit.chunk.source_type == "recipe" and rag.confident(query, hit.chunk) for hit in hits
+        )
+    )
     if use_ai:
         by_slug = {entry.slug: entry for entry in catalog}
         if forecast is not None:
@@ -433,6 +525,8 @@ def _draft_reply(
             "language": payload.language,
             "knowledge": (forecast.context if forecast is not None else "")
             + _wants_block(local.intent, payload.language)
+            + _turn_block(dishes, restricted)
+            + (OFF_CATALOG_BLOCK if off_catalog else "")
             + rag.context_block(hits),
             "memories": "\n".join(
                 block
@@ -442,6 +536,9 @@ def _draft_reply(
             # Bản sắc đã nằm trong prompt hệ thống; ở đây chỉ thêm giọng điệu.
             "persona": persona.tone_block(tone),
             "moment": engine.moment_block(),
+            "grounded": off_catalog,
+            # AI ghi nguồn web tìm được vào đây (chỉ khi có tra cứu).
+            "web_sources": [],
         }
     elif hits:
         # Không có AI: trích câu trả lời từ tài liệu khớp nhất thay vì câu "chưa hiểu".
@@ -461,10 +558,12 @@ def _draft_reply(
             allowed = top.source_type == "recipe" and entry and engine.allowed(entry, prefs)
             recipes = [entry] if allowed and entry else []
             kind = "knowledge"
-    note = household.applied_note(family, payload.language)
-    if note and recipes and kind in ("suggest", "weather"):
-        # Câu soạn sẵn nhắc ngắn ràng buộc đã áp dụng từ Cài đặt (AI tự diễn đạt từ hồ sơ).
+    # Kiêng/dị ứng được lọc âm thầm; chỉ nhắc khi lượt này nói tới đúng thứ đó.
+    note, alt = _restriction_note(restricted, payload.language, local.intent, catalog, prefs)
+    if note:
         content = f"{content}\n\n{note}"
+        if alt is not None and alt not in recipes:
+            recipes = [*recipes, alt]
     if tone == "sassy":
         # Chỉ dùng khi trả lời bằng bộ máy nội bộ (AI đã tự nói giọng trả treo).
         content = persona.decorate(content, _quip(kind, local.intent, payload))
@@ -480,6 +579,7 @@ def _draft_reply(
         ai_args=ai_args,
         hits=hits,
         candidates=candidates,
+        dishes=dishes,
     )
 
 
@@ -508,8 +608,10 @@ def _final_reply(draft: _Draft, ai_text: str | None) -> dict[str, Any]:
     return {
         **draft.fallback,
         "content": content,
-        "recipes": [_card(entry).model_dump() for entry in _mentioned(content, draft.candidates)],
-        "sources": _sources(cited),
+        "recipes": [_card(entry).model_dump() for entry in _mentioned(content, draft.candidates)]
+        if draft.dishes
+        else [],
+        "sources": [*_sources(cited), *(draft.ai_args or {}).get("web_sources", [])[:3]],
         "mode": "ai",
     }
 
@@ -619,6 +721,10 @@ def begin_turn(session: Session, *, payload: ChatRequest, user: User | None) -> 
             "mode": "local",
         }
         return turn
+    if user is not None and not files:
+        # Người dùng kể về mình ("nhà tôi có trẻ nhỏ", "tôi không ăn bề bề"): ghi nhớ âm thầm để
+        # áp dụng từ lượt này và các phiên sau. Khách chỉ dùng lịch sử của phiên hiện tại.
+        memory.capture(session, user, payload.message)
     inhouse = (
         None
         if files or weather.detect(payload.message)

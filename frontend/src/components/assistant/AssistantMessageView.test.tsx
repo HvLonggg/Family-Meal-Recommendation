@@ -27,6 +27,7 @@ describe('AssistantMessageView', () => {
               sources: [
                 { title: 'Gà kho gừng', url: '/recipes/ga-kho-gung', kind: 'recipe' },
                 { title: 'Mẹo bảo quản rau thơm', url: '/articles/rau-thom', kind: 'article' },
+                { title: 'example.com', url: 'https://example.com/bun-thang', kind: 'web' },
               ],
               mode: 'ai',
             }}
@@ -43,5 +44,10 @@ describe('AssistantMessageView', () => {
       '/recipes/ga-kho-gung',
     );
     expect(sources).toHaveTextContent('Mẹo bảo quản rau thơm');
+    // Nguồn web (món ngoài kho) mở ở thẻ mới, không đi qua router nội bộ.
+    const web = screen.getByRole('link', { name: /example\.com/ });
+    expect(web).toHaveAttribute('href', 'https://example.com/bun-thang');
+    expect(web).toHaveAttribute('target', '_blank');
+    expect(web).toHaveAttribute('rel', 'noopener noreferrer nofollow');
   });
 });

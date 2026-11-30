@@ -8,25 +8,25 @@ Language = Literal["vi", "en"]
 TEXT: dict[str, dict[Language, list[str]]] = {
     "greeting": {
         "vi": [
-            "Chào bạn! Mình là **Chú Rồng**, đầu bếp của Bếp Việt 🐉👨‍🍳. Hôm nay bạn muốn nấu gì nào?",
-            "Chú Rồng đây! Bạn đang tìm món cho bữa nào? Kể mình nghe nhé.",
+            "Chào bạn, mình là **Chú Rồng** của Bếp Việt. Hôm nay bạn định nấu gì?",
+            "Chú Rồng đây. Bạn đang tính món cho bữa nào?",
         ],
         "en": [
-            "Hi! I'm **Chef Dragon**, Bếp Việt's head chef 🐉👨‍🍳. What would you like to cook today?",
+            "Hi, I'm **Chef Dragon** from Bếp Việt. What are you planning to cook?",
         ],
     },
     "thanks": {
         "vi": [
-            "Không có gì đâu! Chúc bạn nấu ngon miệng nhé 🍲",
-            "Chú Rồng luôn sẵn sàng! Cần gì cứ gọi mình.",
+            "Không có gì. Nấu ngon nhé.",
+            "Có gì cứ hỏi mình.",
         ],
-        "en": ["Anytime! Enjoy your meal 🍲"],
+        "en": ["Anytime. Enjoy your meal."],
     },
     "suggest_intro": {
         "vi": [
-            "Chú Rồng chọn giúp bạn{context}:",
-            "Thử mấy món này xem sao{context}:",
-            "Mình nghĩ bạn sẽ thích{context}:",
+            "Mình chọn mấy món này{context}:",
+            "Thử mấy món này xem{context}:",
+            "Gợi ý cho bạn{context}:",
         ],
         "en": ["Here are a few ideas{context}:", "How about these{context}:"],
     },
@@ -42,21 +42,21 @@ TEXT: dict[str, dict[Language, list[str]]] = {
     },
     "none": {
         "vi": [
-            "Hmm, mình chưa tìm thấy món phù hợp. Bạn thử bớt điều kiện hoặc kể mình nghe nguyên liệu đang có nhé?",
+            "Mình chưa tìm thấy món khớp. Bạn thử bớt điều kiện, hoặc cho mình biết đang có nguyên liệu gì.",
         ],
         "en": ["I couldn't find a match. Try fewer conditions, or tell me what's in your fridge?"],
     },
     "fallback": {
         "vi": [
-            "Chú Rồng chưa hiểu lắm 😅. Bạn có thể hỏi kiểu: *“Tối nay ăn gì?”*, *“Món chay dưới 30 phút”* hay *“Tủ lạnh còn gà và cà chua”*.",
+            "Câu này nằm ngoài phạm vi của mình rồi — mình ở đây để phục vụ và gợi ý món ăn cho bạn. Cần tìm món, hỏi cách nấu hay lên thực đơn thì cứ hỏi mình.",
         ],
         "en": [
-            "I didn't quite catch that 😅. Try *“What's for dinner?”*, *“Vegetarian under 30 minutes”* or *“I have chicken and tomatoes”*.",
+            "That one is outside what I can help with — I'm here to help you cook and pick dishes. Ask me about recipes, cooking tips or meal plans anytime.",
         ],
     },
     "image_only": {
         "vi": [
-            "Mình đã nhận ảnh rồi! Hiện Chú Rồng chưa tự nhìn được ảnh, bạn kể giúp mình trong ảnh có nguyên liệu gì để mình gợi ý món nhé.",
+            "Mình nhận được ảnh, nhưng lúc này chưa xem được. Bạn cho mình biết trong ảnh có nguyên liệu gì để mình gợi ý món.",
         ],
         "en": [
             "Got your photo! I can't see images yet — tell me which ingredients are in it and I'll suggest dishes.",
@@ -64,7 +64,7 @@ TEXT: dict[str, dict[Language, list[str]]] = {
     },
     "help": {
         "vi": [
-            "Mình có thể:\n- Gợi ý món theo bữa, vùng miền, thời gian hay độ khó\n- Nghĩ món từ nguyên liệu bạn đang có (gửi cả file danh sách cũng được)\n- Lên một mâm cơm đủ món chính, canh, rau\n- Chỉ cách nấu từng món và hướng dẫn dùng Kế hoạch, Đi chợ, Lịch âm\n\nBạn cũng có thể trò chuyện bằng giọng nói nữa đó!",
+            "Mình có thể:\n- Gợi ý món theo bữa, vùng miền, thời gian hay độ khó\n- Nghĩ món từ nguyên liệu bạn đang có (gửi cả file danh sách cũng được)\n- Lên một mâm cơm đủ món chính, canh, rau\n- Chỉ cách nấu từng món và hướng dẫn dùng Kế hoạch, Đi chợ, Lịch âm\n\nBạn cũng có thể nói chuyện với mình bằng giọng nói.",
         ],
         "en": [
             "I can:\n- Suggest dishes by meal, region, time or difficulty\n- Find dishes from ingredients you have (you can attach a list too)\n- Build a full family meal: main, soup and greens\n- Explain any recipe and how to use the Planner, Shopping list and Lunar calendar\n\nYou can talk to me by voice too!",

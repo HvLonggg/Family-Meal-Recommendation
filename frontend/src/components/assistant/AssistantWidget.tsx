@@ -10,6 +10,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 
 import { AssistantMessageView } from '@/components/assistant/AssistantMessageView';
 import { DragonMascot, type DragonMood } from '@/components/assistant/DragonMascot';
@@ -223,18 +224,35 @@ export function AssistantWidget() {
     setVoiceTranscript('');
   }, [changeVoice, recognition, synthesis]);
 
-  const openPanel = (seed?: string) => {
-    setOpen(true);
-    setUnread(false);
-    setTeaser(null);
-    if (seed && messages.length === 0) {
-      setMessages([
-        botMessage(
-          t(seed),
-          teaserReplies().map((item) => t(item)),
-        ),
-      ]);
+  /** Cuộn khung tin nhắn xuống cuối (tin mới nhất, ngay trên ô nhập). */
+  const scrollToLatest = useCallback((behavior: ScrollBehavior) => {
+    const log = logRef.current;
+    if (!log) return;
+    if (typeof log.scrollTo === 'function') {
+      log.scrollTo({ top: log.scrollHeight, behavior });
+    } else {
+      log.scrollTop = log.scrollHeight;
     }
+  }, []);
+
+  const openPanel = (seed?: string) => {
+    // Vẽ khung chat ngay trong cú chạm để cuộn và focus còn nằm trong thao tác của người dùng
+    // (điện thoại chỉ bật bàn phím khi focus xảy ra trong chính sự kiện chạm).
+    flushSync(() => {
+      setOpen(true);
+      setUnread(false);
+      setTeaser(null);
+      if (seed && messages.length === 0) {
+        setMessages([
+          botMessage(
+            t(seed),
+            teaserReplies().map((item) => t(item)),
+          ),
+        ]);
+      }
+    });
+    scrollToLatest('auto');
+    if (voice === 'off') inputRef.current?.focus();
   };
   const closePanel = useCallback(() => {
     stopVoice();
@@ -248,14 +266,8 @@ export function AssistantWidget() {
   }, [open, view, voice]);
 
   useEffect(() => {
-    const log = logRef.current;
-    if (!log) return;
-    if (typeof log.scrollTo === 'function') {
-      log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
-    } else {
-      log.scrollTop = log.scrollHeight;
-    }
-  }, [messages, sending, streamText]);
+    if (open && view === 'chat') scrollToLatest('smooth');
+  }, [messages, sending, streamText, open, view, scrollToLatest]);
 
   useEffect(() => {
     document.body.classList.toggle('has-assistant-open', open);

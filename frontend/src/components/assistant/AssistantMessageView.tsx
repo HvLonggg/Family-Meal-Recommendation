@@ -13,6 +13,7 @@ const SOURCE_ICONS: Record<AssistantSource['kind'], IconName> = {
   article: 'book',
   guide: 'globe',
   doc: 'file',
+  web: 'globe',
 };
 
 /** Hiển thị Markdown giới hạn, không chèn HTML thô. */
@@ -185,6 +186,20 @@ export function AssistantMessageView({
                   </span>
                 </>
               );
+              if (source.kind === 'web' && source.url) {
+                return (
+                  <a
+                    className="rc-sources__link"
+                    href={source.url}
+                    key={source.url}
+                    rel="noopener noreferrer nofollow"
+                    target="_blank"
+                    title={source.title}
+                  >
+                    {label}
+                  </a>
+                );
+              }
               // Tài liệu nội bộ do quản trị viên dạy không có trang công khai để mở.
               return source.url ? (
                 <Link

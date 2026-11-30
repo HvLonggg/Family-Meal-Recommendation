@@ -101,7 +101,11 @@ def test_weather_reply_uses_real_numbers_cache_and_warm_dishes(
     fake = FakeHttp({weather.FORECAST_URL: _forecast(63, 16)})
     monkeypatch.setattr(weather.httpx, "get", fake)
 
-    body = chat(client, "Hà Nội hôm nay có mưa không?")
+    # Chỉ hỏi thời tiết: trả lời thời tiết, không chèn món.
+    only = chat(client, "Hà Nội hôm nay có mưa không?")["reply"]
+    assert "mưa vừa" in only["content"] and only["recipes"] == []
+
+    body = chat(client, "Hà Nội hôm nay có mưa không, nên ăn gì?")
     reply = body["reply"]
     assert "Thời tiết Hà Nội" in reply["content"]
     assert "mưa vừa" in reply["content"] and "16°C" in reply["content"]

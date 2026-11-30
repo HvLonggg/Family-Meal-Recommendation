@@ -63,6 +63,9 @@ class Intent:
     easy: bool = False
     include: list[str] = field(default_factory=list)
     exclude: list[str] = field(default_factory=list)
+    # Phần "exclude" chính người dùng nói trong tin nhắn (không gồm Cài đặt/ghi nhớ): chỉ phần
+    # này được nhắc lại trong câu trả lời; kiêng/dị ứng đã lưu thì lọc âm thầm.
+    said_exclude: list[str] = field(default_factory=list)
     methods: set[str] = field(default_factory=set)
     servings: int | None = None
     not_spicy: bool = False
@@ -335,6 +338,9 @@ INGREDIENT_WORDS: dict[str, tuple[str, ...]] = {
     "fish": ("ca",),
     "tom": ("tom",),
     "shrimp": ("tom",),
+    # Bề bề (tôm tít) đứng trước "tôm" khi so cụm dài để không bị hiểu thành tôm.
+    "be be": ("be be", "tom tit"),
+    "mantis shrimp": ("be be", "tom tit"),
     "muc": ("muc",),
     "squid": ("muc",),
     "cua": ("cua",),
@@ -384,6 +390,7 @@ INGREDIENT_LABELS = {
     "thit bo": "thịt bò",
     "ca": "cá",
     "tom": "tôm",
+    "be be": "bề bề",
     "muc": "mực",
     "cua": "cua",
     "trung": "trứng",
@@ -512,7 +519,8 @@ def exclusions_in(text: str) -> list[str]:
 
 
 NEGATION = (
-    r"(?:khong an|khong co|khong dung|kieng|tranh|bo qua|ngoai tru|di ung voi|di ung|"
+    r"(?:khong an|khong co|khong dung|khong thich|ghet|kieng|tranh|bo qua|ngoai tru|"
+    r"di ung voi|di ung|"
     r"allergic to|without|except|avoid)"
 )
 GREETING = ("xin chao", "chao", "chao ban", "hello", "hi", "alo", "hey", "chao rong con")
@@ -794,7 +802,7 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
 # Chọn món.
 # ---------------------------------------------------------------------------
 def _contains(entry: RecipeEntry, word: str) -> bool:
-    keywords = INGREDIENT_WORDS.get(word) or ALLERGEN_WORDS.get(word) or (word,)
+    keywords = _keywords(word)
     return any(
         re.search(rf"(?:^| |\|){re.escape(keyword)}(?: |$|\|)", entry.ingredient_text)
         for keyword in keywords
@@ -903,6 +911,52 @@ def allowed(entry: RecipeEntry, prefs: Preferences | None) -> bool:
     if prefs.not_spicy and entry.spicy >= 2:
         return False
     return not (prefs.vegetarian and entry.category != "Món chay")
+
+
+def _keywords(word: str) -> tuple[str, ...]:
+    return INGREDIENT_WORDS.get(word) or ALLERGEN_WORDS.get(word) or (word,)
+
+
+def restrictions_mentioned(
+    message: str, prefs: Preferences | None, entries: list[RecipeEntry] | None = None
+) -> list[str]:
+    """Thứ cần kiêng (dị ứng/không ăn) mà lượt này thật sự nhắc tới: tin nhắn nêu đúng nguyên
+    liệu đó, hoặc món người dùng đang hỏi có chứa nó. Chỉ khi đó mới nhắc lại ràng buộc."""
+    if prefs is None or not prefs.exclude:
+        return []
+    text = _norm(message)
+    found: list[str] = []
+    for word in prefs.exclude:
+        if _has(text, *_keywords(word)) or any(_contains(e, word) for e in entries or []):
+            found.append(word)
+    return found
+
+
+# Lời nhờ gợi ý/tìm món: chỉ khi đó câu trả lời mới kèm danh sách/thẻ món.
+DISH_ASK = (
+    *SUGGEST,
+    "tim mon",
+    "kiem mon",
+    "tim giup",
+    "nen an",
+    "nen nau",
+    "an mon",
+    "lam mon gi",
+    "mam com",
+    "find",
+    "search",
+    "what can i cook",
+    "what can i make",
+)
+
+
+def asks_for_dishes(message: str) -> bool:
+    return _has(_norm(message), *DISH_ASK)
+
+
+def asks_how_to(message: str) -> bool:
+    """Hỏi cách nấu/công thức của một món ("cách làm bề bề rang muối")."""
+    return _has(_norm(message), *RECIPE_ASK, "how to cook", "how to make", "recipe for")
 
 
 def _meal_ok(entry: RecipeEntry, meal: str | None) -> bool:
@@ -1101,8 +1155,8 @@ def _context(intent: Intent, language: Language) -> str:
     if intent.include:
         joined = ", ".join(ingredient_label(word, language) for word in intent.include)
         bits.append(f"có {joined}" if language == "vi" else f"with {joined}")
-    if intent.exclude:
-        joined = ", ".join(ingredient_label(word, language) for word in intent.exclude)
+    if intent.said_exclude:
+        joined = ", ".join(ingredient_label(word, language) for word in intent.said_exclude)
         bits.append(f"không {joined}" if language == "vi" else f"without {joined}")
     if intent.servings:
         bits.append(
@@ -1152,7 +1206,9 @@ def reply(
     """``hints=False``: bỏ lời mời "bấm vào món/đổi món" để hội thoại không lặp lại gợi ý."""
     rng = rng or random.Random()
     combined = f"{message}\n{attachment_text}".strip()
-    intent = apply_preferences(parse_intent(combined, catalog), preferences)
+    intent = parse_intent(combined, catalog)
+    intent.said_exclude = list(intent.exclude)
+    intent = apply_preferences(intent, preferences)
 
     def pick_text(key: str) -> str:
         return rng.choice(TEXT[key][language])
@@ -1261,7 +1317,9 @@ def reply(
 
     # Không rõ ý: thử tìm thẳng trong kho món theo từ khóa.
     words = [word for word in _norm(combined).split() if len(word) > 1]
-    if words:
+    # Chỉ dò tên món với tin nhắn ngắn (thường là tên món); câu dài không rõ ý thường là chuyện
+    # ngoài lề, chèn món vào sẽ lạc đề.
+    if words and (len(words) <= 4 or asks_for_dishes(combined)):
         scored = sorted(
             (
                 (sum(1 for word in words if word in entry.text_norm.split()), entry)

@@ -97,7 +97,11 @@ def test_shrimp_allergy_never_suggests_shrimp(
             seen |= _slugs(reply)
     assert seen, "phải có gợi ý"
     assert not seen & SHRIMP
-    assert "dị ứng" in reply["content"]
+    # Hỏi đúng nguyên liệu bị kiêng thì nhắc ngắn; hỏi chung thì lọc âm thầm, không nhắc.
+    assert "không ăn tôm" in reply["content"]
+    plain = _ask(client, "Tối nay ăn gì?", headers)
+    assert plain["recipes"]
+    assert "tôm" not in plain["content"] and "dị ứng" not in plain["content"]
 
 
 def test_mild_spice_setting_excludes_spicy_dishes(

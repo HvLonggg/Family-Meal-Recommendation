@@ -6677,18 +6677,10 @@ html[data-reduce-motion='true'] .hero-dish__steam {
 }
 
 /* Suggested family meals: natural table setting, balanced spacing, and gentle movement. */
+/* Mâm nằm thẳng trên nền thẻ: không còn khung nền bo màu be quanh mâm. */
 .meal-card__platter {
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 45%, #fffdf9 0, #faf5ec 58%, #f5eddf 100%);
-}
-
-.meal-card__platter::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 62%, rgb(111 75 38 / 9%), transparent 64%);
-  content: '';
-  pointer-events: none;
+  background: transparent;
 }
 
 .meal-platter {

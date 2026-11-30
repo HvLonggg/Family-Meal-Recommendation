@@ -30,8 +30,8 @@ Người dùng đã BẬT "chế độ trả treo". Giữ nguyên độ chính x
 </che_do_tra_treo>"""
 
 FRIENDLY_PROMPT = """<giong_dieu>
-Giọng thông minh, dí dỏm như một người bạn mê nấu ăn: có nhấn nhá, thỉnh thoảng chêm một câu đùa
-duyên hoặc so sánh vui, nhưng ưu tiên trả lời đúng trọng tâm. Không lố, không dùng meme khó hiểu.
+Giọng thông minh, tự nhiên như một người bạn rành bếp: câu ngắn, rõ, có chính kiến; đùa nhẹ khi
+hợp ngữ cảnh. Không sến, không nịnh, không khen câu hỏi, không dồn emoji hay dấu chấm than.
 </giong_dieu>"""
 
 

@@ -8,6 +8,7 @@ AI như dữ liệu tham khảo. Người dùng xem, sửa, xóa ghi nhớ trong
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
@@ -224,6 +225,108 @@ def forget_matching(session: Session, user: User, target: str) -> list[str]:
             session.delete(item)
     session.flush()
     return removed
+
+
+# ---------------------------------------------------------------------------
+# Tự ghi nhớ điều người dùng kể trong lúc trò chuyện (không cần nói "nhớ giúp").
+# ---------------------------------------------------------------------------
+# Chạy trên chuỗi đã bỏ dấu, chữ thường: chỉ câu khẳng định về bản thân/gia đình.
+_SUBJECT = (
+    r"(?:nha|gia dinh|con|be nha|vo|chong|bo|me) (?:toi|minh|em|to|tui)|"
+    r"toi|minh|em|to|tui"
+)
+_STATEMENT = re.compile(
+    rf"(?:^| )(?P<fact>(?:{_SUBJECT}) (?:"
+    r"(?:bi )?di ung(?: voi)? \w+|"
+    r"khong (?:an|uong|thich|an duoc)(?: duoc)? \w+|"
+    r"(?:kieng|ghet|so) (?:an )?\w+|"
+    r"(?:thich|me|ghien|hay) an \w+|"
+    r"an chay|an man|an kieng|dang (?:an kieng|giam can|mang thai|mang bau|cho con bu)|"
+    r"co (?:\d{1,2} (?:nguoi|thanh vien|dua|be|chau)|tre nho|tre em|em be|con nho|nguoi gia|"
+    r"nguoi lon tuoi|ba bau)"
+    r")[^,.;!?\n]{0,40})"
+)
+_STATEMENT_EN = re.compile(
+    r"(?:^| )(?P<fact>(?:i am|i'm|im|i|my (?:family|kids?|wife|husband)) (?:"
+    r"(?:am |'m )?allergic to \w+|(?:do not|don't|dont|never|can't|cannot) eat \w+|"
+    r"(?:love|like|hate|prefer) \w+ food|(?:love|like|hate) spicy|(?:am |'m )?(?:vegetarian|vegan)|"
+    r"(?:has|have) (?:\d{1,2} people|kids|a baby|young kids)"
+    r")[^,.;!?\n]{0,40})"
+)
+# Cắt phần sau liên từ ("tôi không ăn tôm nên gợi ý món khác") để chỉ giữ ý kể.
+_CLAUSE_END = re.compile(
+    r" (?:thi|nen|nhung|vay|ma|hay|goi y|giup|cho minh|cho toi|an gi|nau gi|so|so,|"
+    r"so what|so can|but|and what|what|please)(?: |$).*$"
+)
+# "Tôi không ăn sáng/được nhiều" là thói quen, không phải nguyên liệu kiêng.
+_NOT_FOOD = re.compile(r"khong an (?:duoc )?(?:sang|trua|toi|khuya|gi|nhieu|it|noi|duoc nhieu)\b")
+_QUESTION_TAIL = re.compile(r"(?: (?:khong|ko|chua|nhi|ha|sao|nao))$")
+_PARTICLES = re.compile(r"(?: (?:nhe|nha|lam|do|ne|a|day|luon))+$")
+_NEGATED = re.compile(r"(?:^| )(?:khong|ko|chang|don't|dont|do not|never) ")
+MAX_CAPTURE = 3
+CAPTURE_CHARS = 80
+
+
+def _fold(text: str) -> str:
+    """Bỏ dấu, chữ thường nhưng giữ nguyên độ dài để cắt lại đúng đoạn chữ có dấu."""
+    folded = (unicodedata.normalize("NFD", char)[0].lower() for char in text)
+    return "".join("d" if char == "đ" else char for char in folded)
+
+
+def implicit_facts(message: str) -> list[str]:
+    """Các ý người dùng tự kể về khẩu vị, kiêng, dị ứng, gia đình trong một tin nhắn thường.
+
+    Chỉ nhận câu khẳng định (bỏ câu hỏi như "nhà tôi có trẻ nhỏ thì ăn được không?"); giữ chữ
+    có dấu của người dùng, tối đa vài ý ngắn mỗi tin nhắn.
+    """
+    facts: list[str] = []
+    for sentence in re.split(r"(?<=[.!?;\n])\s*", unicodedata.normalize("NFC", message)):
+        original = " ".join(sentence.split())
+        if not original or len(original) > 300:
+            continue
+        plain = _fold(original)
+        for pattern in (_STATEMENT, _STATEMENT_EN):
+            for match in pattern.finditer(plain):
+                raw = match.group("fact")
+                fact_plain = _PARTICLES.sub("", _CLAUSE_END.sub("", raw).strip())
+                if _NOT_FOOD.search(fact_plain) or _QUESTION_TAIL.search(fact_plain):
+                    continue
+                to_end = match.end("fact") >= len(plain.rstrip(" ?!."))
+                if original.rstrip().endswith("?") and to_end and fact_plain == raw.strip():
+                    # Cả câu là câu hỏi ("tôi ăn chay được không?"), không phải lời kể.
+                    continue
+                start = match.start("fact")
+                fact = _clean(original[start : start + len(fact_plain)])
+                if 6 <= len(fact) <= CAPTURE_CHARS and fact not in facts:
+                    facts.append(fact)
+    return facts[:MAX_CAPTURE]
+
+
+def _stance_key(text: str) -> str:
+    """Khóa so sánh bỏ phủ định: "tôi thích ăn cay" và "tôi không thích ăn cay" trùng khóa."""
+    return _NEGATED.sub(" ", f" {normalize_search(text)} ").strip()
+
+
+def capture(session: Session, user: User | None, message: str) -> list[str]:
+    """Lưu âm thầm ý người dùng vừa kể (chỉ tài khoản đã đăng nhập; khách dùng lịch sử phiên).
+
+    Ý mới mâu thuẫn ý cũ ("giờ tôi ăn cay rồi") thì thay ý cũ; đủ giới hạn thì bỏ qua.
+    """
+    if user is None:
+        return []
+    facts = implicit_facts(message)
+    if not facts:
+        return []
+    keys = {_stance_key(fact) for fact in facts}
+    fresh = {normalize_search(fact) for fact in facts}
+    for item in list_memories(session, user):
+        text = normalize_search(item.content)
+        if _stance_key(item.content) in keys and text not in fresh:
+            session.delete(item)
+    session.flush()
+    added, _ = add_memories(session, user, facts)
+    session.commit()
+    return added
 
 
 # ---------------------------------------------------------------------------

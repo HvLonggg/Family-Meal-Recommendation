@@ -135,6 +135,27 @@ describe('AssistantWidget', () => {
     expect(second.recent_recipes).toEqual(['canh-chua-ca']);
   });
 
+  it('tapping the dragon scrolls to the latest message and focuses the input', () => {
+    const scrollTo = vi.fn();
+    const proto = HTMLOListElement.prototype as HTMLOListElement & { scrollTo: unknown };
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollHeight');
+    proto.scrollTo = scrollTo;
+    Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
+      configurable: true,
+      get: () => 640,
+    });
+    try {
+      renderWidget();
+      fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+      // Ngay trong cú chạm: cuộn tức thì xuống cuối và đặt con trỏ vào ô nhập.
+      expect(scrollTo).toHaveBeenCalledWith({ top: 640, behavior: 'auto' });
+      expect(screen.getByRole('textbox', { name: 'Nhập tin nhắn cho Chú Rồng' })).toHaveFocus();
+    } finally {
+      delete (proto as { scrollTo?: unknown }).scrollTo;
+      if (original) Object.defineProperty(HTMLElement.prototype, 'scrollHeight', original);
+    }
+  });
+
   it('shows the reply while it is being written, before the full answer arrives', async () => {
     let finish: (value: unknown) => void = () => undefined;
     api.sendAssistantMessage.mockImplementationOnce(

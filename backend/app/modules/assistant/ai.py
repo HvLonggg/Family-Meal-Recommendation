@@ -99,8 +99,14 @@ def generate_reply(
     memories: str = "",
     persona: str = "",
     moment: str = "",
+    grounded: bool = False,
+    web_sources: list[dict[str, str]] | None = None,
 ) -> str | None:
-    """Trả về câu trả lời của AI đang bật, hoặc None để dùng bộ máy nội bộ."""
+    """Trả về câu trả lời của AI đang bật, hoặc None để dùng bộ máy nội bộ.
+
+    ``grounded``: cho Gemini tra Google Search (món ngoài kho); nguồn web tìm được được thêm
+    vào ``web_sources``. Nhà cung cấp khác bỏ qua và trả lời theo hiểu biết.
+    """
     kwargs: dict[str, Any] = {
         "message": message,
         "history": history,
@@ -111,6 +117,8 @@ def generate_reply(
         "memories": memories,
         "persona": persona,
         "moment": moment,
+        "grounded": grounded,
+        "web_sources": web_sources,
     }
     provider = active_provider()
     if provider == "gemini":
@@ -125,6 +133,27 @@ def _supports_thinking_config(model: str) -> bool:
     return "lite" not in model
 
 
+def web_refs(event: dict[str, Any]) -> list[dict[str, str]]:
+    """Nguồn web từ groundingMetadata của Gemini (Google Search): tiêu đề (tên miền) và liên kết."""
+    candidate = (event.get("candidates") or [{}])[0]
+    chunks = (candidate.get("groundingMetadata") or {}).get("groundingChunks") or []
+    refs: list[dict[str, str]] = []
+    for chunk in chunks:
+        web = chunk.get("web") or {}
+        url, title = str(web.get("uri") or ""), str(web.get("title") or "")
+        if url.startswith("https://") and title:
+            refs.append({"title": title[:80], "url": url, "kind": "web"})
+    return refs
+
+
+def _add_refs(sink: list[dict[str, str]] | None, refs: list[dict[str, str]]) -> None:
+    if sink is None:
+        return
+    for ref in refs:
+        if all(item["url"] != ref["url"] and item["title"] != ref["title"] for item in sink):
+            sink.append(ref)
+
+
 def _gemini_body(
     *,
     model: str,
@@ -137,6 +166,8 @@ def _gemini_body(
     memories: str,
     persona: str,
     moment: str,
+    grounded: bool = False,
+    web_sources: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     contents: list[dict[str, Any]] = []
     for role, content in history[-12:]:
@@ -169,7 +200,7 @@ def _gemini_body(
     if _supports_thinking_config(model):
         # Trò chuyện cần phản hồi tức thì: tắt bước "suy nghĩ" (giảm hơn một nửa thời gian chờ).
         generation["thinkingConfig"] = {"thinkingBudget": 0}
-    return {
+    body: dict[str, Any] = {
         "systemInstruction": {
             "parts": [
                 {"text": SYSTEM_PROMPT},
@@ -181,6 +212,10 @@ def _gemini_body(
         "contents": contents,
         "generationConfig": generation,
     }
+    if grounded:
+        # Món ngoài kho: cho model tra Google Search để lấy công thức từ nguồn thật.
+        body["tools"] = [{"google_search": {}}]
+    return body
 
 
 def _gemini_models() -> list[str]:
@@ -220,6 +255,10 @@ def _gemini_reply(**kwargs: Any) -> str | None:
             logger.warning("Gemini %s trả lỗi %s; thử model dự phòng.", model, response.status_code)
             _pause_model(model)
             continue
+        if response.status_code != 200 and kwargs.get("grounded"):
+            # Model/gói không hỗ trợ Google Search: trả lời theo hiểu biết, không tra cứu.
+            logger.warning("Gemini %s không tra cứu được (%s).", model, response.status_code)
+            return _gemini_reply(**{**kwargs, "grounded": False})
         break
     if response is None or response.status_code != 200:
         # 400/403: key hoặc model chưa đúng; mọi model đều bận thì dùng bộ máy nội bộ.
@@ -227,7 +266,9 @@ def _gemini_reply(**kwargs: Any) -> str | None:
         logger.warning("Gemini không trả lời được (%s); dùng bộ máy nội bộ.", status_code)
         return None
     try:
-        text, finish = _gemini_chunks(response.json())
+        data = response.json()
+        text, finish = _gemini_chunks(data)
+        _add_refs(kwargs.get("web_sources"), web_refs(data))
     except (KeyError, IndexError, TypeError, ValueError, AttributeError):
         logger.warning("Phản hồi Gemini không đúng định dạng; dùng bộ máy nội bộ.")
         return None
@@ -271,7 +312,9 @@ def _pump_gemini(
                 if not line.startswith("data:"):
                     continue
                 try:
-                    text, finish = _gemini_chunks(json.loads(line[5:]))
+                    event = json.loads(line[5:])
+                    text, finish = _gemini_chunks(event)
+                    _add_refs(kwargs.get("web_sources"), web_refs(event))
                 except (ValueError, TypeError, AttributeError, IndexError):
                     continue
                 if text:
@@ -332,6 +375,11 @@ def _gemini_stream(**kwargs: Any) -> Iterator[str]:
                     _pause_model(model)
                     break
                 elif kind == "fail":
+                    if kwargs.get("grounded"):
+                        # Không tra cứu được (model/gói chưa hỗ trợ): hỏi lại, không tra.
+                        logger.warning("Gemini %s không tra cứu được (%s).", model, value)
+                        yield from _gemini_stream(**{**kwargs, "grounded": False})
+                        return
                     logger.warning("Gemini không trả lời được (%s).", value)
                     return
                 else:
@@ -374,6 +422,8 @@ def _claude_reply(
     moment: str = "",
     max_tokens: int = 4096,
     system_override: str | None = None,
+    grounded: bool = False,
+    web_sources: list[dict[str, str]] | None = None,
 ) -> str | None:
     settings = get_settings()
     api_key = _api_key()

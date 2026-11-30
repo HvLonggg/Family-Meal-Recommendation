@@ -25,7 +25,8 @@ export interface AssistantAttachmentMeta {
 export interface AssistantSource {
   title: string;
   url: string;
-  kind: 'recipe' | 'article' | 'guide' | 'doc';
+  /** `web`: nguồn tra cứu bên ngoài (món chưa có trong kho), mở ở thẻ mới. */
+  kind: 'recipe' | 'article' | 'guide' | 'doc' | 'web';
 }
 
 export interface AssistantMessage {

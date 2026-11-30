@@ -223,8 +223,9 @@
     box-shadow: 0 6px 18px rgb(74 47 27 / 12%);
   }
 
+  /* Hạ thẻ sát món hơn (vẫn nằm trên phần nền trống phía trên món, không che món). */
   .home-hero .hero-float--top {
-    top: 0;
+    top: 26px;
     left: 2px;
     max-width: min(68%, 250px);
   }

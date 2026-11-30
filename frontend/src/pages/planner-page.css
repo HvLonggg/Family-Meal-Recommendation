@@ -1904,3 +1904,180 @@
     border-top-color: #999 !important;
   }
 }
+
+/* ---------- Điện thoại (≤ 560px): lịch tuần thu nhỏ, thấy khoảng 5 ngày trên một màn hình ---------- */
+@media (max-width: 560px) {
+  .page-wrap.planner-page {
+    --planner-slot-height: 112px;
+  }
+
+  .page-wrap.planner-page .planner-grid--personal {
+    grid-template-columns: repeat(7, clamp(64px, calc((100vw - 30px) / 5), 96px));
+  }
+
+  /* Đầu ngày xếp dọc: thứ · số ngày · âm lịch; nút lá nhỏ ở góc, không đè chữ. */
+  .page-wrap.planner-page .planner-day__header {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 5px 2px 4px !important;
+    text-align: center;
+  }
+
+  /* Thứ lệch trái, nút lá ở góc phải cùng hàng: không chồng lên nhau. */
+  .page-wrap.planner-page .planner-day__weekday {
+    align-self: flex-start;
+    padding-left: 4px;
+    font-size: 10px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  /* Chip Mùng 1/Rằm và nhãn "Ăn chay · …" không còn chỗ trong cột hẹp:
+     ngày chay đã có nền vàng + lá đậm, tên đầy đủ nằm trong title/aria-label. */
+  .page-wrap.planner-page .planner-day__moon,
+  .page-wrap.planner-page .planner-day__veg-banner {
+    display: none;
+  }
+
+  .page-wrap.planner-page .planner-day__dates {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-wrap.planner-page .planner-grid .planner-day__dates strong {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .page-wrap.planner-page .planner-day__dates small {
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+
+  .page-wrap.planner-page .planner-veg-toggle {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .page-wrap.planner-page .planner-veg-toggle svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .page-wrap.planner-page .planner-veg-toggle::after {
+    inset: -6px;
+  }
+
+  .page-wrap.planner-page .planner-meal {
+    padding: 3px 3px;
+  }
+
+  .page-wrap.planner-page .planner-meal__heading {
+    min-height: 20px;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .page-wrap.planner-page .planner-meal__heading h3 {
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-wrap.planner-page .planner-meal__count {
+    display: none;
+  }
+
+  .page-wrap.planner-page .planner-add-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Món: ảnh nhỏ ở trên, tên một dòng ở dưới để vừa cột hẹp. */
+  .page-wrap.planner-page .planner-dish__open {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1px;
+    padding: 2px 1px;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .page-wrap.planner-page .planner-dish__open img {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+
+  .page-wrap.planner-page .planner-dish__open span {
+    width: 100%;
+    -webkit-line-clamp: 1;
+  }
+
+  .page-wrap.planner-page .planner-dish__done,
+  .page-wrap.planner-page .planner-dish__veg-dot {
+    left: calc(50% + 9px);
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Hộp thoại thêm món: chữ ô nhập vừa phải để ngày/bữa/khẩu phần không chồng nhau. */
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__controls {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 64px;
+    gap: 6px;
+  }
+
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__controls label > span {
+    overflow: hidden;
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__controls input,
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__controls select {
+    height: 38px;
+    min-height: 38px;
+    padding-inline: 6px;
+    /* Ghi đè quy tắc 16px toàn cục: ba ô cùng một hàng cần chữ nhỏ hơn để không chồng nhau. */
+    font-size: 14px !important;
+  }
+
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__controls input[type='date'] {
+    padding-inline: 6px 2px;
+  }
+
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__lunar {
+    font-size: 11px;
+  }
+
+  .page-wrap.planner-page .planner-add-dialog .planner-dialog__veg-note {
+    font-size: 11.5px;
+  }
+}
+
+/* Nhãn "Ăn chay · …" nằm trong luồng ở hàng riêng dưới ngày (không còn đè lên viền/âm lịch).
+   Đầu ngày dùng chung hàng subgrid nên các cột vẫn thẳng nhau. */
+@media (min-width: 561px) {
+  .planner-page .planner-day__header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .planner-page .planner-day__veg-banner {
+    position: static;
+    flex: 0 0 auto;
+    margin-inline: auto;
+    transform: none;
+  }
+}

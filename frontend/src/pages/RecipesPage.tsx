@@ -272,12 +272,12 @@ export function RecipesPage() {
     Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1,
   );
   const offset = (page - 1) * pageSize;
-  const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1).filter(
-    (value) =>
-      value === 1 ||
-      value === pageCount ||
-      value === page ||
-      (wideViewport && Math.abs(value - page) <= 1),
+  // Điện thoại: cửa sổ 3 trang bắt đầu từ trang hiện tại rồi tới trang cuối (1 2 3 … 102 → 56 57 58 … 102).
+  const mobileWindowStart = Math.max(1, Math.min(page, pageCount - 2));
+  const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1).filter((value) =>
+    wideViewport
+      ? value === 1 || value === pageCount || Math.abs(value - page) <= 1
+      : value === pageCount || (value >= mobileWindowStart && value <= mobileWindowStart + 2),
   );
   const visibleRecipes = orderedRecipes.slice(offset, offset + pageSize);
   const favoritesLoading =

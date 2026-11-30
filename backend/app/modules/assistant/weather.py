@@ -600,12 +600,18 @@ def reply(
     avoid: set[str] | None = None,
     now: datetime | None = None,
     rng: random.Random | None = None,
+    suggest: bool = True,
 ) -> WeatherReply:
+    """``suggest=False``: chỉ báo thời tiết, không kèm món (người dùng chưa hỏi ăn gì)."""
     found = lookup(message)
     report = found.report
     mood = report.mood if report else "mild"
-    picks = pick_for_weather(
-        message, mood, catalog, preferences=preferences, avoid=avoid, now=now, rng=rng
+    picks = (
+        pick_for_weather(
+            message, mood, catalog, preferences=preferences, avoid=avoid, now=now, rng=rng
+        )
+        if suggest
+        else []
     )
     names = ", ".join(f"**{entry.name}**" for entry in picks)
     lines: list[str] = []
@@ -618,7 +624,8 @@ def reply(
     if report is not None:
         lines.append(facts(report, language))
         label = "Gợi ý" if language == "vi" else "Try"
-        lines.append(_MOOD_LINE[mood][language] + (f" {label}: {names}." if names else ""))
+        if suggest:
+            lines.append(_MOOD_LINE[mood][language] + (f" {label}: {names}." if names else ""))
         lines.append(
             f"_Nguồn: {report.source}_" if language == "vi" else f"_Source: {report.source}_"
         )
@@ -626,7 +633,12 @@ def reply(
             f"<thoi_tiet>Số liệu thật từ {report.source} "
             "(chỉ dùng đúng số liệu này, không tự thêm): "
             + facts(report, "vi").replace("**", "")
-            + f" Kiểu trời: {mood}. Hãy gợi ý món trong danh sách món phù hợp kiểu trời này."
+            + f" Kiểu trời: {mood}."
+            + (
+                " Hãy gợi ý món trong danh sách món phù hợp kiểu trời này."
+                if suggest
+                else " Người dùng chỉ hỏi thời tiết: trả lời thời tiết, không gợi ý món."
+            )
             + "</thoi_tiet>"
         )
     else:

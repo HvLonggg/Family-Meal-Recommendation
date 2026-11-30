@@ -26,15 +26,8 @@
   min-height: 0;
   gap: 7px;
   padding: clamp(11px, 1.4vw, 16px) clamp(9px, 1.2vw, 13px) 10px;
-  background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgb(255 254 250 / 96%) 0 31%,
-      rgb(255 253 248 / 45%) 55%,
-      transparent 72%
-    ),
-    radial-gradient(ellipse at 50% 100%, rgb(114 76 40 / 11%), transparent 48%),
-    linear-gradient(145deg, #f9f5ed, #eee1cb 62%, #f7f0e5);
+  /* Mâm đặt thẳng trên nền thẻ, không còn khung nền màu be bo góc quanh mâm. */
+  background: transparent;
 }
 
 .showcase-carousel__item .meal-card--home .meal-platter {
