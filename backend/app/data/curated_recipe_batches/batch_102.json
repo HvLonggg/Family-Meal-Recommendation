@@ -1,0 +1,274 @@
+{
+  "batch": 102,
+  "description": "Ba món Tết miền Trung, miền Tây và miền Bắc được biên tập theo nguồn báo chí; ảnh Bếp Việt nền alpha đã rà trực quan. Nội dung chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV835",
+      "slug": "dua-mon-mien-trung",
+      "name": "Dưa món miền Trung",
+      "aliases": ["Dưa món ăn bánh tét", "Dưa món củ kiệu"],
+      "region": ["Trung"],
+      "province": [],
+      "category": "Nộm, gỏi và dưa muối",
+      "meal_type": ["bữa trưa", "bữa tối"],
+      "difficulty": "Dễ",
+      "servings": 6,
+      "serving_basis": "Mẻ dưa ăn kèm cho khoảng 4–6 người; nguồn không ghi số suất, lượng thực tế tùy rau củ sau khi phơi.",
+      "prep_time": 35,
+      "cook_time": 10,
+      "passive_time": 4320,
+      "description": "Cà rốt, su hào và củ kiệu được hong se rồi ngâm nước mắm đường, tạo vị giòn mặn ngọt để ăn cùng bánh chưng, bánh tét và món thịt ngày Tết miền Trung.",
+      "finished_dish": "Củ kiệu còn nguyên dáng, cà rốt và su hào giòn, thấm vị mắm đường mặn ngọt chua dịu.",
+      "serving": "Gắp lượng vừa ăn, dùng kèm bánh chưng, bánh tét, giò chả hoặc món thịt kho. Dùng đũa sạch và cất hũ trong ngăn mát sau khi mở.",
+      "tips": [
+        "Tỉa gọn rễ củ kiệu nhưng không cắt phạm vào thân để củ giữ được độ giòn khi ngâm.",
+        "Rửa sạch nhiều lần, để thật ráo rồi phơi nơi sạch có che chắn; thời tiết ít nắng có thể cần hong lâu hơn.",
+        "Đợi nước mắm nguội hẳn mới rót vào hũ và nén rau củ ngập mặt; dùng trong thời gian ngắn để vị không chua gắt."
+      ],
+      "dish_type": ["Món ăn kèm", "Món ngày Tết", "Đặc sản miền Trung"],
+      "main_ingredient": ["củ kiệu", "cà rốt", "su hào"],
+      "cooking_method": ["ngâm mắm", "phơi se", "muối dưa"],
+      "search_terms": ["dưa món miền Trung", "dưa món ăn bánh tét", "dưa củ kiệu ngâm mắm", "món ăn kèm ngày Tết", "dưa món cà rốt su hào"],
+      "spicy_level": 1,
+      "image_alt": "Đĩa dưa món miền Trung gồm cà rốt, su hào và củ kiệu ngâm mắm đường; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Thời gian thụ động khoảng một ngày phơi và hai ngày ngâm theo nguồn; thời gian hong thay đổi theo nắng. Mẻ và thời lượng chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": ["Bánh chưng", "Bánh tét", "Thịt kho tàu", "Lạp xưởng nấu nước dừa"],
+      "ingredients": [
+        {"name": "Cà rốt", "quantity": 2, "unit": "củ", "role": "vegetable", "notes": "Gọt vỏ, cắt thanh vừa ăn.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Su hào", "quantity": 1, "unit": "củ vừa", "role": "vegetable", "notes": "Chọn củ non để dưa giòn.", "scaling_rule": "linear", "sequence": 2},
+        {"name": "Củ kiệu", "quantity": 1000, "unit": "g", "role": "pickle", "notes": "Chọn củ tròn, không dập; tỉa rễ nhẹ tay.", "scaling_rule": "linear", "sequence": 3},
+        {"name": "Ớt hiểm", "quantity": 6, "unit": "quả", "role": "vegetable", "notes": "Dùng 5–7 quả; gia giảm theo độ cay.", "scaling_rule": "taste_adjusted", "sequence": 4},
+        {"name": "Hành tím", "quantity": 6, "unit": "củ", "role": "aromatic", "notes": "Bóc vỏ, rửa sạch.", "scaling_rule": "linear", "sequence": 5},
+        {"name": "Nước mắm", "quantity": 500, "unit": "ml", "role": "condiment", "notes": "Đun cùng nước rồi để nguội trước khi ngâm.", "scaling_rule": "linear", "sequence": 6},
+        {"name": "Nước lọc", "quantity": 150, "unit": "ml", "role": "liquid", "notes": "Theo tỷ lệ trong nguồn tham khảo.", "scaling_rule": "linear", "sequence": 7},
+        {"name": "Đường", "quantity": 2, "unit": "thìa canh", "role": "sweetener", "notes": "Khuấy tan vào nước mắm đã nguội.", "scaling_rule": "taste_adjusted", "sequence": 8},
+        {"name": "Muối loãng", "quantity": 1, "unit": "lượng ngâm", "role": "process_aid", "notes": "Pha loãng để ngâm rau củ; không rót vào hũ dưa.", "scaling_rule": "vessel_dependent", "sequence": 9},
+        {"name": "Bột ngọt", "quantity": 1, "unit": "nhúm", "role": "seasoning", "notes": "Tùy chọn theo nguồn.", "scaling_rule": "taste_adjusted", "sequence": 10}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Gọt cà rốt và su hào, rửa sạch rồi cắt thanh vừa ăn. Bóc lớp màng ngoài củ kiệu, tỉa rễ và lá; bóc hành tím, rửa ớt và bỏ bớt hạt nếu muốn giảm cay."},
+        {"step": 2, "instruction": "Ngâm rau củ trong nước muối loãng khoảng 20 phút, rửa lại nhiều lần và để ráo. Trải trên nia hoặc khay sạch, phơi nơi có nắng một ngày; che chắn để tránh bụi và côn trùng."},
+        {"step": 3, "instruction": "Rửa hũ thủy tinh sạch rồi để khô hoàn toàn. Chuẩn bị đũa hoặc vật nén sạch để giữ rau củ ngập nước ngâm."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Đun nước mắm với nước vừa sôi, tắt bếp và để nguội hoàn toàn. Khuấy đường và bột ngọt nếu dùng cho tan."},
+        {"step": 2, "instruction": "Xếp cà rốt, su hào, củ kiệu, hành tím và ớt vào hũ khô. Rót nước mắm nguội ngập rau củ, dùng vật nén sạch giữ nguyên liệu chìm."},
+        {"step": 3, "instruction": "Đậy hũ và để khoảng hai ngày cho dưa thấm vị. Nếm thử, dùng trong thời gian ngắn để dưa không chua gắt; sau khi mở hũ, bảo quản lạnh."}
+      ],
+      "sources": [
+        {"url": "https://vtcnews.vn/mon-ngon-chong-ngan-ngay-tet-dua-mon-mien-trung-ar592331.html", "publisher": "VTC News", "title": "Món ngon chống ngán ngày Tết: Dưa món miền Trung", "use": "Đối chiếu tên món, nguyên liệu, tỷ lệ nước mắm, nước, đường, sơ chế, phơi một ngày và thời gian ngâm. Nội dung Bếp Việt được biên tập lại.", "accessed_at": "2026-11-29", "type": "editorial_reference"},
+        {"url": "https://vnexpress.net/dua-mon-trong-ngay-tet-o-mien-trung-2420529.html", "publisher": "VnExpress", "title": "Dưa món trong ngày Tết ở miền Trung", "use": "Đối chiếu bối cảnh vùng miền và cách dùng món ăn kèm ngày Tết.", "accessed_at": "2026-11-29", "type": "editorial_reference"}
+      ],
+      "total_time": 4365,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dua-mon-mien-trung",
+      "keywords": ["dưa món", "củ kiệu", "su hào", "cà rốt", "món Tết miền Trung"],
+      "tags": {
+        "region": ["Trung"],
+        "province": [],
+        "meal_type": ["bữa trưa", "bữa tối"],
+        "dish_type": ["Món ăn kèm", "Món ngày Tết"],
+        "main_ingredient": ["củ kiệu", "cà rốt", "su hào"],
+        "cooking_method": ["ngâm mắm", "phơi se"],
+        "difficulty": "Dễ",
+        "prep_time": 35,
+        "cook_time": 10,
+        "servings": 6,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Bánh chưng", "Bánh tét", "Thịt kho tàu"],
+        "keywords": ["dưa món miền Trung", "món ăn kèm ngày Tết", "dưa củ kiệu"]
+      },
+      "scaling": {
+        "base_servings": 6,
+        "targets": [
+          {"servings": 3, "main_factor": 0.5, "seasoning_start_factor": 0.5, "instruction": "Giảm lượng rau củ và nước ngâm tương ứng; dùng hũ nhỏ để giữ nguyên liệu ngập mặt."},
+          {"servings": 6, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo lượng cơ sở của công thức."},
+          {"servings": 12, "main_factor": 2, "seasoning_start_factor": 2, "instruction": "Dùng hũ lớn hơn và giữ rau củ ngập hoàn toàn; thời gian lên vị có thể thay đổi."}
+        ]
+      },
+      "media": [
+        {"image_url": "/images/recipes/edited/dua-mon-mien-trung-960.webp", "page_url": "https://vtcnews.vn/mon-ngon-chong-ngan-ngay-tet-dua-mon-mien-trung-ar592331.html", "source": "Bếp Việt", "author": "Bếp Việt", "license": null, "rights_status": "project", "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.", "width": 3840, "height": 2160, "orientation": "landscape", "preferred_width_met": true, "alt_text": "Đĩa dưa món miền Trung gồm cà rốt, su hào và củ kiệu ngâm mắm đường; ảnh Bếp Việt nền trong suốt.", "verified_dish_match": true, "visual_review_date": "2026-11-29", "photo_variant_note": "PNG nền alpha nguồn 1536 × 1024; WebP trên canvas 3840 × 2160 được xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."}
+      ],
+      "editorial": {"status": "editorial_draft", "production_ready": false, "test_cook_status": "not_tested", "variant_note": "Tỷ lệ và trình tự theo nguồn VTC News; lượng thành phẩm và cách hong khi thiếu nắng là ước tính biên tập. Chưa thử bếp.", "seed_recipe": null, "reviewed_at": "2026-11-29", "needs": ["Thử vị mắm đường theo loại nước mắm sử dụng và cân lượng dưa sau khi phơi."]}
+    },
+    {
+      "id": "BV836",
+      "slug": "lap-xuong-nau-nuoc-dua",
+      "name": "Lạp xưởng nấu nước dừa",
+      "aliases": ["Lạp xưởng luộc nước dừa", "Lạp xưởng miền Tây ngày Tết"],
+      "region": ["Nam"],
+      "province": ["Cà Mau"],
+      "category": "Món mặn",
+      "meal_type": ["bữa trưa", "bữa tối"],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khoảng 300–400 g lạp xưởng dùng kèm cơm cho 4 người; khẩu phần tùy mâm cơm.",
+      "prep_time": 5,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Lạp xưởng được làm nóng trong nước dừa đến khi nước rút, sau đó đảo cho lớp vỏ lên màu nâu bóng. Món mặn ngọt quen thuộc trong mâm Tết miền Tây, dùng cùng cơm trắng và dưa món.",
+      "finished_dish": "Khúc lạp xưởng chín nóng, vỏ nâu bóng, bên trong mềm thơm vị thịt và gia vị; tỏi tươi làm vị thêm rõ.",
+      "serving": "Để lạp xưởng nghỉ ngắn rồi thái lát xéo, rắc vài lát tỏi tươi và dùng với cơm nóng, dưa món hoặc củ kiệu.",
+      "tips": [
+        "Chọn lạp xưởng còn hạn dùng và làm theo chỉ dẫn chế biến trên bao bì; giữ lạnh sản phẩm tươi đến lúc nấu.",
+        "Dùng lửa vừa nhỏ để nước dừa rút từ từ, trở lạp xưởng đều tay để chín và lên màu đồng đều.",
+        "Thời gian chín phụ thuộc loại lạp xưởng tươi hay khô và đường kính từng khúc; không dùng mốc thời gian thay cho hướng dẫn của nhà sản xuất."
+      ],
+      "dish_type": ["Món mặn", "Món ngày Tết", "Món miền Tây"],
+      "main_ingredient": ["lạp xưởng heo", "nước dừa tươi"],
+      "cooking_method": ["nấu nước dừa", "rim", "áp chảo"],
+      "search_terms": ["lạp xưởng nấu nước dừa", "lạp xưởng luộc nước dừa", "lạp xưởng miền Tây", "món mặn ngày Tết", "lạp xưởng ăn cơm"],
+      "spicy_level": 0,
+      "image_alt": "Đĩa lạp xưởng nấu nước dừa cắt lát xéo, mặt ngoài nâu đỏ tự nhiên; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 20 phút là mốc ước tính cho lượng nhỏ; nguồn không ghi thời lượng. Thử độ chín và ưu tiên hướng dẫn trên bao bì sản phẩm.",
+      "suggested_pairings": ["Cơm trắng", "Dưa món miền Trung", "Củ kiệu"],
+      "ingredients": [
+        {"name": "Lạp xưởng heo", "quantity": 350, "unit": "g", "role": "meat", "notes": "Dùng sản phẩm có nhãn và hướng dẫn chế biến; chọn loại phù hợp cách nấu nước dừa.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Nước dừa tươi", "quantity": 300, "unit": "ml", "role": "liquid", "notes": "Lượng ước tính để xâm xấp khoảng nửa thân lạp xưởng; có thể điều chỉnh theo chảo.", "scaling_rule": "vessel_dependent", "sequence": 2},
+        {"name": "Tỏi", "quantity": 1, "unit": "tép", "role": "aromatic", "notes": "Thái lát mỏng để dùng kèm khi dọn.", "scaling_rule": "taste_adjusted", "sequence": 3}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Kiểm tra nhãn, hạn dùng và hướng dẫn chế biến của lạp xưởng. Nếu là loại tươi, giữ lạnh đến lúc nấu; rửa nhanh khúc lạp xưởng bằng nước nóng như cách làm được ghi nhận tại Cà Mau rồi để ráo."},
+        {"step": 2, "instruction": "Thái tỏi thành lát mỏng. Chuẩn bị chảo đáy rộng để các khúc lạp xưởng nằm thành một lớp."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Xếp lạp xưởng vào chảo, thêm nước dừa vừa xâm xấp. Đun sôi nhẹ rồi hạ lửa, trở đều để lạp xưởng nóng và chín theo hướng dẫn trên bao bì."},
+        {"step": 2, "instruction": "Khi nước gần rút hết, tiếp tục đảo nhẹ trên chảo để mặt ngoài lên màu nâu bóng. Tắt bếp khi lạp xưởng chín hoàn toàn, không để lớp đường trong nước dừa cháy."},
+        {"step": 3, "instruction": "Để nghỉ ngắn, thái lát vừa ăn, thêm tỏi tươi và dọn nóng cùng cơm trắng."}
+      ],
+      "sources": [
+        {"url": "https://baocamau.vn/lap-xuong-que-don-tet-a2140.html", "publisher": "Báo Cà Mau", "title": "Lạp xưởng quê đón Tết", "use": "Đối chiếu vai trò lạp xưởng trong Tết miền Tây và cách rửa nước nóng, luộc với nước dừa đến khi nước rút rồi thái ăn cùng cơm. Định lượng Bếp Việt là mẻ nhỏ biên tập, không hướng dẫn làm lạp xưởng sống.", "accessed_at": "2026-11-29", "type": "editorial_reference"}
+      ],
+      "total_time": 25,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "lap-xuong-nau-nuoc-dua",
+      "keywords": ["lạp xưởng", "nước dừa", "món Tết miền Tây", "món mặn"],
+      "tags": {
+        "region": ["Nam"],
+        "province": ["Cà Mau"],
+        "meal_type": ["bữa trưa", "bữa tối"],
+        "dish_type": ["Món mặn", "Món ngày Tết"],
+        "main_ingredient": ["lạp xưởng heo", "nước dừa tươi"],
+        "cooking_method": ["nấu nước dừa", "áp chảo"],
+        "difficulty": "Dễ",
+        "prep_time": 5,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Cơm trắng", "Dưa món miền Trung"],
+        "keywords": ["lạp xưởng nấu nước dừa", "lạp xưởng miền Tây", "món Tết"]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {"servings": 2, "main_factor": 0.5, "seasoning_start_factor": 0.5, "instruction": "Dùng chảo nhỏ, chỉ thêm lượng nước dừa đủ xâm xấp."},
+          {"servings": 4, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo lượng cơ sở của công thức."},
+          {"servings": 6, "main_factor": 1.5, "seasoning_start_factor": 1.5, "instruction": "Nấu thành nhiều lượt nếu chảo không đủ rộng; lượng nước dừa tùy mặt chảo."}
+        ]
+      },
+      "media": [
+        {"image_url": "/images/recipes/edited/lap-xuong-nau-nuoc-dua-960.webp", "page_url": "https://baocamau.vn/lap-xuong-que-don-tet-a2140.html", "source": "Bếp Việt", "author": "Bếp Việt", "license": null, "rights_status": "project", "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.", "width": 3840, "height": 2160, "orientation": "landscape", "preferred_width_met": true, "alt_text": "Đĩa lạp xưởng nấu nước dừa cắt lát xéo, mặt ngoài nâu đỏ tự nhiên; ảnh Bếp Việt nền trong suốt.", "verified_dish_match": true, "visual_review_date": "2026-11-29", "photo_variant_note": "PNG nền alpha nguồn 1536 × 1024; WebP trên canvas 3840 × 2160 được xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."}
+      ],
+      "editorial": {"status": "editorial_draft", "production_ready": false, "test_cook_status": "not_tested", "variant_note": "Báo Cà Mau mô tả cách nấu lạp xưởng với nước dừa; định lượng cho mẻ gia đình và thời lượng là ước tính biên tập. Chỉ dùng lạp xưởng mua sẵn, không có quy trình chế biến thịt sống.", "seed_recipe": null, "reviewed_at": "2026-11-29", "needs": ["Thử với một loại lạp xưởng có nhãn chế biến rõ ràng để chốt lượng nước dừa và thời gian."]}
+    },
+    {
+      "id": "BV837",
+      "slug": "banh-chung-nhan-thit-dau-xanh",
+      "name": "Bánh chưng nhân thịt đậu xanh",
+      "aliases": ["Bánh chưng truyền thống", "Bánh chưng ngày Tết"],
+      "region": ["Bắc"],
+      "province": [],
+      "category": "Món ăn truyền thống",
+      "meal_type": ["bữa sáng", "bữa trưa", "bữa tối"],
+      "difficulty": "Khó",
+      "servings": 5,
+      "serving_basis": "Mẻ theo nguồn cho 5 bánh khuôn 12 × 12 cm; mỗi bánh chia thành nhiều miếng, không tương ứng 5 suất ăn.",
+      "prep_time": 120,
+      "cook_time": 720,
+      "passive_time": 480,
+      "description": "Nếp dẻo bọc đậu xanh bùi và thịt ba chỉ thơm hành tiêu, gói vuông bằng lá dong. Bánh chưng là món bánh truyền thống thường có trong mâm Tết miền Bắc.",
+      "finished_dish": "Lớp nếp xanh dẻo ôm phần đậu vàng và thịt ba chỉ chín mềm; bánh vuông chắc, thơm mùi lá dong, hành và tiêu.",
+      "serving": "Để bánh nguội và ráo rồi dùng dao sạch cắt thành miếng. Dọn cùng dưa hành, dưa món hoặc thịt đông; phần chưa dùng sớm cần bảo quản lạnh và hâm nóng kỹ.",
+      "tips": [
+        "Ngâm nếp khoảng ba giờ và đậu xanh khoảng hai giờ; không ngâm nếp quá lâu để tránh nhão.",
+        "Ướp thịt trong ngăn mát; nấu bánh luôn ngập nước và châm thêm nước nóng khi mực nước hạ.",
+        "Thời gian luộc phụ thuộc kích thước bánh, nồi và nguồn nhiệt; dùng mốc 11–12 giờ của nguồn cho khuôn 12 cm làm điểm tham khảo, chưa thử tại Bếp Việt."
+      ],
+      "dish_type": ["Món mặn", "Món bánh truyền thống", "Món ngày Tết"],
+      "main_ingredient": ["gạo nếp", "đậu xanh", "thịt ba chỉ", "lá dong"],
+      "cooking_method": ["gói lá dong", "luộc bánh", "ép bánh"],
+      "search_terms": ["bánh chưng nhân thịt đậu xanh", "bánh chưng truyền thống", "bánh chưng vuông", "bánh chưng ngày Tết", "bánh chưng miền Bắc"],
+      "spicy_level": 0,
+      "image_alt": "Bánh chưng vuông gói lá dong cùng lát cắt thấy lớp nếp, đậu xanh và thịt ba chỉ; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Mốc tham khảo gồm 11–12 giờ luộc, khoảng 5 giờ ngâm nếp/đậu và vài giờ ép bánh; thời gian ướp thịt có thể bố trí trong lúc ngâm. Nguồn khác ghi thời lượng ngắn hơn nhưng không nêu cỡ bánh.",
+      "suggested_pairings": ["Dưa hành", "Dưa món miền Trung", "Thịt đông", "Giò lụa"],
+      "ingredients": [
+        {"name": "Gạo nếp", "quantity": 2000, "unit": "g", "role": "grain", "notes": "Vo sạch, ngâm khoảng ba giờ rồi để ráo.", "scaling_rule": "linear", "sequence": 1},
+        {"name": "Đậu xanh cà vỏ", "quantity": 500, "unit": "g", "role": "legume", "notes": "Ngâm nước ấm khoảng hai giờ, hấp chín mềm rồi tán nhuyễn.", "scaling_rule": "linear", "sequence": 2},
+        {"name": "Thịt ba chỉ", "quantity": 500, "unit": "g", "role": "meat", "notes": "Cắt miếng bản lớn; ướp và giữ lạnh.", "scaling_rule": "linear", "sequence": 3},
+        {"name": "Lá dong", "quantity": 35, "unit": "lá", "role": "wrapping", "notes": "Nguồn ghi khoảng 30–35 lá cho năm bánh; rửa sạch và lau khô.", "scaling_rule": "vessel_dependent", "sequence": 4},
+        {"name": "Lạt buộc bánh", "quantity": 30, "unit": "sợi", "role": "process_aid", "notes": "Làm mềm trước khi gói.", "scaling_rule": "vessel_dependent", "sequence": 5},
+        {"name": "Hành tím", "quantity": 1, "unit": "củ", "role": "aromatic", "notes": "Băm nhỏ để ướp thịt.", "scaling_rule": "taste_adjusted", "sequence": 6},
+        {"name": "Nước mắm", "quantity": 2, "unit": "thìa canh", "role": "condiment", "notes": "Ướp thịt theo lượng tham khảo trong nguồn.", "scaling_rule": "taste_adjusted", "sequence": 7},
+        {"name": "Muối", "quantity": 2, "unit": "thìa ăn cơm", "role": "seasoning", "notes": "Chia để xóc vào nếp và đậu xanh.", "scaling_rule": "taste_adjusted", "sequence": 8},
+        {"name": "Đường", "quantity": 5, "unit": "thìa cà phê", "role": "sweetener", "notes": "Chia giữa phần đậu xanh và thịt.", "scaling_rule": "taste_adjusted", "sequence": 9},
+        {"name": "Hạt tiêu xay", "quantity": 2, "unit": "thìa cà phê", "role": "seasoning", "notes": "Chia giữa nhân đậu và phần thịt.", "scaling_rule": "taste_adjusted", "sequence": 10},
+        {"name": "Hạt nêm", "quantity": 5, "unit": "thìa cà phê", "role": "seasoning", "notes": "Khoảng 3 thìa cà phê trộn nếp và 2 thìa cà phê ướp thịt theo nguồn.", "scaling_rule": "taste_adjusted", "sequence": 11}
+      ],
+      "preparation_steps": [
+        {"step": 1, "instruction": "Ngâm nếp khoảng ba giờ, vo lại và để ráo. Ngâm đậu xanh trong nước ấm khoảng hai giờ, đãi sạch rồi hấp đến khi mềm; rửa và lau khô lá dong, làm mềm lạt."},
+        {"step": 2, "instruction": "Nghiền đậu xanh cùng một phần muối, đường và tiêu, chia thành mười phần đều nhau. Xóc nếp với phần muối và hạt nêm dành cho gạo."},
+        {"step": 3, "instruction": "Cắt thịt thành miếng dày khoảng một centimet, ướp với hành tím, nước mắm, đường, tiêu và hạt nêm. Đậy kín, giữ trong ngăn mát vài giờ; có thể chuẩn bị trong lúc ngâm nếp và đậu."}
+      ],
+      "cooking_steps": [
+        {"step": 1, "instruction": "Lót khuôn 12 × 12 cm bằng lá dong sạch. Dàn một lớp nếp, đặt phần đậu xanh và thịt ở giữa, phủ thêm đậu rồi nếp; gấp lá thành khối vuông và buộc chắc, không làm rách lá."},
+        {"step": 2, "instruction": "Xếp bánh vào nồi, đổ nước ngập bánh rồi đun sôi. Giữ sôi ổn định khoảng 11–12 giờ theo mốc của nguồn cho khuôn 12 cm; châm thêm nước nóng để bánh luôn ngập."},
+        {"step": 3, "instruction": "Vớt bánh, rửa sạch nhựa lá và để ráo. Xếp trên mặt phẳng, ép nhẹ vài giờ cho bánh chắc mà không làm bục; để nguội rồi bảo quản lạnh nếu chưa dùng sớm."}
+      ],
+      "sources": [
+        {"url": "https://vietnamnet.vn/cach-goi-banh-chung-dep-cho-ngay-tet-285747.html", "publisher": "VietnamNet", "title": "Cách gói bánh chưng đẹp cho ngày Tết", "use": "Đối chiếu mẻ năm bánh khuôn 12 × 12 cm, lượng nếp/đậu/thịt, thời gian ngâm, cách gói, luộc 11–12 giờ và ép bánh. Nội dung Bếp Việt được biên tập lại.", "accessed_at": "2026-11-29", "type": "editorial_reference"},
+        {"url": "https://vtcnews.vn/goi-y-cach-lam-banh-chung-deo-thom-dam-da-huong-vi-tet-ar917592.html", "publisher": "VTC News", "title": "Gợi ý cách làm bánh chưng dẻo thơm, đậm đà hương vị Tết", "use": "Đối chiếu thêm quy trình làm bánh và ghi nhận thời lượng luộc khác; bài không nêu cùng cỡ khuôn nên Bếp Việt giữ mốc VietnamNet cho khuôn 12 cm.", "accessed_at": "2026-11-29", "type": "editorial_reference"}
+      ],
+      "total_time": 1320,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "banh-chung-nhan-thit-dau-xanh",
+      "keywords": ["bánh chưng", "đậu xanh", "thịt ba chỉ", "mâm cỗ Tết", "món miền Bắc"],
+      "tags": {
+        "region": ["Bắc"],
+        "province": [],
+        "meal_type": ["bữa sáng", "bữa trưa", "bữa tối"],
+        "dish_type": ["Món mặn", "Món bánh truyền thống", "Món ngày Tết"],
+        "main_ingredient": ["gạo nếp", "đậu xanh", "thịt ba chỉ"],
+        "cooking_method": ["gói lá dong", "luộc bánh"],
+        "difficulty": "Khó",
+        "prep_time": 120,
+        "cook_time": 720,
+        "servings": 5,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": ["Dưa hành", "Dưa món miền Trung", "Thịt đông"],
+        "keywords": ["bánh chưng truyền thống", "bánh chưng ngày Tết", "bánh chưng nhân thịt đậu xanh"]
+      },
+      "scaling": {
+        "base_servings": 5,
+        "targets": [
+          {"servings": 2, "main_factor": 0.4, "seasoning_start_factor": 0.4, "instruction": "Dùng khuôn nhỏ phù hợp; giữ tỷ lệ nhân và nếp, thời gian luộc vẫn phụ thuộc kích thước bánh."},
+          {"servings": 5, "main_factor": 1, "seasoning_start_factor": 1, "instruction": "Theo mẻ năm bánh khuôn 12 × 12 cm của nguồn."},
+          {"servings": 10, "main_factor": 2, "seasoning_start_factor": 2, "instruction": "Nhân đôi nguyên liệu; không rút ngắn thời gian luộc và luôn giữ bánh ngập nước."}
+        ]
+      },
+      "media": [
+        {"image_url": "/images/recipes/edited/banh-chung-nhan-thit-dau-xanh-960.webp", "page_url": "https://vietnamnet.vn/cach-goi-banh-chung-dep-cho-ngay-tet-285747.html", "source": "Bếp Việt", "author": "Bếp Việt", "license": null, "rights_status": "project", "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.", "width": 3840, "height": 2160, "orientation": "landscape", "preferred_width_met": true, "alt_text": "Bánh chưng vuông gói lá dong cùng lát cắt thấy lớp nếp, đậu xanh và thịt ba chỉ; ảnh Bếp Việt nền trong suốt.", "verified_dish_match": true, "visual_review_date": "2026-11-29", "photo_variant_note": "PNG nền alpha nguồn 1536 × 1024; WebP trên canvas 3840 × 2160 được xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."}
+      ],
+      "editorial": {"status": "editorial_draft", "production_ready": false, "test_cook_status": "not_tested", "variant_note": "Nội dung dựa trên nguồn cho khuôn 12 × 12 cm; nguồn khác ghi thời lượng luộc khác nhưng không cho cùng thông số khuôn. Chưa thử bếp, cần xác nhận độ chín và bảo quản trước khi duyệt phát hành.", "seed_recipe": null, "reviewed_at": "2026-11-29", "needs": ["Thử mẻ khuôn 12 cm để xác nhận độ chín phần tâm, tỷ lệ gia vị và thời gian luộc.", "Duyệt hướng dẫn làm nguội, bảo quản lạnh và hâm nóng trước khi đánh dấu sẵn sàng sản xuất."]}
+    }
+  ]
+}

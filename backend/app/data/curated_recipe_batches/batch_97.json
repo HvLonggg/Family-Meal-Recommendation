@@ -1,0 +1,964 @@
+{
+  "batch": 97,
+  "description": "Ba công thức món Việt được biên tập từ nguồn có thể đối chiếu, kèm ảnh món gốc Bếp Việt nền trong suốt. Nội dung còn ở trạng thái biên tập, chưa nấu thử.",
+  "recipes": [
+    {
+      "id": "BV814",
+      "slug": "ca-linh-kho-mia",
+      "name": "Cá linh kho mía",
+      "aliases": [
+        "Cá linh kho nước dừa với mía",
+        "Cá linh kho mía An Giang"
+      ],
+      "region": [
+        "Nam"
+      ],
+      "province": [
+        "An Giang"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn không ghi khẩu phần; Bếp Việt ước tính khoảng 3–4 người từ 500 g cá, ăn cùng cơm trong bữa gia đình.",
+      "prep_time": 15,
+      "cook_time": 240,
+      "passive_time": 30,
+      "description": "Cá linh mùa nước nổi được ướp mắm, tiêu rồi kho liu riu trên lớp mía chẻ với nước dừa. Thịt cá mềm, thấm vị; món kho lâu này hợp dùng cùng cơm nóng.",
+      "finished_dish": "Cá linh nhỏ giữ nguyên hình, thấm nước kho nâu hổ phách, thoảng vị ngọt của mía và nước dừa.",
+      "serving": "Dùng nóng với cơm trắng; có thể ăn kèm gỏi cọng súng và bông điên điển như gợi ý của nguồn.",
+      "tips": [
+        "Giữ đầu và vảy, chỉ moi ruột cá theo cách sơ chế của nguồn.",
+        "Kho lửa nhỏ và hạn chế đảo để cá không nát; nêm lại khi nước dừa gần cạn.",
+        "Thời gian kho dài, cần canh nồi và giữ lửa liu riu."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món kho",
+        "Món cơm nhà"
+      ],
+      "main_ingredient": [
+        "cá linh",
+        "mía",
+        "nước dừa"
+      ],
+      "cooking_method": [
+        "kho liu riu"
+      ],
+      "search_terms": [
+        "cá linh kho mía",
+        "cá linh kho nước dừa",
+        "cá linh mùa nước nổi",
+        "món kho miền Tây"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Nồi cá linh kho mía với cá nguyên con, nước dừa màu hổ phách và thanh mía lót đáy; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Znews ghi thời gian kho 2–5 giờ; Báo Đồng Tháp mô tả cách kho truyền thống ở An Giang thường hơn 4 giờ. Phần sơ chế ước tính 15 phút, cá ướp lạnh 30 phút.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Gỏi cọng súng và bông điên điển"
+      ],
+      "ingredients": [
+        {
+          "name": "Cá linh",
+          "quantity": 500,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Giữ đầu và vảy, moi ruột rồi rửa sạch.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Mía",
+          "quantity": 1,
+          "unit": "khúc khoảng 30 cm",
+          "role": "vegetable",
+          "notes": "Róc vỏ, chặt khúc 5–7 cm rồi chẻ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Dừa tươi",
+          "quantity": 1,
+          "unit": "trái",
+          "role": "liquid",
+          "notes": "Dùng phần nước dừa; lượng vừa xâm xấp mặt cá.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Đường",
+          "quantity": 1,
+          "unit": "muỗng cà phê",
+          "role": "sweetener",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": 0.25,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 1,
+          "unit": "muỗng canh",
+          "role": "condiment",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hành tím băm",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "aromatic",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Tỏi băm",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "aromatic",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 0.25,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Ớt băm",
+          "quantity": 0.25,
+          "unit": "muỗng cà phê",
+          "role": "vegetable",
+          "notes": "Có thể giảm hoặc bỏ nếu không ăn cay.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 1,
+          "unit": "muỗng canh",
+          "role": "frying_oil",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Moi ruột cá, giữ nguyên đầu và vảy; rửa sạch, để thật ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Róc vỏ mía, chặt thành khúc dài 5–7 cm rồi chẻ dọc. Chặt dừa lấy nước; băm hành, tỏi và ớt."
+        },
+        {
+          "step": 3,
+          "instruction": "Ướp cá với đường, bột ngọt, nước mắm, hành tím, tiêu và ớt; để trong ngăn mát khoảng 30 phút."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Xếp mía thành một lớp dưới đáy nồi, đặt cá lên trên, thêm nước dừa vừa xâm xấp cá rồi rưới dầu ăn."
+        },
+        {
+          "step": 2,
+          "instruction": "Đun sôi nhẹ rồi hạ lửa nhỏ nhất. Kho liu riu 2–5 giờ theo độ mềm mong muốn; không đảo mạnh."
+        },
+        {
+          "step": 3,
+          "instruction": "Khi nước gần cạn, nếm và điều chỉnh gia vị. Tắt bếp khi cá mềm, thấm và phần nước kho còn sánh."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://znews.vn/nau-ca-linh-kho-mia-ngon-nhu-nguoi-mien-tay-post683495.html",
+          "publisher": "Znews",
+          "title": "Nấu cá linh kho mía ngon như người miền Tây",
+          "use": "Đối chiếu định lượng, cách ướp 30 phút, cách lót mía và khoảng kho 2–5 giờ.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://baodongthap.vn/nho-mon-ca-linh-kho-mia-a77630.html",
+          "publisher": "Báo Đồng Tháp",
+          "title": "Nhớ món cá linh kho mía",
+          "use": "Đối chiếu bối cảnh cá linh mùa nước nổi và cách kho truyền thống tại An Giang mất hơn 4 giờ.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 285,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ca_linh_kho_mia",
+      "keywords": [
+        "Cá linh kho mía",
+        "Cá linh kho nước dừa với mía",
+        "Cá linh kho mía An Giang",
+        "cá linh kho mía",
+        "cá linh kho nước dừa",
+        "cá linh mùa nước nổi",
+        "món kho miền Tây"
+      ],
+      "tags": {
+        "region": [
+          "Nam"
+        ],
+        "province": [
+          "An Giang"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món kho",
+          "Món cơm nhà"
+        ],
+        "main_ingredient": [
+          "cá linh",
+          "mía",
+          "nước dừa"
+        ],
+        "cooking_method": [
+          "kho liu riu"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 15,
+        "cook_time": 240,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Gỏi cọng súng và bông điên điển"
+        ],
+        "keywords": [
+          "Cá linh kho mía",
+          "Cá linh kho nước dừa với mía",
+          "Cá linh kho mía An Giang",
+          "cá linh kho mía",
+          "cá linh kho nước dừa",
+          "cá linh mùa nước nổi",
+          "món kho miền Tây"
+        ],
+        "recipe_family": "ca_linh_kho_mia"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "example": "Cá linh kho mía cho 2 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "example": "Cá linh kho mía cho 4 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "example": "Cá linh kho mía cho 6 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          }
+        ],
+        "rules": [
+          "Định lượng theo nguồn hoặc được ghi rõ là ước tính biên tập.",
+          "Tăng gia vị từ từ, không nhân máy móc theo số phần.",
+          "Thời gian tùy kích thước nguyên liệu và thiết bị; kiểm tra độ chín trước khi dọn."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ca-linh-kho-mia-960.webp",
+          "page_url": "https://znews.vn/nau-ca-linh-kho-mia-ngon-nhu-nguoi-mien-tay-post683495.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu và biên tập nội dung.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Nồi cá linh kho mía với cá nguyên con, nước dừa màu hổ phách và thanh mía lót đáy; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "Ảnh gốc PNG 1536 × 1024 có alpha; bản 3840 × 2160 được xuất trên canvas trong suốt."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung Bếp Việt được biên tập từ các nguồn dẫn dưới đây; chưa nấu thử.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Nấu thử để xác nhận độ mặn, khẩu phần ước tính và thời gian kho phù hợp với nồi gia đình."
+        ]
+      }
+    },
+    {
+      "id": "BV815",
+      "slug": "goi-xoai-kho-ca-sac",
+      "name": "Gỏi xoài khô cá sặc",
+      "aliases": [
+        "Gỏi xoài cá sặc khô",
+        "Gỏi xoài xanh khô cá sặc miền Tây"
+      ],
+      "region": [
+        "Nam"
+      ],
+      "province": [],
+      "category": "Món ăn kèm",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khẩu phần 4 người theo công thức Món Ngon Mỗi Ngày; dùng như món trộn khai vị hoặc ăn kèm.",
+      "prep_time": 15,
+      "cook_time": 5,
+      "passive_time": 0,
+      "description": "Xoài tứ quý xanh giòn được trộn cùng khô cá sặc nướng xé, rau thơm và nước mắm chua ngọt. Đậu phộng, hành phi và chút ớt làm dậy vị bùi thơm.",
+      "finished_dish": "Sợi xoài xanh còn giòn, quyện cá sặc thơm mặn, rau thơm, đậu phộng rang và lớp nước trộn chua ngọt vừa phải.",
+      "serving": "Trộn vừa đủ nước trộn sát giờ ăn, dùng cùng bánh đa nướng.",
+      "tips": [
+        "Ngâm xoài trong nước đá để giữ độ giòn và dịu bớt vị chua.",
+        "Ngâm cá khô đã nướng với giấm và đường rồi để ráo giúp giảm vị mặn.",
+        "Chỉ trộn nước mắm ngay trước khi dọn để gỏi không ra nước."
+      ],
+      "dish_type": [
+        "Món ăn kèm",
+        "Món trộn",
+        "Món khai vị"
+      ],
+      "main_ingredient": [
+        "xoài xanh",
+        "khô cá sặc"
+      ],
+      "cooking_method": [
+        "nướng",
+        "trộn"
+      ],
+      "search_terms": [
+        "gỏi xoài khô cá sặc",
+        "gỏi xoài cá sặc",
+        "gỏi xoài xanh miền Tây",
+        "món trộn cá khô"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Gỏi xoài xanh sợi với cá sặc khô nướng xé, húng, đậu phộng và hành phi; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi tổng thời gian 20 phút cho 4 người; Bếp Việt chia thời gian sơ chế và trộn theo ước tính.",
+      "suggested_pairings": [
+        "Bánh đa nướng",
+        "Cơm gia đình"
+      ],
+      "ingredients": [
+        {
+          "name": "Xoài tứ quý xanh",
+          "quantity": 300,
+          "unit": "g",
+          "role": "fruit",
+          "notes": "Gọt vỏ, bào sợi dày khoảng 2 mm.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Khô cá sặc lạt",
+          "quantity": 1,
+          "unit": "con",
+          "role": "seafood",
+          "notes": "Nướng vàng thơm rồi xé sợi.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Đậu phộng rang",
+          "quantity": 2,
+          "unit": "muỗng canh",
+          "role": "seed",
+          "notes": "Giã sơ, không giã thành bột.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Ớt sừng",
+          "quantity": 1,
+          "unit": "trái",
+          "role": "vegetable",
+          "notes": "Cắt sợi; giảm lượng nếu không ăn cay.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Húng cây và húng lủi",
+          "quantity": 1,
+          "unit": "nắm nhỏ",
+          "role": "herb",
+          "notes": "Lượng ước tính của Bếp Việt; nguồn không định lượng.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành phi",
+          "quantity": 0.5,
+          "unit": "muỗng canh",
+          "role": "garnish",
+          "notes": "Dùng trộn cùng cá sau khi ngâm giấm đường.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường",
+          "quantity": 2,
+          "unit": "muỗng canh",
+          "role": "sweetener",
+          "notes": "Chia 1 muỗng canh ngâm cá và 1 muỗng canh pha nước trộn.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": 2,
+          "unit": "muỗng canh",
+          "role": "acid",
+          "notes": "Chia 1 muỗng canh ngâm cá và 1 muỗng canh pha nước trộn.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 1,
+          "unit": "muỗng canh",
+          "role": "condiment",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Tỏi, ớt băm",
+          "quantity": 1,
+          "unit": "muỗng cà phê",
+          "role": "aromatic",
+          "notes": "Lượng gộp theo cách ghi của nguồn; điều chỉnh độ cay.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Gọt xoài, bào sợi dày khoảng 2 mm rồi ngâm nước đá. Rửa rau thơm, để ráo; giã sơ đậu phộng."
+        },
+        {
+          "step": 2,
+          "instruction": "Nướng khô cá sặc đến khi thơm, xé sợi; ngâm với 1 muỗng canh đường và 1 muỗng canh giấm, để ráo rồi trộn cùng hành phi."
+        },
+        {
+          "step": 3,
+          "instruction": "Cắt ớt sừng thành sợi. Hòa nước mắm, phần đường và giấm còn lại với tỏi, ớt băm."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Để xoài ráo nước, trộn nhẹ với cá sặc, rau thơm, đậu phộng, hành phi và ớt sừng."
+        },
+        {
+          "step": 2,
+          "instruction": "Rưới nước trộn từng ít một, đảo đều rồi dọn ngay cùng bánh đa nướng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/goi-xoai-kho-ca-sac/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Gỏi xoài khô cá sặc",
+          "use": "Đối chiếu nguyên liệu, khẩu phần 4 người, thời gian 20 phút, cách sơ chế khô cá và pha nước trộn.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 20,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "goi_xoai_kho_ca_sac",
+      "keywords": [
+        "Gỏi xoài khô cá sặc",
+        "Gỏi xoài cá sặc khô",
+        "Gỏi xoài xanh khô cá sặc miền Tây",
+        "gỏi xoài khô cá sặc",
+        "gỏi xoài cá sặc",
+        "gỏi xoài xanh miền Tây",
+        "món trộn cá khô"
+      ],
+      "tags": {
+        "region": [
+          "Nam"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món ăn kèm",
+          "Món trộn",
+          "Món khai vị"
+        ],
+        "main_ingredient": [
+          "xoài xanh",
+          "khô cá sặc"
+        ],
+        "cooking_method": [
+          "nướng",
+          "trộn"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 5,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Bánh đa nướng",
+          "Cơm gia đình"
+        ],
+        "keywords": [
+          "Gỏi xoài khô cá sặc",
+          "Gỏi xoài cá sặc khô",
+          "Gỏi xoài xanh khô cá sặc miền Tây",
+          "gỏi xoài khô cá sặc",
+          "gỏi xoài cá sặc",
+          "gỏi xoài xanh miền Tây",
+          "món trộn cá khô"
+        ],
+        "recipe_family": "goi_xoai_kho_ca_sac"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "example": "Gỏi xoài khô cá sặc cho 2 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "example": "Gỏi xoài khô cá sặc cho 4 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "example": "Gỏi xoài khô cá sặc cho 6 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          }
+        ],
+        "rules": [
+          "Định lượng theo nguồn hoặc được ghi rõ là ước tính biên tập.",
+          "Tăng gia vị từ từ, không nhân máy móc theo số phần.",
+          "Thời gian tùy kích thước nguyên liệu và thiết bị; kiểm tra độ chín trước khi dọn."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/goi-xoai-kho-ca-sac-960.webp",
+          "page_url": "https://monngonmoingay.com/goi-xoai-kho-ca-sac/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu và biên tập nội dung.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Gỏi xoài xanh sợi với cá sặc khô nướng xé, húng, đậu phộng và hành phi; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "Ảnh gốc PNG 1536 × 1024 có alpha; bản 3840 × 2160 được xuất trên canvas trong suốt."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung Bếp Việt được biên tập từ các nguồn dẫn dưới đây; chưa nấu thử.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Thử nấu để chốt độ chua, độ mặn theo loại cá khô và lượng rau thơm phù hợp."
+        ]
+      }
+    },
+    {
+      "id": "BV816",
+      "slug": "mang-tay-xao-thit-bo",
+      "name": "Măng tây xào thịt bò",
+      "aliases": [
+        "Măng tây xào bò",
+        "Thịt bò xào măng tây"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 3,
+      "serving_basis": "Khẩu phần 3 người theo công thức Cookbeo; măng tây là nguyên liệu chính, thịt bò tạo phần đạm đi kèm.",
+      "prep_time": 25,
+      "cook_time": 12,
+      "passive_time": 0,
+      "description": "Măng tây xanh giòn được chần nhanh, xào lửa lớn rồi đảo cùng thịt bò vừa chín tới. Cách xào riêng hai lượt giúp rau giữ màu và thịt không bị khô.",
+      "finished_dish": "Măng tây xanh giòn phủ lớp sốt mỏng, xen lát bò mềm và tỏi thơm.",
+      "serving": "Dọn nóng cùng cơm trắng; nêm thêm tiêu sau khi xào nếu thích.",
+      "tips": [
+        "Chần măng tây khoảng 15 giây rồi ngâm nước đá, để ráo trước khi xào.",
+        "Xào thịt bò riêng đến vừa chín rồi trút ra; chỉ cho trở lại chảo ở bước cuối.",
+        "Đảo nhanh trên lửa lớn để măng tây còn giòn và thịt không dai."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm nhà"
+      ],
+      "main_ingredient": [
+        "măng tây",
+        "thịt bò"
+      ],
+      "cooking_method": [
+        "chần",
+        "xào lửa lớn"
+      ],
+      "search_terms": [
+        "măng tây xào thịt bò",
+        "măng tây xào bò",
+        "thịt bò xào măng tây",
+        "món rau xào thịt bò"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Măng tây xanh xào cùng lát thịt bò, tỏi và gừng trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Cookbeo ghi 25 phút chuẩn bị và 12 phút nấu; tổng lượng dầu là ước tính từ các lượt ướp và xào trong hướng dẫn.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau nhẹ"
+      ],
+      "ingredients": [
+        {
+          "name": "Măng tây",
+          "quantity": 500,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt bỏ gốc già, sơ chế và chần nhanh.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Thịt bò",
+          "quantity": 200,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Thái lát mỏng; nguồn gợi ý phần diềm thăn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 11,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Nguồn ghi 10–12 tép; 11 tép là mức giữa để lập danh sách mua.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Gừng",
+          "quantity": 1,
+          "unit": "đốt",
+          "role": "aromatic",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": 2,
+          "unit": "muỗng cà phê",
+          "role": "condiment",
+          "notes": "Chia một phần để ướp bò, phần còn lại nêm khi xào.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Đường",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "sweetener",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 3.5,
+          "unit": "muỗng canh",
+          "role": "frying_oil",
+          "notes": "Mức ước tính tổng: nguồn ghi 1–2 muỗng canh để ướp, thêm dầu ở hai lượt xào.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Bột canh",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Bột nêm",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": null,
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "condiment",
+          "notes": "Nguồn cho khoảng 1/2–1 muỗng cà phê khi nêm cuối.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": 0.5,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": "Lượng ước tính để pha nước ngâm và nêm nhẹ măng tây.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.25,
+          "unit": "muỗng cà phê",
+          "role": "seasoning",
+          "notes": "Rắc sau cùng, điều chỉnh theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Thái bò mỏng, ướp với dầu hào, đường, dầu ăn, bột canh, bột ngọt, bột nêm cùng một ít tỏi và gừng; để thấm khoảng 15 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Bẻ bỏ gốc già của măng tây, gọt phần vỏ xơ nếu cần, cắt khúc 3–6 cm; ngâm nước muối loãng khoảng 5 phút rồi rửa sạch."
+        },
+        {
+          "step": 3,
+          "instruction": "Chần măng tây trong nước sôi khoảng 15 giây, ngâm ngay vào nước đá, để thật ráo và nêm nhẹ một ít muối."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm một phần tỏi và gừng với dầu nóng. Xào bò trên lửa lớn đến vừa chín, trút ra đĩa riêng."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm dầu và phần tỏi còn lại, cho măng tây vào xào lửa lớn. Khi rau vừa thấm dầu, cho bò trở lại chảo."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm dầu hào, nước mắm và tiêu; đảo nhanh khoảng 10–12 giây rồi tắt bếp, dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cookbeo.com/recipes/mang-tay-xao-thit-bo",
+          "publisher": "Cookbeo",
+          "title": "Cách làm măng tây xào thịt bò giòn ngon, bổ dưỡng",
+          "use": "Đối chiếu khẩu phần 3 người, lượng nguyên liệu, thời gian 25 + 12 phút và kỹ thuật chần rau, xào bò riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 37,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "mang_tay_xao_thit_bo",
+      "keywords": [
+        "Măng tây xào thịt bò",
+        "Măng tây xào bò",
+        "Thịt bò xào măng tây",
+        "măng tây xào thịt bò",
+        "măng tây xào bò",
+        "thịt bò xào măng tây",
+        "món rau xào thịt bò"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm nhà"
+        ],
+        "main_ingredient": [
+          "măng tây",
+          "thịt bò"
+        ],
+        "cooking_method": [
+          "chần",
+          "xào lửa lớn"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 25,
+        "cook_time": 12,
+        "servings": 3,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau nhẹ"
+        ],
+        "keywords": [
+          "Măng tây xào thịt bò",
+          "Măng tây xào bò",
+          "Thịt bò xào măng tây",
+          "măng tây xào thịt bò",
+          "măng tây xào bò",
+          "thịt bò xào măng tây",
+          "món rau xào thịt bò"
+        ],
+        "recipe_family": "mang_tay_xao_thit_bo"
+      },
+      "scaling": {
+        "base_servings": 3,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.667,
+            "seasoning_start_factor": 0.667,
+            "example": "Măng tây xào thịt bò cho 2 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1.333,
+            "seasoning_start_factor": 1.333,
+            "example": "Măng tây xào thịt bò cho 4 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          },
+          {
+            "servings": 6,
+            "main_factor": 2,
+            "seasoning_start_factor": 1.7,
+            "example": "Măng tây xào thịt bò cho 6 người",
+            "instruction": "Tăng nguyên liệu chính theo số phần; gia giảm gia vị từng lượt rồi nếm lại."
+          }
+        ],
+        "rules": [
+          "Định lượng theo nguồn hoặc được ghi rõ là ước tính biên tập.",
+          "Tăng gia vị từ từ, không nhân máy móc theo số phần.",
+          "Thời gian tùy kích thước nguyên liệu và thiết bị; kiểm tra độ chín trước khi dọn."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/mang-tay-xao-thit-bo-960.webp",
+          "page_url": "https://cookbeo.com/recipes/mang-tay-xao-thit-bo",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu và biên tập nội dung.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Măng tây xanh xào cùng lát thịt bò, tỏi và gừng trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "Ảnh gốc PNG 1536 × 1024 có alpha; bản 3840 × 2160 được xuất trên canvas trong suốt."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung Bếp Việt được biên tập từ các nguồn dẫn dưới đây; chưa nấu thử.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Nấu thử để chốt tổng lượng dầu, gia vị và mức chín của thịt bò theo chảo gia đình."
+        ]
+      }
+    }
+  ]
+}

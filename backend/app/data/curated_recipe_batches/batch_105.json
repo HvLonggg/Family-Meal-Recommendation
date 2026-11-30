@@ -1,0 +1,618 @@
+{
+  "batch": 105,
+  "description": "Hai món dùng trong dịp Tết được bổ sung sau khi rà trùng kho: dưa hành miền Bắc và bò kho mật mía Nghệ An. Nội dung được biên tập theo nguồn ghi dưới từng món; ảnh Bếp Việt tạo riêng, công thức chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV842",
+      "slug": "dua-hanh-mien-bac",
+      "name": "Dưa hành muối miền Bắc",
+      "aliases": [
+        "Dưa hành ngày Tết",
+        "Hành muối chua"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [],
+      "category": "Món ăn kèm",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 8,
+      "serving_basis": "Một hũ từ 1 kg hành, dùng từng phần nhỏ làm món ăn kèm; nguồn không nêu số suất cụ thể.",
+      "prep_time": 30,
+      "cook_time": 5,
+      "passive_time": 7680,
+      "description": "Củ hành trắng nhỏ được ngâm nước vo gạo rồi muối trong hỗn hợp nước mắm, giấm và đường. Khi chua dịu, hành giữ độ giòn, vị mặn ngọt cân bằng, thường ăn kèm bánh chưng, thịt đông hoặc giò trong mâm Tết miền Bắc.",
+      "finished_dish": "Củ hành trắng ngà, giòn và chua dịu; nước ngâm trong, vị mắm đường nhẹ, không gắt.",
+      "serving": "Gắp một lượng vừa ăn bằng đũa sạch, dùng kèm bánh chưng, thịt đông, giò thủ hoặc món thịt ngày Tết. Sau khi đạt vị chua mong muốn, đậy kín và bảo quản lạnh.",
+      "tips": [
+        "Chọn củ hành nhỏ, chắc, vỏ nguyên; chỉ tỉa phần rễ mỏng để củ không bị mềm trong lúc muối.",
+        "Để hành ráo và dùng hũ sạch, khô. Nước ngâm phải nguội hẳn trước khi rót vào hũ.",
+        "Giữ hành ngập nước ngâm và kiểm tra từ ngày thứ tư; nhiệt độ phòng làm thời gian lên vị thay đổi. Khi vừa chua, chuyển hũ vào ngăn mát."
+      ],
+      "dish_type": [
+        "Món ăn kèm",
+        "Món ngày Tết",
+        "Đặc sản miền Bắc"
+      ],
+      "main_ingredient": [
+        "hành trắng"
+      ],
+      "cooking_method": [
+        "ngâm nước vo gạo",
+        "muối chua",
+        "ngâm mắm giấm đường"
+      ],
+      "search_terms": [
+        "dưa hành miền Bắc",
+        "hành muối ngày Tết",
+        "dưa hành ăn bánh chưng",
+        "hành trắng muối chua",
+        "món ăn kèm Tết miền Bắc"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa dưa hành miền Bắc gồm củ hành trắng ngà muối chua dịu cùng lát ớt đỏ; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian thụ động gồm ngâm nước vo gạo qua đêm và khoảng 4–5 ngày muối theo nguồn; thời gian lên vị phụ thuộc nhiệt độ và kích cỡ củ. Chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": [
+        "Bánh chưng nhân thịt đậu xanh",
+        "Thịt đông",
+        "Giò thủ",
+        "Lạp xưởng nấu nước dừa"
+      ],
+      "ingredients": [
+        {
+          "name": "Hành trắng",
+          "quantity": 1000,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Chọn củ nhỏ hoặc vừa, còn chắc và không dập.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nước vo gạo",
+          "quantity": 1000,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lượng ước tính để ngập hành khi ngâm qua đêm.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 2
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 150,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Dùng bát đong khoảng 150 ml theo tỷ lệ biên tập từ nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Giấm ăn",
+          "quantity": 150,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Dùng cùng thể tích với nước mắm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Đường cát",
+          "quantity": 100,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Khoảng hai phần ba bát đong 150 ml; nếm lại nước ngâm trước khi rót.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 225,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Theo tỷ lệ 1,5 bát nước ở phần hướng dẫn của nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Muối",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Pha loãng để rửa hành sau khi ngâm; không cho vào nước ngâm chính.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Ớt đỏ",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Tùy chọn; rửa sạch và xếp xen kẽ với hành.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm hành trắng trong nước vo gạo qua đêm. Bóc lớp vỏ ngoài, chỉ tỉa mỏng phần rễ, rửa nhanh bằng nước muối loãng rồi để ráo hoàn toàn."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa sạch và làm khô hũ thủy tinh. Chuẩn bị nước mắm, giấm, đường và nước theo lượng đã cân; rửa ớt nếu dùng."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Cho nước mắm, giấm, đường và nước lọc vào nồi, khuấy tan rồi đun sôi nhẹ. Tắt bếp và để nước ngâm nguội hoàn toàn."
+        },
+        {
+          "step": 2,
+          "instruction": "Xếp hành vào hũ khô, xen ớt nếu dùng. Rót nước ngâm nguội đến khi phủ hành; dùng vật nén sạch để giữ hành chìm."
+        },
+        {
+          "step": 3,
+          "instruction": "Đậy kín, đặt nơi thoáng mát, tránh nắng trực tiếp. Nếm từ ngày thứ tư; khi hành chua dịu và giòn thì chuyển vào ngăn mát, luôn dùng đũa sạch khi gắp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vietnamplus.vn/bi-kip-muoi-dua-hanh-chuan-mien-bac-cho-ngay-tet-post1008294.amp",
+          "publisher": "Vietnam+",
+          "title": "Bí kíp muối dưa hành chuẩn miền Bắc cho ngày Tết",
+          "use": "Đối chiếu tên gọi, vai trò trong mâm Tết miền Bắc, chọn hành, ngâm nước vo gạo qua đêm, tỷ lệ nước mắm–giấm–đường–nước và thời gian muối 4–5 ngày. Bếp Việt diễn đạt lại và quy đổi bát đong thành lượng tham khảo.",
+          "accessed_at": "2026-11-29",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://baotanglichsuquocgia.vn/vi/Articles/3096/68458/mam-co-tet-ba-mien.html",
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "Mâm cỗ Tết ba miền",
+          "use": "Đối chiếu văn hóa dùng dưa hành cùng thịt đông và bánh chưng trong mâm cỗ Tết miền Bắc.",
+          "accessed_at": "2026-11-29",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 7715,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dua-hanh-mien-bac",
+      "keywords": [
+        "dưa hành",
+        "hành trắng",
+        "món Tết miền Bắc",
+        "món ăn kèm bánh chưng"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món ăn kèm",
+          "Món ngày Tết"
+        ],
+        "main_ingredient": [
+          "hành trắng"
+        ],
+        "cooking_method": [
+          "muối chua",
+          "ngâm mắm giấm đường"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 30,
+        "cook_time": 5,
+        "servings": 8,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Bánh chưng nhân thịt đậu xanh",
+          "Thịt đông",
+          "Giò thủ"
+        ],
+        "keywords": [
+          "dưa hành miền Bắc",
+          "hành muối ngày Tết",
+          "món ăn kèm Tết"
+        ]
+      },
+      "scaling": {
+        "base_servings": 8,
+        "targets": [
+          {
+            "servings": 4,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Dùng hũ nhỏ và giữ hành ngập hoàn toàn; thời gian muối vẫn phụ thuộc nhiệt độ."
+          },
+          {
+            "servings": 8,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở của công thức."
+          },
+          {
+            "servings": 16,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Dùng hai hũ sạch thay vì nén quá chặt; giữ tỷ lệ nước ngâm và hành."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dua-hanh-mien-bac-960.webp",
+          "page_url": "https://www.vietnamplus.vn/bi-kip-muoi-dua-hanh-chuan-mien-bac-cho-ngay-tet-post1008294.amp",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa dưa hành miền Bắc gồm củ hành trắng ngà muối chua dịu cùng lát ớt đỏ; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-29",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Tỷ lệ được quy đổi từ bát đong nêu trong bài Vietnam+; bài có chênh lệch lượng nước giữa danh sách và phần hướng dẫn, Bếp Việt chọn 1,5 bát theo phần hướng dẫn. Chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử độ mặn/chua với cỡ bát và loại giấm thường dùng; xác nhận độ giòn theo nhiệt độ phòng trước khi nâng trạng thái."
+        ]
+      }
+    },
+    {
+      "id": "BV843",
+      "slug": "bo-kho-mat-mia-nghe-an",
+      "name": "Bò kho mật mía Nghệ An",
+      "aliases": [
+        "Bò kho khô xứ Nghệ",
+        "Bò kho ngày Tết Nghệ An"
+      ],
+      "region": [
+        "Trung"
+      ],
+      "province": [
+        "Nghệ An"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 6,
+      "serving_basis": "Mẻ 1 kg bắp bò, chia lát mỏng thành khoảng 6 phần ăn cùng các món khác trong mâm.",
+      "prep_time": 30,
+      "cook_time": 120,
+      "passive_time": 180,
+      "description": "Bắp bò được ướp với mật mía, nước mắm, sả, gừng, quế và hồi rồi kho lửa nhỏ đến khi mềm, nước áo sẫm màu và gần cạn. Món bò kho khô đậm vị xứ Nghệ thường được chuẩn bị trong dịp Tết, dùng với cơm nóng hoặc bánh chưng.",
+      "finished_dish": "Miếng bắp bò mềm nhưng còn thớ, phủ lớp mật mía nâu sẫm; sả, gừng, quế hồi thơm rõ, vị mặn ngọt và cay nhẹ.",
+      "serving": "Để thịt nghỉ vài phút rồi thái ngang thớ thành lát mỏng. Dùng cùng cơm nóng, bánh chưng hoặc dưa hành; chan lượng sốt vừa đủ để món không quá ngọt.",
+      "tips": [
+        "Ướp thịt trong ngăn mát ít nhất một giờ; nếu chuẩn bị lâu hơn, đậy kín và giữ lạnh đến lúc nấu.",
+        "Chọn bắp bò có gân mảnh để thịt mềm mà vẫn giữ thớ khi thái. Buộc gọn miếng lớn nếu muốn cắt lát đều.",
+        "Kho lửa nhỏ và trở mặt định kỳ. Nếu nước cạn trước khi thịt mềm, thêm từng ít nước nóng; mở nắp cuối quá trình để sốt áo quanh thịt."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món ngày Tết",
+        "Đặc sản Nghệ An"
+      ],
+      "main_ingredient": [
+        "bắp bò",
+        "mật mía"
+      ],
+      "cooking_method": [
+        "ướp",
+        "kho",
+        "rim cạn"
+      ],
+      "search_terms": [
+        "bò kho mật mía Nghệ An",
+        "bò kho khô xứ Nghệ",
+        "bò kho ngày Tết",
+        "bắp bò kho mật mía",
+        "món mặn Tết miền Trung"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Đĩa bò kho mật mía Nghệ An gồm những lát bắp bò nâu bóng cùng sả, gừng, quế hồi và ớt; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Nguồn ghi thời gian kho khoảng 1–2 giờ; thời gian ướp khác nhau giữa các công thức. Mẻ nhỏ và định lượng gia vị là bản biên tập tham khảo, chưa thử tại bếp Bếp Việt.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Dưa hành muối miền Bắc",
+        "Bánh chưng nhân thịt đậu xanh",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Bắp bò",
+          "quantity": 1000,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Chọn phần có thớ và gân mảnh; cắt khối lớn 200–300 g.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Mật mía",
+          "quantity": 100,
+          "unit": "ml",
+          "role": "sweetener",
+          "notes": "Mốc khởi đầu cho mẻ nhỏ; gia giảm theo độ ngọt và độ sánh của mật.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 2
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 40,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm từ lượng thấp rồi điều chỉnh theo độ mặn của nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Sả",
+          "quantity": 5,
+          "unit": "cây",
+          "role": "aromatic",
+          "notes": "Đập dập; giữ lại một phần cắt khúc để kho.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Gừng tươi",
+          "quantity": 100,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Cạo sạch; giã dập hoặc thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ và băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 2,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Bóc vỏ và băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 2,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Quế",
+          "quantity": 1,
+          "unit": "thanh nhỏ",
+          "role": "seasoning",
+          "notes": "Dùng một mẩu để tạo hương nền, không để át mùi sả gừng.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Hoa hồi",
+          "quantity": 2,
+          "unit": "cánh",
+          "role": "seasoning",
+          "notes": "Dùng lượng vừa phải để tạo hương thơm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc vào phần ướp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Ớt bột",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn; bỏ nếu không ăn cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "cooking_fat",
+          "notes": "Dùng để làm săn mặt thịt trước khi kho.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Thấm khô bắp bò, cắt thành khối lớn khoảng 200–300 g. Giã dập sả và gừng; băm hành, tỏi, ớt; chuẩn bị quế và hoa hồi."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn mật mía, nước mắm, tiêu và ớt bột với phần hành tỏi, sả gừng. Xoa đều lên thịt, đậy kín và ướp lạnh ít nhất một giờ; có thể để lâu hơn qua đêm."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu trong nồi đáy dày. Gắp thịt ra khỏi phần nước ướp, áp các mặt đến khi săn; giữ lại toàn bộ nước ướp."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho nước ướp, sả, quế và hoa hồi vào nồi. Đun đến khi sôi, trở thịt để các mặt đổi màu rồi hạ lửa nhỏ, đậy nắp và kho khoảng 1–2 giờ đến khi thịt mềm; trở thịt định kỳ."
+        },
+        {
+          "step": 3,
+          "instruction": "Nếu nước kho cạn trước khi thịt mềm, thêm từng ít nước nóng. Khi thịt đạt độ mềm mong muốn, mở nắp và rim đến khi sốt sánh bám quanh thịt, nếm lại rồi tắt bếp."
+        },
+        {
+          "step": 4,
+          "instruction": "Để thịt nghỉ vài phút, thái ngang thớ thành lát mỏng và dọn cùng cơm nóng hoặc bánh chưng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vtcnews.vn/cach-lam-thit-bo-kho-kieu-nghe-an-ar656790.html",
+          "publisher": "VTC News",
+          "title": "Cách làm thịt bò kho kiểu Nghệ An",
+          "use": "Đối chiếu tên bò kho khô xứ Nghệ, vai trò trong dịp Tết, dùng bắp bò, mật mía, nước mắm, gừng, sả, tỏi, hành, ớt, quế hồi và kho lửa nhỏ 1–2 giờ. Mẻ gia đình được Bếp Việt biên tập lại.",
+          "accessed_at": "2026-11-29",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://cooponline.vn/tin-tuc/cach-lam-bo-kho-mat-mia-sieu-ngon-chuan-vi-xu-nghe/",
+          "publisher": "Co.op Online",
+          "title": "Cách làm bò kho mật mía chuẩn vị xứ Nghệ",
+          "use": "Đối chiếu nguồn gốc Nghệ An, nhóm gia vị, cách ướp lạnh và áp chảo thịt trước khi kho. Nội dung và định lượng Bếp Việt được biên tập riêng.",
+          "accessed_at": "2026-11-29",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 330,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bo-kho-mat-mia-nghe-an",
+      "keywords": [
+        "bắp bò",
+        "mật mía",
+        "đặc sản Nghệ An",
+        "món Tết miền Trung"
+      ],
+      "tags": {
+        "region": [
+          "Trung"
+        ],
+        "province": [
+          "Nghệ An"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món ngày Tết",
+          "Đặc sản Nghệ An"
+        ],
+        "main_ingredient": [
+          "bắp bò",
+          "mật mía"
+        ],
+        "cooking_method": [
+          "kho",
+          "rim cạn"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 120,
+        "servings": 6,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Dưa hành muối miền Bắc",
+          "Bánh chưng"
+        ],
+        "keywords": [
+          "bò kho mật mía Nghệ An",
+          "bò kho khô xứ Nghệ",
+          "món Tết miền Trung"
+        ]
+      },
+      "scaling": {
+        "base_servings": 6,
+        "targets": [
+          {
+            "servings": 3,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Dùng nồi nhỏ đáy dày; nêm nước mắm và mật mía tăng dần, thời gian mềm tùy khối thịt."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở của công thức."
+          },
+          {
+            "servings": 12,
+            "main_factor": 2,
+            "seasoning_start_factor": 2,
+            "instruction": "Kho thành hai lượt nếu nồi không đủ rộng; giữ thịt ở một lớp để chín đều."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bo-kho-mat-mia-nghe-an-960.webp",
+          "page_url": "https://vtcnews.vn/cach-lam-thit-bo-kho-kieu-nghe-an-ar656790.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bò kho mật mía Nghệ An gồm những lát bắp bò nâu bóng cùng sả, gừng, quế hồi và ớt; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-29",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Mẻ 1 kg và lượng gia vị được biên tập từ hai nguồn có quy mô bát đong khác nhau; đây là điểm khởi đầu cần thử bếp, không phải định lượng đã kiểm nghiệm.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử mẻ 1 kg để xác nhận tỷ lệ mật mía/nước mắm, độ mềm và thời gian rim trước khi nâng trạng thái."
+        ]
+      }
+    }
+  ]
+}

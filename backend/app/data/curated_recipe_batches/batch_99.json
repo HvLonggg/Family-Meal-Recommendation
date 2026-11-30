@@ -1,0 +1,1360 @@
+{
+    "batch":  99,
+    "description":  "Bốn món Việt được biên tập từ công thức có nguồn; mỗi món có ảnh Bếp Việt PNG nền alpha đã đối chiếu trực quan. Nội dung chưa thử bếp.",
+    "recipes":  [
+                    {
+                        "id":  "BV818",
+                        "slug":  "bo-kho-chay",
+                        "name":  "Bò kho chay",
+                        "aliases":  [
+                                        "Bò kho chay tàu hũ ky",
+                                        "Bò kho chay ăn bánh mì"
+                                    ],
+                        "region":  [
+
+                                   ],
+                        "province":  [
+
+                                     ],
+                        "category":  "Món chay",
+                        "meal_type":  [
+                                          "bữa trưa",
+                                          "bữa tối"
+                                      ],
+                        "difficulty":  "Dễ",
+                        "servings":  4,
+                        "serving_basis":  "Nguồn ghi 4 người; ăn nóng với bánh mì hoặc hủ tiếu.",
+                        "prep_time":  15,
+                        "cook_time":  25,
+                        "passive_time":  10,
+                        "description":  "Nước kho sả, cà chua và nước dừa ôm cà rốt, khoai tây, nấm đông cô cùng đậu hũ, tàu hũ ky. Đây là phiên bản chay mang hương vị bò kho, hợp dùng nóng với bánh mì hoặc hủ tiếu.",
+                        "finished_dish":  "Tô nước kho đỏ cam sánh nhẹ, có miếng khoai và cà rốt còn nguyên dáng, nấm mềm, đậu hũ và tàu hũ ky thấm vị.",
+                        "serving":  "Múc nóng ra tô, ăn cùng bánh mì hoặc hủ tiếu; nêm ớt riêng theo khẩu vị.",
+                        "tips":  [
+                                     "Chỉ dùng gia vị bò kho, sa tế và hạt nêm có thành phần thực vật được xác nhận trên nhãn; có thể bỏ sa tế để giảm cay.",
+                                     "Cho đậu hũ, tàu hũ ky và đậu Hà Lan vào gần cuối để giữ hình dạng.",
+                                     "Khuấy bột năng với nước lạnh rồi rót từ từ để nước kho sánh vừa, không vón."
+                                 ],
+                        "dish_type":  [
+                                          "Món chay",
+                                          "Món kho",
+                                          "Món ăn với bánh mì"
+                                      ],
+                        "main_ingredient":  [
+                                                "đậu hũ",
+                                                "tàu hũ ky",
+                                                "nấm đông cô",
+                                                "khoai tây",
+                                                "cà rốt"
+                                            ],
+                        "cooking_method":  [
+                                               "om lửa nhỏ"
+                                           ],
+                        "search_terms":  [
+                                             "bò kho chay",
+                                             "bò kho chay tàu hũ ky",
+                                             "món chay ăn bánh mì",
+                                             "món chay nấu với nước dừa"
+                                         ],
+                        "spicy_level":  1,
+                        "image_alt":  "Bò kho chay với đậu hũ, tàu hũ ky, nấm đông cô, cà rốt và khoai tây trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+                        "time_note":  "Nguồn ghi 35 phút. Bếp Việt tách thành 15 phút sơ chế, 25 phút nấu và 10 phút ngâm nấm; chưa thử bếp.",
+                        "suggested_pairings":  [
+                                                   "Bánh mì",
+                                                   "Hủ tiếu"
+                                               ],
+                        "ingredients":  [
+                                            {
+                                                "name":  "Đậu hũ chiên",
+                                                "quantity":  1,
+                                                "unit":  "miếng",
+                                                "role":  "plant_protein",
+                                                "notes":  "Cắt miếng vuông vừa ăn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  1
+                                            },
+                                            {
+                                                "name":  "Nấm đông cô khô",
+                                                "quantity":  30,
+                                                "unit":  "g",
+                                                "role":  "mushroom",
+                                                "notes":  "Ngâm mềm, bỏ chân; giữ phần nước ngâm trong nếu sạch.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  2
+                                            },
+                                            {
+                                                "name":  "Đậu Hà Lan",
+                                                "quantity":  30,
+                                                "unit":  "g",
+                                                "role":  "legume",
+                                                "notes":  "Dùng hạt tươi hoặc đông lạnh.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  3
+                                            },
+                                            {
+                                                "name":  "Tàu hũ ky cọng mềm",
+                                                "quantity":  100,
+                                                "unit":  "g",
+                                                "role":  "plant_protein",
+                                                "notes":  "Cắt khúc; kiểm tra nhãn nếu cần chế độ thuần thực vật.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  4
+                                            },
+                                            {
+                                                "name":  "Cà rốt",
+                                                "quantity":  100,
+                                                "unit":  "g",
+                                                "role":  "vegetable",
+                                                "notes":  "Cắt khối khoảng 3 cm.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  5
+                                            },
+                                            {
+                                                "name":  "Khoai tây",
+                                                "quantity":  200,
+                                                "unit":  "g",
+                                                "role":  "vegetable",
+                                                "notes":  "Gọt vỏ, cắt khối khoảng 3 cm.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  6
+                                            },
+                                            {
+                                                "name":  "Nước dừa tươi",
+                                                "quantity":  700,
+                                                "unit":  "ml",
+                                                "role":  "liquid",
+                                                "notes":  "Điều chỉnh thêm nước lọc nếu cần đủ lượng nước om.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  7
+                                            },
+                                            {
+                                                "name":  "Nước lọc",
+                                                "quantity":  300,
+                                                "unit":  "ml",
+                                                "role":  "liquid",
+                                                "notes":  "Dùng cùng nước dừa để om rau củ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  8
+                                            },
+                                            {
+                                                "name":  "Cà chua cô đặc",
+                                                "quantity":  30,
+                                                "unit":  "g",
+                                                "role":  "condiment",
+                                                "notes":  "Khoảng 2 muỗng canh.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  9
+                                            },
+                                            {
+                                                "name":  "Sả cây",
+                                                "quantity":  2,
+                                                "unit":  "cây",
+                                                "role":  "aromatic",
+                                                "notes":  "Đập dập; một phần băm nhỏ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  10
+                                            },
+                                            {
+                                                "name":  "Hành boa-rô",
+                                                "quantity":  20,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Thái lát; dùng phần trắng để phi thơm.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  11
+                                            },
+                                            {
+                                                "name":  "Bột gia vị bò kho thuần thực vật",
+                                                "quantity":  8,
+                                                "unit":  "g",
+                                                "role":  "seasoning_base",
+                                                "notes":  "Chỉ dùng loại không có thành phần động vật; thay bằng hỗn hợp gia vị thực vật nếu nhãn không rõ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  12
+                                            },
+                                            {
+                                                "name":  "Sa tế thuần thực vật",
+                                                "quantity":  15,
+                                                "unit":  "g",
+                                                "role":  "condiment",
+                                                "notes":  "Tùy chọn; kiểm tra nhãn thành phần.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  13
+                                            },
+                                            {
+                                                "name":  "Đường",
+                                                "quantity":  15,
+                                                "unit":  "g",
+                                                "role":  "sweetener",
+                                                "notes":  "Nếm lại theo độ ngọt của nước dừa.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  14
+                                            },
+                                            {
+                                                "name":  "Muối",
+                                                "quantity":  4,
+                                                "unit":  "g",
+                                                "role":  "seasoning",
+                                                "notes":  "Gia giảm theo độ mặn của gia vị đóng gói.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  15
+                                            },
+                                            {
+                                                "name":  "Dầu ăn",
+                                                "quantity":  15,
+                                                "unit":  "ml",
+                                                "role":  "oil",
+                                                "notes":  "Dùng để phi boa-rô và sả.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  16
+                                            },
+                                            {
+                                                "name":  "Bột năng",
+                                                "quantity":  10,
+                                                "unit":  "g",
+                                                "role":  "thickener",
+                                                "notes":  "Hòa với nước lạnh trước khi cho vào nồi.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  17
+                                            },
+                                            {
+                                                "name":  "Ngò gai và húng quế",
+                                                "quantity":  10,
+                                                "unit":  "g",
+                                                "role":  "garnish",
+                                                "notes":  "Thái nhỏ, thêm sau khi tắt bếp.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  18
+                                            }
+                                        ],
+                        "preparation_steps":  [
+                                                  {
+                                                      "step":  1,
+                                                      "instruction":  "Ngâm nấm đông cô đến khi mềm, bỏ chân và cắt đôi. Cắt đậu hũ, tàu hũ ky, cà rốt và khoai tây thành miếng vừa ăn."
+                                                  },
+                                                  {
+                                                      "step":  2,
+                                                      "instruction":  "Đập dập sả, băm một phần; thái boa-rô. Hòa bột năng với ít nước lạnh. Kiểm tra nhãn của bột gia vị và sa tế để bảo đảm không có thành phần động vật."
+                                                  }
+                                              ],
+                        "cooking_steps":  [
+                                              {
+                                                  "step":  1,
+                                                  "instruction":  "Phi thơm boa-rô, sả băm và sa tế tùy chọn trên lửa nhỏ. Thêm cà chua cô đặc cùng bột gia vị thực vật, đảo đều rồi cho cà rốt và khoai tây vào áo gia vị."
+                                              },
+                                              {
+                                                  "step":  2,
+                                                  "instruction":  "Rót nước dừa và khoảng 300 ml nước lọc, thêm nấm và sả cây. Om nhỏ lửa đến khi khoai gần mềm; khuấy nhẹ để rau củ không vỡ."
+                                              },
+                                              {
+                                                  "step":  3,
+                                                  "instruction":  "Cho đậu hũ, tàu hũ ky và đậu Hà Lan vào nấu đến khi nóng đều. Nêm muối, đường; rót bột năng pha loãng từ từ đến độ sánh vừa. Tắt bếp, thêm ngò gai và húng quế."
+                                              }
+                                          ],
+                        "sources":  [
+                                        {
+                                            "url":  "https://monngonmoingay.com/bo-kho-chay/",
+                                            "publisher":  "Món Ngon Mỗi Ngày",
+                                            "title":  "Bò kho chay",
+                                            "use":  "Đối chiếu nguyên liệu, khẩu phần 4 người, thời gian 35 phút và kỹ thuật nấu; bản Bếp Việt yêu cầu xác nhận gia vị có thành phần thực vật.",
+                                            "accessed_at":  "2026-11-27",
+                                            "type":  "editorial_reference"
+                                        }
+                                    ],
+                        "total_time":  50,
+                        "time_unit":  "phút",
+                        "width":  3840,
+                        "height":  2160,
+                        "recipe_family":  "bo_kho_chay",
+                        "keywords":  [
+                                         "bò kho chay",
+                                         "bò kho chay tàu hũ ky",
+                                         "món chay ăn bánh mì",
+                                         "món chay nước dừa"
+                                     ],
+                        "tags":  {
+                                     "region":  [
+
+                                                ],
+                                     "province":  [
+
+                                                  ],
+                                     "meal_type":  [
+                                                       "bữa trưa",
+                                                       "bữa tối"
+                                                   ],
+                                     "dish_type":  [
+                                                       "Món chay",
+                                                       "Món kho",
+                                                       "Món ăn với bánh mì"
+                                                   ],
+                                     "main_ingredient":  [
+                                                             "đậu hũ",
+                                                             "tàu hũ ky",
+                                                             "nấm đông cô",
+                                                             "khoai tây",
+                                                             "cà rốt"
+                                                         ],
+                                     "cooking_method":  [
+                                                            "om lửa nhỏ"
+                                                        ],
+                                     "difficulty":  "Dễ",
+                                     "prep_time":  15,
+                                     "cook_time":  25,
+                                     "servings":  4,
+                                     "spicy_level":  1,
+                                     "suitable_for_family_meal":  true,
+                                     "suggested_pairings":  [
+                                                                "Bánh mì",
+                                                                "Hủ tiếu"
+                                                            ],
+                                     "keywords":  [
+                                                      "bò kho chay",
+                                                      "bò kho chay tàu hũ ky",
+                                                      "món chay ăn bánh mì",
+                                                      "món chay nước dừa"
+                                                  ],
+                                     "recipe_family":  "bo_kho_chay"
+                                 },
+                        "scaling":  {
+                                        "base_servings":  4,
+                                        "targets":  [
+                                                        {
+                                                            "servings":  2,
+                                                            "main_factor":  0.5,
+                                                            "seasoning_start_factor":  0.5,
+                                                            "example":  "Bò kho chay cho 2 người",
+                                                            "instruction":  "Giảm lượng nguyên liệu một nửa; nêm gia vị từ từ."
+                                                        },
+                                                        {
+                                                            "servings":  4,
+                                                            "main_factor":  1,
+                                                            "seasoning_start_factor":  1,
+                                                            "example":  "Bò kho chay cho 4 người",
+                                                            "instruction":  "Dùng lượng cơ bản; nếm lại nước kho trước khi dọn."
+                                                        },
+                                                        {
+                                                            "servings":  6,
+                                                            "main_factor":  1.5,
+                                                            "seasoning_start_factor":  1.4,
+                                                            "example":  "Bò kho chay cho 6 người",
+                                                            "instruction":  "Tăng nguyên liệu chính theo hệ số; điều chỉnh nước và gia vị sau khi nấu."
+                                                        }
+                                                    ],
+                                        "rules":  [
+                                                      "Định lượng gia vị thuần thực vật phải được đọc nhãn; không thay bằng loại có thành phần động vật.",
+                                                      "Thời gian có thể thay đổi theo kích thước rau củ và loại nồi."
+                                                  ]
+                                    },
+                        "media":  [
+                                      {
+                                          "image_url":  "/images/recipes/edited/bo-kho-chay-960.webp",
+                                          "page_url":  "https://monngonmoingay.com/bo-kho-chay/",
+                                          "source":  "Bếp Việt",
+                                          "author":  "Bếp Việt",
+                                          "license":  null,
+                                          "rights_status":  "project",
+                                          "rights_note":  "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+                                          "width":  3840,
+                                          "height":  2160,
+                                          "orientation":  "landscape",
+                                          "preferred_width_met":  true,
+                                          "alt_text":  "Bò kho chay với đậu hũ, tàu hũ ky, nấm đông cô, cà rốt và khoai tây trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+                                          "verified_dish_match":  true,
+                                          "visual_review_date":  "2026-11-27",
+                                          "photo_variant_note":  "PNG nguồn 1536 × 1024 có alpha; WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+                                      }
+                                  ],
+                        "editorial":  {
+                                          "status":  "editorial_draft",
+                                          "production_ready":  false,
+                                          "test_cook_status":  "not_tested",
+                                          "variant_note":  "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+                                          "seed_recipe":  null,
+                                          "reviewed_at":  "2026-11-27",
+                                          "needs":  [
+                                                        "Xác nhận nhãn gia vị bò kho, sa tế và hạt nêm để giữ món thuần thực vật.",
+                                                        "Thử độ sánh, độ mềm của rau củ và chốt tổng thời gian."
+                                                    ]
+                                      }
+                    },
+                    {
+                        "id":  "BV819",
+                        "slug":  "cuon-cha-chay",
+                        "name":  "Cuốn chả chay",
+                        "aliases":  [
+                                        "Chả cuốn chay",
+                                        "Cuốn chả tàu hũ ky chay"
+                                    ],
+                        "region":  [
+
+                                   ],
+                        "province":  [
+
+                                     ],
+                        "category":  "Món chay",
+                        "meal_type":  [
+                                          "bữa trưa",
+                                          "bữa tối"
+                                      ],
+                        "difficulty":  "Trung bình",
+                        "servings":  4,
+                        "serving_basis":  "Nguồn ghi 4 người; dùng cùng rau sống, cơm và nước tương.",
+                        "prep_time":  25,
+                        "cook_time":  10,
+                        "passive_time":  20,
+                        "description":  "Tàu hũ ky cuộn nhân đậu hũ, giò chay, cà rốt và ngò rí, hấp chín rồi bọc rong biển, cắt khoanh. Món có vị bùi nhẹ, hợp dùng với rau sống và nước tương.",
+                        "finished_dish":  "Những khoanh chả chay chắc tay, lớp tàu hũ ky mềm ôm nhân rau củ và đậu hũ, có viền rong biển sẫm màu.",
+                        "serving":  "Để cuốn nguội bớt rồi cắt khoanh, bày cùng rau sống, cơm và nước tương; dùng nóng hoặc ấm.",
+                        "tips":  [
+                                     "Ép ráo đậu hũ trước khi trộn để nhân kết dính và không làm tàu hũ ky nhão.",
+                                     "Chọn giò chay có thành phần thực vật; kiểm tra nhãn nếu cần tránh trứng hoặc sữa.",
+                                     "Để cuốn nghỉ vài phút sau khi hấp rồi mới cắt để mặt cắt gọn."
+                                 ],
+                        "dish_type":  [
+                                          "Món chay",
+                                          "Món cuốn",
+                                          "Món hấp"
+                                      ],
+                        "main_ingredient":  [
+                                                "tàu hũ ky",
+                                                "đậu hũ",
+                                                "giò chay",
+                                                "cà rốt"
+                                            ],
+                        "cooking_method":  [
+                                               "cuốn",
+                                               "hấp"
+                                           ],
+                        "search_terms":  [
+                                             "cuốn chả chay",
+                                             "chả cuốn chay",
+                                             "món chay hấp",
+                                             "món cuốn tàu hũ ky"
+                                         ],
+                        "spicy_level":  0,
+                        "image_alt":  "Khoanh cuốn chả chay nhân đậu hũ và cà rốt, bọc tàu hũ ky cùng rong biển, bày trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+                        "time_note":  "Nguồn ghi 15 phút nhưng bước làm có 15 phút làm lạnh nhân, 10 phút hấp và 5 phút nghỉ. Bếp Việt ước tính thêm thời gian sơ chế; chưa thử bếp.",
+                        "suggested_pairings":  [
+                                                   "Rau sống",
+                                                   "Cơm trắng",
+                                                   "Nước tương"
+                                               ],
+                        "ingredients":  [
+                                            {
+                                                "name":  "Lá tàu hũ ky mềm",
+                                                "quantity":  2,
+                                                "unit":  "lá lớn",
+                                                "role":  "wrapper",
+                                                "notes":  "Lau sạch, cắt phần vừa cuốn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  1
+                                            },
+                                            {
+                                                "name":  "Rong biển",
+                                                "quantity":  4,
+                                                "unit":  "lá",
+                                                "role":  "wrapper",
+                                                "notes":  "Dùng để bọc ngoài sau khi hấp.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  2
+                                            },
+                                            {
+                                                "name":  "Giò chay",
+                                                "quantity":  300,
+                                                "unit":  "g",
+                                                "role":  "plant_protein",
+                                                "notes":  "Chọn sản phẩm có thành phần thực vật; đọc nhãn dị ứng.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  3
+                                            },
+                                            {
+                                                "name":  "Đậu hũ trắng",
+                                                "quantity":  200,
+                                                "unit":  "g",
+                                                "role":  "plant_protein",
+                                                "notes":  "Chần nhanh, để ráo và nghiền mịn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  4
+                                            },
+                                            {
+                                                "name":  "Cà rốt",
+                                                "quantity":  100,
+                                                "unit":  "g",
+                                                "role":  "vegetable",
+                                                "notes":  "Cắt thanh dài, chần chín vừa.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  5
+                                            },
+                                            {
+                                                "name":  "Ngò rí",
+                                                "quantity":  20,
+                                                "unit":  "g",
+                                                "role":  "herb",
+                                                "notes":  "Rửa sạch, thái nhỏ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  6
+                                            },
+                                            {
+                                                "name":  "Boa-rô phi",
+                                                "quantity":  10,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Kiểm tra dầu phi không lẫn thành phần động vật.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  7
+                                            },
+                                            {
+                                                "name":  "Tiêu xanh",
+                                                "quantity":  5,
+                                                "unit":  "g",
+                                                "role":  "seasoning",
+                                                "notes":  "Đập dập; gia giảm theo khẩu vị.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  8
+                                            },
+                                            {
+                                                "name":  "Dầu ăn",
+                                                "quantity":  5,
+                                                "unit":  "ml",
+                                                "role":  "oil",
+                                                "notes":  "Trộn một ít vào nhân.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  9
+                                            },
+                                            {
+                                                "name":  "Đường",
+                                                "quantity":  4,
+                                                "unit":  "g",
+                                                "role":  "sweetener",
+                                                "notes":  "Lượng tham khảo.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  10
+                                            },
+                                            {
+                                                "name":  "Hạt nêm nấm thuần thực vật",
+                                                "quantity":  5,
+                                                "unit":  "g",
+                                                "role":  "seasoning",
+                                                "notes":  "Chỉ dùng loại có thành phần thực vật; có thể thay bằng muối.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  11
+                                            },
+                                            {
+                                                "name":  "Rau sống",
+                                                "quantity":  100,
+                                                "unit":  "g",
+                                                "role":  "accompaniment",
+                                                "notes":  "Rửa sạch, để ráo; ăn kèm tùy chọn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  12
+                                            },
+                                            {
+                                                "name":  "Nước tương",
+                                                "quantity":  30,
+                                                "unit":  "ml",
+                                                "role":  "dipping",
+                                                "notes":  "Dùng làm nước chấm; kiểm tra nhãn nếu cần món thuần thực vật.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  13
+                                            }
+                                        ],
+                        "preparation_steps":  [
+                                                  {
+                                                      "step":  1,
+                                                      "instruction":  "Chần đậu hũ, ép ráo rồi nghiền mịn. Cắt cà rốt thành thanh, chần chín vừa; thái nhỏ ngò rí và đập dập tiêu xanh."
+                                                  },
+                                                  {
+                                                      "step":  2,
+                                                      "instruction":  "Trộn giò chay, đậu hũ, ngò rí, boa-rô, tiêu, dầu, đường và hạt nêm nấm. Đậy kín, làm lạnh khoảng 15 phút để nhân chắc hơn."
+                                                  }
+                                              ],
+                        "cooking_steps":  [
+                                              {
+                                                  "step":  1,
+                                                  "instruction":  "Chia nhân thành bốn phần. Trải tàu hũ ky, phết nhân đều, đặt cà rốt ở giữa rồi cuộn chặt vừa tay."
+                                              },
+                                              {
+                                                  "step":  2,
+                                                  "instruction":  "Đặt các cuốn vào xửng hấp khoảng 10 phút đến khi nhân nóng chín. Để nghỉ 5 phút, sau đó bọc từng cuốn bằng rong biển và ép nhẹ cho dính."
+                                              },
+                                              {
+                                                  "step":  3,
+                                                  "instruction":  "Cắt cuốn thành khoanh vừa ăn. Dọn với rau sống, cơm và nước tương."
+                                              }
+                                          ],
+                        "sources":  [
+                                        {
+                                            "url":  "https://monngonmoingay.com/cuon-cha-chay/",
+                                            "publisher":  "Món Ngon Mỗi Ngày",
+                                            "title":  "Cuốn chả chay",
+                                            "use":  "Đối chiếu thành phần, khẩu phần 4 người và kỹ thuật cuốn tàu hũ ky, hấp rồi bọc rong biển; bản Bếp Việt tính lại thời gian theo các bước.",
+                                            "accessed_at":  "2026-11-27",
+                                            "type":  "editorial_reference"
+                                        }
+                                    ],
+                        "total_time":  55,
+                        "time_unit":  "phút",
+                        "width":  3840,
+                        "height":  2160,
+                        "recipe_family":  "cuon_cha_chay",
+                        "keywords":  [
+                                         "cuốn chả chay",
+                                         "chả cuốn chay",
+                                         "món chay hấp",
+                                         "món cuốn tàu hũ ky"
+                                     ],
+                        "tags":  {
+                                     "region":  [
+
+                                                ],
+                                     "province":  [
+
+                                                  ],
+                                     "meal_type":  [
+                                                       "bữa trưa",
+                                                       "bữa tối"
+                                                   ],
+                                     "dish_type":  [
+                                                       "Món chay",
+                                                       "Món cuốn",
+                                                       "Món hấp"
+                                                   ],
+                                     "main_ingredient":  [
+                                                             "tàu hũ ky",
+                                                             "đậu hũ",
+                                                             "giò chay",
+                                                             "cà rốt"
+                                                         ],
+                                     "cooking_method":  [
+                                                            "cuốn",
+                                                            "hấp"
+                                                        ],
+                                     "difficulty":  "Trung bình",
+                                     "prep_time":  25,
+                                     "cook_time":  10,
+                                     "servings":  4,
+                                     "spicy_level":  0,
+                                     "suitable_for_family_meal":  true,
+                                     "suggested_pairings":  [
+                                                                "Rau sống",
+                                                                "Cơm trắng",
+                                                                "Nước tương"
+                                                            ],
+                                     "keywords":  [
+                                                      "cuốn chả chay",
+                                                      "chả cuốn chay",
+                                                      "món chay hấp",
+                                                      "món cuốn tàu hũ ky"
+                                                  ],
+                                     "recipe_family":  "cuon_cha_chay"
+                                 },
+                        "scaling":  {
+                                        "base_servings":  4,
+                                        "targets":  [
+                                                        {
+                                                            "servings":  2,
+                                                            "main_factor":  0.5,
+                                                            "seasoning_start_factor":  0.5,
+                                                            "example":  "Cuốn chả chay cho 2 người",
+                                                            "instruction":  "Giảm nguyên liệu một nửa; giữ cuốn vừa tay để nhân chín đều."
+                                                        },
+                                                        {
+                                                            "servings":  4,
+                                                            "main_factor":  1,
+                                                            "seasoning_start_factor":  1,
+                                                            "example":  "Cuốn chả chay cho 4 người",
+                                                            "instruction":  "Dùng lượng cơ bản; không nhồi nhân quá dày."
+                                                        },
+                                                        {
+                                                            "servings":  6,
+                                                            "main_factor":  1.5,
+                                                            "seasoning_start_factor":  1.4,
+                                                            "example":  "Cuốn chả chay cho 6 người",
+                                                            "instruction":  "Tăng nhân theo hệ số và hấp thành nhiều mẻ nếu xửng chật."
+                                                        }
+                                                    ],
+                                        "rules":  [
+                                                      "Gia vị đóng gói và giò chay cần đọc nhãn thành phần.",
+                                                      "Không cắt cuốn khi còn quá nóng để tránh vỡ nhân."
+                                                  ]
+                                    },
+                        "media":  [
+                                      {
+                                          "image_url":  "/images/recipes/edited/cuon-cha-chay-960.webp",
+                                          "page_url":  "https://monngonmoingay.com/cuon-cha-chay/",
+                                          "source":  "Bếp Việt",
+                                          "author":  "Bếp Việt",
+                                          "license":  null,
+                                          "rights_status":  "project",
+                                          "rights_note":  "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+                                          "width":  3840,
+                                          "height":  2160,
+                                          "orientation":  "landscape",
+                                          "preferred_width_met":  true,
+                                          "alt_text":  "Khoanh cuốn chả chay nhân đậu hũ và cà rốt, bọc tàu hũ ky cùng rong biển, bày trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+                                          "verified_dish_match":  true,
+                                          "visual_review_date":  "2026-11-27",
+                                          "photo_variant_note":  "PNG nguồn 1536 × 1024 có alpha; WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+                                      }
+                                  ],
+                        "editorial":  {
+                                          "status":  "editorial_draft",
+                                          "production_ready":  false,
+                                          "test_cook_status":  "not_tested",
+                                          "variant_note":  "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+                                          "seed_recipe":  null,
+                                          "reviewed_at":  "2026-11-27",
+                                          "needs":  [
+                                                        "Xác nhận nhãn giò chay, gia vị và thời gian hấp.",
+                                                        "Thử kết cấu nhân, độ bám của rong biển và thời gian chuẩn bị thực tế."
+                                                    ]
+                                      }
+                    },
+                    {
+                        "id":  "BV820",
+                        "slug":  "ca-com-than-chien-ca-ri",
+                        "name":  "Cá cơm than chiên cà ri",
+                        "aliases":  [
+                                        "Cá cơm than chiên bột cà ri",
+                                        "Cá cơm chiên cà ri mắm me"
+                                    ],
+                        "region":  [
+
+                                   ],
+                        "province":  [
+
+                                     ],
+                        "category":  "Món mặn",
+                        "meal_type":  [
+                                          "bữa trưa",
+                                          "bữa tối"
+                                      ],
+                        "difficulty":  "Trung bình",
+                        "servings":  4,
+                        "serving_basis":  "Nguồn ghi 4 người; dùng như món mặn ăn kèm cơm hoặc món nhắm.",
+                        "prep_time":  15,
+                        "cook_time":  15,
+                        "passive_time":  0,
+                        "description":  "Cá cơm than nhỏ được áo lớp bột mỏng có cà ri và mè đen rồi chiên vàng giòn. Lá cà ri chiên thơm và chén mắm me chua ngọt làm món ăn đậm đà, hợp đổi vị trong bữa cơm.",
+                        "finished_dish":  "Cá cơm than vàng giòn, áo bột mỏng lấm tấm mè đen, điểm lá cà ri chiên; mắm me sánh được dọn riêng.",
+                        "serving":  "Để cá ráo dầu, rắc lá cà ri chiên và dọn cùng mắm me; ăn nóng để giữ độ giòn.",
+                        "tips":  [
+                                     "Để cá thật ráo trước khi áo bột nhằm hạn chế bắn dầu và giúp lớp áo bám mỏng.",
+                                     "Chiên lá cà ri trước, vớt ra rồi mới chiên cá; không chiên quá nhiều cá trong một lượt.",
+                                     "Nước me có thể pha trước; nêm mắm sau khi nấu phần me và đường để giữ mùi thơm."
+                                 ],
+                        "dish_type":  [
+                                          "Món mặn",
+                                          "Món chiên",
+                                          "Món ăn kèm"
+                                      ],
+                        "main_ingredient":  [
+                                                "cá cơm than"
+                                            ],
+                        "cooking_method":  [
+                                               "chiên ngập dầu"
+                                           ],
+                        "search_terms":  [
+                                             "cá cơm than chiên cà ri",
+                                             "cá cơm chiên bột cà ri",
+                                             "cá cơm chiên mắm me",
+                                             "món cá cơm ăn cơm"
+                                         ],
+                        "spicy_level":  2,
+                        "image_alt":  "Cá cơm than chiên cà ri vàng giòn với lá cà ri, cạnh chén mắm me; bày trên đĩa gốm, ảnh Bếp Việt nền trong suốt.",
+                        "time_note":  "Nguồn ghi 10 phút nhưng không tính rõ sơ chế, pha mắm me và chiên theo mẻ. Bếp Việt ước tính 15 phút sơ chế, 15 phút nấu; chưa thử bếp.",
+                        "suggested_pairings":  [
+                                                   "Cơm trắng",
+                                                   "Rau luộc",
+                                                   "Canh rau"
+                                               ],
+                        "ingredients":  [
+                                            {
+                                                "name":  "Cá cơm than",
+                                                "quantity":  200,
+                                                "unit":  "g",
+                                                "role":  "seafood",
+                                                "notes":  "Bỏ đầu và ruột, rửa sạch, để ráo kỹ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  1
+                                            },
+                                            {
+                                                "name":  "Bột cà ri",
+                                                "quantity":  4,
+                                                "unit":  "g",
+                                                "role":  "seasoning_base",
+                                                "notes":  "Khoảng 1/2 muỗng canh; gia giảm theo độ cay.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  2
+                                            },
+                                            {
+                                                "name":  "Lá cà ri tươi",
+                                                "quantity":  20,
+                                                "unit":  "lá",
+                                                "role":  "herb",
+                                                "notes":  "Chiên nhanh riêng để rắc lên cá.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  3
+                                            },
+                                            {
+                                                "name":  "Lòng trắng trứng",
+                                                "quantity":  1,
+                                                "unit":  "quả",
+                                                "role":  "binder",
+                                                "notes":  "Dùng để giúp bột bám vào cá.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  4
+                                            },
+                                            {
+                                                "name":  "Bột mì",
+                                                "quantity":  100,
+                                                "unit":  "g",
+                                                "role":  "coating",
+                                                "notes":  "Trộn với mè, dùng vừa đủ áo cá và rũ bỏ phần thừa.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  5
+                                            },
+                                            {
+                                                "name":  "Mè đen",
+                                                "quantity":  5,
+                                                "unit":  "g",
+                                                "role":  "seed",
+                                                "notes":  "Trộn vào lớp bột áo.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  6
+                                            },
+                                            {
+                                                "name":  "Nước me đặc",
+                                                "quantity":  45,
+                                                "unit":  "ml",
+                                                "role":  "dressing",
+                                                "notes":  "Khoảng 3 muỗng canh.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  7
+                                            },
+                                            {
+                                                "name":  "Đường thốt nốt",
+                                                "quantity":  24,
+                                                "unit":  "g",
+                                                "role":  "sweetener",
+                                                "notes":  "Nấu cùng nước me.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  8
+                                            },
+                                            {
+                                                "name":  "Nước mắm",
+                                                "quantity":  30,
+                                                "unit":  "ml",
+                                                "role":  "dipping",
+                                                "notes":  "Khoảng 2 muỗng canh; nêm mắm me.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  9
+                                            },
+                                            {
+                                                "name":  "Nước cốt chanh",
+                                                "quantity":  15,
+                                                "unit":  "ml",
+                                                "role":  "acid",
+                                                "notes":  "Ướp cá; điều chỉnh theo khẩu vị.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  10
+                                            },
+                                            {
+                                                "name":  "Bột năng",
+                                                "quantity":  3,
+                                                "unit":  "g",
+                                                "role":  "thickener",
+                                                "notes":  "Hòa với nước lạnh để tạo độ sánh cho mắm me.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  11
+                                            },
+                                            {
+                                                "name":  "Tỏi và ớt băm",
+                                                "quantity":  10,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Thêm vào mắm me sau khi nguội bớt.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  12
+                                            },
+                                            {
+                                                "name":  "Dầu ăn",
+                                                "quantity":  500,
+                                                "unit":  "ml",
+                                                "role":  "frying_oil",
+                                                "notes":  "Lượng tham khảo cho chảo nhỏ; dầu dùng để chiên, không nhất thiết hấp thụ hết.",
+                                                "scaling_rule":  "vessel_dependent",
+                                                "sequence":  13
+                                            },
+                                            {
+                                                "name":  "Muối và tiêu",
+                                                "quantity":  2,
+                                                "unit":  "g",
+                                                "role":  "seasoning",
+                                                "notes":  "Nêm cá thay cho hạt nêm đóng gói trong công thức nguồn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  14
+                                            }
+                                        ],
+                        "preparation_steps":  [
+                                                  {
+                                                      "step":  1,
+                                                      "instruction":  "Làm sạch cá, rửa nhanh với nước muối loãng rồi để ráo thật kỹ. Ướp cá với bột cà ri, nước cốt chanh, muối, tiêu và ớt băm tùy chọn."
+                                                  },
+                                                  {
+                                                      "step":  2,
+                                                      "instruction":  "Đánh nhẹ lòng trắng trứng rồi trộn với cá. Trộn bột mì và mè đen trong một tô riêng; chuẩn bị nước me, đường, nước mắm, tỏi và ớt."
+                                                  }
+                                              ],
+                        "cooking_steps":  [
+                                              {
+                                                  "step":  1,
+                                                  "instruction":  "Nấu nước me với đường và một ít nước đến khi tan. Thêm nước mắm cùng bột năng pha loãng, khuấy đến độ sánh nhẹ rồi để nguội bớt; thêm tỏi và ớt."
+                                              },
+                                              {
+                                                  "step":  2,
+                                                  "instruction":  "Làm nóng dầu. Chiên lá cà ri nhanh cho dậy mùi, vớt ra. Lăn cá qua lớp bột mỏng, rũ bột thừa rồi chiên từng mẻ đến khi cá vàng giòn và chín bên trong."
+                                              },
+                                              {
+                                                  "step":  3,
+                                                  "instruction":  "Để cá ráo dầu, rắc lá cà ri chiên lên trên và bày mắm me trong chén riêng. Dùng khi còn nóng."
+                                              }
+                                          ],
+                        "sources":  [
+                                        {
+                                            "url":  "https://monngonmoingay.com/ca-com-than-chien-ca-ri/",
+                                            "publisher":  "Món Ngon Mỗi Ngày",
+                                            "title":  "Cá cơm than chiên cà ri",
+                                            "use":  "Đối chiếu nguyên liệu, khẩu phần 4 người và kỹ thuật chiên cá áo cà ri, mè đen, lá cà ri, mắm me; gia vị đóng gói được giản lược.",
+                                            "accessed_at":  "2026-11-27",
+                                            "type":  "editorial_reference"
+                                        }
+                                    ],
+                        "total_time":  30,
+                        "time_unit":  "phút",
+                        "width":  3840,
+                        "height":  2160,
+                        "recipe_family":  "ca_com_than_chien_ca_ri",
+                        "keywords":  [
+                                         "cá cơm than chiên cà ri",
+                                         "cá cơm chiên mắm me",
+                                         "món cá cơm ăn cơm",
+                                         "cá chiên giòn"
+                                     ],
+                        "tags":  {
+                                     "region":  [
+
+                                                ],
+                                     "province":  [
+
+                                                  ],
+                                     "meal_type":  [
+                                                       "bữa trưa",
+                                                       "bữa tối"
+                                                   ],
+                                     "dish_type":  [
+                                                       "Món mặn",
+                                                       "Món chiên",
+                                                       "Món ăn kèm"
+                                                   ],
+                                     "main_ingredient":  [
+                                                             "cá cơm than"
+                                                         ],
+                                     "cooking_method":  [
+                                                            "chiên ngập dầu"
+                                                        ],
+                                     "difficulty":  "Trung bình",
+                                     "prep_time":  15,
+                                     "cook_time":  15,
+                                     "servings":  4,
+                                     "spicy_level":  2,
+                                     "suitable_for_family_meal":  true,
+                                     "suggested_pairings":  [
+                                                                "Cơm trắng",
+                                                                "Rau luộc",
+                                                                "Canh rau"
+                                                            ],
+                                     "keywords":  [
+                                                      "cá cơm than chiên cà ri",
+                                                      "cá cơm chiên mắm me",
+                                                      "món cá cơm ăn cơm",
+                                                      "cá chiên giòn"
+                                                  ],
+                                     "recipe_family":  "ca_com_than_chien_ca_ri"
+                                 },
+                        "scaling":  {
+                                        "base_servings":  4,
+                                        "targets":  [
+                                                        {
+                                                            "servings":  2,
+                                                            "main_factor":  0.5,
+                                                            "seasoning_start_factor":  0.5,
+                                                            "example":  "Cá cơm than chiên cà ri cho 2 người",
+                                                            "instruction":  "Giảm cá và gia vị một nửa; chiên thành mẻ nhỏ."
+                                                        },
+                                                        {
+                                                            "servings":  4,
+                                                            "main_factor":  1,
+                                                            "seasoning_start_factor":  1,
+                                                            "example":  "Cá cơm than chiên cà ri cho 4 người",
+                                                            "instruction":  "Dùng lượng cơ bản; không để cá chồng lên nhau khi chiên."
+                                                        },
+                                                        {
+                                                            "servings":  6,
+                                                            "main_factor":  1.5,
+                                                            "seasoning_start_factor":  1.4,
+                                                            "example":  "Cá cơm than chiên cà ri cho 6 người",
+                                                            "instruction":  "Tăng lượng theo hệ số; chiên nhiều mẻ để dầu không nguội."
+                                                        }
+                                                    ],
+                                        "rules":  [
+                                                      "Lượng dầu chiên phụ thuộc vào kích thước chảo và không tăng tuyến tính.",
+                                                      "Điều chỉnh độ chua, mặn, ngọt của mắm me sau khi nấu."
+                                                  ]
+                                    },
+                        "media":  [
+                                      {
+                                          "image_url":  "/images/recipes/edited/ca-com-than-chien-ca-ri-960.webp",
+                                          "page_url":  "https://monngonmoingay.com/ca-com-than-chien-ca-ri/",
+                                          "source":  "Bếp Việt",
+                                          "author":  "Bếp Việt",
+                                          "license":  null,
+                                          "rights_status":  "project",
+                                          "rights_note":  "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+                                          "width":  3840,
+                                          "height":  2160,
+                                          "orientation":  "landscape",
+                                          "preferred_width_met":  true,
+                                          "alt_text":  "Cá cơm than chiên cà ri vàng giòn với lá cà ri, cạnh chén mắm me; bày trên đĩa gốm, ảnh Bếp Việt nền trong suốt.",
+                                          "verified_dish_match":  true,
+                                          "visual_review_date":  "2026-11-27",
+                                          "photo_variant_note":  "PNG nguồn 1536 × 1024 có alpha; WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+                                      }
+                                  ],
+                        "editorial":  {
+                                          "status":  "editorial_draft",
+                                          "production_ready":  false,
+                                          "test_cook_status":  "not_tested",
+                                          "variant_note":  "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+                                          "seed_recipe":  null,
+                                          "reviewed_at":  "2026-11-27",
+                                          "needs":  [
+                                                        "Xác nhận lượng bột áo và nhiệt dầu để cá chín giòn không ngấm quá nhiều dầu.",
+                                                        "Thử lại độ chua, mặn, ngọt của mắm me và tổng thời gian."
+                                                    ]
+                                      }
+                    },
+                    {
+                        "id":  "BV821",
+                        "slug":  "vit-om-dua-cai-khoai-so",
+                        "name":  "Vịt om dưa cải khoai sọ",
+                        "aliases":  [
+                                        "Vịt om dưa cải với khoai sọ",
+                                        "Vịt om dưa khoai sọ"
+                                    ],
+                        "region":  [
+                                       "Bắc"
+                                   ],
+                        "province":  [
+
+                                     ],
+                        "category":  "Món mặn",
+                        "meal_type":  [
+                                          "bữa trưa",
+                                          "bữa tối"
+                                      ],
+                        "difficulty":  "Dễ",
+                        "servings":  4,
+                        "serving_basis":  "Nguồn ghi 4 người; dọn nóng với cơm.",
+                        "prep_time":  20,
+                        "cook_time":  30,
+                        "passive_time":  0,
+                        "description":  "Thịt vịt om với dưa cải chua và khoai sọ trong nước dừa, thơm gừng, hành tỏi và rau om. Dưa cải cân vị béo, khoai sọ làm phần nước om thêm bùi, hợp ăn với cơm nóng.",
+                        "finished_dish":  "Miếng vịt chín mềm, khoai sọ vừa bở, dưa cải xanh ô-liu còn dáng trong phần nước om vàng nhạt.",
+                        "serving":  "Múc vịt, dưa và khoai ra tô; thêm ngò gai, rau om và ớt tùy thích. Dùng nóng với cơm.",
+                        "tips":  [
+                                     "Nếm dưa cải trước khi nấu; rửa nhanh nếu quá mặn hoặc chua gắt.",
+                                     "Áp chảo phần da vịt để bớt mỡ trước khi om; không cần rửa thịt sau khi làm vàng.",
+                                     "Cho khoai sọ và phần lá dưa vào khi vịt gần mềm để khoai không nát."
+                                 ],
+                        "dish_type":  [
+                                          "Món mặn",
+                                          "Món om",
+                                          "Món cơm nhà"
+                                      ],
+                        "main_ingredient":  [
+                                                "thịt vịt",
+                                                "dưa cải chua",
+                                                "khoai sọ"
+                                            ],
+                        "cooking_method":  [
+                                               "áp chảo",
+                                               "om"
+                                           ],
+                        "search_terms":  [
+                                             "vịt om dưa cải khoai sọ",
+                                             "vịt om dưa khoai sọ",
+                                             "vịt nấu dưa cải",
+                                             "món vịt ăn cơm"
+                                         ],
+                        "spicy_level":  1,
+                        "image_alt":  "Vịt om dưa cải khoai sọ với miếng vịt chín, khoai sọ và dưa cải trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+                        "time_note":  "Nguồn ghi 30 phút nhưng các bước làm vàng vịt, sơ chế và om chưa tính riêng. Bếp Việt ước tính 20 phút sơ chế và 30 phút nấu; chưa thử bếp.",
+                        "suggested_pairings":  [
+                                                   "Cơm trắng",
+                                                   "Rau luộc"
+                                               ],
+                        "ingredients":  [
+                                            {
+                                                "name":  "Đùi vịt góc tư",
+                                                "quantity":  2,
+                                                "unit":  "cái",
+                                                "role":  "meat",
+                                                "notes":  "Chặt miếng vừa ăn; làm sạch và thấm khô.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  1
+                                            },
+                                            {
+                                                "name":  "Dưa cải chua",
+                                                "quantity":  200,
+                                                "unit":  "g",
+                                                "role":  "pickle",
+                                                "notes":  "Cắt khúc; nếm trước để điều chỉnh độ mặn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  2
+                                            },
+                                            {
+                                                "name":  "Khoai sọ",
+                                                "quantity":  200,
+                                                "unit":  "g",
+                                                "role":  "vegetable",
+                                                "notes":  "Luộc sơ khoảng 5 phút rồi bóc vỏ.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  3
+                                            },
+                                            {
+                                                "name":  "Nước dừa tươi",
+                                                "quantity":  500,
+                                                "unit":  "ml",
+                                                "role":  "liquid",
+                                                "notes":  "Khoảng lượng nước lấy từ một trái; có thể thêm nước lọc để xâm xấp thịt.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  4
+                                            },
+                                            {
+                                                "name":  "Hành tím",
+                                                "quantity":  30,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Thái lát.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  5
+                                            },
+                                            {
+                                                "name":  "Tỏi băm",
+                                                "quantity":  15,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Chia phần để ướp và phi thơm.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  6
+                                            },
+                                            {
+                                                "name":  "Gừng băm",
+                                                "quantity":  5,
+                                                "unit":  "g",
+                                                "role":  "aromatic",
+                                                "notes":  "Khoảng 1 thìa cà phê.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  7
+                                            },
+                                            {
+                                                "name":  "Nước mắm",
+                                                "quantity":  15,
+                                                "unit":  "ml",
+                                                "role":  "condiment",
+                                                "notes":  "Nêm vừa vì dưa cải đã có vị mặn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  8
+                                            },
+                                            {
+                                                "name":  "Dầu ăn",
+                                                "quantity":  15,
+                                                "unit":  "ml",
+                                                "role":  "oil",
+                                                "notes":  "Dùng lượng vừa đủ để áp chảo và phi thơm.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  9
+                                            },
+                                            {
+                                                "name":  "Muối và tiêu",
+                                                "quantity":  3,
+                                                "unit":  "g",
+                                                "role":  "seasoning",
+                                                "notes":  "Ướp vịt; điều chỉnh theo độ mặn của dưa.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  10
+                                            },
+                                            {
+                                                "name":  "Ngò gai, rau om và ớt",
+                                                "quantity":  15,
+                                                "unit":  "g",
+                                                "role":  "garnish",
+                                                "notes":  "Thái nhỏ, thêm lúc dọn; ớt tùy chọn.",
+                                                "scaling_rule":  "linear",
+                                                "sequence":  11
+                                            }
+                                        ],
+                        "preparation_steps":  [
+                                                  {
+                                                      "step":  1,
+                                                      "instruction":  "Thấm khô đùi vịt, khứa nhẹ phần da và áp chảo cho vàng, bớt mỡ. Chặt miếng vừa rồi ướp với một phần hành tím, tỏi, gừng, nước mắm, muối và tiêu."
+                                                  },
+                                                  {
+                                                      "step":  2,
+                                                      "instruction":  "Luộc sơ khoai sọ khoảng 5 phút, để nguội bớt rồi bóc vỏ. Cắt dưa cải khúc vừa, để riêng phần thân và phần lá; rửa nhanh nếu dưa quá mặn."
+                                                  }
+                                              ],
+                        "cooking_steps":  [
+                                              {
+                                                  "step":  1,
+                                                  "instruction":  "Phi thơm hành tím, tỏi và gừng còn lại. Cho vịt vào đảo đến khi săn, thêm phần thân dưa cải rồi rót nước dừa gần xâm xấp mặt thịt."
+                                              },
+                                              {
+                                                  "step":  2,
+                                                  "instruction":  "Đậy nắp, om nhỏ lửa khoảng 20 phút; châm thêm nước nếu thiếu. Nấu đến khi vịt gần mềm và chín đều."
+                                              },
+                                              {
+                                                  "step":  3,
+                                                  "instruction":  "Thêm khoai sọ cùng phần lá dưa, om thêm khoảng 10 phút đến khi khoai mềm và vịt chín hoàn toàn. Nếm lại, vớt bớt mỡ nếu cần, thêm ngò gai, rau om và ớt rồi dọn nóng."
+                                              }
+                                          ],
+                        "sources":  [
+                                        {
+                                            "url":  "https://monngonmoingay.com/vit-om-dua-cai-khoai-so/",
+                                            "publisher":  "Món Ngon Mỗi Ngày",
+                                            "title":  "Vịt om dưa cải khoai sọ",
+                                            "use":  "Đối chiếu nguyên liệu, khẩu phần 4 người, cách áp chảo vịt và thứ tự om với dưa cải, khoai sọ; Bếp Việt điều chỉnh thời gian để tính riêng sơ chế và nấu chín.",
+                                            "accessed_at":  "2026-11-27",
+                                            "type":  "editorial_reference"
+                                        }
+                                    ],
+                        "total_time":  50,
+                        "time_unit":  "phút",
+                        "width":  3840,
+                        "height":  2160,
+                        "recipe_family":  "vit_om_dua_cai_khoai_so",
+                        "keywords":  [
+                                         "vịt om dưa cải khoai sọ",
+                                         "vịt om dưa khoai sọ",
+                                         "vịt nấu dưa cải",
+                                         "món vịt ăn cơm"
+                                     ],
+                        "tags":  {
+                                     "region":  [
+                                                    "Bắc"
+                                                ],
+                                     "province":  [
+
+                                                  ],
+                                     "meal_type":  [
+                                                       "bữa trưa",
+                                                       "bữa tối"
+                                                   ],
+                                     "dish_type":  [
+                                                       "Món mặn",
+                                                       "Món om",
+                                                       "Món cơm nhà"
+                                                   ],
+                                     "main_ingredient":  [
+                                                             "thịt vịt",
+                                                             "dưa cải chua",
+                                                             "khoai sọ"
+                                                         ],
+                                     "cooking_method":  [
+                                                            "áp chảo",
+                                                            "om"
+                                                        ],
+                                     "difficulty":  "Dễ",
+                                     "prep_time":  20,
+                                     "cook_time":  30,
+                                     "servings":  4,
+                                     "spicy_level":  1,
+                                     "suitable_for_family_meal":  true,
+                                     "suggested_pairings":  [
+                                                                "Cơm trắng",
+                                                                "Rau luộc"
+                                                            ],
+                                     "keywords":  [
+                                                      "vịt om dưa cải khoai sọ",
+                                                      "vịt om dưa khoai sọ",
+                                                      "vịt nấu dưa cải",
+                                                      "món vịt ăn cơm"
+                                                  ],
+                                     "recipe_family":  "vit_om_dua_cai_khoai_so"
+                                 },
+                        "scaling":  {
+                                        "base_servings":  4,
+                                        "targets":  [
+                                                        {
+                                                            "servings":  2,
+                                                            "main_factor":  0.5,
+                                                            "seasoning_start_factor":  0.5,
+                                                            "example":  "Vịt om dưa cải khoai sọ cho 2 người",
+                                                            "instruction":  "Giảm thịt và rau củ một nửa; nếm dưa trước khi nêm thêm nước mắm."
+                                                        },
+                                                        {
+                                                            "servings":  4,
+                                                            "main_factor":  1,
+                                                            "seasoning_start_factor":  1,
+                                                            "example":  "Vịt om dưa cải khoai sọ cho 4 người",
+                                                            "instruction":  "Dùng lượng cơ bản; thêm nước vừa xâm xấp thịt."
+                                                        },
+                                                        {
+                                                            "servings":  6,
+                                                            "main_factor":  1.5,
+                                                            "seasoning_start_factor":  1.4,
+                                                            "example":  "Vịt om dưa cải khoai sọ cho 6 người",
+                                                            "instruction":  "Tăng nguyên liệu theo hệ số; om thành nồi đủ rộng để thịt chín đều."
+                                                        }
+                                                    ],
+                                        "rules":  [
+                                                      "Nêm mặn từ từ vì dưa cải có độ mặn khác nhau.",
+                                                      "Thời gian om thay đổi theo kích thước miếng vịt và loại nồi."
+                                                  ]
+                                    },
+                        "media":  [
+                                      {
+                                          "image_url":  "/images/recipes/edited/vit-om-dua-cai-khoai-so-960.webp",
+                                          "page_url":  "https://monngonmoingay.com/vit-om-dua-cai-khoai-so/",
+                                          "source":  "Bếp Việt",
+                                          "author":  "Bếp Việt",
+                                          "license":  null,
+                                          "rights_status":  "project",
+                                          "rights_note":  "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+                                          "width":  3840,
+                                          "height":  2160,
+                                          "orientation":  "landscape",
+                                          "preferred_width_met":  true,
+                                          "alt_text":  "Vịt om dưa cải khoai sọ với miếng vịt chín, khoai sọ và dưa cải trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+                                          "verified_dish_match":  true,
+                                          "visual_review_date":  "2026-11-27",
+                                          "photo_variant_note":  "PNG nguồn 1536 × 1024 có alpha; WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+                                      }
+                                  ],
+                        "editorial":  {
+                                          "status":  "editorial_draft",
+                                          "production_ready":  false,
+                                          "test_cook_status":  "not_tested",
+                                          "variant_note":  "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+                                          "seed_recipe":  null,
+                                          "reviewed_at":  "2026-11-27",
+                                          "needs":  [
+                                                        "Thử độ chua, độ mặn của dưa cải và mức nước dừa.",
+                                                        "Xác nhận thời gian om vịt, độ mềm của khoai sọ và tổng thời gian."
+                                                    ]
+                                      }
+                    }
+                ]
+}

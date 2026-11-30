@@ -1,0 +1,729 @@
+{
+  "batch": 106,
+  "description": "Hai món gia đình được biên tập từ nguồn có thể đối chiếu: bún bì chay miền Nam và gà kho mắm ruốc Huế. Ảnh tạo riêng cho Bếp Việt; nội dung đang ở trạng thái nháp, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV844",
+      "slug": "bun-bi-chay",
+      "name": "Bún bì chay",
+      "aliases": [
+        "Bì bún chay",
+        "Bún bì đậu hũ chay"
+      ],
+      "region": [
+        "Nam"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa sáng",
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Nguồn không ghi khẩu phần; Bếp Việt ước tính lượng nguyên liệu cho bốn tô bún gia đình.",
+      "prep_time": 15,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Bún tươi ăn cùng phần bì chay từ đậu hũ, củ sắn, khoai tây và bún tàu trộn thính gạo rang. Rau thơm, dưa leo, giá, đậu phộng cùng nước chấm chua ngọt tạo nên tô bún bùi thơm, giòn nhẹ và tươi mát.",
+      "finished_dish": "Tô bún có sợi bún tơi, phần bì chay thơm thính gạo, rau củ giòn nhẹ và nước chấm chua ngọt dịu.",
+      "serving": "Xếp bún vào tô, thêm bì chay, dưa leo, giá và rau thơm; rắc đậu phộng rồi dùng cùng nước chấm chua ngọt. Chọn nước tương và gia vị có nhãn thuần chay nếu phục vụ người ăn chay nghiêm ngặt.",
+      "tips": [
+        "Thái đậu hũ, củ sắn và khoai tây thành sợi mảnh tương đương nhau để phần bì trộn đều và dễ ăn.",
+        "Chiên nguyên liệu từng mẻ nhỏ, để ráo dầu rồi mới trộn thính; phần bì sẽ tơi và không bị ỉu.",
+        "Nêm nước tương chua ngọt từ từ. Kiểm tra nhãn bún, nước tương và hạt nêm để bảo đảm phù hợp chế độ ăn chay đang áp dụng."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món bún",
+        "Món ăn sáng"
+      ],
+      "main_ingredient": [
+        "bún tươi",
+        "đậu hũ",
+        "củ sắn",
+        "khoai tây"
+      ],
+      "cooking_method": [
+        "chiên",
+        "trụng",
+        "trộn"
+      ],
+      "search_terms": [
+        "bún bì chay",
+        "bì bún chay",
+        "bún chay đậu hũ",
+        "món chay từ củ sắn",
+        "bún chay dưới 30 phút"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Tô bún bì chay với đậu hũ, củ sắn, khoai tây trộn thính, dưa leo, giá, rau thơm và đậu phộng; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Thời lượng 35 phút và khẩu phần bốn tô là ước tính biên tập vì bài nguồn không nêu thời gian hay số phần; một số lượng nguyên liệu phụ trợ cũng do Bếp Việt cân đối. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Canh rau củ chay",
+        "Đậu hũ sốt cà chua",
+        "Trà gừng"
+      ],
+      "ingredients": [
+        {
+          "name": "Bún tươi",
+          "quantity": 600,
+          "unit": "g",
+          "role": "staple",
+          "notes": "Lượng biên tập cho bốn tô; trụng nhanh nếu bún cần làm nóng.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Đậu hũ trắng",
+          "quantity": 150,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Nguồn ghi hai miếng; khối lượng 150 g là quy đổi ước tính của Bếp Việt. Cắt lát mỏng rồi chiên vàng.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Củ sắn",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nguồn ghi một củ nhỏ; 100 g là lượng ước tính. Gọt vỏ, bào sợi.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Khoai tây",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nguồn ghi một củ; 100 g là lượng ước tính. Gọt vỏ, bào sợi và chiên vừa vàng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Bún tàu",
+          "quantity": 50,
+          "unit": "g",
+          "role": "staple",
+          "notes": "Nguồn ghi ba lọn nhỏ; 50 g là lượng quy đổi ước tính. Ngâm mềm, trụng và cắt ngắn.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Thính gạo rang",
+          "quantity": 1,
+          "unit": "thìa canh",
+          "role": "seasoning",
+          "notes": "Trộn áo phần bì chay.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dưa leo",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Thái sợi để ăn kèm.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Rau thơm",
+          "quantity": 40,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Chọn rau thơm ăn bún, nhặt rửa sạch.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Đậu phộng rang",
+          "quantity": 30,
+          "unit": "g",
+          "role": "topping",
+          "notes": "Giã dập để rắc lên tô.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 40,
+          "unit": "ml",
+          "role": "cooking_fat",
+          "notes": "Lượng ước tính cho việc chiên các nguyên liệu; dùng vừa đủ theo cách chiên nông hay chiên ngập dầu.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 11
+        },
+        {
+          "name": "Nước dừa tươi",
+          "quantity": 120,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Nguồn ghi nửa chén, quy đổi xấp xỉ 120 ml; có thể thay bằng nước lọc.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 0.5,
+          "unit": "thìa canh",
+          "role": "condiment",
+          "notes": "Nguồn ghi nửa thìa canh nước mắm chay hoặc nước tương; chọn loại thuần chay phù hợp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        },
+        {
+          "name": "Đường",
+          "quantity": 1,
+          "unit": "thìa canh",
+          "role": "sweetener",
+          "notes": "Lượng trong công thức nước chấm; khuấy tan và gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        },
+        {
+          "name": "Nước cốt chanh",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Nguồn ghi một thìa canh; quy đổi xấp xỉ 15 ml.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 15
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 3,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Nguồn dùng ba tép băm cho phần bì; có thể thêm tỏi băm vào nước chấm nếu muốn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 16
+        },
+        {
+          "name": "Ớt",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Băm nhỏ và dùng tùy chọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 17
+        },
+        {
+          "name": "Muối",
+          "quantity": 0.5,
+          "unit": "thìa cà phê",
+          "role": "seasoning",
+          "notes": "Lượng trong nước chấm theo công thức; nếm trước khi thêm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 18
+        },
+        {
+          "name": "Hạt nêm nấm thuần chay",
+          "quantity": 0.5,
+          "unit": "thìa cà phê",
+          "role": "seasoning",
+          "notes": "Nguồn ghi nửa thìa cà phê gia vị chay; kiểm tra nhãn để bảo đảm không có nguyên liệu động vật.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 20
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cắt đậu hũ thành lát mỏng. Gọt củ sắn và khoai tây, bào sợi; rửa dưa leo, giá và rau thơm rồi để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Ngâm bún tàu đến khi mềm, trụng khoảng một phút, làm nguội bằng nước sạch, để ráo rồi cắt khúc khoảng 5 cm. Băm tỏi; băm ớt nếu dùng."
+        },
+        {
+          "step": 3,
+          "instruction": "Giã dập đậu phộng. Pha nước chấm từ nước dừa hoặc nước lọc, đường, nước tương thuần chay, muối và nước cốt chanh; khuấy tan, thêm tỏi ớt tùy chọn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Chiên đậu hũ đến vàng, vớt ra để ráo rồi thái sợi. Chiên riêng khoai tây và củ sắn đến vừa vàng; để ráo dầu."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn đậu hũ, khoai tây, củ sắn và bún tàu với tỏi băm, thính gạo rang và gia vị chay. Trộn vừa tay để phần bì tơi, thơm."
+        },
+        {
+          "step": 3,
+          "instruction": "Chia bún tươi vào tô, xếp bì chay lên trên cùng dưa leo, giá và rau thơm. Rắc đậu phộng, chan nước chấm khi ăn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thuvienhoasen.org/images/file/NkKB7Cel2ggQAPBD/chanhphap-131-10-22-.pdf",
+          "publisher": "Việt Nam Chay / Tạp chí Chánh Pháp",
+          "title": "Bếp chay thanh nhẹ: Bún bì chay",
+          "use": "Đối chiếu xuất xứ món bún bì chay miền Nam, nhóm nguyên liệu và cách chiên đậu hũ, khoai tây, củ sắn; trụng bún tàu; trộn thính gạo, tỏi và gia vị chay; ăn cùng rau thơm, dưa leo, đậu phộng và nước mắm chay. Bếp Việt biên tập bằng lời riêng; khẩu phần, thời gian và lượng bún tươi được ước tính.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 35,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bun-bi-chay",
+      "keywords": [
+        "bún bì chay",
+        "đậu hũ",
+        "củ sắn",
+        "thính gạo rang",
+        "món chay"
+      ],
+      "tags": {
+        "region": [
+          "Nam"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa sáng",
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món bún"
+        ],
+        "main_ingredient": [
+          "bún tươi",
+          "đậu hũ",
+          "củ sắn"
+        ],
+        "cooking_method": [
+          "chiên",
+          "trụng",
+          "trộn"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Canh rau củ chay",
+          "Đậu hũ sốt cà chua"
+        ],
+        "keywords": [
+          "bún bì chay",
+          "bì bún chay",
+          "món chay đậu hũ"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Chiên rau củ thành lớp mỏng, nêm nước tương từng ít một."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở của công thức; lượng bún tàu và rau ăn kèm là ước tính biên tập."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Chiên nguyên liệu thành nhiều mẻ để giữ độ vàng và ráo; pha nước chấm riêng rồi nêm lại."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bun-bi-chay-960.webp",
+          "page_url": "https://thuvienhoasen.org/images/file/NkKB7Cel2ggQAPBD/chanhphap-131-10-22-.pdf",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô bún bì chay với đậu hũ, củ sắn, khoai tây trộn thính, dưa leo, giá, rau thơm và đậu phộng; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Bài nguồn liệt kê nhóm nguyên liệu và cách làm nhưng không ghi khẩu phần, thời lượng hay đủ khối lượng; Bếp Việt ghi rõ các lượng quy đổi và ước tính. Chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử mẻ bốn người để chốt lượng bún tươi, bún tàu, dầu chiên và nước chấm; xác minh nhãn thuần chay của gia vị trước khi đưa khỏi trạng thái nháp."
+        ]
+      }
+    },
+    {
+      "id": "BV845",
+      "slug": "ga-kho-mam-ruoc-mien-trung",
+      "name": "Gà kho mắm ruốc Huế",
+      "aliases": [
+        "Gà kho mắm ruốc kiểu miền Trung",
+        "Gà kho mắm ruốc sả ớt"
+      ],
+      "region": [
+        "Trung"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Nguồn không ghi khẩu phần; Bếp Việt quy ước 450 g đùi gà cho khoảng 3–4 phần ăn cùng cơm.",
+      "prep_time": 20,
+      "cook_time": 25,
+      "passive_time": 120,
+      "description": "Đùi gà được ướp với mắm ruốc Huế, sả, hành tỏi và đường thốt nốt, sau đó kho cùng nước dừa tươi đến khi sốt nâu bóng bám quanh thịt. Lá quế thêm ở cuối giúp hương vị đậm đà mà vẫn thơm dịu, hợp ăn với cơm nóng và rau luộc.",
+      "finished_dish": "Miếng đùi gà chín mềm, lên màu nâu cánh gián, áo sốt mắm ruốc sánh nhẹ; sả thơm rõ và lá quế điểm hương tươi.",
+      "serving": "Dọn nóng với cơm trắng, dưa leo hoặc rau lang luộc. Nếm sốt trước khi thêm gia vị vì mắm ruốc đã mặn.",
+      "tips": [
+        "Ướp gà trong ngăn mát ít nhất hai giờ để mắm ruốc và sả thấm vào thịt.",
+        "Giữ lửa nhỏ sau khi thêm nước dừa; lửa quá lớn có thể làm sốt cạn nhanh và cháy đáy chảo.",
+        "Đo nhiệt độ ở phần thịt dày nhất và nấu đến 74°C; thêm lá quế trong những phút cuối để giữ mùi thơm."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món gia cầm",
+        "Món miền Trung"
+      ],
+      "main_ingredient": [
+        "thịt gà",
+        "mắm ruốc"
+      ],
+      "cooking_method": [
+        "xào săn",
+        "kho",
+        "rim cạn"
+      ],
+      "search_terms": [
+        "gà kho mắm ruốc miền Trung",
+        "gà kho ruốc Huế",
+        "gà kho mắm ruốc sả ớt",
+        "món gà ăn với cơm",
+        "gà kho đậm vị"
+      ],
+      "spicy_level": 2,
+      "image_alt": "Đĩa gà kho mắm ruốc Huế từ đùi gà chín mềm, phủ sốt nâu bóng, điểm sả, ớt và lá quế; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn hướng dẫn ướp lạnh ít nhất hai giờ và kho khoảng 20 phút; tổng thời lượng 165 phút gồm 20 phút sơ chế, 120 phút ướp và 25 phút nấu theo ước tính của Bếp Việt. Kiểm tra gà đạt 74°C; chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc",
+        "Canh rau cải"
+      ],
+      "ingredients": [
+        {
+          "name": "Đùi gà lọc xương",
+          "quantity": 450,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Nguồn dùng đùi gà lọc xương; cắt dọc thớ thành miếng vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Mắm ruốc Huế",
+          "quantity": 20,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Ướp cùng gà; điều chỉnh nhẹ theo độ mặn của từng loại.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 2
+        },
+        {
+          "name": "Sả",
+          "quantity": 30,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ, dùng phần lớn để ướp.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 25,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ để ướp cùng thịt.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ để ướp cùng thịt.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm nhĩ",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Dùng lượng nhỏ trong phần ướp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu trắng xay",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Ướp cùng thịt gà.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "cooking_fat",
+          "notes": "Ướp và làm nóng chảo; có thể chia lượng dầu khi nấu.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 8
+        },
+        {
+          "name": "Đường thốt nốt",
+          "quantity": 12,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân bằng vị mặn và tạo màu sốt.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Nước dừa tươi",
+          "quantity": 80,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Cho vào chảo khi bắt đầu kho.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 100,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Cho vào cùng nước dừa để kho gà.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Ớt hiểm",
+          "quantity": 3,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Dùng nguyên trái hoặc giảm bớt nếu muốn ít cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Lá quế",
+          "quantity": 15,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Cho vào chảo trong hai phút cuối; giữ ít lá non để trang trí.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        },
+        {
+          "name": "Tiêu đen xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc khi hoàn thiện.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        },
+        {
+          "name": "Ớt hiểm thái lát",
+          "quantity": 5,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Dùng tùy khẩu vị để trang trí.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 15
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Dùng đùi gà lọc xương, cắt dọc thớ thành miếng vừa ăn để thịt giữ dáng khi kho. Băm sả, hành tím và tỏi; giữ riêng một ít lá quế non để trang trí."
+        },
+        {
+          "step": 2,
+          "instruction": "Ướp gà với mắm ruốc Huế, sả, hành tím, tỏi, nước mắm, tiêu trắng, dầu ăn và đường thốt nốt. Đậy kín, để trong ngăn mát ít nhất hai giờ."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo, cho gà cùng phần gia vị ướp vào áp chảo đến khi thịt săn và vàng nhẹ ở mặt ngoài."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm nước dừa và nước lọc, đun sôi rồi hạ lửa nhỏ. Kho khoảng 20 phút, trở mặt khi cần và nấu đến khi gà chín hoàn toàn, sốt rút sánh."
+        },
+        {
+          "step": 3,
+          "instruction": "Kiểm tra phần thịt dày nhất đạt ít nhất 74°C bằng nhiệt kế thực phẩm. Trước khi dọn, cho lá quế vào đảo khoảng hai phút; rắc tiêu đen, lá quế non và ớt thái lát tùy khẩu vị."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vietnamnet.vn/ga-my-kho-mam-ruoc-hue-mon-ngon-gian-di-gui-tron-yeu-thuong-ngay-20-10-2558528.html",
+          "publisher": "VietNamNet",
+          "title": "Gà Mỹ kho mắm ruốc Huế - Món ngon giản dị gửi trọn yêu thương ngày 20/10",
+          "use": "Đối chiếu biến thể gà kho lấy cảm hứng từ bếp Huế, định lượng nguyên liệu, thời gian ướp ít nhất hai giờ, cách kho với nước dừa và hoàn thiện bằng lá quế. Bếp Việt biên tập lại bằng lời riêng, dùng tên nguyên liệu chung thay cho nhãn hàng.",
+          "accessed_at": "2026-11-30",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "publisher": "FoodSafety.gov",
+          "title": "Cook to a Safe Minimum Internal Temperature",
+          "use": "Đối chiếu nhiệt độ an toàn tối thiểu 74°C cho thịt gia cầm; thêm hướng dẫn kiểm tra bằng nhiệt kế thực phẩm.",
+          "accessed_at": "2026-11-30",
+          "type": "food_safety_reference"
+        }
+      ],
+      "total_time": 165,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ga-kho-mam-ruoc-mien-trung",
+      "keywords": [
+        "gà kho",
+        "mắm ruốc",
+        "sả ớt",
+        "món mặn miền Trung"
+      ],
+      "tags": {
+        "region": [
+          "Trung"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món gia cầm"
+        ],
+        "main_ingredient": [
+          "thịt gà",
+          "mắm ruốc"
+        ],
+        "cooking_method": [
+          "xào săn",
+          "kho",
+          "rim cạn"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 25,
+        "servings": 4,
+        "spicy_level": 2,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc",
+          "Canh rau cải"
+        ],
+        "keywords": [
+          "gà kho mắm ruốc",
+          "gà kho ruốc Huế",
+          "món mặn miền Trung"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Nêm mắm ruốc từ ít đến vừa; dùng chảo nhỏ để sốt không cạn quá nhanh."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở của công thức; kiểm tra độ chín bằng nhiệt kế."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Xào gà thành nhiều mẻ nếu chảo chật; kho đến khi miếng dày nhất đạt 74°C."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ga-kho-mam-ruoc-mien-trung-960.webp",
+          "page_url": "https://vietnamnet.vn/ga-my-kho-mam-ruoc-hue-mon-ngon-gian-di-gui-tron-yeu-thuong-ngay-20-10-2558528.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt; nguồn chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa gà kho mắm ruốc Huế từ đùi gà chín mềm, phủ sốt nâu bóng, điểm sả, ớt và lá quế; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-30",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất phóng từ ảnh nguồn, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Biên tập theo công thức gà kho mắm ruốc Huế được đăng trên VietNamNet; Bếp Việt dùng tên nguyên liệu chung, bổ sung kiểm tra nhiệt độ an toàn gia cầm. Chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-30",
+        "needs": [
+          "Thử mẻ bốn phần để xác nhận độ mặn theo loại mắm ruốc và thời gian rút sốt; giữ nhiệt độ tâm gà tối thiểu 74°C."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "batch": 98,
+  "description": "Một công thức chay được biên tập từ nguồn đối chiếu và có ảnh riêng Bếp Việt nền trong suốt. Công thức vẫn ở trạng thái biên tập, chưa nấu thử.",
+  "recipes": [
+    {
+      "id": "BV817",
+      "slug": "cu-hu-dua-kho-nam",
+      "name": "Củ hũ dừa kho nấm",
+      "aliases": [
+        "Củ hũ dừa kho nấm rơm",
+        "Củ hũ dừa kho đậu hũ và nấm"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi khẩu phần 4 người; món dùng cùng cơm trong bữa gia đình.",
+      "prep_time": 10,
+      "cook_time": 13,
+      "passive_time": 0,
+      "description": "Củ hũ dừa giòn mềm được kho cùng nấm rơm, đậu hũ chiên và nước dừa. Đậu bắp cho vào cuối để giữ màu xanh và độ vừa chín; vị kho nhẹ hợp với cơm nóng.",
+      "finished_dish": "Miếng củ hũ dừa còn dáng, nấm rơm và đậu bắp vừa mềm, đậu hũ thấm nước kho dừa màu nâu nhẹ.",
+      "serving": "Dọn nóng với cơm trắng; nếm lại nước kho trước khi dùng.",
+      "tips": [
+        "Ngâm củ hũ dừa đã cắt trong nước pha cốt chanh để hạn chế thâm.",
+        "Cho đậu bắp vào gần cuối, kho vừa mềm để miếng không bở.",
+        "Nguồn dùng hạt nêm đóng gói; bản Bếp Việt thay bằng muối và nước tương có thành phần thực vật, cần nấu thử để chốt vị."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món kho",
+        "Món cơm nhà"
+      ],
+      "main_ingredient": [
+        "củ hũ dừa",
+        "nấm rơm",
+        "đậu hũ",
+        "đậu bắp"
+      ],
+      "cooking_method": [
+        "kho lửa nhỏ"
+      ],
+      "search_terms": [
+        "củ hũ dừa kho nấm",
+        "củ hũ dừa kho nấm rơm",
+        "củ hũ dừa kho đậu hũ",
+        "món chay kho củ hũ dừa"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Củ hũ dừa kho nấm rơm cùng đậu hũ chiên, đậu bắp và nước dừa, bày trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút; Bếp Việt ước tính 10 phút sơ chế và 13 phút nấu từ các bước công thức. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau thanh nhẹ"
+      ],
+      "ingredients": [
+        {
+          "name": "Củ hũ dừa",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt miếng khoảng 4 × 2,5 × 1 cm; ngâm nước chanh loãng để hạn chế thâm.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nấm rơm búp",
+          "quantity": 100,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Rửa sạch; khứa nhẹ phần đầu nấm theo nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Đậu hũ chiên",
+          "quantity": 100,
+          "unit": "g",
+          "role": "plant_protein",
+          "notes": "Cắt miếng vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Nước dừa tươi",
+          "quantity": 120,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Khoảng nửa chén; điều chỉnh để nguyên liệu vừa thấm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Đậu bắp",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt khúc bằng miếng củ hũ dừa; cho vào gần cuối.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Ớt hiểm",
+          "quantity": 2,
+          "unit": "trái",
+          "role": "vegetable",
+          "notes": "Đập dập; giảm lượng hoặc bỏ nếu không ăn cay.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Boa-rô băm",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Lượng Bếp Việt ước tính vì nguồn không định lượng.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Sả băm",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Lượng Bếp Việt ước tính vì nguồn không định lượng.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Khoảng 2 muỗng canh; chọn loại có thành phần thực vật.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Đường",
+          "quantity": 4,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Khoảng 1 muỗng cà phê.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi boa-rô và sả.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Muối",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Lượng khởi điểm Bếp Việt thay cho hạt nêm đóng gói; nếm lại sau khi kho.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm sau cùng.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Nước cốt chanh",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Pha với nước để ngâm củ hũ dừa; không đổ toàn bộ vào nồi.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": 5,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Lượng Bếp Việt ước tính để hoàn thiện món.",
+          "scaling_rule": "linear",
+          "sequence": 15
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cắt củ hũ dừa thành miếng vừa ăn, ngâm trong nước pha cốt chanh rồi để ráo. Rửa nấm rơm, khứa nhẹ phần đầu; cắt đậu hũ và đậu bắp thành miếng vừa."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm boa-rô, sả; đập dập ớt. Chuẩn bị nước dừa, nước tương và gia vị."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu, phi thơm boa-rô và sả. Cho củ hũ dừa cùng nấm rơm vào đảo nhẹ; thêm nước tương, đường, muối và nước dừa."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho đậu hũ chiên và ớt vào. Hạ lửa nhỏ, kho khoảng 10 phút để củ hũ dừa và nấm thấm nước kho."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm đậu bắp, kho tiếp khoảng 2–3 phút đến khi vừa mềm mà vẫn giữ dáng. Nếm lại, tắt bếp, rắc tiêu và ngò rí."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/cu-hu-dua-kho-nam/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Củ hũ dừa kho nấm",
+          "use": "Đối chiếu nguyên liệu, khẩu phần, thời gian và kỹ thuật kho; gia vị đóng gói được thay bằng muối và nước tương phổ thông trong bản biên tập.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 23,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "cu_hu_dua_kho_nam",
+      "keywords": [
+        "Củ hũ dừa kho nấm",
+        "củ hũ dừa kho nấm rơm",
+        "món chay kho củ hũ dừa",
+        "củ hũ dừa đậu bắp"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món kho",
+          "Món cơm nhà"
+        ],
+        "main_ingredient": [
+          "củ hũ dừa",
+          "nấm rơm",
+          "đậu hũ",
+          "đậu bắp"
+        ],
+        "cooking_method": [
+          "kho lửa nhỏ"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 13,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau thanh nhẹ"
+        ],
+        "keywords": [
+          "Củ hũ dừa kho nấm",
+          "củ hũ dừa kho nấm rơm",
+          "món chay kho củ hũ dừa",
+          "củ hũ dừa đậu bắp"
+        ],
+        "recipe_family": "cu_hu_dua_kho_nam"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "example": "Củ hũ dừa kho nấm cho 2 người",
+            "instruction": "Giảm nguyên liệu chính một nửa; nêm gia vị từ từ rồi điều chỉnh theo độ mặn của nước tương."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "example": "Củ hũ dừa kho nấm cho 4 người",
+            "instruction": "Dùng lượng cơ bản; nếm nước kho trước khi dọn."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.4,
+            "example": "Củ hũ dừa kho nấm cho 6 người",
+            "instruction": "Tăng nguyên liệu chính theo hệ số; tăng gia vị từ từ và nếm lại."
+          }
+        ],
+        "rules": [
+          "Định lượng theo nguồn hoặc ghi rõ là ước tính biên tập.",
+          "Tăng gia vị mặn, ngọt từng lượt; nếm lại sau khi nguyên liệu đã thấm.",
+          "Thời gian có thể thay đổi theo kích thước miếng và dụng cụ nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/cu-hu-dua-kho-nam-960.webp",
+          "page_url": "https://monngonmoingay.com/cu-hu-dua-kho-nam/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Củ hũ dừa kho nấm rơm cùng đậu hũ chiên, đậu bắp và nước dừa, bày trong tô gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "Ảnh gốc PNG 1536 × 1024 có alpha; các bản 3840 × 2160 được xuất phóng trên nền trong suốt."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Nội dung Bếp Việt được biên tập từ nguồn tham khảo; chưa nấu thử.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Nấu thử để chốt độ mặn, độ mềm của củ hũ dừa và thời điểm cho đậu bắp.",
+          "Xác nhận lượng boa-rô, sả và muối thay cho hạt nêm đóng gói."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "batch": 101,
+  "canvas": {
+    "width": 3840,
+    "height": 2160,
+    "format": "WebP",
+    "background": "transparent"
+  },
+  "native_format": "PNG",
+  "export_master_format": "PNG",
+  "assets": [
+    {
+      "id": "BV834",
+      "slug": "canh-ca-thac-lac-nau-hoa",
+      "native_file": "output/recipe-images/native/canh-ca-thac-lac-nau-hoa.png",
+      "native_pixels": [
+        1536,
+        1024
+      ],
+      "has_alpha": true,
+      "export_master_file": "output/recipe-images/4k/canh-ca-thac-lac-nau-hoa.png",
+      "export_master_pixels": [
+        3840,
+        2160
+      ],
+      "web_variants": [
+        {
+          "path": "frontend/public/images/recipes/edited/canh-ca-thac-lac-nau-hoa-480.webp",
+          "has_alpha": true,
+          "pixels": [
+            480,
+            270
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/canh-ca-thac-lac-nau-hoa-960.webp",
+          "has_alpha": true,
+          "pixels": [
+            960,
+            540
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/canh-ca-thac-lac-nau-hoa-1536.webp",
+          "has_alpha": true,
+          "pixels": [
+            1536,
+            864
+          ]
+        }
+      ],
+      "photo_variant_note": "PNG nền alpha gốc 1536 × 1024; các WebP được xuất trên canvas 16:9. Bản 3840 × 2160 là bản upscale, không phải render gốc 4K.",
+      "visual_review_date": "2026-11-28",
+      "verified_dish_match": true,
+      "archived_variants": [
+        {
+          "path": "output/recipe-images/4k-webp-archive/canh-ca-thac-lac-nau-hoa-3840.webp",
+          "has_alpha": true,
+          "pixels": [
+            3840,
+            2160
+          ]
+        }
+      ]
+    }
+  ]
+}

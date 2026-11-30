@@ -1,0 +1,3742 @@
+{
+  "batch": 100,
+  "description": "12 món Việt được biên tập từ nguồn trực tiếp, có ảnh Bếp Việt nền alpha đã rà trực quan. Công thức được ghi rõ trạng thái chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV822",
+      "slug": "tim-heo-ham-hat-sen",
+      "name": "Tim heo hầm hạt sen",
+      "aliases": [
+        "Tim hầm hạt sen",
+        "Canh tim heo hạt sen cà rốt"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần Bếp Việt ước tính 4 người; cần thử bếp để xác nhận.",
+      "prep_time": 20,
+      "cook_time": 45,
+      "passive_time": 0,
+      "description": "Tim heo hầm mềm trong nước dùng thơm hành nướng, nấu cùng hạt sen và cà rốt. Món nước ấm bụng, dùng trong bữa cơm gia đình.",
+      "finished_dish": "Nước hầm trong, tim chín mềm, hạt sen bùi còn nguyên hạt và cà rốt vừa mềm.",
+      "serving": "Múc tim, hạt sen và cà rốt vào tô, chan nước hầm; rắc hành lá, ngò rí và tiêu.",
+      "tips": [
+        "Luộc hạt sen riêng đến gần mềm để dễ canh độ bở.",
+        "Nấu tim đến khi phần dày nhất chín hoàn toàn; không dựa riêng vào màu bề mặt."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món hầm",
+        "Món nước"
+      ],
+      "main_ingredient": [
+        "tim heo",
+        "hạt sen",
+        "cà rốt"
+      ],
+      "cooking_method": [
+        "hầm"
+      ],
+      "search_terms": [
+        "tim heo hầm hạt sen",
+        "tim hầm hạt sen",
+        "canh tim heo cà rốt"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Tim heo hầm hạt sen và cà rốt trong tô gốm xanh trắng; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn không chốt khẩu phần và thời gian tổng; Bếp Việt ước tính 20 phút sơ chế, 45 phút nấu, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Tim heo",
+          "quantity": 0.5,
+          "unit": "quả",
+          "role": "meat",
+          "notes": "Khoảng nửa quả; cân lại sau khi làm sạch.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hạt sen tươi",
+          "quantity": 200,
+          "unit": "g",
+          "role": "seed",
+          "notes": "Bỏ tâm sen nếu còn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, cắt khoanh hoặc tỉa miếng vừa.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Nướng sơ hoặc áp chảo cho thơm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 1200,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lượng nháp, thêm vừa đủ ngập nguyên liệu.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Có thể giảm theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm sau khi hầm.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch tim, bổ dọc và bỏ phần máu đông, gân lớn; dùng dao, thớt riêng cho nội tạng sống."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa hạt sen; bỏ tâm nếu muốn vị dịu. Gọt cà rốt, cắt miếng; nướng sơ hành tím."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Cho tim và hành tím vào nồi nước, đun nhỏ lửa đến khi tim chín hoàn toàn; hớt bọt."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm hạt sen, nấu đến khi gần mềm rồi cho cà rốt vào. Tiếp tục hầm tới khi rau củ mềm và phần dày nhất của tim đã chín; nêm nước mắm, muối, đường."
+        },
+        {
+          "step": 3,
+          "instruction": "Thái tim vừa ăn, xếp vào tô cùng hạt sen và cà rốt; chan nước hầm, rắc tiêu, hành lá và ngò rí."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/tim-heo-ham-hat-sen/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Tim heo hầm hạt sen",
+          "use": "Đối chiếu nguyên liệu chính và cách nấu hầm; thời gian và khẩu phần Bếp Việt đang ước tính.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 65,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "tim_heo_ham_hat_sen",
+      "keywords": [
+        "tim heo hầm hạt sen",
+        "tim hầm hạt sen",
+        "canh tim heo cà rốt"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món hầm",
+          "Món nước"
+        ],
+        "main_ingredient": [
+          "tim heo",
+          "hạt sen",
+          "cà rốt"
+        ],
+        "cooking_method": [
+          "hầm"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 45,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "tim heo hầm hạt sen",
+          "tim hầm hạt sen",
+          "canh tim heo cà rốt"
+        ],
+        "recipe_family": "tim_heo_ham_hat_sen"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/tim-heo-ham-hat-sen-960.webp",
+          "page_url": "https://monngonmoingay.com/tim-heo-ham-hat-sen/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tim heo hầm hạt sen và cà rốt trong tô gốm xanh trắng; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Cân tim sau sơ chế, chốt nước dùng và thời gian hầm qua thử bếp.",
+          "Xác nhận kết cấu tim và độ mềm của hạt sen."
+        ]
+      }
+    },
+    {
+      "id": "BV823",
+      "slug": "long-heo-tron-rieng-sa",
+      "name": "Lòng heo trộn riềng sả",
+      "aliases": [
+        "Lòng trộn riềng sả",
+        "Lòng heo trộn sả riềng"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 4 người; dọn cùng bánh đa nướng.",
+      "prep_time": 30,
+      "cook_time": 30,
+      "passive_time": 15,
+      "description": "Tim, gan và lòng non được nấu chín rồi trộn với riềng, sả, hành tím và rau húng. Nước trộn chua mặn ngọt nhẹ, ăn kèm bánh đa nướng.",
+      "finished_dish": "Đĩa lòng trộn có riềng và sả thơm rõ, rau húng tươi, các miếng tim gan và lòng chín mềm.",
+      "serving": "Trộn ngay trước bữa ăn, rắc mè rang và dùng cùng bánh đa nướng.",
+      "tips": [
+        "Nấu riêng từng loại nội tạng để dễ kiểm soát độ chín.",
+        "Để nguội nhanh trên đĩa sạch rồi mới thái và trộn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món trộn",
+        "Món ăn kèm"
+      ],
+      "main_ingredient": [
+        "lòng non",
+        "tim heo",
+        "gan heo",
+        "riềng",
+        "sả"
+      ],
+      "cooking_method": [
+        "luộc",
+        "xào",
+        "trộn"
+      ],
+      "search_terms": [
+        "lòng heo trộn riềng sả",
+        "lòng trộn sả riềng",
+        "lòng heo trộn tim gan"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Lòng heo, tim và gan trộn riềng sả trong đĩa gốm, ăn cùng bánh đa nướng; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút nhưng chưa tính đầy đủ làm sạch và nấu nội tạng; thời gian Bếp Việt ước tính lại, chưa thử bếp.",
+      "suggested_pairings": [
+        "Bánh đa nướng",
+        "Cơm trắng"
+      ],
+      "ingredients": [
+        {
+          "name": "Gan heo",
+          "quantity": 150,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Thái miếng sau khi nấu chín.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tim heo",
+          "quantity": 0.5,
+          "unit": "quả",
+          "role": "meat",
+          "notes": "Khoảng nửa quả; cân sau sơ chế.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Lòng non heo",
+          "quantity": 150,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Làm sạch và nấu chín riêng.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Sả",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bào hoặc thái thật mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Thái lát mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Đầu hành",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Húng lủi",
+          "quantity": 20,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa sạch, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Riềng",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Thái sợi hoặc giã nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Ớt",
+          "quantity": 5,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Gia giảm theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Mè rang",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Rắc khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Pha nước trộn.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Đường",
+          "quantity": 15,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Pha nước trộn.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 25,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nếm lại trước khi trộn.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": 15,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 15
+        },
+        {
+          "name": "Bánh đa nướng",
+          "quantity": 100,
+          "unit": "g",
+          "role": "accompaniment",
+          "notes": "Dọn ăn kèm.",
+          "scaling_rule": "linear",
+          "sequence": 16
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch tim, gan và lòng bằng dụng cụ riêng; luộc hoặc nấu riêng từng loại đến khi chín hoàn toàn. Để nguội nhanh trên đĩa sạch rồi thái vừa ăn."
+        },
+        {
+          "step": 2,
+          "instruction": "Thái mỏng riềng, sả, hành tím và đầu hành; nhặt húng lủi. Pha giấm, đường, nước mắm và tương ớt thành nước trộn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm tỏi với chút dầu, đảo nhanh tim, gan và lòng đã chín để dậy mùi; gắp ra đĩa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn riềng, sả, hành tím, đầu hành, ớt và húng với nước trộn. Cho nội tạng vào đảo đều, nếm lại rồi rắc mè rang."
+        },
+        {
+          "step": 3,
+          "instruction": "Bày ra đĩa và dùng ngay cùng bánh đa nướng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/long-heo-tron-rieng-sa/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Lòng heo trộn riềng sả",
+          "use": "Đối chiếu thành phần, cách nấu chín nội tạng rồi trộn và khẩu phần 4 người; gia vị Bếp Việt đã diễn đạt lại.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 75,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "long_heo_tron_rieng_sa",
+      "keywords": [
+        "lòng heo trộn riềng sả",
+        "lòng trộn sả riềng",
+        "lòng heo trộn tim gan"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món trộn",
+          "Món ăn kèm"
+        ],
+        "main_ingredient": [
+          "lòng non",
+          "tim heo",
+          "gan heo",
+          "riềng",
+          "sả"
+        ],
+        "cooking_method": [
+          "luộc",
+          "xào",
+          "trộn"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 30,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Bánh đa nướng",
+          "Cơm trắng"
+        ],
+        "keywords": [
+          "lòng heo trộn riềng sả",
+          "lòng trộn sả riềng",
+          "lòng heo trộn tim gan"
+        ],
+        "recipe_family": "long_heo_tron_rieng_sa"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/long-heo-tron-rieng-sa-960.webp",
+          "page_url": "https://monngonmoingay.com/long-heo-tron-rieng-sa/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Lòng heo, tim và gan trộn riềng sả trong đĩa gốm, ăn cùng bánh đa nướng; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Thử lại khẩu phần, gia vị và thời gian sơ chế/nấu.",
+          "Xác nhận vị chua mặn ngọt và độ giòn của phần lòng."
+        ]
+      }
+    },
+    {
+      "id": "BV824",
+      "slug": "doi-truong-xao-bong-he",
+      "name": "Dồi trường xào bông hẹ",
+      "aliases": [
+        "Dồi trường xào hẹ",
+        "Dồi trường xào bông hẹ giòn"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 4 người; thời gian nguồn chưa tính bước ngâm lạnh.",
+      "prep_time": 25,
+      "cook_time": 20,
+      "passive_time": 30,
+      "description": "Dồi trường được luộc chín, thái khúc rồi xào cùng bông hẹ, hành tây và ớt chuông. Gừng làm dậy mùi, món hợp dùng nóng với cơm.",
+      "finished_dish": "Dồi trường chín giòn mềm, bông hẹ xanh vừa chín, điểm hành tây và ớt chuông.",
+      "serving": "Dọn nóng ngay sau khi xào, dùng cùng cơm trắng.",
+      "tips": [
+        "Ngâm lạnh sau khi nấu chỉ để làm nguội và giữ kết cấu, không thay cho bước nấu chín.",
+        "Cho bông hẹ vào gần cuối để giữ màu và độ giòn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "dồi trường",
+        "bông hẹ",
+        "gừng"
+      ],
+      "cooking_method": [
+        "luộc",
+        "xào"
+      ],
+      "search_terms": [
+        "dồi trường xào bông hẹ",
+        "dồi trường xào hẹ",
+        "dồi trường xào"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Dồi trường xào chín với bông hẹ, hành tây và ớt chuông trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 10 phút nhưng còn bước làm sạch, nấu chín và ngâm lạnh 30 phút; thời gian Bếp Việt ước tính lại, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Dồi trường heo",
+          "quantity": 300,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Làm sạch, nấu chín rồi cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Bông hẹ",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt khúc vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Ớt chuông đỏ",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái miếng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Gừng tươi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Rượu trắng",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Dùng để khử mùi khi nấu.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Pha xốt.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": 15,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Có thể thay bằng xốt nấm; kiểm tra dị ứng.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Điều chỉnh theo độ mặn của xốt.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng lượng vừa đủ.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm cuối.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch dồi trường, nấu chín hoàn toàn trong nước có gừng và chút rượu; vớt ra, làm nguội nhanh rồi cắt khúc."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa bông hẹ, để ráo và cắt khúc; thái hành tây, ớt chuông, gừng; băm hành tím, tỏi. Pha nước tương, dầu hào và đường."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm hành tím, tỏi và gừng; cho dồi trường đã chín vào đảo cùng một phần xốt."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm hành tây, ớt chuông, đảo đến khi vừa chín; cho bông hẹ vào sau cùng và xào nhanh. Nêm lại, rắc tiêu rồi dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/doi-truong-xao-bong-he/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Dồi trường xào bông hẹ",
+          "use": "Đối chiếu thành phần, dồi trường 300 g, bông hẹ 200 g và kỹ thuật xào riêng; bản Bếp Việt bổ sung nấu chín hoàn toàn.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 75,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "doi_truong_xao_bong_he",
+      "keywords": [
+        "dồi trường xào bông hẹ",
+        "dồi trường xào hẹ",
+        "dồi trường xào"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "dồi trường",
+          "bông hẹ",
+          "gừng"
+        ],
+        "cooking_method": [
+          "luộc",
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 25,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "dồi trường xào bông hẹ",
+          "dồi trường xào hẹ",
+          "dồi trường xào"
+        ],
+        "recipe_family": "doi_truong_xao_bong_he"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/doi-truong-xao-bong-he-960.webp",
+          "page_url": "https://monngonmoingay.com/doi-truong-xao-bong-he/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Dồi trường xào chín với bông hẹ, hành tây và ớt chuông trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Thử thời gian luộc/nấu chín và ngâm lạnh để giữ kết cấu giòn mềm.",
+          "Chốt lượng xốt và kiểm tra dồi trường chín hoàn toàn."
+        ]
+      }
+    },
+    {
+      "id": "BV825",
+      "slug": "nieng-xao-long-ga",
+      "name": "Niễng xào lòng gà",
+      "aliases": [
+        "Niễng xào lòng mề gà",
+        "Niễng xào lòng gà Nam Định"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [
+        "Nam Định"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 4–5 người; Bếp Việt lấy khẩu phần cơ sở 4 người.",
+      "prep_time": 25,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Niễng Nam Định thái mỏng, xào nhanh cùng lòng mề gà đã nấu chín. Hành lá, rau mùi và tiêu làm món thơm, hợp ăn nóng trong mùa niễng.",
+      "finished_dish": "Niễng thái lát còn độ giòn, lòng mề gà chín đều, hành lá và rau mùi vừa dậy hương.",
+      "serving": "Dọn nóng với cơm mới; dùng ngay sau khi xào để niễng không ra nhiều nước.",
+      "tips": [
+        "Nấu chín lòng mề riêng trước khi xào chung.",
+        "Xào niễng trên lửa lớn trong thời gian ngắn để giữ độ giòn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào",
+        "Món mùa vụ"
+      ],
+      "main_ingredient": [
+        "niễng",
+        "lòng mề gà"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "niễng xào lòng gà",
+        "niễng xào lòng mề gà",
+        "niễng Nam Định xào"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Niễng xào lòng mề gà với hành lá và rau mùi trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 30 phút; Bếp Việt ước tính thêm thời gian sơ chế và nấu chín lòng mề. Bản này bỏ phần tiết gà không định lượng; chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm mới",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Niễng tươi",
+          "quantity": 500,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Khoảng 2 bó; bóc bẹ, thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Lòng mề gà",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Khoảng 2 bộ; làm sạch và nấu chín hoàn toàn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 30,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Rau mùi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn hoặc mỡ",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng để phi hành và xào.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Bóc bẹ niễng, rửa sạch, thái lát mỏng. Làm sạch lòng mề bằng dụng cụ riêng; nấu chín hoàn toàn rồi thái vừa ăn."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm hành khô, cắt hành lá và rau mùi."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi hành khô với dầu hoặc mỡ, cho lòng mề đã chín vào đảo thơm; nêm một phần nước mắm, muối và tiêu."
+        },
+        {
+          "step": 2,
+          "instruction": "Tăng lửa, cho niễng vào xào nhanh đến khi vừa chín nhưng còn giòn. Cho lòng mề trở lại, nếm lại gia vị, thêm hành lá và rau mùi rồi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/doi-song-cooking-nieng-xao-long-ga-4811984.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Niễng xào lòng gà",
+          "use": "Đối chiếu nguồn gốc Nam Định, nguyên liệu, mùa niễng và kỹ thuật xào; bản Bếp Việt không dùng tiết gà.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "nieng_xao_long_ga",
+      "keywords": [
+        "niễng xào lòng gà",
+        "niễng xào lòng mề gà",
+        "niễng Nam Định xào"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [
+          "Nam Định"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào",
+          "Món mùa vụ"
+        ],
+        "main_ingredient": [
+          "niễng",
+          "lòng mề gà"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 25,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm mới",
+          "Canh rau"
+        ],
+        "keywords": [
+          "niễng xào lòng gà",
+          "niễng xào lòng mề gà",
+          "niễng Nam Định xào"
+        ],
+        "recipe_family": "nieng_xao_long_ga"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/nieng-xao-long-ga-960.webp",
+          "page_url": "https://vnexpress.net/doi-song-cooking-nieng-xao-long-ga-4811984.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Niễng xào lòng mề gà với hành lá và rau mùi trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Cân niễng và lòng mề sau sơ chế, chốt định lượng gia vị.",
+          "Rà độ khác biệt với Củ niễng xào trứng hiện có."
+        ]
+      }
+    },
+    {
+      "id": "BV826",
+      "slug": "mien-xao-long-me-ga",
+      "name": "Miến xào lòng mề gà",
+      "aliases": [
+        "Miến dong xào lòng gà",
+        "Miến xào lòng gà"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 3–4 người; khẩu phần cơ sở 4 người.",
+      "prep_time": 25,
+      "cook_time": 20,
+      "passive_time": 10,
+      "description": "Miến dong xào riêng cho tơi sợi rồi trộn cùng lòng mề gà đã nấu chín, nấm, rau củ và trứng. Cách chia chảo giúp miến thấm vị mà không bết.",
+      "finished_dish": "Sợi miến trong, tơi, áo gia vị nhẹ; lòng mề, nấm, cà rốt và trứng phân bố đều.",
+      "serving": "Dọn nóng, rắc hành phi, hành lá và rau mùi.",
+      "tips": [
+        "Ngâm miến vừa mềm rồi để thật ráo trước khi xào.",
+        "Nấu chín lòng mề riêng; dùng nước luộc sạch để pha lượng nước xào vừa đủ."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món miến",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "miến dong",
+        "lòng mề gà",
+        "nấm hương",
+        "mộc nhĩ"
+      ],
+      "cooking_method": [
+        "ngâm",
+        "xào"
+      ],
+      "search_terms": [
+        "miến xào lòng mề gà",
+        "miến dong xào lòng gà",
+        "miến xào lòng gà"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Miến dong xào lòng mề gà với nấm hương, mộc nhĩ, cà rốt, giá và trứng trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 45 phút; Bếp Việt ước tính riêng thời gian ngâm miến và làm chín lòng mề. Bỏ phần tiết/trứng non tùy bộ lòng; chưa thử bếp.",
+      "suggested_pairings": [
+        "Dưa góp",
+        "Rau sống"
+      ],
+      "ingredients": [
+        {
+          "name": "Lòng mề gà",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Khoảng 2 bộ; làm sạch và nấu chín riêng.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Miến dong khô",
+          "quantity": 150,
+          "unit": "g",
+          "role": "staple",
+          "notes": "Ngâm nước ấm đến khi dẻo, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.5,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Mộc nhĩ khô",
+          "quantity": 10,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Ngâm mềm, thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nấm hương khô",
+          "quantity": 8,
+          "unit": "cái",
+          "role": "mushroom",
+          "notes": "Ngâm mềm, bỏ chân, thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Trứng gà",
+          "quantity": 2,
+          "unit": "quả",
+          "role": "protein",
+          "notes": "Tráng mỏng, thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 20,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Rau mùi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Nước luộc gà sạch",
+          "quantity": 100,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Để nguội và lọc sạch; dùng pha sốt.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Pha nước xào.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 25,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Chia cho phần miến và lòng mề.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        },
+        {
+          "name": "Hành phi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Rắc trước khi ăn.",
+          "scaling_rule": "linear",
+          "sequence": 15
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 16
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 17
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch lòng mề bằng dụng cụ riêng, nấu chín hoàn toàn rồi thái miếng. Ngâm miến đến khi mềm dẻo và để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Ngâm nấm mềm, thái sợi; thái cà rốt, hành tây, hành lá và rau mùi. Tráng trứng mỏng rồi thái sợi. Pha nước mắm với nước luộc gà sạch."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Xào miến riêng trên lửa vừa, thêm nước sốt từng ít một đến khi sợi trong và tơi; trút ra đĩa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Phi hành, xào lòng mề đã chín cùng nấm, cà rốt rồi hành tây. Cho giá vào đảo nhanh; trộn miến trở lại, nêm lại và làm nóng đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm trứng, hành lá, rau mùi và hành phi; dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/doi-song-cooking-mien-xao-long-me-ga-4706819.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Cách làm miến xào lòng mề gà",
+          "use": "Đối chiếu nguyên liệu, khẩu phần 3–4 người, thời gian 45 phút và kỹ thuật xào miến riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 55,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "mien_xao_long_me_ga",
+      "keywords": [
+        "miến xào lòng mề gà",
+        "miến dong xào lòng gà",
+        "miến xào lòng gà"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món miến",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "miến dong",
+          "lòng mề gà",
+          "nấm hương",
+          "mộc nhĩ"
+        ],
+        "cooking_method": [
+          "ngâm",
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 25,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Dưa góp",
+          "Rau sống"
+        ],
+        "keywords": [
+          "miến xào lòng mề gà",
+          "miến dong xào lòng gà",
+          "miến xào lòng gà"
+        ],
+        "recipe_family": "mien_xao_long_me_ga"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/mien-xao-long-me-ga-960.webp",
+          "page_url": "https://vnexpress.net/doi-song-cooking-mien-xao-long-me-ga-4706819.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Miến dong xào lòng mề gà với nấm hương, mộc nhĩ, cà rốt, giá và trứng trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Chốt lượng nước sốt để miến tơi, không khô hay nhão.",
+          "Xác nhận định lượng lòng gà và thời gian nấu chín an toàn."
+        ]
+      }
+    },
+    {
+      "id": "BV827",
+      "slug": "long-heo-chien-nuoc-mam",
+      "name": "Lòng heo chiên nước mắm",
+      "aliases": [
+        "Lòng non chiên nước mắm",
+        "Lòng chiên mắm tỏi"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần Bếp Việt ước tính 4 người; nguồn không ghi số phần.",
+      "prep_time": 30,
+      "cook_time": 30,
+      "passive_time": 0,
+      "description": "Lòng non được nấu chín, chiên vàng rồi đảo nhanh trong lớp mắm tỏi ớt mặn ngọt. Đậu bắp, hành tây và rau sống giúp bữa ăn cân vị hơn.",
+      "finished_dish": "Lòng non vàng nhẹ, phủ lớp mắm tỏi bóng mỏng; đậu bắp và hành tây vừa chín.",
+      "serving": "Dọn nóng với xà lách, cà chua và cơm trắng.",
+      "tips": [
+        "Lau lòng thật ráo trước khi chiên để hạn chế dầu bắn.",
+        "Luộc chín hoàn toàn trước khi chiên vàng; màu vàng bên ngoài không bảo đảm phần trong đã chín."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món chiên",
+        "Món ăn với cơm"
+      ],
+      "main_ingredient": [
+        "lòng non heo",
+        "nước mắm",
+        "đậu bắp"
+      ],
+      "cooking_method": [
+        "luộc",
+        "chiên",
+        "rim"
+      ],
+      "search_terms": [
+        "lòng heo chiên nước mắm",
+        "lòng non chiên mắm",
+        "lòng chiên mắm tỏi"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Lòng non chiên nước mắm tỏi ớt cùng đậu bắp và hành tây trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn không ghi định lượng và thời gian. Khối lượng một bộ lòng, lượng dầu và thời gian trong bản Bếp Việt đang ước tính; chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau xà lách cà chua"
+      ],
+      "ingredients": [
+        {
+          "name": "Lòng non heo",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Khối lượng ước tính sau mua; làm sạch trước khi nấu.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Xà lách",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái miếng ăn kèm.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Đậu bắp",
+          "quantity": 150,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, cắt xéo.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Ớt",
+          "quantity": 5,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Gia giảm theo khẩu vị.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Pha cùng đường làm xốt.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Đường",
+          "quantity": 15,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Điều chỉnh theo độ mặn của nước mắm.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Dùng sơ chế lòng.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Muối",
+          "quantity": 10,
+          "unit": "g",
+          "role": "cleaning",
+          "notes": "Một phần để sơ chế; rửa lại kỹ.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 600,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Lượng nháp để chiên; không tái dùng dầu bẩn.",
+          "scaling_rule": "vessel_dependent",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Giữ lòng lạnh đến khi sơ chế. Làm sạch với muối và giấm, xả kỹ; dùng dao, thớt riêng. Luộc lòng đến khi chín hoàn toàn, để ráo rồi cắt đoạn."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa sạch đậu bắp, hành tây, xà lách và cà chua; băm tỏi, thái ớt. Pha nước mắm với đường và một ít nước."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Lau lòng thật khô. Chiên trong dầu nóng vừa đến khi vàng nhẹ; gắp ra khay sạch, không để lòng sống tiếp xúc với dụng cụ đã sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Chắt bớt dầu, phi thơm tỏi và ớt. Rót hỗn hợp nước mắm, đun sôi nhẹ rồi cho lòng đã chín vào đảo phủ xốt."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm đậu bắp và hành tây, xào đến khi vừa chín. Dọn nóng cùng xà lách, cà chua."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/long-heo-chien-nuoc-mam-vi-dam-da-4399430.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Lòng heo chiên nước mắm",
+          "use": "Đối chiếu nguyên liệu, cách chiên và nước mắm tỏi ớt; Bếp Việt biên tập thêm bước nấu chín an toàn.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 60,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "long_heo_chien_nuoc_mam",
+      "keywords": [
+        "lòng heo chiên nước mắm",
+        "lòng non chiên mắm",
+        "lòng chiên mắm tỏi"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món chiên",
+          "Món ăn với cơm"
+        ],
+        "main_ingredient": [
+          "lòng non heo",
+          "nước mắm",
+          "đậu bắp"
+        ],
+        "cooking_method": [
+          "luộc",
+          "chiên",
+          "rim"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 30,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau xà lách cà chua"
+        ],
+        "keywords": [
+          "lòng heo chiên nước mắm",
+          "lòng non chiên mắm",
+          "lòng chiên mắm tỏi"
+        ],
+        "recipe_family": "long_heo_chien_nuoc_mam"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/long-heo-chien-nuoc-mam-960.webp",
+          "page_url": "https://vnexpress.net/long-heo-chien-nuoc-mam-vi-dam-da-4399430.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Lòng non chiên nước mắm tỏi ớt cùng đậu bắp và hành tây trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Cân lượng lòng sau làm sạch và thử lượng dầu, thời gian luộc/chiên.",
+          "Chốt độ mặn ngọt của lớp mắm và cách làm chín xuyên tâm."
+        ]
+      }
+    },
+    {
+      "id": "BV828",
+      "slug": "long-xao-nghe-mien-trung",
+      "name": "Lòng xào nghệ miền Trung",
+      "aliases": [
+        "Lòng xào nghệ",
+        "Lòng già xào nghệ"
+      ],
+      "region": [
+        "Trung"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 4–6 người; khẩu phần cơ sở 4 người.",
+      "prep_time": 30,
+      "cook_time": 25,
+      "passive_time": 15,
+      "description": "Lòng già xào với nghệ tươi, hành và tỏi cho màu vàng thơm; hẹ hoặc hành lá được thêm sau cùng. Món miền Trung dùng nóng với cơm hoặc bánh tráng nướng.",
+      "finished_dish": "Lòng già thấm nghệ, màu vàng ấm, xen hẹ xanh và lát hành; dùng nóng.",
+      "serving": "Dọn nóng với cơm hoặc bánh tráng nướng; ớt để riêng nếu cần.",
+      "tips": [
+        "Làm sạch lòng kỹ và nấu đến khi chín hoàn toàn trước khi nêm hoàn thiện.",
+        "Cân nghệ vừa phải để không lấn vị lòng hoặc tạo hậu đắng."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào",
+        "Đặc sản miền Trung"
+      ],
+      "main_ingredient": [
+        "lòng già",
+        "nghệ tươi",
+        "hẹ"
+      ],
+      "cooking_method": [
+        "sơ chế",
+        "xào"
+      ],
+      "search_terms": [
+        "lòng xào nghệ",
+        "lòng già xào nghệ miền Trung",
+        "lòng xào nghệ Quảng Ngãi"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Lòng già xào nghệ vàng cùng hẹ, hành và ớt trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 35 phút cho 4–6 người; Bếp Việt ước tính thêm thời gian làm sạch và làm chín lòng. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Bánh tráng nướng"
+      ],
+      "ingredients": [
+        {
+          "name": "Lòng già heo",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Làm sạch riêng; nấu chín trước khi xào.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nghệ tươi",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Giã nhỏ; chia hai phần.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hẹ",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Hoặc dùng hành lá; cắt đoạn.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Ớt bột",
+          "quantity": 1,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Gừng",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Dùng khi chần lòng.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Chanh",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "cleaning",
+          "notes": "Dùng sơ chế lòng; rửa lại kỹ.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch lòng riêng với muối, gừng và chanh; rửa lại kỹ. Chần rồi nấu lòng đến khi chín hoàn toàn, để ráo và cắt miếng."
+        },
+        {
+          "step": 2,
+          "instruction": "Giã nghệ; băm hành, tỏi; thái hành tây và hẹ. Ướp lòng với một phần nghệ, nước mắm, muối, hạt nêm và tiêu."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm hành, tỏi và phần nghệ còn lại. Cho lòng đã chín vào xào đều, nêm lại đến khi thấm."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm hành tây, đảo đến khi vừa mềm; cho hẹ vào cuối và xào nhanh. Nếm lại, dọn nóng với cơm hoặc bánh tráng nướng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/doi-song-cooking-long-xao-nghe-4527280.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Lòng xào nghệ",
+          "use": "Đối chiếu định lượng 500 g lòng già, nghệ tươi, gia vị và cách xào; vùng miền được đối chiếu riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://vnexpress.net/long-xao-nghe-mon-ngon-cua-nguoi-quang-ngai-2880265.html",
+          "publisher": "VnExpress",
+          "title": "Lòng xào nghệ của người Quảng Ngãi",
+          "use": "Đối chiếu cách ăn địa phương với hẹ và bánh tráng nướng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 70,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "long_xao_nghe_mien_trung",
+      "keywords": [
+        "lòng xào nghệ",
+        "lòng già xào nghệ miền Trung",
+        "lòng xào nghệ Quảng Ngãi"
+      ],
+      "tags": {
+        "region": [
+          "Trung"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào",
+          "Đặc sản miền Trung"
+        ],
+        "main_ingredient": [
+          "lòng già",
+          "nghệ tươi",
+          "hẹ"
+        ],
+        "cooking_method": [
+          "sơ chế",
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 25,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Bánh tráng nướng"
+        ],
+        "keywords": [
+          "lòng xào nghệ",
+          "lòng già xào nghệ miền Trung",
+          "lòng xào nghệ Quảng Ngãi"
+        ],
+        "recipe_family": "long_xao_nghe_mien_trung"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/long-xao-nghe-mien-trung-960.webp",
+          "page_url": "https://vnexpress.net/doi-song-cooking-long-xao-nghe-4527280.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Lòng già xào nghệ vàng cùng hẹ, hành và ớt trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Thử lượng nghệ và thời gian nấu lòng để món không đắng, không dai.",
+          "Rà cách gọi vùng miền và khẩu phần trước khi duyệt."
+        ]
+      }
+    },
+    {
+      "id": "BV829",
+      "slug": "tim-heo-xao-mang-tay",
+      "name": "Tim heo xào măng tây",
+      "aliases": [
+        "Tim heo xào măng tây tỏi",
+        "Măng tây xào tim heo"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 4 phần; cần chốt lại thời gian sơ chế.",
+      "prep_time": 20,
+      "cook_time": 15,
+      "passive_time": 10,
+      "description": "Tim heo thái lát xéo, xào nhanh với hành tăm và tỏi, dùng cùng măng tây áp chảo giòn xanh. Vị chua nhẹ từ giấm làm món sáng vị.",
+      "finished_dish": "Măng tây xanh vừa chín, tim heo thái lát chín đều và phủ lớp xốt nhẹ.",
+      "serving": "Dọn nóng với cơm; thêm ngò rí và tiêu ngay trước khi ăn.",
+      "tips": [
+        "Cắt tim thành lát đều để chín cùng lúc.",
+        "Xào theo mẻ nhỏ để tim chín đều mà không bị ra nhiều nước."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "tim heo",
+        "măng tây",
+        "hành tăm"
+      ],
+      "cooking_method": [
+        "ướp",
+        "áp chảo",
+        "xào"
+      ],
+      "search_terms": [
+        "tim heo xào măng tây",
+        "măng tây xào tim heo",
+        "tim heo xào măng tây tỏi"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Tim heo xào măng tây với hành tăm, hành tây và tỏi trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút; bản Bếp Việt tách thêm thời gian ướp và sơ chế. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Tim heo",
+          "quantity": 1,
+          "unit": "quả",
+          "role": "meat",
+          "notes": "Bổ đôi, bỏ máu đông và gân; thái lát đều.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Măng tây",
+          "quantity": 400,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Bẻ bỏ phần già, cắt khúc khoảng 5 cm.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 30,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Khoảng 10 tép; đập dập.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tăm",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, đập dập.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 0.5,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Bột bắp",
+          "quantity": 5,
+          "unit": "g",
+          "role": "thickener",
+          "notes": "Hòa với ít nước lạnh.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Rượu nấu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Dùng một phần để ướp.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thêm khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Bổ tim, bỏ máu đông và gân lớn; rửa sạch, để ráo rồi thái lát xéo đều nhau."
+        },
+        {
+          "step": 2,
+          "instruction": "Hòa bột bắp với ít nước. Ướp tim với tiêu, nước mắm, đường, một phần bột bắp và chút giấm khoảng 10 phút. Cắt măng tây, hành tây; đập dập tỏi và hành tăm."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Áp chảo măng tây với ít dầu đến khi vừa chín, gắp ra. Phi thơm tỏi và hành tăm; cho tim vào xào theo mẻ đến khi phần dày nhất chín hoàn toàn."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm hành tây, măng tây và phần bột bắp hòa nước còn lại; đảo nhanh cho xốt bám nhẹ. Nêm lại, rắc ngò rí và tiêu rồi dọn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/tim-heo-xao-mang-tay/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Tim heo xào măng tây",
+          "use": "Đối chiếu 1 quả tim, 400 g măng tây, hành tăm, hành tây và kỹ thuật xào; gia vị được biên tập lại.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "tim_heo_xao_mang_tay",
+      "keywords": [
+        "tim heo xào măng tây",
+        "măng tây xào tim heo",
+        "tim heo xào măng tây tỏi"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "tim heo",
+          "măng tây",
+          "hành tăm"
+        ],
+        "cooking_method": [
+          "ướp",
+          "áp chảo",
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau"
+        ],
+        "keywords": [
+          "tim heo xào măng tây",
+          "măng tây xào tim heo",
+          "tim heo xào măng tây tỏi"
+        ],
+        "recipe_family": "tim_heo_xao_mang_tay"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/tim-heo-xao-mang-tay-960.webp",
+          "page_url": "https://monngonmoingay.com/tim-heo-xao-mang-tay/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tim heo xào măng tây với hành tăm, hành tây và tỏi trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Chốt lượng gia vị thay thế gia vị thương hiệu trong nguồn.",
+          "Thử điểm chín và thời gian để tim mềm mà chín hoàn toàn."
+        ]
+      }
+    },
+    {
+      "id": "BV830",
+      "slug": "long-me-ga-xao-dua",
+      "name": "Lòng mề gà xào dứa",
+      "aliases": [
+        "Lòng gà xào dứa",
+        "Tim gan mề gà xào thơm"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Nguồn ghi 3–4 người; khẩu phần cơ sở 4 người.",
+      "prep_time": 20,
+      "cook_time": 20,
+      "passive_time": 15,
+      "description": "Tim, gan, mề và lòng gà được xào chín rồi đảo cùng dứa, cà rốt và hành tây. Dứa tạo vị chua ngọt dịu, hợp dùng nóng với cơm.",
+      "finished_dish": "Lòng mề gà chín đều, dứa vàng thơm và rau củ vừa mềm, không ra nhiều nước.",
+      "serving": "Dọn nóng cùng cơm trắng ngay sau khi xào.",
+      "tips": [
+        "Tách gan khỏi mề để canh thời gian; không để phần giữa còn sống.",
+        "Cho dứa và rau củ vào sau khi lòng mề đã chín."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "lòng mề gà",
+        "dứa",
+        "cà rốt"
+      ],
+      "cooking_method": [
+        "ướp",
+        "xào"
+      ],
+      "search_terms": [
+        "lòng mề gà xào dứa",
+        "lòng gà xào thơm",
+        "tim gan mề gà xào dứa"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Lòng mề gà xào dứa cùng cà rốt, hành tây và hành lá trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 30 phút; bản Bếp Việt tách thêm 15 phút ướp và thời gian làm chín lòng mề. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Lòng mề gà",
+          "quantity": 350,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Khoảng 1 bộ, làm sạch và cắt vừa.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "role": "fruit",
+          "notes": "Gọt vỏ, bỏ mắt, cắt miếng.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 0.5,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái lát mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành khô",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 20,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Ướp và nêm.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm sạch tim, gan, mề và lòng riêng; để ráo, cắt vừa ăn rồi ướp với chút nước mắm, muối, tiêu trong 15 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Gọt dứa, bỏ mắt, cắt miếng; thái cà rốt, hành tây, hành khô và hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm hành khô, xào lòng mề trên lửa lớn đến khi chín hoàn toàn; gắp ra đĩa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Xào dứa và cà rốt đến vừa chín, thêm hành tây rồi cho lòng mề trở lại. Đảo nóng đều, nêm lại."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm hành lá và tiêu, tắt bếp; dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vnexpress.net/long-ga-xao-dua-don-gian-4459246.html",
+          "publisher": "VnExpress Cooking",
+          "title": "Cách làm lòng mề gà xào dứa",
+          "use": "Đối chiếu một bộ lòng gà, dứa, hành tây, cà rốt, khẩu phần và kỹ thuật xào riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 55,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "long_me_ga_xao_dua",
+      "keywords": [
+        "lòng mề gà xào dứa",
+        "lòng gà xào thơm",
+        "tim gan mề gà xào dứa"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "lòng mề gà",
+          "dứa",
+          "cà rốt"
+        ],
+        "cooking_method": [
+          "ướp",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "lòng mề gà xào dứa",
+          "lòng gà xào thơm",
+          "tim gan mề gà xào dứa"
+        ],
+        "recipe_family": "long_me_ga_xao_dua"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/long-me-ga-xao-dua-960.webp",
+          "page_url": "https://vnexpress.net/long-ga-xao-dua-don-gian-4459246.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Lòng mề gà xào dứa cùng cà rốt, hành tây và hành lá trên đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Thử lượng dứa và thời gian nấu gan, mề riêng.",
+          "Chốt khẩu phần và gia vị."
+        ]
+      }
+    },
+    {
+      "id": "BV831",
+      "slug": "cat-heo-xao-dua-hanh",
+      "name": "Cật heo xào dứa hành",
+      "aliases": [
+        "Cật xào dứa hành",
+        "Cật heo xào dứa cần tây"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần Bếp Việt ước tính 4 người từ lượng hai quả cật; cần cân sau sơ chế.",
+      "prep_time": 30,
+      "cook_time": 15,
+      "passive_time": 0,
+      "description": "Cật heo khía vân xào nhanh, trộn cùng dứa, hành tây, cần tây và hẹ. Dứa tạo vị chua ngọt nhẹ, dùng nóng với cơm.",
+      "finished_dish": "Cật thái khía chín đều, dứa và hành tây vừa mềm, cần tây và hẹ xanh thơm.",
+      "serving": "Dọn ngay sau khi xào, dùng với cơm trắng.",
+      "tips": [
+        "Bỏ sạch phần màng trắng và ống bên trong cật trước khi thái.",
+        "Xào cật riêng theo mẻ và nấu chín hoàn toàn trước khi trộn rau củ."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "cật heo",
+        "dứa",
+        "cần tây",
+        "hẹ"
+      ],
+      "cooking_method": [
+        "sơ chế",
+        "xào"
+      ],
+      "search_terms": [
+        "cật heo xào dứa hành",
+        "cật xào dứa",
+        "cật heo xào cần tây"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Cật heo xào dứa, hành tây, cần tây và hẹ trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn nêu hai quả cật nhưng không ghi khẩu phần và thời gian; lượng gừng trong nguồn được giảm ở bản nháp. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Cật heo",
+          "quantity": 2,
+          "unit": "quả",
+          "role": "meat",
+          "notes": "Bổ dọc, bỏ sạch màng trắng và ống bên trong.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Dứa",
+          "quantity": 0.5,
+          "unit": "quả",
+          "role": "fruit",
+          "notes": "Gọt vỏ, cắt miếng.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Gừng",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Thái sợi; lượng giảm so với nguồn.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Cần tây",
+          "quantity": 60,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hẹ",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Bổ dọc cật, bỏ toàn bộ màng trắng và ống bên trong; rửa sạch, thái khía vân và để ráo. Thái gừng sợi, ướp nhẹ cật."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt dứa, hành tây, cần tây và hẹ; băm tỏi."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm tỏi và một phần gừng; xào cật theo mẻ đến khi phần dày nhất chín hoàn toàn, gắp ra đĩa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Xào dứa, hành tây và cần tây vừa mềm; cho cật trở lại chảo, đảo nóng đều. Thêm hẹ gần cuối, nêm lại và dọn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://eva.vn/bep-eva/cat-heo-xao-dua-hanh-don-gian-ngon-com-c162a220310.html",
+          "publisher": "Bếp Eva",
+          "title": "Cật heo xào dứa hành",
+          "use": "Đối chiếu hai quả cật, dứa, hành tây, gừng, tỏi, cần tây, hẹ và kỹ thuật xào riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "cat_heo_xao_dua_hanh",
+      "keywords": [
+        "cật heo xào dứa hành",
+        "cật xào dứa",
+        "cật heo xào cần tây"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "cật heo",
+          "dứa",
+          "cần tây",
+          "hẹ"
+        ],
+        "cooking_method": [
+          "sơ chế",
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 30,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau"
+        ],
+        "keywords": [
+          "cật heo xào dứa hành",
+          "cật xào dứa",
+          "cật heo xào cần tây"
+        ],
+        "recipe_family": "cat_heo_xao_dua_hanh"
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.43,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "4 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.28,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/cat-heo-xao-dua-hanh-960.webp",
+          "page_url": "https://eva.vn/bep-eva/cat-heo-xao-dua-hanh-don-gian-ngon-com-c162a220310.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Cật heo xào dứa, hành tây, cần tây và hẹ trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Cân cật sau khi làm sạch để chốt số phần.",
+          "Thử lượng gừng, xốt và thời gian giữ cật mềm khi nấu chín."
+        ]
+      }
+    },
+    {
+      "id": "BV832",
+      "slug": "gan-heo-xao-bong-he",
+      "name": "Gan heo xào bông hẹ",
+      "aliases": [
+        "Gan xào bông hẹ",
+        "Gan heo xào hẹ"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 2,
+      "serving_basis": "Nguồn ghi 2 người; lượng gan và bông hẹ theo công thức nguồn.",
+      "prep_time": 10,
+      "cook_time": 10,
+      "passive_time": 10,
+      "description": "Gan heo thái lát xào chín rồi trộn với bông hẹ, hành tây và cà rốt. Hẹ thơm, rau củ giữ độ giòn; món dùng nóng cùng cơm.",
+      "finished_dish": "Gan heo chín đều, bông hẹ xanh vừa tới, cà rốt và hành tây còn độ giòn.",
+      "serving": "Dọn nóng với cơm trắng; không để gan chín tiếp lâu trong chảo.",
+      "tips": [
+        "Thái gan đều miếng và xào theo mẻ.",
+        "Dùng nhiệt kế thực phẩm kiểm tra phần dày nhất đạt tối thiểu 71°C."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "gan heo",
+        "bông hẹ",
+        "cà rốt"
+      ],
+      "cooking_method": [
+        "ướp",
+        "xào"
+      ],
+      "search_terms": [
+        "gan heo xào bông hẹ",
+        "gan xào hẹ",
+        "gan heo xào hẹ cà rốt"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Gan heo xào bông hẹ cùng cà rốt và hành tây trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 20 phút cho 2 người; bản Bếp Việt tách thêm 10 phút ướp. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Gan heo",
+          "quantity": 150,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Thái lát đều; giữ lạnh tới khi chế biến.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Bông hẹ",
+          "quantity": 150,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa, để ráo và cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Thái lát mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Ướp gan.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": 10,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Có thể thay bằng xốt nấm.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Thái gan thành lát đều, giữ lạnh tới khi sơ chế; ướp nhẹ với tiêu, nước tương và ít dầu."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt bông hẹ, thái hành tây và cà rốt; băm tỏi."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm tỏi, xào gan theo mẻ đến khi phần dày nhất đạt ít nhất 71°C; gắp ra đĩa sạch."
+        },
+        {
+          "step": 2,
+          "instruction": "Xào cà rốt và hành tây vừa chín, thêm bông hẹ rồi cho gan trở lại chảo. Nêm nhẹ, đảo nóng đều và dùng ngay."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.giadinhnestle.com.vn/bat-mi-cach-lam-gan-xao-he",
+          "publisher": "Gia Đình Nestlé",
+          "title": "Gan xào hẹ",
+          "use": "Đối chiếu 150 g gan, 150 g bông hẹ, hành tây, cà rốt, thời gian 20 phút và cách xào riêng.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/3-cach-lam-mon-gan-heo-xao-cuc-nhanh-chong-don-gian-dam-bao-04236",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm gan heo xào",
+          "use": "Đối chiếu biến thể gan heo xào giá hẹ.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 30,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "gan_heo_xao_bong_he",
+      "keywords": [
+        "gan heo xào bông hẹ",
+        "gan xào hẹ",
+        "gan heo xào hẹ cà rốt"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "gan heo",
+          "bông hẹ",
+          "cà rốt"
+        ],
+        "cooking_method": [
+          "ướp",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 2,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau"
+        ],
+        "keywords": [
+          "gan heo xào bông hẹ",
+          "gan xào hẹ",
+          "gan heo xào hẹ cà rốt"
+        ],
+        "recipe_family": "gan_heo_xao_bong_he"
+      },
+      "scaling": {
+        "base_servings": 2,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 3,
+            "seasoning_start_factor": 2.55,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/gan-heo-xao-bong-he-960.webp",
+          "page_url": "https://www.giadinhnestle.com.vn/bat-mi-cach-lam-gan-xao-he",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Gan heo xào bông hẹ cùng cà rốt và hành tây trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Chốt gia vị phổ thông thay phần gia vị thương hiệu trong nguồn.",
+          "Thử kết cấu gan ở nhiệt độ chín an toàn."
+        ]
+      }
+    },
+    {
+      "id": "BV833",
+      "slug": "huyet-heo-xao-gia-he",
+      "name": "Huyết heo xào giá hẹ",
+      "aliases": [
+        "Huyết xào giá hẹ",
+        "Huyết heo xào giá đỗ hẹ"
+      ],
+      "region": [],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 3,
+      "serving_basis": "Nguồn ghi 3 phần; chỉ dùng huyết heo đã nấu chín và bảo quản lạnh đúng cách.",
+      "prep_time": 45,
+      "cook_time": 15,
+      "passive_time": 0,
+      "description": "Miếng huyết heo đã nấu chín được làm nóng cùng giá đỗ, hẹ và hành tỏi. Món xào dân dã, thơm nhẹ, dùng nóng với cơm.",
+      "finished_dish": "Miếng huyết chín mềm còn nguyên khối, giá vừa chín, hẹ xanh và hành tỏi thơm.",
+      "serving": "Dọn nóng với cơm; dùng dụng cụ sạch và ăn ngay sau khi nấu.",
+      "tips": [
+        "Chỉ mua huyết đã nấu chín, nguồn gốc rõ ràng và giữ lạnh theo nhãn.",
+        "Làm nóng đều phần giữa trước khi cho rau vào; không dùng huyết sống."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "huyết heo đã nấu chín",
+        "giá đỗ",
+        "hẹ"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "huyết heo xào giá hẹ",
+        "huyết xào giá đỗ",
+        "huyết heo xào hẹ"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Huyết heo đã nấu chín xào cùng giá đỗ, hẹ và hành tỏi trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Nguồn ghi 45 phút chuẩn bị, 15 phút chế biến; chỉ tiếp tục nếu xác minh được huyết đã nấu chín. Chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau"
+      ],
+      "ingredients": [
+        {
+          "name": "Huyết heo đã nấu chín",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Mua loại đã nấu chín, bảo quản lạnh đúng nhãn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Giá đỗ",
+          "quantity": 300,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nhặt, rửa sạch, để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hẹ",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 15,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm vừa.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Dùng phi hành tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Giữ huyết đã nấu chín trong ngăn mát tới khi chế biến; cắt khối vừa ăn, dùng dụng cụ sạch. Nhặt rửa giá và hẹ; để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm tỏi, hành tím; thái hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm hành tím và tỏi, cho huyết đã chín vào đảo nhẹ đến khi nóng đều ở giữa."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm giá, xào nhanh đến khi vừa mềm; cho hẹ vào cuối, nêm nước mắm, đường, muối và tiêu. Đảo đến khi món nóng đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Rắc hành lá, dọn nóng và dùng dụng cụ sạch."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-mon-huyet-xao-gia-he-thanh-mat-thom-ngon-cho-bua-com-23273",
+          "publisher": "Điện máy XANH",
+          "title": "Huyết xào giá hẹ",
+          "use": "Đối chiếu nguyên liệu và trình tự xào; bản Bếp Việt chỉ dùng huyết đã nấu chín, không có tiết sống.",
+          "accessed_at": "2026-11-27",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 60,
+      "time_unit": "phút",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "huyet_heo_xao_gia_he",
+      "keywords": [
+        "huyết heo xào giá hẹ",
+        "huyết xào giá đỗ",
+        "huyết heo xào hẹ"
+      ],
+      "tags": {
+        "region": [],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "huyết heo đã nấu chín",
+          "giá đỗ",
+          "hẹ"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 45,
+        "cook_time": 15,
+        "servings": 3,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau"
+        ],
+        "keywords": [
+          "huyết heo xào giá hẹ",
+          "huyết xào giá đỗ",
+          "huyết heo xào hẹ"
+        ],
+        "recipe_family": "huyet_heo_xao_gia_he"
+      },
+      "scaling": {
+        "base_servings": 3,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.67,
+            "seasoning_start_factor": 0.57,
+            "example": "2 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 3,
+            "main_factor": 1,
+            "seasoning_start_factor": 0.85,
+            "example": "3 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          },
+          {
+            "servings": 6,
+            "main_factor": 2,
+            "seasoning_start_factor": 1.7,
+            "example": "6 servings",
+            "instruction": "Scale the main ingredients, then adjust salt and sauces gradually to taste."
+          }
+        ],
+        "rules": [
+          "Định lượng gia vị là điểm bắt đầu; nếm và điều chỉnh theo nguyên liệu thực tế.",
+          "Thời gian có thể thay đổi theo kích thước nội tạng và thiết bị nấu."
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/huyet-heo-xao-gia-he-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-mon-huyet-xao-gia-he-thanh-mat-thom-ngon-cho-bua-com-23273",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món được tạo riêng cho Bếp Việt; trang nguồn chỉ dùng để đối chiếu công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Huyết heo đã nấu chín xào cùng giá đỗ, hẹ và hành tỏi trong đĩa gốm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-11-27",
+          "photo_variant_note": "PNG nguồn 1672 × 941 có alpha; các bản WebP được xuất trên canvas trong suốt 3840 × 2160, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-11-27",
+        "needs": [
+          "Xác minh nguồn cung huyết chín và quy trình bảo quản trước khi phát hành.",
+          "Thử thời gian làm nóng và lượng gia vị."
+        ]
+      }
+    }
+  ]
+}
