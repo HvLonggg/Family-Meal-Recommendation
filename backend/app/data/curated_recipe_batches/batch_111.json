@@ -1,0 +1,329 @@
+{
+  "batch": 111,
+  "description": "Một món canh cơm nhà được rà trùng, đối chiếu nguồn, biên tập song ngữ Việt–Anh và tạo ảnh riêng cho Bếp Việt. Công thức là bản nháp biên tập, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV862",
+      "slug": "canh-doc-mung-nau-suon",
+      "name": "Canh dọc mùng nấu sườn",
+      "aliases": [
+        "Canh sườn dọc mùng",
+        "Canh dọc mùng sườn chua"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần bốn người ăn cùng cơm; gia giảm độ chua và lượng nước theo khẩu vị.",
+      "prep_time": 25,
+      "cook_time": 40,
+      "passive_time": 0,
+      "description": "Sườn heo ninh mềm trong nước canh chua dịu từ me, cà chua và dứa. Dọc mùng được sơ chế kỹ, nấu vừa chín để giữ độ giòn nhẹ; món hợp dùng nóng trong bữa cơm gia đình.",
+      "finished_dish": "Nước canh trong, chua thanh; sườn chín mềm, dọc mùng không còn vị ngứa và vẫn giữ độ giòn nhẹ. Cà chua và dứa còn nguyên miếng, không nát nhừ.",
+      "serving": "Múc sườn, dọc mùng và nước canh ra tô, rắc hành lá cùng ngò gai. Dùng nóng với cơm trắng.",
+      "tips": [
+        "Đeo găng khi tước vỏ dọc mùng; bóp nhẹ với muối, rửa kỹ và vắt ráo để giảm ngứa.",
+        "Chần sườn rồi rửa lại trước khi ninh để nước canh trong hơn.",
+        "Cho dọc mùng vào gần cuối, nấu đến khi vừa chín mềm; nếm me và gia vị trước khi tắt bếp."
+      ],
+      "dish_type": [
+        "Món canh",
+        "Món chua",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "sườn heo",
+        "dọc mùng",
+        "me",
+        "dứa"
+      ],
+      "cooking_method": [
+        "ninh",
+        "nấu"
+      ],
+      "search_terms": [
+        "canh dọc mùng nấu sườn",
+        "canh sườn dọc mùng",
+        "canh dọc mùng sườn chua",
+        "canh sườn nấu dọc mùng",
+        "món canh chua ăn cơm"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Tô canh dọc mùng nấu sườn với cà chua, dứa và nước me chua dịu; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian là ước tính biên tập, có thể thay đổi theo kích thước miếng sườn và độ già của dọc mùng. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Thịt rang hoặc cá kho",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Sườn heo",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Chặt miếng vừa ăn, ưu tiên sườn non có xương.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Dọc mùng",
+          "quantity": 4,
+          "unit": "cọng",
+          "role": "vegetable",
+          "notes": "Tước xơ, cắt xéo; đeo găng khi sơ chế, bóp nhẹ với muối rồi rửa kỹ và vắt ráo.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 2,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Rửa sạch, bổ múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dứa",
+          "quantity": 150,
+          "unit": "g",
+          "role": "fruit",
+          "notes": "Gọt vỏ, bỏ mắt và cắt miếng vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Me chín",
+          "quantity": 25,
+          "unit": "g",
+          "role": "acid",
+          "notes": "Dằm với nước nóng, lọc lấy nước cốt; gia giảm theo độ chua.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 2,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Ngò gai",
+          "quantity": 2,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Cho từ từ để nêm nước canh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Gia giảm để cân bằng vị chua.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Muối",
+          "quantity": 4,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Một phần dùng sơ chế dọc mùng; phần còn lại nêm canh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng phi hành tím.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Nước",
+          "quantity": 1200,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Có thể thêm nước nóng nếu muốn nước canh loãng hơn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Chần sườn trong nước sôi khoảng 2 phút, đổ bỏ nước chần rồi rửa sạch. Tước xơ dọc mùng, cắt xéo; đeo găng, bóp nhẹ với một ít muối, rửa nhiều lần và vắt ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Bổ múi cau cà chua, cắt dứa vừa ăn. Dằm me với ít nước nóng, lọc lấy nước cốt; băm hành tím, thái hành lá và ngò gai."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi thơm hành tím với dầu ăn, cho sườn vào đảo đến khi săn mặt. Thêm khoảng 1,2 lít nước, đun sôi rồi hạ lửa; hớt bọt và ninh đến khi sườn mềm, khoảng 25–30 phút tùy miếng."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho cà chua và dứa vào nồi, nấu vài phút. Thêm nước cốt me, nước mắm và đường; nếm để nước canh có vị chua dịu, cân bằng."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho dọc mùng vào, nấu khoảng 5–7 phút đến khi chín mềm nhưng còn độ giòn nhẹ. Kiểm tra sườn đã chín hoàn toàn, nêm lại rồi thêm hành lá và ngò gai trước khi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-doc-mung-suon-chua-thanh-dam-vi-ngon-kho-cuong-23566",
+          "publisher": "Điện máy XANH",
+          "title": "Cách nấu canh dọc mùng sườn chua thanh đậm vị",
+          "use": "Đối chiếu tên món và tổ hợp sườn heo, dọc mùng, me, cà chua, dứa, rau thơm; tham khảo trình tự sơ chế và ninh sườn. Bếp Việt tự biên tập định lượng, mô tả và hướng dẫn; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 65,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-suon-chua",
+      "keywords": [
+        "canh dọc mùng",
+        "sườn heo",
+        "me",
+        "dứa",
+        "món canh chua"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món canh",
+          "Món chua",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "sườn heo",
+          "dọc mùng",
+          "me",
+          "dứa"
+        ],
+        "cooking_method": [
+          "ninh",
+          "nấu"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 25,
+        "cook_time": 40,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Thịt rang hoặc cá kho",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "canh dọc mùng",
+          "sườn heo",
+          "me",
+          "dứa",
+          "món canh chua"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu; nêm nước mắm và me từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh độ chua và mặn sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; thêm nước và gia vị từ từ, nếm lại trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-doc-mung-nau-suon-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-doc-mung-suon-chua-thanh-dam-vi-ngon-kho-cuong-23566",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; trang tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô canh dọc mùng nấu sườn với cà chua, dứa và nước me chua dịu; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1672 × 941; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp để xác nhận định lượng me, thời gian ninh sườn và cách sơ chế dọc mùng; rà soát công thức trước khi công bố."
+        ]
+      }
+    }
+  ]
+}

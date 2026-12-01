@@ -1,0 +1,945 @@
+{
+  "batch": 113,
+  "description": "Ba món cơm nhà được rà trùng, biên tập song ngữ Việt–Anh và có ảnh riêng nền trong suốt cho Bếp Việt. Công thức đang ở trạng thái bản nháp biên tập, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV867",
+      "slug": "nui-xao-bo",
+      "name": "Nui xào bò",
+      "aliases": [
+        "Nui xào thịt bò",
+        "Nui xào bò cà chua",
+        "Nui ống xào bò băm"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món ăn sáng",
+      "meal_type": [
+        "bữa sáng",
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khẩu phần bốn người; có thể dùng làm bữa sáng no bụng hoặc món chính gọn trong ngày.",
+      "prep_time": 15,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Nui ống dai mềm xào cùng bò băm, cà chua và hành tây. Sốt bám nhẹ quanh nui, vị đậm vừa phải cho bữa sáng no bụng hoặc bữa ăn gọn của gia đình.",
+      "finished_dish": "Nui chín tới, không bở dính; bò chín hoàn toàn và tơi; cà chua mềm thành lớp sốt mỏng, hành tây còn chút độ giòn.",
+      "serving": "Dọn nóng, rắc hành lá và tiêu. Có thể ăn riêng như bữa sáng hoặc dùng cùng dưa leo và rau sống đã rửa sạch.",
+      "tips": [
+        "Luộc nui vừa chín theo hướng dẫn bao bì, để ráo trước khi xào; cho nui vào chảo ở bước cuối để giữ độ dai.",
+        "Xào bò thành lớp mỏng để thịt chín đều; nêm nước tương và dầu hào từ ít đến vừa.",
+        "Nước tương có đậu nành; nui thường làm từ lúa mì và dầu hào có thể chứa hàu. Kiểm tra nhãn dị ứng; dùng dụng cụ sạch riêng sau khi tiếp xúc thịt sống."
+      ],
+      "dish_type": [
+        "Món ăn sáng",
+        "Món xào",
+        "Món mặn"
+      ],
+      "main_ingredient": [
+        "nui",
+        "thịt bò",
+        "cà chua",
+        "hành tây"
+      ],
+      "cooking_method": [
+        "luộc",
+        "xào"
+      ],
+      "search_terms": [
+        "nui xào bò",
+        "nui xào thịt bò",
+        "nui xào bò cà chua",
+        "nui ống xào bò băm",
+        "beef macaroni",
+        "beef and tomato macaroni stir-fry"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa nui ống xào bò băm với cà chua, hành tây và hành lá; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian là ước tính biên tập cho bốn phần; luộc nui khoảng 10–12 phút theo loại nui và thời gian xào thay đổi theo bếp. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Dưa leo và rau sống đã rửa sạch",
+        "Canh rau thanh nhẹ"
+      ],
+      "ingredients": [
+        {
+          "name": "Nui khô dạng ống",
+          "quantity": 320,
+          "unit": "g",
+          "role": "staple",
+          "notes": "Luộc theo hướng dẫn bao bì, vớt khi vừa chín.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Thịt bò xay",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Giữ lạnh đến lúc chế biến.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà chua chín",
+          "quantity": 300,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Bỏ cuống, cắt hạt lựu hoặc múi nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ nhỏ",
+          "role": "vegetable",
+          "notes": "Thái múi mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 3,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 3,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Chia cho phần xào bò và nui.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm từ từ; có thành phần đậu nành.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu hào",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Có thể giảm theo khẩu vị; kiểm tra nhãn dị ứng.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Dầu mè",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "oil",
+          "notes": "Tạo mùi thơm, không bắt buộc.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị chua của cà chua.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo độ mặn của gia vị.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc cuối món.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Nước",
+          "quantity": 2000,
+          "unit": "ml",
+          "role": "process_aid",
+          "notes": "Dùng luộc nui rồi bỏ; lượng thực tế tùy nồi.",
+          "scaling_rule": "linear",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun sôi nước, thêm một phần muối. Luộc nui đến vừa chín theo hướng dẫn bao bì, vớt ra để ráo; giữ lại một ít nước luộc nếu cần làm loãng sốt."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa cà chua, bỏ cuống và cắt nhỏ. Thái hành tây, băm tỏi, rửa và cắt hành lá. Chuẩn bị sẵn gia vị; giữ bò lạnh đến khi bắt đầu xào."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng một phần dầu, phi tỏi thơm. Cho bò xay vào, dàn mỏng và đảo đến khi không còn phần thịt sống; nêm một phần nước tương và dầu hào."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm cà chua, đảo đến khi mềm và tạo lớp sốt. Cho hành tây vào, xào đến khi vừa trong."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho nui đã luộc, phần gia vị còn lại và dầu mè vào chảo. Đảo nhanh để sốt phủ đều; kiểm tra bò chín hoàn toàn, nêm lại, thêm hành lá và tiêu rồi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/nui-xao-bo-165386",
+          "publisher": "FPT Shop",
+          "title": "Mách bạn 2 công thức làm nui xào bò đầy dinh dưỡng và hấp dẫn cho bữa sáng của cả nhà",
+          "use": "Đối chiếu nhánh nui xào bò cà chua, các nguyên liệu chính và trình tự luộc nui, xào bò rồi trộn nui. Bếp Việt tự biên tập định lượng cho bốn người và diễn đạt lại hướng dẫn; chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 35,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "nui-xao-thit-bo",
+      "keywords": [
+        "nui ống",
+        "thịt bò xay",
+        "cà chua",
+        "món xào",
+        "bữa sáng"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa sáng",
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món ăn sáng",
+          "Món xào",
+          "Món mặn"
+        ],
+        "main_ingredient": [
+          "nui",
+          "thịt bò",
+          "cà chua",
+          "hành tây"
+        ],
+        "cooking_method": [
+          "luộc",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Dưa leo và rau sống đã rửa sạch",
+          "Canh rau thanh nhẹ"
+        ],
+        "keywords": [
+          "nui ống",
+          "thịt bò xay",
+          "cà chua",
+          "món xào",
+          "bữa sáng"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; thêm gia vị từ từ và nếm lại trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/nui-xao-bo-960.webp",
+          "page_url": "https://fptshop.com.vn/tin-tuc/dien-may/nui-xao-bo-165386",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn liên kết chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa nui ống xào bò băm với cà chua, hành tây và hành lá; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất theo canvas dự án, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp xác nhận định lượng nui và bò cho bốn phần, độ mềm sau luộc/xào, lượng dầu và gia vị; kiểm tra thịt bò xay chín hoàn toàn."
+        ]
+      }
+    },
+    {
+      "id": "BV868",
+      "slug": "cha-que",
+      "name": "Chả quế",
+      "aliases": [
+        "Giò quế",
+        "Chả lụa quế"
+      ],
+      "region": [
+        "Bắc"
+      ],
+      "province": [
+        "Hà Nội"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khẩu phần bốn người dùng làm món mặn hoặc món ăn kèm trong bữa cơm.",
+      "prep_time": 35,
+      "cook_time": 45,
+      "passive_time": 45,
+      "description": "Thịt heo xay mịn quyện bột quế và gia vị, hấp chín rồi áp chảo vàng nhẹ. Chả có thớ dai mềm, thơm quế rõ nhưng không nồng, phù hợp ăn cùng cơm hoặc bánh.",
+      "finished_dish": "Khối chả chín đều, cắt lát giữ hình; ruột màu hồng be đồng nhất, mặt ngoài vàng nâu nhẹ và không khô.",
+      "serving": "Thái lát vừa ăn, dùng cùng cơm nóng, bánh mì, xôi hoặc dưa góp.",
+      "tips": [
+        "Chia thịt thành mẻ nhỏ khi xay và giữ lạnh để thịt không nóng nhão; chỉ áp chảo sau khi chả đã hấp chín.",
+        "Thêm bột quế từ từ để mùi thơm không át vị thịt; đo chính xác bột nở và bột năng.",
+        "Nước mắm có thành phần cá. Giữ thịt xay lạnh, rửa tay và dụng cụ sau khi xử lý thịt sống; chả cần chín tới tâm ít nhất 71°C."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món ăn kèm",
+        "Món truyền thống"
+      ],
+      "main_ingredient": [
+        "thịt heo",
+        "bột quế"
+      ],
+      "cooking_method": [
+        "xay",
+        "hấp",
+        "áp chảo"
+      ],
+      "search_terms": [
+        "chả quế",
+        "giò quế",
+        "chả lụa quế",
+        "Vietnamese cinnamon pork loaf",
+        "cinnamon pork sausage"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa chả quế cắt lát với lớp ngoài vàng nâu và ruột hồng be; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian là ước tính biên tập: khoảng 35 phút sơ chế, 45 phút làm lạnh và 45 phút hấp/áp chảo; tổng thời gian thực tế có thể dao động khoảng 1 giờ 40 phút đến 2 giờ 25 phút. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Bánh mì hoặc xôi",
+        "Dưa góp"
+      ],
+      "ingredients": [
+        {
+          "name": "Thịt nạc vai hoặc thịt mông heo",
+          "quantity": 400,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Lọc gân lớn, cắt nhỏ và giữ lạnh trước khi xay.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 12,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Điều chỉnh theo độ mặn; có thành phần cá.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Bột quế",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng lượng khởi điểm; có thể giảm nếu mùi quá nồng.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Bột điều",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tạo màu vàng cam nhạt cho mặt chả.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Bột nở",
+          "quantity": 2,
+          "unit": "g",
+          "role": "process_aid",
+          "notes": "Đong chính xác, không tự ý tăng lượng.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 4,
+          "unit": "g",
+          "role": "binder",
+          "notes": "Hòa với một ít nước lạnh trước khi xay.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Đường",
+          "quantity": 15,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Lượng khởi điểm, cần thử lại độ ngọt.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng một phần khi ướp.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Chia ít cho hỗn hợp, phần quét mặt và áp chảo.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Nước lạnh",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Hòa bột năng và bột nở; có thể cần ít hơn.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa thịt, thấm thật khô, bỏ phần bì và cắt miếng nhỏ. Ướp với nước mắm, đường và tiêu khoảng 30 phút trong ngăn mát."
+        },
+        {
+          "step": 2,
+          "instruction": "Đặt thịt vào ngăn đông đến khi lạnh cứng vừa nhưng chưa đông thành khối. Chia nhỏ mẻ xay để giữ nhiệt độ thấp."
+        },
+        {
+          "step": 3,
+          "instruction": "Hòa bột năng và bột nở với nước lạnh. Chuẩn bị riêng bột quế, bột điều và dầu ăn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Xay thịt từng mẻ ngắn đến khi mịn dẻo; trong lúc xay thêm hỗn hợp bột đã hòa. Dừng xay nếu thịt nóng lên."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn đều bột quế và một ít dầu vào thịt. Nặn thành khối bầu dục hoặc ép vào khuôn chịu nhiệt đã thoa dầu; làm lạnh thêm khoảng 15–20 phút."
+        },
+        {
+          "step": 3,
+          "instruction": "Hấp đến khi tâm khối chả chín hoàn toàn. Thời gian tùy độ dày; dùng nhiệt kế thực phẩm để kiểm tra, không chỉ dựa vào phút."
+        },
+        {
+          "step": 4,
+          "instruction": "Hòa bột điều với phần dầu còn lại, quét mỏng lên mặt chả đã hấp và để ráo; áp chảo lửa nhỏ đến khi các mặt vàng đều. Để nguội bớt rồi thái lát."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-lam-cha-que-163090",
+          "publisher": "FPT Shop",
+          "title": "Cách làm chả quế dai giòn, hương vị thơm ngon đúng điệu",
+          "use": "Đối chiếu thịt heo, nước mắm, bột quế, bột điều, bột nở, bột năng và quy trình làm lạnh, xay, hấp rồi áp chảo. Bếp Việt tự biên tập định lượng, thời gian và hướng dẫn; chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/doi-vi-ngay-tet-voi-mon-cha-que-nha-lam-thom-ngon-tuyet-dinh-00856",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm chả quế giòn dai thơm ngon chuẩn vị an toàn tại nhà",
+          "use": "Đối chiếu thêm cách xử lý thịt lạnh, tạo hình và làm chín chả tại nhà. Hai nguồn có mốc làm lạnh và hấp khác nhau; Bếp Việt ghi rõ đây là ước tính cần thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 125,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "cha-que-heo",
+      "keywords": [
+        "chả quế",
+        "giò quế",
+        "thịt heo",
+        "bột quế",
+        "món mặn miền Bắc"
+      ],
+      "tags": {
+        "region": [
+          "Bắc"
+        ],
+        "province": [
+          "Hà Nội"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món ăn kèm",
+          "Món truyền thống"
+        ],
+        "main_ingredient": [
+          "thịt heo",
+          "bột quế"
+        ],
+        "cooking_method": [
+          "xay",
+          "hấp",
+          "áp chảo"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 35,
+        "cook_time": 45,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Bánh mì hoặc xôi",
+          "Dưa góp"
+        ],
+        "keywords": [
+          "chả quế",
+          "giò quế",
+          "thịt heo",
+          "bột quế",
+          "món mặn miền Bắc"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; thêm gia vị từ từ và nếm lại trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/cha-que-960.webp",
+          "page_url": "https://fptshop.com.vn/tin-tuc/dien-may/cach-lam-cha-que-163090",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn liên kết chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa chả quế cắt lát với lớp ngoài vàng nâu và ruột hồng be; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất theo canvas dự án, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp xác nhận tỷ lệ gia vị, bột nở/bột năng, thời gian làm lạnh và hấp theo khuôn; kiểm tra nhiệt độ tâm chả."
+        ]
+      }
+    },
+    {
+      "id": "BV869",
+      "slug": "bap-cai-xao-ca-chua",
+      "name": "Bắp cải xào cà chua",
+      "aliases": [
+        "Cải bắp xào cà chua",
+        "Bắp cải xào sốt cà chua"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khẩu phần rau cho bốn người ăn cùng cơm; có thể gia giảm theo số món trong bữa.",
+      "prep_time": 15,
+      "cook_time": 12,
+      "passive_time": 0,
+      "description": "Bắp cải xào nhanh trong sốt cà chua chua dịu, dậy mùi hành tỏi và chút tiêu. Món rau dễ kết hợp với cơm nóng, cá rán, đậu phụ hoặc món thịt kho.",
+      "finished_dish": "Sốt cà chua đỏ cam bám nhẹ quanh bắp cải; rau chín vừa, còn giòn ngọt và không đọng nhiều nước.",
+      "serving": "Dọn ngay khi còn nóng; có thể chan một ít sốt cà chua lên cơm.",
+      "tips": [
+        "Để bắp cải ráo trước khi cho vào chảo; xào cà chua thành sốt trước rồi tăng lửa, đảo rau nhanh để giữ độ giòn.",
+        "Cắt nhỏ phần bẹ dày để bắp cải chín đều; nêm nước mắm và hạt nêm từ từ.",
+        "Nước mắm có thành phần cá; hạt nêm đóng gói có thể chứa thành phần gây dị ứng khác. Đọc nhãn và dùng dụng cụ sạch cho rau."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "bắp cải",
+        "cà chua"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "bắp cải xào cà chua",
+        "cải bắp xào cà chua",
+        "bắp cải xào sốt cà chua",
+        "Vietnamese cabbage tomato stir-fry"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa bắp cải xào chín tới với sốt cà chua đỏ cam, hành lá; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian 15 phút sơ chế và 12 phút nấu được tham khảo từ nguồn; lượng dầu và độ giòn cần thử lại với bếp gia đình. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Cá kho hoặc cá rán",
+        "Đậu phụ"
+      ],
+      "ingredients": [
+        {
+          "name": "Bắp cải",
+          "quantity": 600,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Tách lá, rửa sạch, để ráo và cắt miếng 3–4 cm.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Cà chua chín",
+          "quantity": 300,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Khoảng 3 quả, rửa sạch và thái múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 2,
+          "unit": "củ",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 4,
+          "unit": "tép",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 45,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Nguồn ghi khoảng 3 thìa canh; cần thử để xác nhận món không quá dầu.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Chia để nêm hai lần; có thành phần cá.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 2.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Kiểm tra nhãn thành phần.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Gia giảm theo độ chua của cà chua.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 3,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, cắt khúc khoảng 3 cm.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc cuối món.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Bỏ lá ngoài bị dập, tách bẹ bắp cải, rửa từng bẹ và để ráo. Cắt miếng vừa ăn; thái phần bẹ dày nhỏ hơn."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa cà chua, bỏ cuống và thái múi cau. Thái hành tím, băm tỏi, rửa và cắt hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu ở lửa vừa, phi hành tím và tỏi đến thơm."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho cà chua cùng đường và một phần nước mắm vào, đảo và dằm nhẹ khoảng 4–5 phút đến khi cà mềm thành sốt."
+        },
+        {
+          "step": 3,
+          "instruction": "Tăng lửa lớn, cho bắp cải vào đảo nhanh khoảng 3–4 phút đến khi vừa chín tới."
+        },
+        {
+          "step": 4,
+          "instruction": "Nêm phần nước mắm còn lại và hạt nêm. Thêm hành lá, đảo thêm khoảng 30 giây, rắc tiêu rồi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cenfood.vn/bap-cai-xao-ca-chua",
+          "publisher": "CenFood",
+          "title": "Công thức và cách làm món bắp cải xào cà chua",
+          "use": "Đối chiếu khẩu phần bốn người, bắp cải, cà chua, gia vị và cách làm mềm cà chua thành sốt trước khi xào rau nhanh. Bếp Việt biên tập lại câu chữ và ghi chú lượng dầu cần thử nghiệm.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 27,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bap-cai-xao-ca-chua",
+      "keywords": [
+        "bắp cải",
+        "cà chua",
+        "món rau xào",
+        "rau ăn cơm"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "bắp cải",
+          "cà chua"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 12,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Cá kho hoặc cá rán",
+          "Đậu phụ"
+        ],
+        "keywords": [
+          "bắp cải",
+          "cà chua",
+          "món rau xào",
+          "rau ăn cơm"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh gia vị sau khi nếm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; thêm gia vị từ từ và nếm lại trước khi dùng."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bap-cai-xao-ca-chua-960.webp",
+          "page_url": "https://cenfood.vn/bap-cai-xao-ca-chua",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn liên kết chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bắp cải xào chín tới với sốt cà chua đỏ cam, hành lá; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản 3840 × 2160 là bản xuất theo canvas dự án, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức được Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp xác nhận lượng dầu, thời gian xào và cân bằng gia vị; đánh giá độ giòn của bắp cải."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "batch": 114,
+  "description": "Bốn món canh và hải sản được đối chiếu nguồn, rà trùng, biên tập song ngữ Việt–Anh và tạo ảnh riêng cho Bếp Việt. Các công thức đang ở bản nháp biên tập, chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV870",
+      "slug": "canh-rau-ma-nau-tom",
+      "name": "Canh rau má nấu tôm",
+      "aliases": [
+        "Canh rau má tôm tươi",
+        "Canh rau má nấu tôm tươi"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món canh",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn bát canh ăn cùng cơm; nêm gia vị từ từ để giữ vị ngọt tự nhiên của tôm và vị đắng dịu của rau má.",
+      "prep_time": 15,
+      "cook_time": 15,
+      "passive_time": 20,
+      "description": "Tôm băm xào thơm với hành tím rồi nấu thành nước canh ngọt thanh. Rau má được cho vào gần cuối để giữ màu xanh và vị đắng dịu, hợp với bữa cơm gia đình.",
+      "finished_dish": "Nước canh trong, tôm chín săn và ngọt; rau má xanh, vừa mềm, không nấu nhũn. Vị canh nhẹ, cân bằng giữa vị ngọt của tôm và chút đắng dịu của rau.",
+      "serving": "Múc canh ra tô, rắc chút tiêu xay và dùng nóng với cơm trắng.",
+      "tips": [
+        "Ướp tôm trong ngăn mát; chỉ lấy ra ngay trước khi xào.",
+        "Rau má cần nhặt kỹ, rửa nhiều lần để loại bỏ đất cát.",
+        "Cho rau vào sau khi nước canh sôi và nấu vừa chín để rau giữ màu, không bị nhũn."
+      ],
+      "dish_type": [
+        "Món canh",
+        "Món hải sản",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "tôm",
+        "rau má"
+      ],
+      "cooking_method": [
+        "xào",
+        "nấu"
+      ],
+      "search_terms": [
+        "canh rau má nấu tôm",
+        "canh rau má tôm tươi",
+        "canh rau má nấu tôm tươi",
+        "canh tôm rau má",
+        "canh rau má"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Tô canh rau má nấu tôm với nước dùng trong, tôm chín và lá rau má xanh; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian gồm khoảng 20 phút ướp tôm; tổng thời gian thực tế tùy tốc độ sơ chế. Công thức đang ở bản nháp biên tập và chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Đậu phụ sốt cà chua",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Tôm tươi bóc vỏ",
+          "quantity": 270,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Bỏ chỉ lưng, băm vừa; giữ lạnh đến khi ướp.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Rau má",
+          "quantity": 270,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Nhặt lá úa, rửa kỹ nhiều lần và cắt ngắn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 7.5,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng xào tôm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước",
+          "quantity": 1200,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Có thể gia giảm theo lượng canh mong muốn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ rồi nếm lại.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo độ mặn của nhãn sản phẩm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng một phần để ướp tôm, còn lại nêm canh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Bột ngọt",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn; có thể bỏ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc sau cùng, có thể bỏ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Tôm bóc vỏ, bỏ chỉ lưng, rửa nhanh và thấm ráo. Băm vừa, ướp với hành tím, một phần nước mắm, hạt nêm và muối khoảng 20 phút trong ngăn mát."
+        },
+        {
+          "step": 2,
+          "instruction": "Nhặt rau má, loại bỏ lá úa rồi rửa kỹ nhiều lần, để ráo và cắt ngắn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun nóng dầu, cho tôm vào xào khoảng 2 phút đến khi tôm vừa săn và dậy mùi."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm nước, đun sôi rồi hạ lửa vừa. Hớt bọt nếu có; nêm phần nước mắm, hạt nêm, muối còn lại và nếm lại."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho rau má vào nồi, nấu khoảng 1–2 phút đến khi vừa mềm rồi tắt bếp. Rắc tiêu nếu dùng và dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-rau-ma-nau-tom-tuoi-ngot-mat-don-gian-cho-bua-13304",
+          "publisher": "Điện máy XANH",
+          "title": "Cách nấu canh rau má nấu tôm tươi ngọt mát",
+          "use": "Đối chiếu tên món, nguyên liệu rau má và tôm, cách ướp/xào tôm rồi nấu canh và cho rau vào gần cuối. Bếp Việt tự biên tập định lượng, mô tả và hướng dẫn; thời gian ướp được tính riêng và công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 50,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "canh-rau-ma-hai-san",
+      "keywords": [
+        "canh rau má",
+        "tôm tươi",
+        "món canh hải sản",
+        "món cơm gia đình"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món canh",
+          "Món hải sản",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "tôm",
+          "rau má"
+        ],
+        "cooking_method": [
+          "xào",
+          "nấu"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Đậu phụ sốt cà chua",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "canh rau má",
+          "tôm tươi",
+          "món canh hải sản",
+          "món cơm gia đình"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu; nêm gia vị từ từ và giữ rau má ở mức vừa đủ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm lại nước canh trước khi cho rau má."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; nêm nước mắm và hạt nêm từ từ."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/canh-rau-ma-nau-tom-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-rau-ma-nau-tom-tuoi-ngot-mat-don-gian-cho-bua-13304",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô canh rau má nấu tôm với nước dùng trong, tôm chín và lá rau má xanh; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-01",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "needs": [
+          "Thử bếp để xác nhận thời gian ướp và nấu tôm, độ chín của rau má, lượng nước và gia vị trước khi công bố."
+        ]
+      }
+    },
+    {
+      "id": "BV871",
+      "slug": "tom-rim-bo-toi",
+      "name": "Tôm rim bơ tỏi",
+      "aliases": [
+        "Tôm sốt bơ tỏi",
+        "Tôm bơ tỏi"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn; ăn nóng cùng cơm và rau xanh. Lượng gia vị có thể giảm theo độ mặn của bơ và gia vị đóng gói.",
+      "prep_time": 20,
+      "cook_time": 10,
+      "passive_time": 0,
+      "description": "Tôm rim nhanh trong sốt bơ tỏi thơm, điểm chút tương ớt và paprika. Lớp sốt bám nhẹ quanh thân tôm, vị béo mặn ngọt vừa phải, hợp ăn nóng cùng cơm trắng.",
+      "finished_dish": "Tôm chín săn, thịt còn mọng và đục đều; bơ tỏi tạo lớp sốt vàng cam mỏng, thơm rõ nhưng không quá cay hay nhiều dầu.",
+      "serving": "Dọn tôm ra đĩa, rưới phần sốt còn lại và dùng nóng với cơm trắng hoặc rau xanh.",
+      "tips": [
+        "Thấm tôm thật ráo để sốt bám đều và hạn chế bắn dầu.",
+        "Phi tỏi ở lửa vừa, chỉ đến khi thơm; tỏi cháy sẽ làm sốt đắng.",
+        "Nấu đến khi tôm đục, săn và chín hoàn toàn; không rim quá lâu để tránh khô."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món hải sản",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "tôm",
+        "bơ",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "xào",
+        "rim"
+      ],
+      "search_terms": [
+        "tôm rim bơ tỏi",
+        "tôm sốt bơ tỏi",
+        "tôm bơ tỏi",
+        "tôm rim tỏi",
+        "tôm hải sản dễ nấu"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Đĩa tôm rim bơ tỏi chín săn phủ sốt vàng cam mỏng và tỏi băm; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Tổng thời gian khoảng 30 phút theo ước tính biên tập; thời gian thực tế phụ thuộc kích cỡ tôm. Công thức chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc",
+        "Canh rau thanh nhẹ"
+      ],
+      "ingredients": [
+        {
+          "name": "Tôm tươi",
+          "quantity": 800,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Bỏ chỉ lưng, rửa nhanh và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Bơ lạt",
+          "quantity": 60,
+          "unit": "g",
+          "role": "fat",
+          "notes": "Có thể giảm nếu muốn sốt nhẹ hơn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 50,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ; lượng cần xác nhận khi thử bếp.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": 7.5,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Điều chỉnh theo độ cay; kiểm tra nhãn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Bột tỏi",
+          "quantity": 7.5,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Đong khoảng 1/2 thìa canh; kiểm tra nhãn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Paprika",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tạo màu và hương thơm dịu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng phi tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ vì các gia vị khác đã có độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 4,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo nhãn và khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể giảm hoặc bỏ tùy độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị mặn và cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa tôm, bỏ chỉ lưng, để nguyên vỏ nếu thích rồi thấm thật ráo. Bóc và băm nhỏ tỏi."
+        },
+        {
+          "step": 2,
+          "instruction": "Chuẩn bị sẵn bơ, tương ớt, bột tỏi, paprika, nước mắm, hạt nêm, muối và đường; có thể khuấy gia vị thành hỗn hợp trước khi nấu."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu ở lửa vừa, cho tỏi vào phi thơm nhưng không để chuyển nâu."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm bơ, tương ớt, bột tỏi, paprika, nước mắm, hạt nêm, muối và đường; đảo nhẹ đến khi bơ tan và sốt hòa đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho tôm vào chảo, đảo khoảng 5 phút hoặc đến khi tôm đục, săn và chín hoàn toàn. Rim ngắn cho sốt áo đều quanh tôm rồi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-tom-rim-bo-toi-thom-ngon-don-gian-chieu-dai-ca-nha-22887",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm tôm rim bơ tỏi thơm ngon",
+          "use": "Đối chiếu tên món, tôm, bơ, tỏi, tương ớt, bột tỏi và paprika; tham khảo cách nấu tôm trong sốt bơ tỏi. Bếp Việt tự biên tập định lượng gia vị, mô tả và hướng dẫn; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 30,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "tom-bo-toi",
+      "keywords": [
+        "tôm rim",
+        "bơ tỏi",
+        "tôm sốt bơ tỏi",
+        "món mặn hải sản"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món hải sản",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "tôm",
+          "bơ",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "xào",
+          "rim"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 10,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc",
+          "Canh rau thanh nhẹ"
+        ],
+        "keywords": [
+          "tôm rim",
+          "bơ tỏi",
+          "tôm sốt bơ tỏi",
+          "món mặn hải sản"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm tương ớt và nước mắm từ từ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm sốt trước khi cho tôm."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; gia giảm bơ và gia vị sau khi nếm."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/tom-rim-bo-toi-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-tom-rim-bo-toi-thom-ngon-don-gian-chieu-dai-ca-nha-22887",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa tôm rim bơ tỏi chín săn phủ sốt vàng cam mỏng và tỏi băm; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-01",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "needs": [
+          "Thử bếp để xác nhận lượng tỏi, bơ và gia vị, thời gian rim theo kích cỡ tôm, độ cay/mặn và độ sánh của sốt."
+        ]
+      }
+    },
+    {
+      "id": "BV872",
+      "slug": "hau-nuong-mo-hanh",
+      "name": "Hàu nướng mỡ hành",
+      "aliases": [
+        "Hàu nướng mỡ hành nồi chiên không dầu",
+        "Hàu mỡ hành"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Khoảng 12 con hàu cỡ vừa cho bốn người dùng chung; số lượng thay đổi theo kích cỡ hàu.",
+      "prep_time": 20,
+      "cook_time": 15,
+      "passive_time": 60,
+      "description": "Hàu nướng nửa vỏ phủ mỡ hành thơm và đậu phộng rang giã dập. Món giữ vị ngọt của hàu, thêm độ bùi và mùi hành dịu; ngon nhất khi dọn ngay lúc còn nóng.",
+      "finished_dish": "Thịt hàu chín đục, nóng và còn mọng; mỡ hành xanh thơm phủ vừa mặt hàu, đậu phộng rang giòn nhẹ, không ngập dầu.",
+      "serving": "Xếp hàu ra đĩa, rắc đậu phộng rang và dùng ngay khi còn nóng. Có thể dọn cùng cơm hoặc như món ăn chung.",
+      "tips": [
+        "Giữ hàu trong ngăn mát đến lúc chế biến; bỏ con có mùi lạ hoặc vỏ nứt.",
+        "Chà sạch vỏ và mở hàu cẩn thận bằng dụng cụ phù hợp; tránh để dịch hàu sống bắn vào thực phẩm chín.",
+        "Thời gian nướng thay đổi theo kích cỡ hàu và nồi chiên; nấu đến khi phần thịt nóng và chín đục."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món hải sản",
+        "Món nướng"
+      ],
+      "main_ingredient": [
+        "hàu",
+        "hành lá",
+        "đậu phộng"
+      ],
+      "cooking_method": [
+        "nướng",
+        "chiên không dầu"
+      ],
+      "search_terms": [
+        "hàu nướng mỡ hành",
+        "hàu mỡ hành",
+        "hàu nướng mỡ hành nồi chiên không dầu",
+        "hàu nướng nồi chiên không dầu"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa hàu nướng nửa vỏ phủ mỡ hành xanh và đậu phộng rang; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Tổng thời gian ước tính gồm khoảng 60 phút ngâm/rửa theo quy trình sơ chế; thời gian nướng phụ thuộc cỡ hàu và thiết bị. Công thức chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Salad rau củ",
+        "Món rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Hàu nguyên vỏ",
+          "quantity": 12,
+          "unit": "con",
+          "role": "seafood",
+          "notes": "Chọn hàu còn tươi, chà sạch vỏ; giữ lạnh trước khi chế biến.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 40,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa sạch, để ráo và thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 40,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Đậu phộng rang",
+          "quantity": 20,
+          "unit": "g",
+          "role": "topping",
+          "notes": "Giã dập; tránh dùng nếu có dị ứng đậu phộng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 60,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng làm mỡ hành; lượng cần xác nhận khi thử bếp.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Đường",
+          "quantity": 3,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Tùy chọn, có thể bỏ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm nhẹ mỡ hành.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Giữ hàu lạnh, chà sạch vỏ dưới vòi nước. Mở hàu cẩn thận, bỏ một nửa vỏ và đặt phần thịt trên nửa vỏ còn lại; loại bỏ con có mùi lạ hoặc không bảo đảm an toàn."
+        },
+        {
+          "step": 2,
+          "instruction": "Rửa hành lá, để ráo và thái nhỏ; băm hành tím. Rang đậu phộng nếu chưa rang, để nguội rồi giã dập."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Phi hành tím với một phần dầu đến khi thơm. Làm nóng phần dầu còn lại, rưới lên hành lá cùng chút muối và đường để làm mỡ hành."
+        },
+        {
+          "step": 2,
+          "instruction": "Làm nóng nồi chiên không dầu. Xếp hàu một lớp, nướng ở khoảng 190°C trong 4 phút."
+        },
+        {
+          "step": 3,
+          "instruction": "Rưới mỡ hành lên hàu, nướng thêm khoảng 3 phút hoặc đến khi thịt hàu nóng, chín đục và săn vừa. Rắc đậu phộng rồi dọn ngay; điều chỉnh thời gian theo cỡ hàu và nồi."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-hau-nuong-mo-hanh-bang-noi-chien-khong-dau-nhanh-13490",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm hàu nướng mỡ hành bằng nồi chiên không dầu",
+          "use": "Đối chiếu nguyên liệu hàu, hành lá, hành tím, đậu phộng và cách nướng theo hai lượt. Bếp Việt biên tập định lượng và hướng dẫn riêng; thời gian cần điều chỉnh theo cỡ hàu và chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.cdc.gov/vibrio/prevention/vibrio-and-oysters.html",
+          "publisher": "U.S. Centers for Disease Control and Prevention",
+          "title": "Vibrio and Oysters",
+          "use": "Tham khảo khuyến nghị an toàn khi xử lý và nấu hàu; không dùng hàu sống hoặc chưa chín.",
+          "accessed_at": "2026-12-01",
+          "type": "food_safety_reference"
+        },
+        {
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "publisher": "U.S. Food and Drug Administration",
+          "title": "Selecting and Serving Fresh and Frozen Seafood Safely",
+          "use": "Tham khảo hướng dẫn chọn, bảo quản và chế biến hải sản an toàn.",
+          "accessed_at": "2026-12-01",
+          "type": "food_safety_reference"
+        }
+      ],
+      "total_time": 95,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "hau-nuong-mo-hanh",
+      "keywords": [
+        "hàu nướng",
+        "mỡ hành",
+        "hàu nướng nồi chiên không dầu",
+        "hải sản"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món hải sản",
+          "Món nướng"
+        ],
+        "main_ingredient": [
+          "hàu",
+          "hành lá",
+          "đậu phộng"
+        ],
+        "cooking_method": [
+          "nướng",
+          "chiên không dầu"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Salad rau củ",
+          "Món rau luộc"
+        ],
+        "keywords": [
+          "hàu nướng",
+          "mỡ hành",
+          "hàu nướng nồi chiên không dầu",
+          "hải sản"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Dùng khoảng 6 con hàu và giảm một nửa lượng mỡ hành, đậu phộng."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh thời gian nướng theo kích cỡ hàu."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; nướng thành nhiều mẻ để hàu chín đều."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/hau-nuong-mo-hanh-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-hau-nuong-mo-hanh-bang-noi-chien-khong-dau-nhanh-13490",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa hàu nướng nửa vỏ phủ mỡ hành xanh và đậu phộng rang; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "Ảnh minh họa gồm 5–6 con hàu trên đĩa; công thức cơ sở dùng khoảng 12 con vừa cho bốn người. PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-01",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "needs": [
+          "Thử bếp để xác nhận quy trình làm sạch/mở hàu, lượng dầu, thời gian và nhiệt độ theo kích cỡ hàu, nồi chiên; rà soát an toàn hải sản trước khi công bố."
+        ]
+      }
+    },
+    {
+      "id": "BV873",
+      "slug": "bach-tuoc-xao-sa-te",
+      "name": "Bạch tuộc xào sa tế",
+      "aliases": [
+        "Bạch tuộc xào sa tế tôm",
+        "Bạch tuộc sa tế xào hành tây"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Trung bình",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn cùng cơm; chọn bạch tuộc đã làm sạch và điều chỉnh sa tế theo độ cay mong muốn.",
+      "prep_time": 20,
+      "cook_time": 12,
+      "passive_time": 15,
+      "description": "Bạch tuộc xào nhanh với sa tế tôm, tỏi, cà chua và hành tây. Món có vị cay thơm, hơi chua nhẹ; bạch tuộc chín tới vẫn giòn dai, hợp dùng nóng với cơm trắng.",
+      "finished_dish": "Bạch tuộc chín săn, miếng rõ thớ và không dai quắt; cà chua mềm vừa, hành tây còn chút giòn, sa tế phủ thành lớp sốt đỏ mỏng.",
+      "serving": "Dọn nóng ra đĩa, rắc hành lá và tiêu xay. Ăn cùng cơm trắng và canh thanh vị.",
+      "tips": [
+        "Thấm bạch tuộc thật ráo trước khi ướp và xào để món không ra nhiều nước.",
+        "Làm nóng chảo trước, xào nhanh trên lửa lớn và tránh đảo quá lâu.",
+        "Sa tế có thể chứa tôm và thường mặn/cay; nêm nước mắm, muối từ từ."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món hải sản",
+        "Món xào"
+      ],
+      "main_ingredient": [
+        "bạch tuộc",
+        "sa tế tôm",
+        "cà chua",
+        "hành tây"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "bạch tuộc xào sa tế",
+        "bạch tuộc xào sa tế tôm",
+        "bạch tuộc sa tế xào hành tây",
+        "bạch tuộc xào hành tây",
+        "món bạch tuộc xào"
+      ],
+      "spicy_level": 2,
+      "image_alt": "Đĩa bạch tuộc xào sa tế với cà chua, hành tây và hành lá; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Tổng khoảng 47 phút gồm 15 phút ướp lạnh; mốc thời gian là ước tính biên tập do thời gian trong nguồn không khớp các bước. Công thức chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Canh rau thanh nhẹ",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Bạch tuộc đã làm sạch",
+          "quantity": 650,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Rã đông trong ngăn mát nếu dùng loại đông lạnh; cắt miếng vừa ăn và thấm khô.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 1,
+          "unit": "củ lớn",
+          "role": "vegetable",
+          "notes": "Bóc vỏ, bổ múi vừa.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 3,
+          "unit": "quả",
+          "role": "vegetable",
+          "notes": "Rửa sạch, bổ múi cau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 5,
+          "unit": "nhánh",
+          "role": "herb",
+          "notes": "Rửa sạch, cắt khúc; tách riêng đầu hành nếu muốn.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Sa tế tôm",
+          "quantity": 20,
+          "unit": "g",
+          "role": "condiment",
+          "notes": "Điều chỉnh theo độ cay; kiểm tra nhãn vì có thể chứa tôm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 7,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ vì sa tế và hạt nêm đã có vị mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 8,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo nhãn sản phẩm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể giảm theo độ mặn của sa tế.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc cuối món.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Đường",
+          "quantity": 6,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị chua của cà chua và độ cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng xào.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Nếu dùng bạch tuộc đông lạnh, rã đông trong ngăn mát. Làm sạch, cắt miếng vừa ăn, thấm ráo rồi ướp lạnh khoảng 15 phút với sa tế và một phần hạt nêm."
+        },
+        {
+          "step": 2,
+          "instruction": "Bổ múi cà chua và hành tây; băm tỏi, cắt hành lá. Chuẩn bị riêng phần gia vị còn lại."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo ở lửa lớn, cho dầu và tỏi vào phi nhanh đến khi thơm. Thêm bạch tuộc và đảo nhanh đến khi vừa săn."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho cà chua, hành tây và phần gia vị còn lại vào; đảo nhanh đến khi rau vừa chín và bạch tuộc chín hoàn toàn. Tránh nấu kéo dài làm bạch tuộc dai."
+        },
+        {
+          "step": 3,
+          "instruction": "Nếm lại, thêm hành lá và tiêu rồi tắt bếp. Dọn ngay khi còn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/huong-dan-cach-nau-3-mon-bach-tuoc-xao-thom-ngon--01892",
+          "publisher": "Điện máy XANH",
+          "title": "Hướng dẫn cách nấu món bạch tuộc xào",
+          "use": "Đối chiếu bạch tuộc, hành tây, cà chua, hành lá, tỏi và sa tế tôm; tham khảo cách ướp rồi xào nhanh trên lửa lớn. Bếp Việt tự biên tập định lượng, thời gian và hướng dẫn; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 47,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bach-tuoc-xao",
+      "keywords": [
+        "bạch tuộc",
+        "sa tế tôm",
+        "món xào hải sản",
+        "hành tây",
+        "cà chua"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món hải sản",
+          "Món xào"
+        ],
+        "main_ingredient": [
+          "bạch tuộc",
+          "sa tế tôm",
+          "cà chua",
+          "hành tây"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Trung bình",
+        "prep_time": 20,
+        "cook_time": 12,
+        "servings": 4,
+        "spicy_level": 2,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau thanh nhẹ",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "bạch tuộc",
+          "sa tế tôm",
+          "món xào hải sản",
+          "hành tây",
+          "cà chua"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; bắt đầu với ít sa tế và nêm lại sau khi xào."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; xào nhanh và nếm lại trước khi tắt bếp."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; xào nhiều mẻ để chảo đủ nóng và bạch tuộc không ra nước."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bach-tuoc-xao-sa-te-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/huong-dan-cach-nau-3-mon-bach-tuoc-xao-thom-ngon--01892",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bạch tuộc xào sa tế với cà chua, hành tây và hành lá; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-01",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-01",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh nền trong suốt được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "needs": [
+          "Thử bếp để xác nhận lượng sa tế, mức cay/mặn, thời gian chín và độ giòn của bạch tuộc; rà thời gian nguồn trước khi công bố."
+        ]
+      }
+    }
+  ]
+}
+
