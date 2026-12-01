@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.modules.assistant import traits
+from app.modules.assistant import tips, traits
 from app.modules.assistant.phrases import SUGGESTIONS, TEXT, TOPIC_TEXT, Language
 from app.modules.assistant.profile import topic_reply
 from app.modules.assistant.warm_cache import StaleWhileRevalidate
@@ -51,6 +51,13 @@ class RecipeEntry:
     detail_norm: str = ""
     # Ước lượng ml dầu/mỡ cho một khẩu phần (từ danh sách nguyên liệu).
     oil_ml: float = 0.0
+    # Tên gọi khác ("Thịt kho tàu" của "Thịt kho trứng") và bản đã bỏ dấu để so khớp.
+    aliases: tuple[str, ...] = ()
+    alias_norms: tuple[str, ...] = ()
+    # Các bước sơ chế, các bước nấu và mẹo của công thức (để trả lời "cách làm" đủ bước).
+    prep_steps: tuple[str, ...] = ()
+    steps: tuple[str, ...] = ()
+    tips: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -78,6 +85,18 @@ class Intent:
     # Ưu tiên nhẹ từ cài đặt tài khoản (không phải bộ lọc cứng).
     prefer_regions: set[str] = field(default_factory=set)
     gentle: bool = False
+    # Mẹo bếp khớp câu hỏi kỹ thuật/xử lý sự cố ("cơm bị nhão", "thịt kho không bị khô").
+    tip: tips.Tip | None = None
+    # Chế độ ăn theo tình trạng sức khỏe: "diabetes", "weight", "pressure", "gout".
+    diet: str | None = None
+    # Thực đơn nhiều ngày: số ngày và ngân sách (đồng) nếu người dùng nêu.
+    plan_days: int | None = None
+    budget: int | None = None
+    thrifty: bool = False
+    # Tên món người dùng hỏi cách nấu nhưng kho chưa có (giữ cách viết của người dùng).
+    dish: str = ""
+    # Tên gọi khác người dùng dùng cho món tìm thấy ("thịt kho tàu").
+    alias: str = ""
 
 
 @dataclass(slots=True)
@@ -147,6 +166,72 @@ def _fuse(text: str) -> str:
     return _COMPOUND_PATTERN.sub(lambda match: " " + COMPOUNDS[match.group(1)], text).strip()
 
 
+# Từ chỉ món/nguyên liệu trùng chữ với từ thường sau khi bỏ dấu: "của"/"cua", "bị"/"bí",
+# "lớn"/"lợn", "phố"/"phở", "nam" (miền Nam)/"nấm"… Khi người dùng gõ có dấu, chỉ đúng các dạng
+# có dấu dưới đây mới được hiểu là món/nguyên liệu; dạng khác bị che đi trước khi so khớp.
+HOMOGRAPHS: dict[str, frozenset[str]] = {
+    key: frozenset(value.split())
+    for key, value in {
+        "ga": "gà",
+        "bo": "bò bồ",
+        "ca": "cá cà",
+        "tom": "tôm",
+        "cua": "cua",
+        "muc": "mực",
+        "trung": "trứng",
+        "nam": "nấm",
+        "vit": "vịt",
+        "ech": "ếch",
+        "oc": "ốc",
+        "hen": "hến",
+        "heo": "heo",
+        "lon": "lợn",
+        "suon": "sườn",
+        "bi": "bí",
+        "cai": "cải",
+        "gao": "gạo",
+        "bun": "bún",
+        "mi": "mì mỳ",
+        "ngheu": "nghêu",
+        "ngao": "ngao",
+        "an": "ăn",
+        "com": "cơm",
+        "mon": "món",
+        "nau": "nấu",
+        "che": "chè",
+        "pho": "phở",
+        "canh": "canh",
+        "lau": "lẩu",
+        "ran": "rán",
+        "chien": "chiên",
+        "ham": "hầm",
+        "goi": "gỏi",
+        "kho": "kho khô",
+        "banh": "bánh",
+        "thit": "thịt",
+        "xoi": "xôi",
+        "chao": "cháo chảo",
+        "bep": "bếp",
+        "nuong": "nướng",
+        "hap": "hấp",
+        "luoc": "luộc",
+        "xao": "xào",
+    }.items()
+}
+
+
+def masked_norm(message: str) -> str:
+    """Như ``_norm`` nhưng che các từ trùng chữ không phải món (chỉ khi câu được gõ có dấu)."""
+    if not tips.has_accents(message):
+        return _norm(message)
+    parts: list[str] = []
+    for word in tips.words(message):
+        plain = _norm(word)
+        allowed = HOMOGRAPHS.get(plain)
+        parts.append("_" if allowed is not None and word not in allowed else plain)
+    return " ".join(part for part in parts if part)
+
+
 def _tag_list(tags: dict[str, Any], key: str) -> tuple[str, ...]:
     value = tags.get(key)
     if isinstance(value, list):
@@ -164,11 +249,15 @@ def load_catalog(session: Session) -> list[RecipeEntry]:
     return _cache.get(session, key, _build_catalog)
 
 
+# Kho món ghi bước sơ chế là "so_che" (dữ liệu cũ dùng "prep"); còn lại là bước nấu.
+PREP_STEP_TYPES = ("so_che", "prep")
+
+
 def _build_catalog(session: Session) -> list[RecipeEntry]:
     recipes = session.scalars(
         select(Recipe)
         .where(Recipe.status == "published")
-        .options(selectinload(Recipe.ingredients))
+        .options(selectinload(Recipe.ingredients), selectinload(Recipe.steps))
         .order_by(Recipe.catalog_id, Recipe.slug)
     ).all()
     entries: list[RecipeEntry] = []
@@ -204,6 +293,18 @@ def _build_catalog(session: Session) -> list[RecipeEntry]:
             )
             for item in recipe.ingredients
         )
+        aliases = tuple(
+            str(item).strip()
+            for item in (content.get("aliases") or [])
+            if isinstance(item, str) and str(item).strip()
+        )
+        raw_tips = content.get("tips")
+        tip_lines = (
+            [str(item) for item in raw_tips if str(item).strip()]
+            if isinstance(raw_tips, list)
+            else (recipe.tip or "").splitlines()
+        )
+        ordered = sorted(recipe.steps, key=lambda step: step.position)
         entries.append(
             RecipeEntry(
                 slug=recipe.slug,
@@ -226,6 +327,11 @@ def _build_catalog(session: Session) -> list[RecipeEntry]:
                 spicy=int(spicy) if isinstance(spicy, int | float) else 0,
                 detail_norm=_norm(detail),
                 oil_ml=round(oil / max(1, recipe.base_servings), 1),
+                aliases=aliases,
+                alias_norms=tuple(_norm(alias) for alias in aliases),
+                prep_steps=tuple(s.content for s in ordered if s.step_type in PREP_STEP_TYPES),
+                steps=tuple(s.content for s in ordered if s.step_type not in PREP_STEP_TYPES),
+                tips=tuple(line.strip() for line in tip_lines if line.strip()),
             )
         )
     return entries
@@ -635,13 +741,16 @@ RECIPE_FILLER = (
 
 def _match_recipe(text: str, catalog: list[RecipeEntry]) -> list[RecipeEntry]:
     """Món có tên nằm trọn trong câu, hoặc tên món bắt đầu bằng cụm người dùng gõ."""
-    exact = [
-        entry
-        for entry in catalog
-        if entry.name_norm and re.search(rf"(?:^| ){re.escape(entry.name_norm)}(?: |$)", text)
-    ]
+    exact: list[tuple[int, RecipeEntry]] = []
+    padded = f" {text} "
+    for entry in catalog:
+        # Tên chính hoặc tên gọi khác ("thịt kho tàu" → Thịt kho trứng), cụm từ hai chữ trở lên.
+        names = (entry.name_norm, *(alias for alias in entry.alias_norms if " " in alias))
+        longest = max((len(name) for name in names if name and f" {name} " in padded), default=0)
+        if longest:
+            exact.append((longest, entry))
     if exact:
-        return sorted(exact, key=lambda entry: len(entry.name_norm), reverse=True)[:1]
+        return [max(exact, key=lambda item: item[0])[1]]
     core = text
     for filler in sorted(RECIPE_FILLER, key=len, reverse=True):
         core = re.sub(rf"(?:^| ){re.escape(filler)}(?= |$)", " ", core)
@@ -661,6 +770,8 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
     intent = Intent()
     if not text:
         return intent
+    # Bản đã che từ trùng chữ ("của" không phải cua, "bị" không phải bí) để nhận món/nguyên liệu.
+    masked = masked_norm(message)
 
     meal_words = {
         "sang": ("bua sang", "an sang", "buoi sang", "sang nay", "breakfast"),
@@ -669,19 +780,19 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
         "an nhe": ("an nhe", "an vat", "snack", "light"),
     }
     for meal, words in meal_words.items():
-        if _has(text, *words):
+        if _has(masked, *words):
             intent.meal = meal
             break
     for region, words in REGION_WORDS.items():
         if _has(text, *words):
             intent.regions.add(region)
     for category, words in CATEGORY_WORDS.items():
-        if _has(text, *words):
+        if _has(masked, *words):
             intent.categories.add(category)
     if intent.meal == "sang":
         intent.categories.discard("Món mặn")
     for method, words in METHOD_WORDS.items():
-        if _has(text, *words):
+        if _has(masked, *words):
             intent.methods.add(method)
 
     minutes = re.search(
@@ -722,7 +833,7 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
         intent.full_meal = True
 
     excluded_spans: list[tuple[int, int]] = []
-    for match in re.finditer(rf"{NEGATION} ((?:\w+ ?){{1,3}})", text):
+    for match in re.finditer(rf"{NEGATION} ((?:\w+ ?){{1,3}})", masked):
         segment = match.group(1)
         if re.search(r"(?:^| )(?:hai san|seafood)(?: |$)", segment):
             # "Kiêng hải sản" = bỏ cả nhóm tôm, mực, cua, nghêu, ốc… như trong ghi nhớ.
@@ -736,7 +847,7 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
                 intent.exclude.append(word)
                 excluded_spans.append(match.span())
                 break
-    remaining = text
+    remaining = masked
     for start, end in reversed(excluded_spans):
         remaining = remaining[:start] + " " + remaining[end:]
     for words in (*REGION_WORDS.values(), *meal_words.values()):
@@ -758,7 +869,7 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
             intent.topic = topic
             break
 
-    matches = _match_recipe(text, catalog)
+    matches = _match_recipe(masked, catalog)
     recipe = matches[0] if len(matches) == 1 else None
     if len(matches) > 1:
         intent.candidates = matches
@@ -795,6 +906,273 @@ def parse_intent(message: str, catalog: list[RecipeEntry]) -> Intent:
         intent.kind = "greeting"
     elif filters:
         intent.kind = "suggest"
+    if recipe is not None and intent.kind == "recipe":
+        intent.alias = _alias_used(recipe, masked)
+    return _route(message, text, masked, intent, catalog)
+
+
+def _alias_used(recipe: RecipeEntry, masked: str) -> str:
+    """Tên gọi khác người dùng đã dùng ("thịt kho tàu") khi tên chính không có trong câu."""
+    if _has(masked, recipe.name_norm):
+        return ""
+    return next(
+        (
+            alias
+            for alias, plain in zip(recipe.aliases, recipe.alias_norms, strict=False)
+            if _has(masked, plain)
+        ),
+        "",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Thứ tự ưu tiên ý định: ngoài phạm vi → mẹo/xử lý sự cố → cách nấu một món → món ngoài kho
+# → thực đơn nhiều ngày → chế độ ăn theo sức khỏe → gợi ý theo nguyên liệu/chung.
+# ---------------------------------------------------------------------------
+# Câu hỏi kiến thức chung: không có từ nào về bếp thì là ngoài phạm vi.
+GENERAL_KNOWLEDGE = (
+    "thu do",
+    "tong thong",
+    "thu tuong",
+    "chu tich nuoc",
+    "dan so",
+    "dien tich",
+    "bao nhieu km",
+    "lap trinh",
+    "python",
+    "javascript",
+    "viet code",
+    "chung khoan",
+    "co phieu",
+    "bitcoin",
+    "tien ao",
+    "bong da",
+    "world cup",
+    "ca si",
+    "dien vien",
+    "bo phim",
+    "xem phim",
+    "giai toan",
+    "phuong trinh",
+    "chien tranh",
+    "chinh tri",
+    "bau cu",
+    "ty gia",
+    "gia vang",
+    "thoi su",
+    "hanh tinh",
+    "vu tru",
+    "quoc gia nao",
+    "nuoc nao",
+    "capital of",
+    "president",
+    "football",
+    "programming",
+    "stock market",
+)
+# Từ cho biết câu hỏi có dính tới ăn uống/nấu nướng (so trên bản đã che từ trùng chữ).
+FOOD_CUES = (
+    "mon",
+    "an",
+    "nau",
+    "bep",
+    "com",
+    "canh",
+    "rau",
+    "thit",
+    "banh",
+    "bun",
+    "pho",
+    "chao",
+    "xoi",
+    "che",
+    "lau",
+    "nuong",
+    "chien",
+    "xao",
+    "luoc",
+    "hap",
+    "kho",
+    "ham",
+    "ran",
+    "ninh",
+    "goi",
+    "gia vi",
+    "nuoc mam",
+    "nuoc dung",
+    "nuoc cham",
+    "thuc don",
+    "bua",
+    "do an",
+    "thuc an",
+    "thuc pham",
+    "dinh duong",
+    "calo",
+    "cong thuc",
+    "nguyen lieu",
+    "ngon",
+    "tu lanh",
+    "di cho",
+    "trai cay",
+    "hoa qua",
+    "uong",
+    "food",
+    "cook",
+    "recipe",
+    "dish",
+    "eat",
+    "meal",
+)
+DIETS: dict[str, tuple[str, ...]] = {
+    "diabetes": ("tieu duong", "dai thao duong", "duong huyet", "diabetes", "diabetic"),
+    "weight": ("giam can", "an kieng", "it calo", "giam mo", "eat clean", "lose weight"),
+    "pressure": ("huyet ap", "cao huyet ap", "an nhat", "it muoi", "blood pressure"),
+    "gout": ("gout", "benh gut", "axit uric", "acid uric"),
+}
+PLAN_WORDS = ("thuc don", "len thuc don", "ke hoach an", "lich an", "meal plan", "menu")
+_DURATION = re.compile(r"(?:^| )(\d{1,2}|mot|hai|ba|bon|nam|sau|bay) (tuan|ngay)(?= |$)")
+_NUMBER_WORDS = {"mot": 1, "hai": 2, "ba": 3, "bon": 4, "nam": 5, "sau": 6, "bay": 7}
+_BUDGET = re.compile(r"(\d+(?:[.,]\d+)?)\s*(k|nghin|ngan|tr|trieu|d|dong|vnd)(?= |$)")
+
+
+def _food_related(masked: str, intent: Intent) -> bool:
+    return bool(
+        _has(masked, *FOOD_CUES)
+        or intent.include
+        or intent.exclude
+        or intent.recipe
+        or intent.candidates
+        or intent.categories
+        or intent.methods
+        or intent.traits
+    )
+
+
+def _plan_days(text: str) -> int | None:
+    if not _has(text, *PLAN_WORDS):
+        return None
+    if _has(text, "ca tuan", "tuan nay", "tuan toi", "tuan sau", "hang tuan", "week", "weekly"):
+        return 7
+    match = _DURATION.search(text)
+    if not match:
+        return None
+    raw, unit = match.groups()
+    count = int(raw) if raw.isdigit() else _NUMBER_WORDS[raw]
+    return max(1, min(7, count * 7 if unit == "tuan" else count))
+
+
+def _budget(text: str) -> int | None:
+    match = _BUDGET.search(text)
+    if not match:
+        return None
+    value = float(match.group(1).replace(",", "."))
+    unit = match.group(2)
+    scale = 1_000 if unit in ("k", "nghin", "ngan") else 1_000_000 if unit in ("tr", "trieu") else 1
+    amount = int(value * scale)
+    return amount if amount >= 10_000 else None
+
+
+# Từ chung chung trong tên món: trùng một từ này chưa đủ để coi là "món gần giống".
+_GENERIC_NAME_WORDS_TEXT = (
+    "banh mon canh com bun pho mi mien che xoi thit ca ga bo heo lon rau kho xao "
+    "chien nuong luoc hap sot cuon tron nau lau chao goi nem cha ran rang ham nuoc "
+    "kieu bac trung nam va voi chay"
+)
+GENERIC_NAME_WORDS = frozenset(_GENERIC_NAME_WORDS_TEXT.split())
+_HOWTO_LEAD = re.compile(
+    r"^(?:(?:cho|giúp|chỉ|bày)\s+(?:mình|tôi|em|tớ|tui)\s+)?(?:xin\s+)?"
+    r"(?:(?:cách|công thức|hướng dẫn|bí quyết)(?:\s+(?:làm|nấu|chế biến))?|"
+    r"làm sao(?:\s+để)?\s+(?:nấu|làm)|how to (?:cook|make)|recipe for)\s+(?:món\s+)?",
+    re.IGNORECASE,
+)
+_HOWTO_TAIL = re.compile(
+    r"(?:\s+(?:như thế nào|thế nào|ra sao|sao|với|nhé|nha|đi|ạ|vậy|được không))*\s*[?.!…]*$",
+    re.IGNORECASE,
+)
+
+
+def _dish_phrase(message: str, core: str) -> str:
+    """Tên món người dùng hỏi, giữ cách viết có dấu nếu được ("bánh croissant")."""
+    first = message.strip().splitlines()[0] if message.strip() else ""
+    phrase = _HOWTO_TAIL.sub("", _HOWTO_LEAD.sub("", first.strip())).strip(" ,.;:")
+    if not phrase or len(phrase) > 60:
+        phrase = core
+    return phrase[:1].upper() + phrase[1:]
+
+
+def _recipe_core(text: str) -> str:
+    core = text
+    for filler in sorted(RECIPE_FILLER, key=len, reverse=True):
+        core = re.sub(rf"(?:^| ){re.escape(filler)}(?= |$)", " ", core)
+    return " ".join(word for word in core.split() if word != "_")
+
+
+def _related(words: list[str], catalog: list[RecipeEntry]) -> list[RecipeEntry]:
+    """Món thật sự gần tên người dùng hỏi: trùng ít nhất hai từ, trong đó có một từ riêng."""
+    wanted = set(words)
+    scored: list[tuple[int, RecipeEntry]] = []
+    for entry in catalog:
+        shared = wanted & set(entry.name_norm.split())
+        if len(shared) >= 2 and shared - GENERIC_NAME_WORDS:
+            scored.append((len(shared), entry))
+    scored.sort(key=lambda item: (-item[0], len(item[1].name_norm)))
+    return [entry for _, entry in scored[:3]]
+
+
+def _route(
+    message: str, text: str, masked: str, intent: Intent, catalog: list[RecipeEntry]
+) -> Intent:
+    dish_ask = _has(text, *DISH_ASK)
+    if intent.kind in ("greeting", "thanks", "help"):
+        return intent
+    if _has(text, *GENERAL_KNOWLEDGE) and not _food_related(masked, intent):
+        intent.kind = "off_topic"
+        return intent
+    found = tips.find(message)
+    if found and not dish_ask:
+        intent.tip = found[0]
+        # "Cách làm thịt kho tàu không bị khô": vẫn trả công thức, kèm đúng mẹo người dùng cần.
+        intent.kind = "recipe" if intent.kind == "recipe" else "tip"
+        return intent
+    days = _plan_days(text)
+    if days:
+        intent.kind = "plan"
+        intent.plan_days = days
+        intent.budget = _budget(text)
+        intent.thrifty = _has(
+            text, "tiet kiem", "re", "binh dan", "sinh vien", "it tien", "cheap", "budget"
+        )
+        intent.meal = None
+        return intent
+    if intent.kind in ("recipe", "pick", "topic"):
+        return intent
+    if asks_how_to(message) and not dish_ask:
+        words = _recipe_core(masked).split()
+        if words:
+            contains = [
+                entry
+                for entry in catalog
+                if all(word in entry.name_norm.split() for word in words)
+                or any(all(word in alias.split() for word in words) for alias in entry.alias_norms)
+            ]
+            if 0 < len(contains) <= 3:
+                intent.kind = "pick" if len(contains) > 1 else "recipe"
+                intent.candidates = contains if len(contains) > 1 else []
+                intent.recipe = contains[0] if len(contains) == 1 else None
+                return intent
+            if not contains:
+                intent.kind = "unknown_dish"
+                intent.dish = _dish_phrase(message, " ".join(words))
+                intent.candidates = _related(words, catalog)
+                return intent
+    for diet, phrases in DIETS.items():
+        if _has(text, *phrases):
+            intent.diet = diet
+            intent.kind = "suggest"
+            intent.meal = None if intent.meal == "an nhe" else intent.meal
+            return intent
+    if intent.kind == "fallback" and not _food_related(masked, intent):
+        intent.kind = "off_topic"
     return intent
 
 
@@ -813,6 +1191,9 @@ def _filtered(intent: Intent, catalog: list[RecipeEntry], *, strict: bool) -> li
     pool: list[RecipeEntry] = []
     for entry in catalog:
         if any(_contains(entry, word) for word in intent.exclude):
+            continue
+        # Chế độ ăn theo sức khỏe là điều kiện cứng: kể cả khi nới lỏng cũng không gợi ý món hại.
+        if intent.diet and not diet_ok(entry, intent.diet):
             continue
         if intent.not_spicy and entry.spicy >= 2:
             continue
@@ -954,9 +1335,133 @@ def asks_for_dishes(message: str) -> bool:
     return _has(_norm(message), *DISH_ASK)
 
 
+def asks_quantity(message: str) -> bool:
+    """Hỏi số liệu cụ thể ("bao lâu", "mấy phút", "bao nhiêu gam")."""
+    return _has(_norm(message), "bao lau", "may phut", "may gio", "bao nhieu", "how long")
+
+
 def asks_how_to(message: str) -> bool:
     """Hỏi cách nấu/công thức của một món ("cách làm bề bề rang muối")."""
     return _has(_norm(message), *RECIPE_ASK, "how to cook", "how to make", "recipe for")
+
+
+# ---------------------------------------------------------------------------
+# Chế độ ăn theo sức khỏe: luật lọc thận trọng (không phải lời khuyên y khoa).
+# ---------------------------------------------------------------------------
+# Món ngọt/tráng miệng/đồ uống ngọt nhận theo chữ đầu tên món hoặc cụm trong tên.
+_SWEET_HEADS_TEXT = "che kem mut thach sinh nuoc tra sua yaourt flan"
+_SWEET_HEADS = frozenset(_SWEET_HEADS_TEXT.split())
+_SWEET_PHRASES = (
+    "rau cau",
+    "sua chua",
+    "sinh to",
+    "nuoc ep",
+    "tra sua",
+    "chua ngot",
+    "mat ong",
+    "ngao du",
+    "duong phen",
+    "dam sua",
+    "banh ngot",
+    "banh flan",
+    "caramel",
+)
+# Món chủ yếu là tinh bột trắng (xôi, bánh, cơm rang, bún, phở…).
+_STARCH_HEADS_TEXT = "xoi banh com bun pho mi mien hu chao nui"
+_STARCH_HEADS = frozenset(_STARCH_HEADS_TEXT.split())
+_FRIED = ("chien", "ran", "chien gion", "tam bot")
+_SALTY = (
+    "kho",
+    "mam",
+    "muoi",
+    "dua chua",
+    "ca man",
+    "lap xuong",
+    "rang muoi",
+    "kho quet",
+    "mam ruoc",
+)
+_GOUT_AVOID = ("long", "gan", "tim", "cat", "bo", "de", *SHELLFISH, "muc", "ca com")
+_LEAN = ("ca", "ga", "dauphu", "tom", "trung", "nac")
+DIET_LABEL: dict[str, str] = {
+    "diabetes": "người tiểu đường",
+    "weight": "người đang giảm cân",
+    "pressure": "người cần ăn nhạt (huyết áp cao)",
+    "gout": "người bị gout",
+}
+DIET_NOTE: dict[str, str] = {
+    "diabetes": (
+        "Mình đã bỏ chè, món ngọt và món nhiều tinh bột; nên ăn cơm vừa phải, thêm nhiều rau. "
+        "Đây là gợi ý ăn uống chung, không thay cho tư vấn của bác sĩ hay chuyên gia dinh dưỡng."
+    ),
+    "weight": (
+        "Ưu tiên luộc, hấp, canh và nhiều rau, ít dầu mỡ. Lượng ăn phù hợp với bạn thì nên hỏi "
+        "chuyên gia dinh dưỡng."
+    ),
+    "pressure": (
+        "Mình tránh món kho mặn, mắm, đồ muối chua; khi nấu nhớ nêm nhạt tay. Chế độ ăn cụ thể "
+        "nên theo hướng dẫn của bác sĩ."
+    ),
+    "gout": (
+        "Mình tránh hải sản, nội tạng và thịt đỏ. Mức kiêng cụ thể còn tùy tình trạng, bạn nên "
+        "hỏi thêm bác sĩ."
+    ),
+}
+
+
+def _name_has(entry: RecipeEntry, *phrases: str) -> bool:
+    padded = f" {entry.name_norm} "
+    return any(f" {phrase} " in padded for phrase in phrases)
+
+
+def diet_ok(entry: RecipeEntry, diet: str) -> bool:
+    """Món không đi ngược chế độ ăn (luật đơn giản, thận trọng)."""
+    head = entry.name_norm.split()[0] if entry.name_norm else ""
+    sweet = (
+        entry.category == "Món tráng miệng"
+        or head in _SWEET_HEADS
+        or _name_has(entry, *_SWEET_PHRASES)
+        or any(meal in ("trang mieng", "bua phu") for meal in entry.meal_types)
+    )
+    if diet == "diabetes":
+        return not (sweet or head in _STARCH_HEADS)
+    if diet == "weight":
+        fried = any(method in ("chien", "ran") for method in entry.methods)
+        return not (sweet or fried or _name_has(entry, *_FRIED) or head in ("xoi", "banh"))
+    if diet == "pressure":
+        return not (_name_has(entry, *_SALTY) or "kho" in entry.methods)
+    if diet == "gout":
+        return not any(_contains(entry, word) for word in _GOUT_AVOID)
+    return True
+
+
+def _diet_rank(entry: RecipeEntry) -> int:
+    """Điểm ưu tiên: rau, canh, luộc/hấp và đạm nạc lên trước; món chiên xuống sau."""
+    score = 0
+    if entry.category in ("Món rau", "Món canh") or {"luoc", "hap"} & set(entry.methods):
+        score += 2
+    if any(_contains(entry, word) for word in _LEAN):
+        score += 1
+    if _name_has(entry, *_FRIED) or "chien" in entry.methods:
+        score -= 2
+    if everyday(entry):
+        score += 1
+    return score
+
+
+def everyday(entry: RecipeEntry) -> bool:
+    """Món cơm nhà quen thuộc: tên không gắn địa danh/đặc sản (không có chữ viết hoa sau chữ
+    đầu, như "Lạng Sơn", "Tây Bắc"), không quá cầu kỳ."""
+    proper = any(word[:1].isupper() for word in entry.name.split()[1:])
+    return not proper and entry.difficulty != "Khó" and len(entry.ingredients) <= 14
+
+
+def _include_hits(entry: RecipeEntry, include: list[str]) -> int:
+    """Số nguyên liệu người dùng có xuất hiện ngay trong tên món (món chính làm từ chúng)."""
+    name = f" {_fuse(entry.name_norm)} "
+    return sum(
+        any(f" {_fuse(keyword)} " in name for keyword in _keywords(word)) for word in include
+    )
 
 
 def _meal_ok(entry: RecipeEntry, meal: str | None) -> bool:
@@ -1005,6 +1510,17 @@ def pick_recipes(
         fresh.sort(key=lambda entry: (entry.minutes, entry.difficulty != "Dễ"))
         fresh = fresh[: max(limit * 3, limit)]
         rng.shuffle(fresh)
+    if intent.include:
+        # "Có trứng, cà chua": món làm chủ yếu từ chính các nguyên liệu đó (tên món có chúng,
+        # ít nguyên liệu khác) lên trước món chỉ dùng chúng làm phụ như bánh căn, lẩu.
+        fresh.sort(
+            key=lambda entry: (-_include_hits(entry, intent.include), len(entry.ingredients) > 12)
+        )
+    if intent.diet:
+        fresh.sort(key=lambda entry: -_diet_rank(entry))
+    elif intent.meal in ("trua", "toi") and not (intent.regions or intent.traits):
+        # Bữa cơm nhà hằng ngày: món quen thuộc lên trước đặc sản vùng (vẫn ngẫu nhiên trong nhóm).
+        fresh.sort(key=lambda entry: not everyday(entry))
     if intent.gentle:
         # Nhà có trẻ nhỏ/người lớn tuổi: món không cay lên trước (không loại hẳn món cay vừa).
         fresh.sort(key=lambda entry: entry.spicy >= 1)
@@ -1035,7 +1551,14 @@ def pick_recipes(
         rng.shuffle(same)
         fresh = same + [entry for entry in best if entry not in same]
         exact = exact and top_matched == len(intent.traits)
-    return fresh[:limit], exact
+    picks = fresh[:limit]
+    if intent.meal in ("trua", "toi") and not intent.categories and limit > 1:
+        # Hỏi bữa trưa/tối chung chung: luôn có ít nhất một món mặn ăn với cơm.
+        mains = [entry for entry in fresh if entry.category == "Món mặn"]
+        main = next((entry for entry in mains if everyday(entry)), None) or next(iter(mains), None)
+        if main is not None and all(entry.category != "Món mặn" for entry in picks):
+            picks = [main, *picks[: limit - 1]]
+    return picks, exact
 
 
 def compose_meal(
@@ -1190,6 +1713,243 @@ def _follow_ups(intent: Intent, language: Language, rng: random.Random) -> list[
     return base[:3] + extra[:1]
 
 
+SUGGEST_TAILS: dict[Language, tuple[str, ...]] = {
+    "vi": (
+        "",
+        "",
+        " Chưa ưng thì bảo mình đổi món khác.",
+        " Bấm vào món để xem công thức chi tiết.",
+        " Muốn nhanh hơn hay chuyển sang món chay thì nói mình nhé.",
+    ),
+    "en": ("", " Tap a dish for the recipe.", " Want other ideas? Just ask."),
+}
+_SENTENCE_END = re.compile(r"(?<=[.!?;])\s+")
+# Từ chức năng không dùng để dò tên món khi chưa hiểu câu hỏi.
+_SEARCH_STOP_TEXT = (
+    "la gi co khong the nao sao vay nhe nha a oi minh toi ban em anh chi duoc lam cho "
+    "voi an nau hom nay muon biet hoi"
+)
+_SEARCH_STOP = frozenset(_SEARCH_STOP_TEXT.split())
+STEP_CHARS = 220
+
+
+def _brief(step: str, limit: int = STEP_CHARS) -> str:
+    """Rút gọn một bước dài về một hai câu đầu (đủ ý), không cắt giữa chữ."""
+    text = " ".join(step.split())
+    if len(text) <= limit:
+        return text
+    kept = ""
+    for sentence in _SENTENCE_END.split(text):
+        if kept and len(kept) + len(sentence) + 1 > limit:
+            break
+        kept = f"{kept} {sentence}".strip()
+    if len(kept) > limit:
+        kept = kept[:limit].rsplit(" ", 1)[0] + "…"
+    return kept
+
+
+def _recipe_actions(slugs: tuple[str, ...], catalog: list[RecipeEntry]) -> list[dict[str, str]]:
+    by_slug = {entry.slug: entry for entry in catalog}
+    return [
+        {"label": f"Xem {by_slug[slug].name}", "to": f"/recipes/{slug}"}
+        for slug in slugs
+        if slug in by_slug
+    ][:2]
+
+
+def _howto_reply(intent: Intent, catalog: list[RecipeEntry], rng: random.Random) -> EngineReply:
+    """Cách nấu một món trong kho: đủ các bước (rút gọn từng bước) và mẹo đúng ý người hỏi."""
+    entry = intent.recipe
+    assert entry is not None
+    alias = f" (hay còn gọi là {intent.alias.lower()})" if intent.alias else ""
+    meta = f"khoảng {entry.minutes} phút · {entry.difficulty.lower()} · {entry.servings} người"
+    lines = [f"**{entry.name}**{alias} — {meta}."]
+    if entry.prep_steps:
+        lines += ["", "**Sơ chế**", *(f"- {_brief(step)}" for step in entry.prep_steps)]
+    if entry.steps:
+        lines += [
+            "",
+            "**Cách làm**",
+            *(f"- Bước {i}: {_brief(step)}" for i, step in enumerate(entry.steps, start=1)),
+        ]
+    if not (entry.prep_steps or entry.steps):
+        lines += ["", entry.excerpt]
+    if intent.tip:
+        lines += ["", f"**{intent.tip.title}**", *(f"- {b}" for b in intent.tip.bullets[:4])]
+    elif entry.tips:
+        lines += ["", "**Mẹo nhỏ**", *(f"- {tip}" for tip in entry.tips[:2])]
+    closing = rng.choice(
+        (
+            "Định lượng chi tiết và chế độ nấu từng bước có trong trang công thức.",
+            "Mở công thức để chỉnh khẩu phần và nghe đọc từng bước.",
+            "",
+        )
+    )
+    if closing:
+        lines += ["", closing]
+    return EngineReply(
+        content="\n".join(lines),
+        recipes=[entry],
+        suggestions=[f"Món ăn kèm với {entry.name}", "Gợi ý cả mâm cơm"],
+        intent=intent,
+    )
+
+
+def _tip_reply(intent: Intent, catalog: list[RecipeEntry], rng: random.Random) -> EngineReply:
+    """Trả lời thẳng câu hỏi kỹ thuật/xử lý sự cố bằng mẹo bếp; không chèn thẻ món."""
+    tip = intent.tip
+    assert tip is not None
+    lead = tip.intro or rng.choice(
+        ("Bạn thử mấy cách này:", "Vài cách hay dùng:", "Làm thế này nhé:")
+    )
+    body = "\n".join(f"- {bullet}" for bullet in tip.bullets[:6])
+    actions = _recipe_actions(tip.slugs, catalog)
+    return EngineReply(
+        content=f"{lead}\n{body}",
+        actions=actions,
+        suggestions=[f"Cách nấu {action['label'].removeprefix('Xem ')}" for action in actions][:2],
+        intent=intent,
+    )
+
+
+def _unknown_dish_reply(intent: Intent, language: Language) -> EngineReply:
+    """Món kho chưa có: nói thật, không đoán định lượng, không chèn món ngẫu nhiên."""
+    dish = intent.dish or ("Món này" if language == "vi" else "That dish")
+    related = intent.candidates
+    actions = [
+        {"label": "Xem kho món" if language == "vi" else "Browse recipes", "to": "/recipes"},
+        {"label": "Đề xuất món" if language == "vi" else "Submit a recipe", "to": "/submit-recipe"},
+    ]
+    if language == "en":
+        near = f" Closest in our catalog: {_names(related, language)}." if related else ""
+        content = (
+            f"**{dish}** isn't in the Bếp Việt recipe catalog yet, so I won't guess amounts "
+            f"for you.{near} You can browse the catalog or submit the recipe for the team to add."
+        )
+        return EngineReply(content=content, recipes=related, actions=actions, intent=intent)
+    near = f" Trong kho có món gần giống: {_names(related, language)}." if related else ""
+    content = (
+        f"**{dish}** hiện chưa có trong kho công thức của Bếp Việt, và lúc này mình chưa tra cứu "
+        f"được nguồn bên ngoài nên không muốn đưa định lượng phỏng đoán.{near} Bạn có thể xem các "
+        "món đang có trong Kho món, hoặc gửi công thức qua **Đề xuất món** để đội ngũ bổ sung."
+    )
+    return EngineReply(content=content, recipes=related, actions=actions, intent=intent)
+
+
+# Món đắt hoặc cầu kỳ không hợp thực đơn tiết kiệm hằng ngày.
+_PRICEY = (
+    "bo",
+    "tom",
+    "cua",
+    "muc",
+    "be be",
+    "ech",
+    "de",
+    "oc",
+    "hen",
+    "ngheu",
+    "vit",
+    "ngan",
+    "luon",
+    "ca hoi",
+)
+_PLAN_SLOTS = (("Món mặn",), ("Món canh",), ("Món rau",))
+
+
+def _plan_reply(
+    intent: Intent,
+    catalog: list[RecipeEntry],
+    language: Language,
+    *,
+    avoid: set[str],
+    rng: random.Random,
+) -> EngineReply:
+    """Thực đơn nhiều ngày: mỗi ngày một món mặn, một canh, một rau; không trùng món."""
+    days = intent.plan_days or 7
+    budget = intent.budget
+    thrifty = intent.thrifty or budget is not None
+    # Lọc kiêng/món đắt một lần cho cả tuần thay vì lọc lại ở từng bữa.
+    banned = [*intent.exclude, *(_PRICEY if thrifty else ())]
+    pool = [
+        entry
+        for entry in catalog
+        if entry.minutes <= (intent.max_minutes or 60)
+        and everyday(entry)
+        and not (entry.category == "Món mặn" and entry.name_norm.split()[0] in _STARCH_HEADS)
+        and not any(_contains(entry, word) for word in banned)
+    ] or catalog
+    used = set(avoid)
+    plan: list[list[RecipeEntry]] = []
+    for _ in range(days):
+        meal: list[RecipeEntry] = []
+        for categories in _PLAN_SLOTS:
+            sub = replace(
+                intent,
+                kind="suggest",
+                categories=set(categories),
+                full_meal=False,
+                exclude=[],
+                include=[],
+                max_minutes=None,
+            )
+            picks, _ = pick_recipes(sub, pool, avoid=used, limit=1, rng=rng)
+            if picks and picks[0].slug not in used:
+                meal.append(picks[0])
+                used.add(picks[0].slug)
+        if meal:
+            plan.append(meal)
+    if not plan:
+        return EngineReply(content=TEXT["none"][language][0], intent=intent)
+    action = {
+        "label": "Mở Kế hoạch" if language == "vi" else "Open Planner",
+        "to": "/planner",
+    }
+    if language == "en":
+        rows = "\n".join(
+            f"- Day {i}: " + " · ".join(f"**{e.name}**" for e in meal)
+            for i, meal in enumerate(plan, start=1)
+        )
+        content = (
+            f"A {len(plan)}-day plan (main, soup, greens):\n{rows}\n\nSave it in the **Planner** "
+            "to get a merged shopping list."
+        )
+        return EngineReply(content=content, recipes=plan[0], actions=[action], intent=intent)
+    people = intent.servings
+    head = f"Thực đơn {len(plan)} ngày" + (f" cho {people} người" if people else "")
+    money = ""
+    if budget:
+        per_day = budget / len(plan) / max(1, people or 1)
+        money = (
+            f" Ngân sách khoảng {budget // 1000}k, tức chừng {round(per_day / 1000)}k mỗi người "
+            "mỗi ngày — khá chặt, nên mình chọn món từ trứng, đậu phụ, thịt heo, gà, cá và rau "
+            "theo mùa, bỏ qua bò và hải sản."
+            if per_day < 60_000
+            else f" Ngân sách khoảng {budget // 1000}k là đủ thoải mái cho các món dưới đây."
+        )
+    rows = "\n".join(
+        f"- {_WEEKDAYS[i % 7] if len(plan) == 7 else f'Ngày {i + 1}'}: "
+        + " · ".join(f"**{entry.name}**" for entry in meal)
+        for i, meal in enumerate(plan)
+    )
+    tips_line = (
+        "Mẹo giữ chi phí: đi chợ 2–3 lần/tuần, mua rau đúng mùa, nấu một lần dùng hai bữa "
+        "(món kho, món rim) và tận dụng nước luộc làm canh."
+        if thrifty
+        else "Các món đều là cơm nhà quen thuộc, nấu dưới một tiếng."
+    )
+    content = (
+        f"{head}, mỗi ngày một món mặn, một canh, một rau.{money}\n{rows}\n\n{tips_line} "
+        "Lưu vào **Kế hoạch nấu ăn** để chỉnh từng bữa và có danh sách đi chợ tự gộp nguyên liệu."
+    )
+    return EngineReply(
+        content=content,
+        recipes=plan[0],
+        actions=[action],
+        suggestions=["Đổi thực đơn khác", "Thực đơn chay 3 ngày"],
+        intent=intent,
+    )
+
+
 def reply(
     message: str,
     catalog: list[RecipeEntry],
@@ -1216,6 +1976,24 @@ def reply(
     if has_images and not message.strip() and not attachment_text.strip():
         content = pick_text("image_only")
         return EngineReply(content=content, suggestions=SUGGESTIONS[language][:4], intent=intent)
+
+    if intent.kind == "off_topic":
+        return EngineReply(
+            content=pick_text("fallback"), suggestions=SUGGESTIONS[language][:3], intent=intent
+        )
+
+    if intent.kind == "tip" and intent.tip:
+        return _tip_reply(intent, catalog, rng)
+
+    if intent.kind == "unknown_dish":
+        return _unknown_dish_reply(intent, language)
+
+    if intent.kind == "plan":
+        return _plan_reply(intent, catalog, language, avoid=avoid or set(), rng=rng)
+
+    wants_steps = intent.tip is not None or asks_how_to(combined)
+    if intent.kind == "recipe" and intent.recipe and language == "vi" and wants_steps:
+        return _howto_reply(intent, catalog, rng)
 
     if intent.kind == "recipe" and intent.recipe:
         entry = intent.recipe
@@ -1261,6 +2039,37 @@ def reply(
             and _has(_norm(combined), "hom nay", "today")
         ):
             intent.meal = current_meal(now)
+        if intent.diet:
+            # Bữa hợp chế độ ăn: một món đạm nạc, một món rau, một món canh (đã lọc món hại).
+            picks = compose_meal(intent, catalog, avoid=avoid or set(), rng=rng)
+            if len(picks) < 3:
+                extra, _ = pick_recipes(intent, catalog, avoid=avoid, limit=3, rng=rng)
+                picks += [entry for entry in extra if entry not in picks][: 3 - len(picks)]
+            label = DIET_LABEL.get(intent.diet, "")
+            if not picks:
+                return EngineReply(
+                    content=pick_text("none"), suggestions=SUGGESTIONS[language][:4], intent=intent
+                )
+            if language == "vi":
+                lead = rng.choice(
+                    (
+                        f"Mấy món hợp với {label} mà vẫn ngon:",
+                        f"Với {label}, bạn có thể thử:",
+                        f"Gợi ý một bữa nhẹ nhàng cho {label}:",
+                    )
+                )
+                content = f"{lead} {_names(picks, language)}.\n\n{DIET_NOTE[intent.diet]}"
+            else:
+                content = (
+                    f"Some gentler options: {_names(picks, language)}. This is general eating "
+                    "guidance, not medical advice — please check with your doctor."
+                )
+            return EngineReply(
+                content=content,
+                recipes=picks,
+                suggestions=_follow_ups(intent, language, rng),
+                intent=intent,
+            )
         if intent.full_meal:
             picks = compose_meal(intent, catalog, avoid=avoid or set(), rng=rng)
             lead = pick_text("meal_intro").format(context=_context(intent, language))
@@ -1277,15 +2086,8 @@ def reply(
                 content=pick_text("none"), suggestions=SUGGESTIONS[language][:4], intent=intent
             )
         names = _names(picks, language)
-        tail = (
-            (
-                " Bấm vào món để xem công thức, hoặc bảo mình đổi món khác nhé!"
-                if language == "vi"
-                else " Tap a dish for the recipe, or ask me for other ideas!"
-            )
-            if hints
-            else ""
-        )
+        # Lời mời cuối câu chỉ thỉnh thoảng và đổi cách nói, để không lặp một câu mọi lượt.
+        tail = rng.choice(SUGGEST_TAILS[language]) if hints else ""
         if intent.servings and language == "vi":
             servings = intent.servings
             tail = f" Chọn {servings} khẩu phần ở trang món để tự chỉnh định lượng." + tail
@@ -1316,7 +2118,9 @@ def reply(
         )
 
     # Không rõ ý: thử tìm thẳng trong kho món theo từ khóa.
-    words = [word for word in _norm(combined).split() if len(word) > 1]
+    words = [
+        word for word in masked_norm(combined).split() if len(word) > 1 and word not in _SEARCH_STOP
+    ]
     # Chỉ dò tên món với tin nhắn ngắn (thường là tên món); câu dài không rõ ý thường là chuyện
     # ngoài lề, chèn món vào sẽ lạc đề.
     if words and (len(words) <= 4 or asks_for_dishes(combined)):

@@ -377,6 +377,8 @@ def extractive_answer(
         if (cleaned := _MARKDOWN_MARKS.sub(" ", sentence).strip(" -*"))
         and len(cleaned) > 12
         and cleaned != heading
+        # Dòng đầu mục kiểu "Cách làm món Thịt kho dừa:" không phải câu trả lời.
+        and not cleaned.endswith(":")
     ]
     scored = sorted(
         (
@@ -389,6 +391,13 @@ def extractive_answer(
     if not chosen:
         return None
     body = "\n".join(f"- {sentence}" for _, _, sentence in chosen)
+    # Tên nguồn bỏ đuôi " — cách làm/nguyên liệu" để câu dẫn tự nhiên; câu dẫn đổi theo nguồn.
+    title = best.chunk.title.split(" — ")[0]
     if language == "en":
-        return f"Here is what I found in **{best.chunk.title}**:\n{body}", best
-    return f"Mình tìm thấy trong **{best.chunk.title}** nè:\n{body}", best
+        return f"From **{title}**:\n{body}", best
+    lead = (
+        f"Theo công thức **{title}** của Bếp Việt:"
+        if best.chunk.source_type == "recipe"
+        else f"Trong **{title}** có ghi:"
+    )
+    return f"{lead}\n{body}", best

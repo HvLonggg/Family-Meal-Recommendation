@@ -136,14 +136,15 @@ def test_follow_up_hints_appear_only_now_and_then(
     first = chat(client, "Gợi ý món canh", headers=headers)
     conversation_id = first["conversation_id"]
     assert first["reply"]["suggestions"]
-    assert "Bấm vào món" in first["reply"]["content"]
+    # Lời mời cuối câu xoay vòng nhiều cách nói (có lúc bỏ hẳn) để không lặp lại mọi lượt.
+    tails = [tail.strip() for tail in engine.SUGGEST_TAILS["vi"] if tail.strip()]
 
     replies = [
         chat(client, "Gợi ý món mặn", headers=headers, conversation_id=conversation_id)["reply"]
         for _ in range(3)
     ]
     assert [bool(reply["suggestions"]) for reply in replies] == [False, False, True]
-    assert "Bấm vào món" not in replies[0]["content"]
+    assert not any(tail in replies[0]["content"] for tail in tails)
     assert all(reply["recipes"] for reply in replies), "vẫn gợi ý món khi được hỏi"
 
 

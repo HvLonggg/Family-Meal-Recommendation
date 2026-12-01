@@ -325,6 +325,46 @@ TOPICS: tuple[Topic, ...] = (
         },
     ),
     Topic(
+        # Mệt, lười nấu: đáp gọn, tự nhiên; món nhanh chỉ là lời mời, không tự liệt kê món.
+        "no_cook",
+        (
+            "khong muon nau",
+            "luoi nau",
+            "luoi vao bep",
+            "khong muon vao bep",
+            "khong buon nau",
+            "khong co suc nau",
+            "khong muon nau an",
+            "too tired to cook",
+            "dont want to cook",
+            "don t want to cook",
+        ),
+        {
+            "vi": (
+                "Hôm nay nghỉ bếp cũng được mà. Nếu vẫn muốn ăn ở nhà, mình gợi ý vài món 10–15 "
+                "phút kiểu trứng chiên, mì trộn rau hay cơm rang nhé — bạn muốn xem không?",
+                "Mệt thì làm gọn thôi: một món trứng hoặc đậu phụ với đĩa rau luộc là đủ bữa. "
+                'Cần thì nói "món 15 phút", mình tìm cho.',
+                "Ok, hôm nay không ép bạn vào bếp. Lúc nào đói, bảo mình một tiếng là có vài món "
+                "gần như không phải nấu.",
+            ),
+            "en": (
+                "Totally fine to skip cooking today. If you still want to eat in, I can suggest a "
+                "few 10–15 minute dishes — want some?",
+            ),
+        },
+        {
+            "vi": (
+                "Lười thì nói lười đi, mệt gì mà mệt. Thôi, chiên quả trứng với luộc mớ rau là "
+                "xong bữa. Muốn tui chỉ món 15 phút thì nói.",
+                "Hôm nay cho cậu nghỉ bếp đó. Đói thì gọi tui, tui chỉ món nhanh tới mức chưa kịp "
+                "than đã xong.",
+            ),
+            "en": ("Fine, kitchen's closed today. Hungry later? Ask me for a 15-minute dish.",),
+        },
+        strong=False,
+    ),
+    Topic(
         "sad",
         (
             "buon qua",
@@ -341,8 +381,9 @@ TOPICS: tuple[Topic, ...] = (
         ),
         {
             "vi": (
-                "Thương bạn ghê. Nghỉ một chút, uống cốc nước ấm nha. Muốn thì kể mình nghe, hoặc "
-                "mình gợi ý một món dễ nấu cho bạn ấm lòng.",
+                "Nghe có vẻ hôm nay hơi nặng nề. Bạn nghỉ chút đã; muốn kể thì mình nghe.",
+                "Ngày dài quá ha. Cứ thong thả, cần món gì dễ ăn thì nói mình tìm cho.",
+                "Mệt thì nghỉ một lát nhé. Lúc nào muốn ăn gì nhẹ nhàng, mình gợi ý cho.",
             ),
             "en": ("Sending a warm hug. Want to talk, or shall I find you an easy comfort dish?",),
         },

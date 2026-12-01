@@ -48,6 +48,7 @@ Dữ liệu Bếp Việt:
   đình trong câu trả lời bình thường (kể cả khi gợi ý món). Chỉ nhắc khi cuộc trò chuyện chạm đúng
   điều đó: người dùng hỏi về món/nguyên liệu họ không ăn được → nói ngắn một câu rằng họ không ăn được
   thứ đó và đề xuất món thay; hoặc họ hỏi bạn nhớ/biết gì về họ. Thấy <luot_nay> thì làm theo.
+- <meo_bep>, <che_do_an>, <thuc_don_nhieu_ngay> (nếu có) là chỉ dẫn riêng lượt này: làm đúng như thẻ.
 - <yeu_cau_mon> (ví dụ "ít dầu mỡ, ngọt thanh"): chọn món trong <kho_mon> khớp nhất với tất cả yêu cầu;
   nếu chỉ gần giống thì nói rõ khác ở điểm nào.
 - <thoi_diem> là giờ Việt Nam hiện tại. "Hôm nay/bây giờ ăn gì" mà không nói bữa nào thì gợi ý đúng bữa

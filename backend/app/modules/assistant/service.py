@@ -302,6 +302,38 @@ OFF_CATALOG_BLOCK = (
 )
 
 
+def _intent_block(intent: engine.Intent) -> str:
+    """Báo cho AI loại câu hỏi mà bộ máy nội bộ đã nhận ra, để trả lời đúng trọng tâm."""
+    if intent.tip is not None:
+        kind = (
+            "Người dùng hỏi kỹ thuật/xử lý sự cố khi nấu"
+            if intent.kind == "tip"
+            else "Người dùng hỏi cách nấu món này kèm một vấn đề cụ thể"
+        )
+        return (
+            f"<meo_bep>{kind}: trả lời thẳng nguyên nhân và cách làm (gạch đầu dòng ngắn), "
+            "không gợi ý món mới. Mẹo đã kiểm chứng của Bếp Việt:\n"
+            f"{intent.tip.title}\n{intent.tip.text()}</meo_bep>\n"
+        )
+    if intent.diet:
+        label = engine.DIET_LABEL.get(intent.diet, "")
+        return (
+            f"<che_do_an>Gợi ý cho {label}. <kho_mon> đã loại món không hợp (đồ ngọt, chè, món "
+            "nhiều tinh bột/chiên/mặn tùy trường hợp); chỉ chọn trong đó, ưu tiên rau, canh, "
+            "đạm nạc. Kết bằng một câu ngắn: đây là gợi ý ăn uống chung, không thay cho tư vấn "
+            "của bác sĩ. Không đưa số liệu hay công dụng chữa bệnh.</che_do_an>\n"
+        )
+    if intent.kind == "plan":
+        budget = f", ngân sách khoảng {intent.budget // 1000}k" if intent.budget else ""
+        return (
+            f"<thuc_don_nhieu_ngay>Người dùng muốn thực đơn {intent.plan_days} ngày{budget}. Lập "
+            "gọn mỗi ngày một món mặn, một canh, một rau từ <kho_mon> (món quen, rẻ nếu cần tiết "
+            "kiệm), không trùng món; nhắc có thể lưu ở Kế hoạch nấu ăn (/planner) để có danh sách "
+            'đi chợ. Không hiểu "1 tuần" hay số tiền là bữa ăn.</thuc_don_nhieu_ngay>\n'
+        )
+    return ""
+
+
 def _turn_block(dishes: bool, restricted: list[str]) -> str:
     """Chỉ dẫn riêng lượt này: có nên gợi ý món không, có cần nhắc kiêng/dị ứng không."""
     parts: list[str] = []
@@ -354,7 +386,10 @@ class _Draft:
 def _wants_dishes(message: str, intent: engine.Intent, *, has_files: bool) -> bool:
     """Chỉ gợi ý món khi được nhờ (ăn gì, gợi ý, tìm món) hoặc đang hỏi về một món cụ thể.
     Hỏi kỹ thuật nấu, trò chuyện, thời tiết… thì trả lời đúng câu đó, không chèn món."""
-    if has_files or intent.full_meal or intent.kind in ("recipe", "pick"):
+    if intent.kind in ("off_topic", "tip"):
+        # Ngoài phạm vi, hỏi mẹo/xử lý sự cố: trả lời đúng câu đó, không chèn thẻ món.
+        return has_files
+    if has_files or intent.full_meal or intent.kind in ("recipe", "pick", "plan"):
         return True
     if engine.asks_for_dishes(message):
         return True
@@ -448,7 +483,7 @@ def _draft_reply(
     talk = smalltalk.detect(payload.message) if not files and forecast is None else None
     if talk is not None:
         chatter = smalltalk.reply(talk, payload.language, sassy=tone == "sassy")
-        chat_only = talk.strong or kind in ("fallback", "greeting", "thanks", "help")
+        chat_only = talk.strong or kind in ("fallback", "off_topic", "greeting", "thanks", "help")
         if chat_only and use_ai:
             # Có AI thì để AI đáp; câu soạn sẵn này chỉ dùng khi AI im lặng, không kèm món.
             content, recipes, dishes = chatter, [], False
@@ -475,7 +510,15 @@ def _draft_reply(
     # Không có AI: dùng kho tri thức khi bộ máy nội bộ chưa hiểu, hoặc khi người dùng hỏi
     # chi tiết về một món/tài liệu cụ thể ("phở bò hầm bao lâu?") mà bộ máy chỉ gợi ý chung.
     fallback = local.intent.kind == "fallback"
-    specific = local.intent.kind in ("suggest", "pick") and rag.is_question(payload.message)
+    specific = (
+        local.intent.kind in ("suggest", "pick")
+        and local.intent.diet is None
+        and rag.is_question(payload.message)
+    ) or (
+        # Hỏi số liệu ("hầm xương bao lâu") của một món có trong kho: số liệu lấy từ chính công
+        # thức nếu tìm được; không thì mới dùng mẹo bếp chung.
+        local.intent.kind == "tip" and engine.asks_quantity(payload.message)
+    )
     # Hỏi cách dùng tính năng ("làm sao xóa tài khoản?"): ưu tiên tài liệu hướng dẫn/quản trị
     # viên dạy nếu khớp chắc, thay vì câu trả lời soạn sẵn chung chung của chủ đề.
     guide_question = (
@@ -513,7 +556,12 @@ def _draft_reply(
             if entry not in candidates:
                 candidates.append(entry)
         # Món vi phạm dị ứng/kiêng trong ghi nhớ không bao giờ được đưa cho AI gợi ý.
-        candidates = [entry for entry in candidates if engine.allowed(entry, prefs)][:14]
+        diet = local.intent.diet
+        candidates = [
+            entry
+            for entry in candidates
+            if engine.allowed(entry, prefs) and (diet is None or engine.diet_ok(entry, diet))
+        ][:14]
         ai_args = {
             # Câu nhắc ngôn ngữ chỉ gửi cho AI, không lưu vào lịch sử trò chuyện.
             "message": payload.message + identity.language_note(payload.message, payload.language)
@@ -525,6 +573,7 @@ def _draft_reply(
             "language": payload.language,
             "knowledge": (forecast.context if forecast is not None else "")
             + _wants_block(local.intent, payload.language)
+            + _intent_block(local.intent)
             + _turn_block(dishes, restricted)
             + (OFF_CATALOG_BLOCK if off_catalog else "")
             + rag.context_block(hits),
@@ -564,9 +613,11 @@ def _draft_reply(
         content = f"{content}\n\n{note}"
         if alt is not None and alt not in recipes:
             recipes = [*recipes, alt]
-    if tone == "sassy":
-        # Chỉ dùng khi trả lời bằng bộ máy nội bộ (AI đã tự nói giọng trả treo).
-        content = persona.decorate(content, _quip(kind, local.intent, payload))
+    if tone == "sassy" and local.intent.diet is None:
+        # Chỉ dùng khi trả lời bằng bộ máy nội bộ (AI đã tự nói giọng trả treo). Câu hỏi sức
+        # khỏe thì giữ giọng nghiêm túc.
+        quip_kind = {"off_topic": "fallback", "tip": "knowledge"}.get(kind, kind)
+        content = persona.decorate(content, _quip(quip_kind, local.intent, payload))
     return _Draft(
         fallback={
             "content": content,

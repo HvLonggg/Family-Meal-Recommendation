@@ -108,6 +108,8 @@ def _amount(value: Any) -> str:
 def recipe_documents(recipe: Recipe) -> list[Document]:
     url = f"/recipes/{recipe.slug}"
     tags = (recipe.content or {}).get("tags") or {}
+    if not isinstance(tags, dict):
+        tags = {}  # thẻ dạng danh sách (dữ liệu nhập cũ) không được làm hỏng cả lượt đồng bộ
     key = f"recipe:{recipe.slug}"
     # Vùng chi tiết ("Bắc Trung Bộ") kèm tên miền để câu hỏi "món miền Trung" vẫn tìm thấy.
     macro = engine.macro_region(recipe.region)
@@ -153,11 +155,16 @@ def recipe_documents(recipe: Recipe) -> list[Document]:
             )
         )
 
-    steps = sorted(recipe.steps, key=lambda row: (row.step_type != "prep", row.position))
+    # Bước sơ chế ("so_che", dữ liệu cũ "prep") đứng trước; mỗi loại đánh số lại từ 1 theo thứ tự.
+    # Trước đây chỉ nhận "prep" nên hai loại bị xen kẽ theo số thứ tự (sơ chế 1, nấu 1, sơ chế 2…).
+    prep_types = engine.PREP_STEP_TYPES
+    steps = sorted(recipe.steps, key=lambda row: (row.step_type not in prep_types, row.position))
     if steps:
+        prep = [step for step in steps if step.step_type in prep_types]
+        cook = [step for step in steps if step.step_type not in prep_types]
         lines = [
-            f"{'Sơ chế' if step.step_type == 'prep' else 'Bước'} {index}: {step.content}"
-            for index, step in enumerate(steps, start=1)
+            *(f"Sơ chế {index}: {step.content}" for index, step in enumerate(prep, start=1)),
+            *(f"Bước {index}: {step.content}" for index, step in enumerate(cook, start=1)),
         ]
         for part, text in enumerate(split_text("\n\n".join(lines)), start=1):
             documents.append(
