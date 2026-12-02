@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from '@/app/App';
+import { claimChunkReload } from '@/features/pwa/chunkReload';
 import { startInstallCapture } from '@/features/pwa/installPrompt';
 import { updateInProgress } from '@/features/pwa/updateState';
 import { CatalogStatusNotice } from '@/components/recipes/CatalogGate';
@@ -21,15 +22,9 @@ import '@/styles/mobile-home-search.css';
 import '@/styles/mobile-pages.css';
 import '@/styles/interaction.css';
 
-// Tab cũ mở lâu có thể đòi tệp JS của bản đã bị thay: tải lại một lần để nhận bản mới.
+// Tab cũ mở lâu có thể đòi tệp JS của bản đã bị thay: tự tải lại (có chống lặp) để nhận bản mới.
 window.addEventListener('vite:preloadError', (event) => {
-  const key = 'bep-viet.preload-reloaded';
-  try {
-    if (sessionStorage.getItem(key) === __APP_BUILD__) return;
-    sessionStorage.setItem(key, __APP_BUILD__);
-  } catch {
-    return;
-  }
+  if (!claimChunkReload()) return;
   event.preventDefault();
   window.location.reload();
 });

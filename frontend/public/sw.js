@@ -22,6 +22,8 @@ const MAX_IMAGE_BYTES = 1_500_000;
 const IMAGE_REVALIDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_ASSETS = 80;
 const OFFLINE_URL = '/offline.html';
+// Điều hướng chờ mạng tối đa chừng này rồi mở app-shell đã lưu (nếu có).
+const NAVIGATION_TIMEOUT_MS = 4000;
 const SHELL_URLS = [
   '/',
   OFFLINE_URL,
@@ -84,7 +86,7 @@ function storeInBackground(event, name, request, response, max) {
 async function precache(name, urls) {
   const cache = await openCache(name);
   if (!cache) return;
-  // Từng URL riêng: một tệp lỗi không làm hỏng cả lần cài đặt.
+  // Tệp phụ: từng URL riêng, một tệp lỗi không làm hỏng cả lần cài đặt.
   await Promise.all(
     urls.map(async (url) => {
       try {
@@ -97,14 +99,58 @@ async function precache(name, urls) {
   );
 }
 
+// Tệp build mà index.html nạp ngay khi mở (script, CSS, modulepreload).
+function entryAssets(html) {
+  const urls = new Set();
+  for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) urls.add(match[1]);
+  return [...urls];
+}
+
+async function fetchRequired(url, allowHtml) {
+  const response = await fetch(new Request(url, { cache: 'no-cache' }));
+  if (!cacheable(response) || (!allowHtml && isHtml(response))) {
+    throw new Error(`Precache failed: ${url}`);
+  }
+  return response;
+}
+
+// Khung app (index.html + script/CSS nó nạp + trang ngoại tuyến) phải tải đủ, nếu không lần cài
+// này thất bại: trình duyệt bỏ SW mới và giữ nguyên bản cũ cùng cache của nó (không kích hoạt
+// một bản thiếu tệp rồi xoá cache cũ). Lỗi ghi cache (hết quota) thì bỏ qua để SW vẫn cập nhật.
+async function precacheShell() {
+  const [index, offline] = await Promise.all([
+    fetchRequired('/', true),
+    fetchRequired(OFFLINE_URL, true),
+  ]);
+  const assets = entryAssets(await index.clone().text());
+  const assetResponses = await Promise.all(assets.map((url) => fetchRequired(url, false)));
+  const cache = await openCache(SHELL_CACHE);
+  if (!cache) return;
+  const entries = [
+    ['/', index],
+    [OFFLINE_URL, offline],
+    ...assets.map((url, i) => [url, assetResponses[i]]),
+  ];
+  try {
+    // Script/CSS trước, index.html sau cùng: có '/' trong cache nghĩa là đã có đủ tệp của nó.
+    for (const [url, response] of entries.reverse()) await cache.put(url, response);
+  } catch {
+    // Hết dung lượng: trang vẫn tải từ mạng; lối tắt ngoại tuyến kiểm tra đủ tệp trước khi dùng.
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
+      await precacheShell();
       try {
-        await precache(SHELL_CACHE, SHELL_URLS);
+        await precache(
+          SHELL_CACHE,
+          SHELL_URLS.filter((url) => url !== '/' && url !== OFFLINE_URL),
+        );
         await precache(DATA_CACHE, [CATALOG_SNAPSHOT_URL]);
       } catch {
-        // Precache thất bại không được chặn việc cài SW.
+        // Tệp phụ không được chặn việc cài SW.
       }
     })(),
   );
@@ -138,7 +184,16 @@ self.addEventListener('activate', (event) => {
 });
 
 function cacheable(response) {
-  return response && response.ok && response.type === 'basic';
+  return Boolean(response && response.ok && response.type === 'basic');
+}
+
+// Vercel trả index.html (200) cho đường dẫn không có tệp: không được lưu nó thành script/ảnh/dữ liệu.
+function isHtml(response) {
+  return (response.headers.get('content-type') || '').includes('text/html');
+}
+
+function cacheableFile(response) {
+  return cacheable(response) && !isHtml(response);
 }
 
 function isFreshImage(response) {
@@ -147,7 +202,7 @@ function isFreshImage(response) {
 }
 
 function cacheableImage(response) {
-  if (!cacheable(response) || response.status !== 200) return false;
+  if (!cacheableFile(response) || response.status !== 200) return false;
   const length = Number(response.headers.get('content-length'));
   return !(length > MAX_IMAGE_BYTES);
 }
@@ -207,7 +262,7 @@ async function networkFirst(event, cacheName) {
   const { request } = event;
   try {
     const response = await fetch(request);
-    if (cacheable(response)) storeInBackground(event, cacheName, request, response.clone());
+    if (cacheableFile(response)) storeInBackground(event, cacheName, request, response.clone());
     return response;
   } catch {
     return (await matchCache(cacheName, request)) || Response.error();
@@ -225,23 +280,68 @@ async function cacheFirst(event, cacheName, max) {
   }
   if (cached) return cached;
   const response = await fetch(request);
-  if (cacheable(response)) storeInBackground(event, cacheName, request, response.clone(), max);
+  if (cacheableFile(response)) storeInBackground(event, cacheName, request, response.clone(), max);
   return response;
 }
 
+// App-shell đã lưu chỉ dùng được khi đủ script/CSS mà nó nạp; thiếu thì trả trang ngoại tuyến
+// thay vì một trang trắng (index.html mới trỏ tới tệp build chưa từng tải về).
+async function cachedShell() {
+  const shell = await matchCache(SHELL_CACHE, '/');
+  if (!shell) return undefined;
+  try {
+    for (const url of entryAssets(await shell.clone().text())) {
+      if (!(await caches.match(url))) return undefined;
+    }
+    return shell;
+  } catch {
+    return undefined;
+  }
+}
+
+function keepAlive(event, promise) {
+  try {
+    event.waitUntil(promise);
+  } catch {
+    // Sự kiện đã kết thúc: việc nền vẫn chạy và tự bắt lỗi.
+  }
+}
+
+// Mạng nghẽn: chờ tối đa NAVIGATION_TIMEOUT_MS rồi mở bản đã lưu (nếu có) cho khỏi treo màn hình
+// trắng; bản tải từ mạng vẫn được lưu ở nền cho lần mở sau.
 async function handleNavigation(event) {
   const { request } = event;
-  try {
-    const response = await fetch(request);
-    // Lưu app-shell mới nhất (SPA: mọi route dùng chung index.html).
-    if (cacheable(response)) storeInBackground(event, SHELL_CACHE, '/', response.clone());
+  let stored = Promise.resolve();
+  const network = fetch(request).then((response) => {
+    // Lưu app-shell mới nhất (SPA: mọi route dùng chung index.html). Bỏ qua phản hồi chuyển hướng:
+    // trình duyệt từ chối dùng nó cho lần điều hướng sau.
+    if (cacheable(response) && !response.redirected && isHtml(response)) {
+      stored = putCache(SHELL_CACHE, '/', response.clone());
+    }
     return response;
+  });
+  keepAlive(
+    event,
+    network.then(
+      () => stored,
+      () => undefined,
+    ),
+  );
+  let timer;
+  const slow = new Promise((resolve) => {
+    timer = setTimeout(resolve, NAVIGATION_TIMEOUT_MS);
+  }).then(cachedShell);
+  try {
+    const first = await Promise.race([network, slow]);
+    if (first) return first;
+    // Chưa có bản lưu dùng được: tiếp tục chờ mạng.
+    return await network;
   } catch {
     return (
-      (await matchCache(SHELL_CACHE, '/')) ||
-      (await matchCache(SHELL_CACHE, OFFLINE_URL)) ||
-      Response.error()
+      (await cachedShell()) || (await matchCache(SHELL_CACHE, OFFLINE_URL)) || Response.error()
     );
+  } finally {
+    clearTimeout(timer);
   }
 }
 

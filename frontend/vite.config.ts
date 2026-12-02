@@ -17,11 +17,15 @@ const buildId = new Date()
   .slice(0, 14);
 
 function appVersionPlugin(): Plugin {
+  let outDir = path.resolve(currentDirectory, 'dist');
   return {
     name: 'bep-viet-app-version',
     apply: 'build',
+    configResolved(config) {
+      // Theo đúng build.outDir (kể cả --outDir) để sw.js và version.json luôn đi cùng bản build.
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
     closeBundle() {
-      const outDir = path.resolve(currentDirectory, 'dist');
       const workerPath = path.join(outDir, 'sw.js');
       if (existsSync(workerPath)) {
         const worker = readFileSync(workerPath, 'utf8').replaceAll('__BUILD_ID__', buildId);

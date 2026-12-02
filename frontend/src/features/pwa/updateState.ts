@@ -2,7 +2,11 @@ const KEY = 'bep-viet.update-in-progress';
 const MAX_AGE = 10 * 60_000;
 
 export function beginUpdate(build: string) {
-  sessionStorage.setItem(KEY, JSON.stringify({ build, at: Date.now() }));
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify({ build, at: Date.now() }));
+  } catch {
+    // Bộ nhớ phiên bị chặn: vẫn cập nhật được, chỉ không hiện thông báo kết quả sau khi tải lại.
+  }
 }
 
 export function updateInProgress() {

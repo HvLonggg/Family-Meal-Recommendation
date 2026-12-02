@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'reac
 import { canonicalPath, legacyRoutes } from '@/app/router/legacyRoutes';
 import { CatalogGate } from '@/components/recipes/CatalogGate';
 import { useI18n } from '@/features/i18n/I18nContext';
+import { ChunkLoadError } from '@/features/pwa/ChunkLoadError';
 
 import { AuthLayout } from '@/app/layouts/AuthLayout';
 import { PublicLayout } from '@/app/layouts/PublicLayout';
@@ -44,7 +45,17 @@ function lazyPage<Name extends string>(
   load: () => Promise<Record<Name, ComponentType>>,
   name: Name,
 ) {
-  const Page = lazy<ComponentType>(() => load().then((module) => ({ default: module[name] })));
+  // Tệp của trang không tải được (bản cũ đã bị thay sau khi deploy, mất mạng): main.tsx tự tải lại
+  // một lần qua 'vite:preloadError' (khi đó module là undefined: giữ màn hình chờ tới lúc tải lại);
+  // nếu không thì hiện trang báo lỗi có nút thử lại thay vì để cả ứng dụng trắng trang.
+  const Page = lazy<ComponentType>(() =>
+    load().then(
+      (module: Record<Name, ComponentType> | undefined) => ({
+        default: module?.[name] ?? RouteFallback,
+      }),
+      () => ({ default: ChunkLoadError }),
+    ),
+  );
   function LazyPage() {
     return (
       <Suspense fallback={<RouteFallback />}>

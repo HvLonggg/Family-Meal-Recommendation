@@ -6,7 +6,7 @@
       "destination": "https://bep-viet-api-jiu7.onrender.com/api/:path*"
     },
     {
-      "source": "/((?!robots[.]txt|sitemap[.]xml).*)",
+      "source": "/((?!robots[.]txt|sitemap[.]xml|assets/).*)",
       "destination": "/index.html"
     }
   ],

@@ -105,3 +105,27 @@ it('shows the update success notice as a centered dialog that closes itself afte
     vi.useRealTimers();
   }
 });
+
+it('ignores an HTML (SPA fallback) answer for version.json instead of offering an update', async () => {
+  vi.mocked(fetch).mockResolvedValue({
+    ok: true,
+    json: () => Promise.reject(new SyntaxError('Unexpected token <')),
+  } as unknown as Response);
+  render(<PwaPrompts />);
+  await waitFor(() => expect(fetch).toHaveBeenCalled());
+  expect(screen.queryByText('Đã có phiên bản mới')).toBeNull();
+});
+
+it('does not ask the server for a new version while offline', async () => {
+  const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+  try {
+    render(<PwaPrompts />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(screen.queryByText('Đã có phiên bản mới')).toBeNull();
+  } finally {
+    online.mockRestore();
+  }
+});

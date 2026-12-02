@@ -68,27 +68,44 @@ export async function registerAppWorker(onUpdate: (worker: ServiceWorker) => voi
   }
 }
 
-/** Kích hoạt SW mới rồi tải lại trang một lần khi nó nắm quyền điều khiển. */
+export const ACTIVATE_TIMEOUT_MS = 15_000;
+
+/**
+ * Kích hoạt SW mới và chờ nó nắm quyền điều khiển trang. Từ chối (để giao diện báo lỗi, giữ bản cũ)
+ * khi SW mới hỏng (cài thất bại vì mất mạng giữa chừng) hoặc quá ACTIVATE_TIMEOUT_MS mà chưa xong.
+ */
 export function activateUpdate(worker: ServiceWorker) {
   return new Promise<void>((resolve, reject) => {
     const cleanup = () => {
       window.clearTimeout(timer);
       navigator.serviceWorker.removeEventListener('controllerchange', changed);
+      worker.removeEventListener?.('statechange', stateChanged);
+    };
+    const fail = (error: Error) => {
+      cleanup();
+      reject(error);
     };
     const changed = () => {
       cleanup();
       resolve();
     };
-    const timer = window.setTimeout(() => {
-      cleanup();
-      reject(new Error('Update activation timed out'));
-    }, 15000);
+    const stateChanged = () => {
+      if (worker.state === 'redundant') fail(new Error('Update worker became redundant'));
+    };
+    const timer = window.setTimeout(
+      () => fail(new Error('Update activation timed out')),
+      ACTIVATE_TIMEOUT_MS,
+    );
+    if (worker.state === 'redundant') {
+      fail(new Error('Update worker is redundant'));
+      return;
+    }
     navigator.serviceWorker.addEventListener('controllerchange', changed);
+    worker.addEventListener?.('statechange', stateChanged);
     try {
       worker.postMessage({ type: 'SKIP_WAITING' });
     } catch (error) {
-      cleanup();
-      reject(error instanceof Error ? error : new Error(String(error)));
+      fail(error instanceof Error ? error : new Error(String(error)));
     }
   });
 }

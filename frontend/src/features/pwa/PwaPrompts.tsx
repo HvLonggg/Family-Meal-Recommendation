@@ -58,6 +58,8 @@ type InstallMode = 'none' | 'android' | 'ios';
 type PendingUpdate = { worker: ServiceWorker | null };
 
 const VERSION_CHECK_MS = 15 * 60_000;
+// Quay lại tab/ứng dụng liên tục (đổi app trên điện thoại) không được gọi version.json dồn dập.
+const VERSION_CHECK_MIN_GAP_MS = 60_000;
 const UPDATE_SNOOZE_MS = 60 * 60_000;
 const INSTALL_DELAY_MS = 15_000;
 const RESULT_AUTO_CLOSE_MS = 3000;
@@ -93,16 +95,21 @@ function updateSnoozed() {
   }
 }
 
-/** Hỏi máy chủ mã build mới nhất; true nếu khác bản đang chạy. */
+/**
+ * Hỏi máy chủ mã build mới nhất; true nếu khác bản đang chạy. Mất mạng, lỗi, quá hạn hoặc nội dung
+ * không phải JSON (ví dụ index.html do rewrite của SPA) đều coi là "chưa có bản mới".
+ */
 async function newerBuildAvailable() {
+  if (navigator.onLine === false) return false;
   try {
     const response = await fetch('/version.json', {
       cache: 'no-store',
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) return false;
-    const { build } = (await response.json()) as { build?: string };
-    return Boolean(build) && build !== __APP_BUILD__;
+    const data = (await response.json()) as { build?: unknown } | null;
+    const build = data?.build;
+    return typeof build === 'string' && build !== '' && build !== __APP_BUILD__;
   } catch {
     return false;
   }
@@ -157,8 +164,12 @@ export function PwaPrompts() {
       registrationRef.current = registration;
     });
     // Tab mở lâu vẫn biết có bản mới: kiểm tra định kỳ và mỗi khi người dùng quay lại tab.
+    let lastCheck = 0;
     const check = async () => {
-      if (document.hidden || !(await newerBuildAvailable())) return;
+      const now = Date.now();
+      if (document.hidden || now - lastCheck < VERSION_CHECK_MIN_GAP_MS) return;
+      lastCheck = now;
+      if (!(await newerBuildAvailable())) return;
       await registrationRef.current?.update().catch(() => undefined);
       const waiting = registrationRef.current?.waiting ?? null;
       setPending((current) => current ?? { worker: waiting });
@@ -199,7 +210,9 @@ export function PwaPrompts() {
       if (!(await newerBuildAvailable())) throw new Error('Build unavailable');
       beginUpdate(__APP_BUILD__);
       setProgress(35);
-      const worker = registrationRef.current?.waiting ?? pending?.worker;
+      // SW mới có thể vẫn đang cài (vừa gọi update()): activateUpdate chờ nó hoặc báo lỗi nếu hỏng.
+      const registration = registrationRef.current;
+      const worker = registration?.waiting ?? registration?.installing ?? pending?.worker;
       if (worker && worker.state !== 'activated') await activateUpdate(worker);
       setProgress(65);
       await new Promise<void>((resolve) => window.setTimeout(resolve, 400));
