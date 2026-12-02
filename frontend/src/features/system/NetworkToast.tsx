@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 
 import { useI18n } from '@/features/i18n/I18nContext';
 import {
+  announceOfflineNow,
   dismissNetworkToast,
   featureForPath,
   isOffline,
+  reportConnectivityChange,
   requireOnline,
   showNetworkToast,
   useNetworkToast,
@@ -22,6 +24,8 @@ const TEXT = {
     onlineBody: 'Mọi tính năng đã sẵn sàng.',
     needsTitle: '{feature} cần kết nối mạng',
     needsBody: 'Hãy bật Wi‑Fi hoặc dữ liệu di động rồi thử lại.',
+    failedTitle: '{feature} chưa thành công',
+    failedBody: 'Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.',
     close: 'Đóng thông báo',
     features: {
       assistant: 'Hỏi Chú Rồng',
@@ -43,6 +47,8 @@ const TEXT = {
     onlineBody: 'Everything is available again.',
     needsTitle: '{feature} needs a connection',
     needsBody: 'Turn on Wi‑Fi or mobile data and try again.',
+    failedTitle: '{feature} did not go through',
+    failedBody: 'Could not reach the server. Check your connection and try again.',
     close: 'Close notice',
     features: {
       assistant: 'Ask the Dragon',
@@ -100,11 +106,12 @@ export function NetworkToast() {
   useOnlineRouteGuard();
 
   useEffect(() => {
-    const onOffline = () => showNetworkToast('offline');
-    const onOnline = () => showNetworkToast('online');
+    // Mạng chập chờn không làm thông báo nháy liên tục: chỉ báo khi trạng thái đã ổn định.
+    const onOffline = () => reportConnectivityChange(false);
+    const onOnline = () => reportConnectivityChange(true);
     window.addEventListener('offline', onOffline);
     window.addEventListener('online', onOnline);
-    if (isOffline()) showNetworkToast('offline');
+    if (isOffline()) announceOfflineNow();
     return () => {
       window.removeEventListener('offline', onOffline);
       window.removeEventListener('online', onOnline);
@@ -121,7 +128,10 @@ export function NetworkToast() {
       ? text.offlineTitle
       : toast.kind === 'online'
         ? text.onlineTitle
-        : text.needsTitle.replace('{feature}', text.features[feature]);
+        : (toast.kind === 'save-failed' ? text.failedTitle : text.needsTitle).replace(
+            '{feature}',
+            text.features[feature],
+          );
   const body =
     toast.kind === 'offline'
       ? toast.feature === 'assistant'
@@ -129,7 +139,9 @@ export function NetworkToast() {
         : text.offlineBody
       : toast.kind === 'online'
         ? text.onlineBody
-        : text.needsBody;
+        : toast.kind === 'save-failed'
+          ? text.failedBody
+          : text.needsBody;
 
   return (
     <div className="network-toast-layer">

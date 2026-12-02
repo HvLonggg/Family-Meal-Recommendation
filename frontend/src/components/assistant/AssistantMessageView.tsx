@@ -100,7 +100,7 @@ export function AssistantMessageView({
 
   return (
     <li
-      className={`rc-message ${isUser ? 'is-user' : 'is-bot'}${message.failed ? ' is-failed' : ''}`}
+      className={`rc-message ${isUser ? 'is-user' : 'is-bot'}${message.failed || message.interrupted ? ' is-failed' : ''}`}
     >
       {!isUser ? (
         <span aria-hidden="true" className="rc-message__avatar">
@@ -252,6 +252,11 @@ export function AssistantMessageView({
                   <AppIcon name={speaking ? 'stop' : 'volume'} size={14} />
                 </button>
               ) : null}
+            </span>
+          ) : null}
+          {message.interrupted ? (
+            <span className="rc-message__interrupted">
+              {t('Câu trả lời bị gián đoạn do mất kết nối.')}
             </span>
           ) : null}
           {message.failed && onRetry ? (

@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { apiPost, setAccessToken } from '@/lib/api/client';
+import { apiPost, setAccessToken, setSessionHandlers } from '@/lib/api/client';
 
 import { AuthProvider, useAuth } from './AuthContext';
 
@@ -118,6 +118,26 @@ describe('AuthProvider session hint', () => {
     renderProbe();
     expect(await screen.findByText('signed-out')).toBeInTheDocument();
     expect(localStorage.getItem(HINT)).toBe('1');
+  });
+
+  it('does not sign the user out when renewing fails because of the network', async () => {
+    localStorage.setItem(HINT, '1');
+    vi.mocked(apiPost).mockResolvedValueOnce(session);
+    renderProbe();
+    expect(await screen.findByText('lan@example.com')).toBeInTheDocument();
+    const handlers = vi.mocked(setSessionHandlers).mock.calls.at(-1)?.[0];
+    expect(handlers).toBeTruthy();
+
+    // Mất mạng / máy chủ đang khởi động: ném lỗi để yêu cầu đang chạy báo lỗi, không đăng xuất.
+    const offline = Object.assign(new Error('network'), { status: 0, code: 'NETWORK_ERROR' });
+    vi.mocked(apiPost).mockRejectedValueOnce(offline);
+    await expect(handlers!.refresh()).rejects.toBe(offline);
+    expect(localStorage.getItem(HINT)).toBe('1');
+
+    // Máy chủ từ chối refresh token: báo không gia hạn được để client đăng xuất.
+    vi.mocked(apiPost).mockRejectedValueOnce(unauthorized);
+    await expect(handlers!.refresh()).resolves.toBe(false);
+    expect(localStorage.getItem(HINT)).toBe('0');
   });
 
   it('restores the session after a Google sign-in even for a known guest', async () => {

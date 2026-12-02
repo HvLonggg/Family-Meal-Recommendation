@@ -5,11 +5,13 @@
  * - busy: máy chủ quá tải (503 OVERLOADED, 429 chung, request quá hạn) → dải thông báo kèm
  *   đếm ngược theo Retry-After; tự xóa khi có phản hồi thành công.
  * - offline: thiết bị mất mạng.
+ * - slow: có yêu cầu chờ lâu bất thường (máy chủ miễn phí đang khởi động lại, mạng chậm) →
+ *   dải gợi ý "đang đánh thức máy chủ" thay vì để người dùng nhìn vòng xoay im lặng.
  * Ghi nhận từ client API; giao diện đọc qua useSystemStatus().
  */
 import { useSyncExternalStore } from 'react';
 
-export type SystemStatusKind = 'ok' | 'maintenance' | 'outage' | 'busy' | 'offline';
+export type SystemStatusKind = 'ok' | 'maintenance' | 'outage' | 'busy' | 'offline' | 'slow';
 
 export interface SystemStatus {
   kind: SystemStatusKind;
@@ -32,6 +34,7 @@ const BUSY_JITTER_MS = 3_000;
 
 let current: SystemStatus = OK;
 let consecutiveFailures = 0;
+let slowPending = 0;
 const listeners = new Set<() => void>();
 
 function set(next: SystemStatus) {
@@ -98,6 +101,18 @@ export function busyRemainingMs(now = Date.now()) {
   return current.kind === 'busy' ? Math.max(0, (current.retryAt ?? 0) - now) : 0;
 }
 
+/** Một yêu cầu đã chờ quá lâu: hiện gợi ý (chỉ khi chưa có thông báo nào quan trọng hơn). */
+export function reportSlowStart() {
+  slowPending += 1;
+  if (current.kind === 'ok') set({ kind: 'slow' });
+}
+
+/** Yêu cầu chậm đã xong (thành công hay lỗi): hết yêu cầu chậm thì bỏ gợi ý. */
+export function reportSlowEnd() {
+  slowPending = Math.max(0, slowPending - 1);
+  if (slowPending === 0 && current.kind === 'slow') set(OK);
+}
+
 /** Hết thời gian chờ quá tải: bỏ dải thông báo để thử lại (lần lỗi sau sẽ hiện lại). */
 export function clearBusy() {
   if (current.kind === 'busy') set(OK);
@@ -144,6 +159,7 @@ export async function refreshSystemStatus(): Promise<boolean> {
 /** Chỉ dùng trong test. */
 export function resetSystemStatusForTest() {
   consecutiveFailures = 0;
+  slowPending = 0;
   current = OK;
   listeners.forEach((listener) => listener());
 }

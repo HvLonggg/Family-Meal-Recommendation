@@ -135,6 +135,11 @@ export function AssistantWidget() {
   const fileRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
   const retryRef = useRef(new Map<string, { text: string; files: PendingAttachment[] }>());
+  // Chặn gửi trùng khi bấm/nhấn Enter liên tiếp trước khi giao diện kịp cập nhật `sending`.
+  const inFlightRef = useRef(false);
+  // Luồng trả lời đang mở: hủy khi khung chat bị gỡ khỏi trang để không treo kết nối.
+  const streamAbortRef = useRef<AbortController | null>(null);
+  useEffect(() => () => streamAbortRef.current?.abort(), []);
   // Giữ trạng thái giọng đọc mới nhất giữa các lần render.
   const voiceRef = useRef<VoiceState>('off');
   const messagesRef = useRef<AssistantMessage[]>(messages);
@@ -284,7 +289,7 @@ export function AssistantWidget() {
         title: existing?.title ?? nextTitle,
         created_at: existing?.created_at ?? new Date().toISOString(),
         updated_at: new Date().toISOString(),
-        messages: nextMessages.filter((message) => !message.failed),
+        messages: nextMessages.filter((message) => !message.failed && !message.interrupted),
       });
       setGuestTick((value) => value + 1);
     },
@@ -294,12 +299,15 @@ export function AssistantWidget() {
   const send = useCallback(
     async (rawText: string, pending: PendingAttachment[] = files) => {
       const text = rawText.trim();
-      if ((!text && !pending.length) || sending) return null;
+      if ((!text && !pending.length) || sending || inFlightRef.current) return null;
       // Như các ứng dụng chat: ngoại tuyến thì không gửi, giữ nguyên nội dung đang gõ và báo ngoại tuyến.
       if (isOffline()) {
         showNetworkToast('offline', 'assistant');
         return null;
       }
+      inFlightRef.current = true;
+      const controller = new AbortController();
+      streamAbortRef.current = controller;
       setNotice(null);
       const tempId = localId();
       const optimistic: AssistantMessage = {
@@ -318,14 +326,16 @@ export function AssistantWidget() {
           thumbnail: file.thumbnail,
         })),
       };
-      const before = messagesRef.current.filter((message) => !message.failed);
+      const before = messagesRef.current.filter(
+        (message) => !message.failed && !message.interrupted,
+      );
       setMessages([...before, optimistic]);
       setInput('');
       setFiles([]);
       setSending(true);
       setStreamText('');
+      let streamed = '';
       try {
-        let streamed = '';
         const onDelta = (chunk: string) => {
           streamed += chunk;
           setStreamText(streamed);
@@ -351,7 +361,7 @@ export function AssistantWidget() {
               .flatMap((message) => message.recipes.map((r) => r.slug))
               .slice(-30),
           },
-          { onDelta },
+          { onDelta, signal: controller.signal },
         );
         const userMessage = {
           ...result.user_message,
@@ -375,11 +385,31 @@ export function AssistantWidget() {
         retryRef.current.delete(tempId);
         return result.reply;
       } catch (error) {
+        // Khung chat đã bị gỡ khỏi trang: không còn gì để cập nhật.
+        if (controller.signal.aborted) return null;
         retryRef.current.set(tempId, { text, files: pending });
-        setMessages([...before, { ...optimistic, failed: true }]);
+        const failed: AssistantMessage[] = [...before, { ...optimistic, failed: true }];
+        // Luồng đứt giữa chừng: giữ phần Chú Rồng đã viết, đánh dấu bị gián đoạn.
+        const partial = streamingText(streamed).trim();
+        if (partial) {
+          failed.push({
+            id: `${tempId}-partial`,
+            role: 'assistant',
+            content: partial,
+            created_at: new Date().toISOString(),
+            recipes: [],
+            suggestions: [],
+            actions: [],
+            attachments: [],
+            interrupted: true,
+          });
+        }
+        setMessages(failed);
         setNotice(errorMessage(error, t));
         return null;
       } finally {
+        if (streamAbortRef.current === controller) streamAbortRef.current = null;
+        inFlightRef.current = false;
         setSending(false);
         setStreamText('');
       }
@@ -391,7 +421,9 @@ export function AssistantWidget() {
   const retry = (message: AssistantMessage) => {
     const payload = retryRef.current.get(message.id);
     if (!payload) return;
-    setMessages((current) => current.filter((item) => item.id !== message.id));
+    setMessages((current) =>
+      current.filter((item) => item.id !== message.id && item.id !== `${message.id}-partial`),
+    );
     void send(payload.text, payload.files);
   };
 

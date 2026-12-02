@@ -7,9 +7,11 @@ import {
   reportBusy,
   reportMaintenance,
   reportReachable,
+  reportSlowEnd,
+  reportSlowStart,
   reportUnreachable,
 } from '@/features/system/systemStatus';
-import { REQUEST_TIMEOUT_CODE } from '@/lib/api/retryPolicy';
+import { NETWORK_ERROR_CODE, REQUEST_TIMEOUT_CODE } from '@/lib/api/retryPolicy';
 
 interface ErrorResponse {
   code: string;
@@ -26,7 +28,10 @@ export function setAccessToken(token: string | null) {
 }
 
 interface SessionHandlers {
-  /** Gia hạn phiên bằng refresh token (cookie); trả về true nếu có token mới. */
+  /**
+   * Gia hạn phiên bằng refresh token (cookie); trả về true nếu có token mới, false nếu máy chủ
+   * từ chối phiên. Ném lỗi khi không gia hạn được vì mạng/máy chủ (không đăng xuất).
+   */
   refresh: () => Promise<boolean>;
   /** Phiên không gia hạn được: đăng xuất ở giao diện và quay về trang đăng nhập. */
   expired: () => void;
@@ -49,6 +54,8 @@ export class ApiError extends Error {
   readonly fieldErrors: Record<string, string[]>;
   readonly status: number;
   readonly traceId: string;
+  /** Giây nên chờ trước khi thử lại (header Retry-After), nếu máy chủ có báo. */
+  retryAfter?: number;
 
   constructor(status: number, payload: ErrorResponse) {
     super(payload.message);
@@ -63,10 +70,64 @@ export class ApiError extends Error {
 // Cổng/proxy trả các mã này khi máy chủ API không phản hồi (sập, đang khởi động lại).
 const GATEWAY_FAILURES = new Set([502, 503, 504]);
 // Không để giao diện chờ mãi khi máy chủ quá tải: quá hạn thì báo "đang đông khách".
-// Ghi dữ liệu (tải tệp, hỏi Chú Rồng) được chờ lâu hơn đọc dữ liệu.
-export const READ_TIMEOUT_MS = 25_000;
+// Máy chủ gói miễn phí (Render) ngủ khi vắng khách và mất ~30–60 giây để khởi động lại, nên
+// đọc dữ liệu được chờ 45 giây; ghi dữ liệu (tải tệp, hỏi Chú Rồng) được chờ lâu hơn.
+export const READ_TIMEOUT_MS = 45_000;
 export const WRITE_TIMEOUT_MS = 60_000;
+// Chờ quá mốc này thì hiện gợi ý "máy chủ đang khởi động / mạng chậm" thay vì vòng xoay im lặng.
+export const SLOW_HINT_MS = 6_000;
 const TIMEOUT_MESSAGE = 'Máy chủ phản hồi quá lâu. Vui lòng thử lại sau ít giây.';
+const NETWORK_MESSAGE = 'Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.';
+const GENERIC_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
+const GATEWAY_MESSAGE =
+  'Máy chủ đang khởi động hoặc tạm thời gián đoạn. Vui lòng thử lại sau ít giây.';
+const TOO_LARGE_MESSAGE = 'Nội dung gửi lên quá lớn. Hãy giảm dung lượng tệp rồi thử lại.';
+const BAD_RESPONSE_MESSAGE = 'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại.';
+
+/** Bị hủy chủ động (rời trang, đóng hộp thoại): không phải lỗi để báo người dùng. */
+export function isAbortError(error: unknown) {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    (error as { name?: unknown }).name === 'AbortError'
+  );
+}
+
+function networkError() {
+  return new ApiError(0, {
+    code: NETWORK_ERROR_CODE,
+    message: NETWORK_MESSAGE,
+    field_errors: {},
+    trace_id: '',
+  });
+}
+
+/** Câu báo lỗi theo mã HTTP khi thân phản hồi không phải JSON lỗi chuẩn (trang HTML của proxy…). */
+function fallbackMessage(status: number) {
+  if (status === 413) return TOO_LARGE_MESSAGE;
+  if (GATEWAY_FAILURES.has(status)) return GATEWAY_MESSAGE;
+  return GENERIC_MESSAGE;
+}
+
+/** Đọc thân lỗi an toàn: JSON đúng dạng thì dùng, còn lại (HTML, rỗng, JSON lạ) dùng câu theo mã. */
+async function readErrorPayload(response: Response): Promise<ErrorResponse> {
+  const traceId = response.headers.get('X-Request-ID') ?? '';
+  const raw = (await response.json().catch(() => null)) as Partial<ErrorResponse> | null;
+  if (!raw || typeof raw !== 'object' || typeof raw.message !== 'string' || !raw.message) {
+    return {
+      code: 'UNEXPECTED_ERROR',
+      message: fallbackMessage(response.status),
+      field_errors: {},
+      trace_id: traceId,
+    };
+  }
+  return {
+    code: typeof raw.code === 'string' ? raw.code : 'UNEXPECTED_ERROR',
+    message: raw.message,
+    field_errors: raw.field_errors && typeof raw.field_errors === 'object' ? raw.field_errors : {},
+    trace_id: typeof raw.trace_id === 'string' ? raw.trace_id : traceId,
+  };
+}
 
 /** Giây phải chờ theo header Retry-After (số giây hoặc ngày giờ HTTP). */
 export function parseRetryAfter(value: string | null): number | undefined {
@@ -107,9 +168,13 @@ async function send(path: string, init?: RequestInit) {
       reportBusy();
       throw error;
     }
-    // Bị hủy chủ động (rời trang, hết thời gian chờ do nơi gọi đặt) không phải sự cố máy chủ.
-    if (!(error instanceof DOMException && error.name === 'AbortError')) reportUnreachable();
-    throw error;
+    // Bị hủy chủ động (rời trang, đóng hộp thoại) không phải sự cố máy chủ: giữ nguyên AbortError
+    // để nơi gọi (TanStack Query, khung chat) bỏ qua, không hiện thông báo lỗi.
+    if (isAbortError(error)) throw error;
+    reportUnreachable();
+    // fetch ném TypeError khi không tới được máy chủ, kể cả khi navigator.onLine vẫn là true
+    // (Wi‑Fi không có Internet, cổng đăng nhập Wi‑Fi công cộng): đổi thành lỗi mạng rõ ràng.
+    throw networkError();
   }
   const retryAfter = parseRetryAfter(response.headers.get('Retry-After'));
   if (response.status === 503) {
@@ -138,20 +203,28 @@ async function send(path: string, init?: RequestInit) {
 }
 
 async function rawSend(path: string, init?: RequestInit) {
-  // Nơi gọi tự đặt signal (kho món, luồng SSE) thì tự quản thời gian chờ.
-  const controller = init?.signal ? null : new AbortController();
-  const timeoutMs = init?.method && init.method !== 'GET' ? WRITE_TIMEOUT_MS : READ_TIMEOUT_MS;
+  // Luôn có hạn chờ phản hồi; signal của nơi gọi (TanStack Query, rời trang) vẫn hủy được yêu cầu.
+  const controller = new AbortController();
+  const callerSignal = init?.signal;
+  const forwardAbort = () => controller.abort();
+  if (callerSignal?.aborted) forwardAbort();
+  else callerSignal?.addEventListener('abort', forwardAbort, { once: true });
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const timeoutMs = method === 'GET' || method === 'HEAD' ? READ_TIMEOUT_MS : WRITE_TIMEOUT_MS;
   let timedOut = false;
-  const timer = controller
-    ? setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, timeoutMs)
-    : undefined;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  let slow = false;
+  const slowTimer = setTimeout(() => {
+    slow = true;
+    reportSlowStart();
+  }, SLOW_HINT_MS);
   try {
     return await fetch(`${API_BASE_URL}${path}`, {
       ...init,
-      ...(controller ? { signal: controller.signal } : {}),
+      signal: controller.signal,
       credentials: 'include',
       headers: {
         Accept: 'application/json',
@@ -173,6 +246,8 @@ async function rawSend(path: string, init?: RequestInit) {
   } finally {
     // Chỉ giới hạn thời gian chờ phản hồi đầu tiên; đọc thân phản hồi lớn không bị cắt.
     clearTimeout(timer);
+    clearTimeout(slowTimer);
+    if (slow) reportSlowEnd();
   }
 }
 
@@ -182,6 +257,8 @@ async function authorized(path: string, init?: RequestInit): Promise<Response> {
 
   // Access token hết hạn (15 phút): gia hạn một lần bằng refresh token rồi gửi lại.
   if (response.status === 401 && accessToken && sessionHandlers && !isAuthEndpoint(path)) {
+    // refresh() ném lỗi khi không gia hạn được vì mạng/máy chủ (không phải máy chủ từ chối phiên):
+    // lỗi đó đi thẳng ra ngoài, không đăng xuất người dùng.
     const refreshed = await sessionHandlers.refresh();
     if (refreshed) {
       response = await send(path, init);
@@ -192,13 +269,9 @@ async function authorized(path: string, init?: RequestInit): Promise<Response> {
   }
 
   if (!response.ok) {
-    const payload = (await response.json().catch(() => ({
-      code: 'UNEXPECTED_ERROR',
-      message: 'Đã có lỗi xảy ra. Vui lòng thử lại.',
-      field_errors: {},
-      trace_id: response.headers.get('X-Request-ID') ?? '',
-    }))) as ErrorResponse;
-    throw new ApiError(response.status, payload);
+    const error = new ApiError(response.status, await readErrorPayload(response));
+    error.retryAfter = parseRetryAfter(response.headers.get('Retry-After'));
+    throw error;
   }
   return response;
 }
@@ -208,7 +281,26 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
   if (response.status === 204) {
     return undefined as T;
   }
-  return (await response.json()) as T;
+  let text: string;
+  try {
+    text = await response.text();
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    // Mất mạng khi đang tải thân phản hồi.
+    throw networkError();
+  }
+  if (!text.trim()) return undefined as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    // 200 nhưng là trang HTML (proxy/CDN trả nhầm trang ứng dụng, cổng Wi‑Fi chèn trang đăng nhập).
+    throw new ApiError(response.status, {
+      code: 'INVALID_RESPONSE',
+      message: BAD_RESPONSE_MESSAGE,
+      field_errors: {},
+      trace_id: response.headers.get('X-Request-ID') ?? '',
+    });
+  }
 }
 
 /** Request trả về luồng (SSE): nơi gọi tự đọc `response.body`. */

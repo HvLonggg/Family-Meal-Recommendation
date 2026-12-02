@@ -65,6 +65,7 @@ function RecipeDetails({ recipe }: { recipe: Recipe }) {
   const isFavorite =
     favoritesQuery.data?.some((favorite) => favorite.slug === recipe.slug) ?? false;
   const toggleFavorite = useMutation({
+    meta: { networkFailureToast: 'favorites' },
     mutationFn: () =>
       isFavorite
         ? apiDelete(`/favorites/${encodeURIComponent(recipe.slug)}`)

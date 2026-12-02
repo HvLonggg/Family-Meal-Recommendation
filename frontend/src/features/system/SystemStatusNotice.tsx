@@ -25,6 +25,7 @@ const TEXT = {
     outage: 'Chưa kết nối được máy chủ. Bếp Việt đang tự thử lại.',
     busy: 'Bếp Việt đang đông khách, hệ thống đang xử lý chậm. Vui lòng thử lại sau ít giây.',
     busyCountdown: 'Tự thử lại sau',
+    slow: 'Đang đánh thức máy chủ hoặc mạng đang chậm, có thể mất tới một phút. Bạn chờ chút nhé…',
     seconds: 'giây',
   },
   en: {
@@ -40,6 +41,7 @@ const TEXT = {
     outage: 'Cannot reach the server. Bep Viet is retrying automatically.',
     busy: 'Bep Viet is very busy right now. Please try again in a few seconds.',
     busyCountdown: 'Retrying in',
+    slow: 'Waking up the server or the connection is slow. This can take up to a minute…',
     seconds: 's',
   },
 } as const;
@@ -171,6 +173,16 @@ export function SystemStatusNotice() {
             {text.busyCountdown} {seconds} {text.seconds}
           </span>
         ) : null}
+      </div>
+    );
+  }
+
+  // Yêu cầu chờ lâu (máy chủ gói miễn phí đang khởi động, mạng chậm): gợi ý thay vì im lặng.
+  if (status.kind === 'slow') {
+    return (
+      <div className="system-banner system-banner--busy" role="status">
+        <span aria-hidden="true" className="system-banner__dot" />
+        <span>{text.slow}</span>
       </div>
     );
   }
