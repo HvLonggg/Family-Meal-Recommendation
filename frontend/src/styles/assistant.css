@@ -1195,6 +1195,11 @@ body.has-narrator .rc-root:not(.is-open) {
   font-size: 12px;
   font-weight: 750;
 }
+.rc-message__interrupted {
+  color: var(--rc-red);
+  font-size: 12px;
+  font-weight: 650;
+}
 .rc-message__files {
   display: flex;
   flex-wrap: wrap;

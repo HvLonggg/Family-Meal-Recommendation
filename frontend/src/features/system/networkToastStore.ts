@@ -20,7 +20,8 @@ export type OnlineFeature =
   | 'admin'
   | 'generic';
 
-export type NetworkToastKind = 'offline' | 'online' | 'needs-network';
+/** `save-failed`: thao tác ghi dữ liệu (lưu món, đánh dấu đã nấu…) không tới được máy chủ. */
+export type NetworkToastKind = 'offline' | 'online' | 'needs-network' | 'save-failed';
 
 export interface NetworkToast {
   id: number;
@@ -29,6 +30,8 @@ export interface NetworkToast {
 }
 
 export const NETWORK_TOAST_MS = 3_000;
+/** Mạng chập chờn (mất rồi có lại ngay): chờ chừng này mới báo, tránh nháy liên tục. */
+export const CONNECTIVITY_DEBOUNCE_MS = 1_500;
 
 /**
  * Trang chỉ hoạt động khi có mạng (đăng nhập, tài khoản, quản trị, gửi bài…).
@@ -97,6 +100,30 @@ export function dismissNetworkToast() {
   emit();
 }
 
+let connectivityTimer: ReturnType<typeof setTimeout> | undefined;
+let offlineAnnounced = false;
+
+/**
+ * Sự kiện online/offline của trình duyệt. Chỉ báo khi trạng thái giữ nguyên quá
+ * CONNECTIVITY_DEBOUNCE_MS; "đã kết nối lại" chỉ hiện sau khi đã báo ngoại tuyến.
+ */
+export function reportConnectivityChange(online: boolean) {
+  if (connectivityTimer) clearTimeout(connectivityTimer);
+  connectivityTimer = setTimeout(() => {
+    connectivityTimer = undefined;
+    if (online === !isOffline() && online === offlineAnnounced) {
+      offlineAnnounced = !online;
+      showNetworkToast(online ? 'online' : 'offline');
+    }
+  }, CONNECTIVITY_DEBOUNCE_MS);
+}
+
+/** Mở ứng dụng khi đang ngoại tuyến: báo ngay, không chờ. */
+export function announceOfflineNow() {
+  offlineAnnounced = true;
+  showNetworkToast('offline');
+}
+
 export function isOffline() {
   return typeof navigator !== 'undefined' && navigator.onLine === false;
 }
@@ -122,5 +149,8 @@ export function useNetworkToast() {
 }
 
 export function resetNetworkToastForTest() {
+  if (connectivityTimer) clearTimeout(connectivityTimer);
+  connectivityTimer = undefined;
+  offlineAnnounced = false;
   dismissNetworkToast();
 }

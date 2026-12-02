@@ -37,6 +37,7 @@ function LoadedRecipeCard({ recipe, eager = false }: RecipeCardProps) {
   const isFavorite =
     favoritesQuery.data?.some((favorite) => favorite.slug === recipe.slug) ?? false;
   const toggleFavorite = useMutation({
+    meta: { networkFailureToast: 'favorites' },
     mutationFn: async () => {
       if (isFavorite) {
         await apiRequest<void>(`/favorites/${encodeURIComponent(recipe.slug)}`, {

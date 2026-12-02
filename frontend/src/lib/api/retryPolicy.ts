@@ -3,10 +3,13 @@
  * được khi test giả lập client. Nhận diện lỗi theo hình dạng (status/code) của ApiError.
  */
 export const REQUEST_TIMEOUT_CODE = 'REQUEST_TIMEOUT';
+/** Không tới được máy chủ (mất mạng thật, Wi‑Fi không có Internet, DNS, CORS do cổng lỗi…). */
+export const NETWORK_ERROR_CODE = 'NETWORK_ERROR';
 
 interface ApiLikeError {
   status: number;
   code: string;
+  retryAfter?: number;
 }
 
 function isApiLikeError(error: unknown): error is ApiLikeError {
@@ -28,8 +31,35 @@ export function isServerBusyError(error: unknown) {
   );
 }
 
-/** TanStack Query: thử lại một lần cho lỗi mạng/5xx; không thử lại lỗi 4xx hay khi quá tải. */
+/** Lỗi tạm thời đáng thử lại: không tới được máy chủ hoặc cổng/proxy trả 502/503/504. */
+export function isTransientError(error: unknown) {
+  if (!isApiLikeError(error) || isServerBusyError(error) || error.code === 'MAINTENANCE') {
+    return false;
+  }
+  return error.code === NETWORK_ERROR_CODE || [502, 503, 504].includes(error.status);
+}
+
+const MAX_QUERY_RETRIES = 2;
+
+/**
+ * TanStack Query (chỉ đọc dữ liệu): thử lại tối đa 2 lần cho lỗi mạng/502/503/504.
+ * Không thử lại lỗi 4xx, 500 (lỗi xử lý, thử lại vẫn lỗi) hay khi máy chủ báo quá tải.
+ * Ghi dữ liệu (mutation) không bao giờ tự thử lại: POST không đảm bảo idempotent.
+ */
 export function shouldRetryQuery(failureCount: number, error: unknown) {
-  if (failureCount >= 1 || isServerBusyError(error)) return false;
-  return !(isApiLikeError(error) && error.status >= 400 && error.status < 500);
+  return failureCount < MAX_QUERY_RETRIES && isTransientError(error);
+}
+
+const RETRY_BASE_MS = 1_000;
+const RETRY_MAX_MS = 15_000;
+
+/** Chờ giữa các lần thử lại: theo Retry-After nếu có, không thì lũy thừa 2 kèm độ lệch ngẫu nhiên. */
+export function queryRetryDelay(failureCount: number, error: unknown, random = Math.random) {
+  const retryAfter = isApiLikeError(error) ? error.retryAfter : undefined;
+  if (typeof retryAfter === 'number' && retryAfter > 0) {
+    return Math.min(RETRY_MAX_MS, retryAfter * 1000);
+  }
+  const exponential = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** failureCount);
+  // "Full jitter" một nửa: tránh hàng loạt trình duyệt cùng thử lại một lúc khi máy chủ vừa dậy.
+  return Math.round(exponential / 2 + random() * (exponential / 2));
 }

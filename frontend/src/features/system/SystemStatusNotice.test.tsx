@@ -7,6 +7,8 @@ import {
   reportBusy,
   reportMaintenance,
   reportReachable,
+  reportSlowEnd,
+  reportSlowStart,
   reportUnreachable,
   resetSystemStatusForTest,
 } from '@/features/system/systemStatus';
@@ -184,6 +186,25 @@ describe('system status', () => {
     await vi.advanceTimersByTimeAsync(READ_TIMEOUT_MS + 1);
     expect(await pending).toMatchObject({ code: 'REQUEST_TIMEOUT' });
     expect(getSystemStatus().kind).toBe('busy');
+  });
+
+  it('explains a slow request (server waking up) instead of a silent spinner', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          jsonResponse(200, { data: { maintenance: false, message: null, ends_at: null } }),
+        ),
+      ),
+    );
+    render(<SystemStatusNotice />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    act(() => reportSlowStart());
+    expect(screen.getByRole('status')).toHaveTextContent('Đang đánh thức máy chủ');
+    act(() => reportSlowEnd());
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('shows a busy banner with a countdown that clears itself when the wait ends', async () => {

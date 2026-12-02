@@ -1,4 +1,4 @@
-import { apiDelete, apiPatch, apiPost, apiRequest, apiStream } from '@/lib/api/client';
+import { ApiError, apiDelete, apiPatch, apiPost, apiRequest, apiStream } from '@/lib/api/client';
 import { UserFacingError } from '@/lib/errors';
 
 export type AssistantMode = 'ai' | 'local';
@@ -43,6 +43,8 @@ export interface AssistantMessage {
   mode?: AssistantMode | null;
   /** Chỉ có ở phía giao diện: tin nhắn gửi lỗi, cho phép gửi lại. */
   failed?: boolean;
+  /** Chỉ có ở phía giao diện: phần trả lời đã nhận trước khi luồng bị đứt (không lưu lại). */
+  interrupted?: boolean;
 }
 
 export interface AssistantAttachmentUpload {
@@ -119,52 +121,106 @@ export function streamingText(text: string) {
  * Gửi tin và nhận câu trả lời theo luồng: `onDelta` nhận từng đoạn chữ ngay khi AI viết ra,
  * promise trả về câu trả lời đã lưu (giống `sendAssistantMessage`).
  */
+/**
+ * Không nhận được byte nào trong chừng này thì coi như luồng đã treo (mất mạng giữa chừng mà
+ * trình duyệt không báo). Máy chủ chờ chữ đầu tiên của AI tối đa ~30–40 giây (kể cả chuyển
+ * model dự phòng) và gửi sự kiện `start` ngay khi nhận câu hỏi, nên 60 giây là đủ rộng.
+ */
+export const STREAM_IDLE_TIMEOUT_MS = 60_000;
+const STREAM_TIMEOUT_MESSAGE = 'Chú Rồng phản hồi quá lâu. Bấm “Gửi lại” để thử lại nhé.';
+const STREAM_INTERRUPTED_MESSAGE =
+  'Kết nối bị gián đoạn khi Chú Rồng đang trả lời. Bấm “Gửi lại” để thử lại nhé.';
+
+/**
+ * Gửi tin và nhận câu trả lời theo luồng: `onDelta` nhận từng đoạn chữ ngay khi AI viết ra,
+ * promise trả về câu trả lời đã lưu (giống `sendAssistantMessage`).
+ * Luồng đứt giữa chừng hoặc im lặng quá STREAM_IDLE_TIMEOUT_MS thì ném UserFacingError;
+ * `signal` của nơi gọi (đóng khung chat, rời trang) hủy yêu cầu và ném lại AbortError.
+ */
 export async function streamAssistantMessage(
   payload: ChatPayload,
   { onDelta, signal }: { onDelta: (text: string) => void; signal?: AbortSignal },
 ): Promise<ChatResult> {
-  const response = await apiStream('/assistant/chat/stream', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-    headers: { Accept: 'text/event-stream' },
-    signal,
-  });
-  const reader = response.body?.getReader();
-  if (!reader) return sendAssistantMessage(payload, signal);
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let result: ChatResult | null = null;
-  const handle = (block: string) => {
-    let event = 'message';
-    let data = '';
-    for (const line of block.split('\n')) {
-      if (line.startsWith('event:')) event = line.slice(6).trim();
-      else if (line.startsWith('data:')) data += line.slice(5).trim();
-    }
-    if (!data) return;
-    const parsed = JSON.parse(data) as Record<string, unknown>;
-    if (event === 'delta' && typeof parsed.text === 'string') onDelta(parsed.text);
-    else if (event === 'done') result = parsed as unknown as ChatResult;
-    else if (event === 'error') {
-      throw new UserFacingError(
-        typeof parsed.message === 'string' ? parsed.message : 'Đã có lỗi xảy ra. Vui lòng thử lại.',
-      );
-    }
+  const controller = new AbortController();
+  const forwardAbort = () => controller.abort();
+  if (signal?.aborted) forwardAbort();
+  else signal?.addEventListener('abort', forwardAbort, { once: true });
+  let idleTimedOut = false;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const touch = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      idleTimedOut = true;
+      controller.abort();
+    }, STREAM_IDLE_TIMEOUT_MS);
   };
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
-    let boundary = buffer.indexOf('\n\n');
-    while (boundary >= 0) {
-      handle(buffer.slice(0, boundary));
-      buffer = buffer.slice(boundary + 2);
-      boundary = buffer.indexOf('\n\n');
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  try {
+    touch();
+    const response = await apiStream('/assistant/chat/stream', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: { Accept: 'text/event-stream' },
+      signal: controller.signal,
+    });
+    reader = response.body?.getReader();
+    if (!reader) throw new UserFacingError(STREAM_INTERRUPTED_MESSAGE);
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let result: ChatResult | null = null;
+    const handle = (block: string) => {
+      let event = 'message';
+      let data = '';
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('data:')) data += line.slice(5).trim();
+      }
+      if (!data) return;
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(data) as Record<string, unknown>;
+      } catch {
+        // Khối hỏng (proxy cắt ngang): bỏ qua, chờ khối kế tiếp hoặc báo đứt luồng ở cuối.
+        return;
+      }
+      if (event === 'delta' && typeof parsed.text === 'string') onDelta(parsed.text);
+      else if (event === 'done') result = parsed as unknown as ChatResult;
+      else if (event === 'error') {
+        throw new UserFacingError(
+          typeof parsed.message === 'string'
+            ? parsed.message
+            : 'Đã có lỗi xảy ra. Vui lòng thử lại.',
+        );
+      }
+    };
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      touch();
+      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+      let boundary = buffer.indexOf('\n\n');
+      while (boundary >= 0) {
+        handle(buffer.slice(0, boundary));
+        buffer = buffer.slice(boundary + 2);
+        boundary = buffer.indexOf('\n\n');
+      }
     }
+    if (buffer.trim()) handle(buffer);
+    if (!result) throw new UserFacingError(STREAM_INTERRUPTED_MESSAGE);
+    return result;
+  } catch (error) {
+    if (idleTimedOut) throw new UserFacingError(STREAM_TIMEOUT_MESSAGE);
+    if (signal?.aborted || error instanceof UserFacingError || error instanceof ApiError) {
+      throw error;
+    }
+    // reader.read() ném TypeError khi mạng đứt giữa chừng.
+    throw new UserFacingError(STREAM_INTERRUPTED_MESSAGE);
+  } finally {
+    clearTimeout(idleTimer);
+    signal?.removeEventListener('abort', forwardAbort);
+    // Dừng tải phần còn lại (nếu có) và giải phóng kết nối.
+    if (reader) void reader.cancel().catch(() => undefined);
   }
-  if (buffer.trim()) handle(buffer);
-  if (!result) throw new Error('Assistant stream ended early');
-  return result;
 }
 
 export function listConversations(signal?: AbortSignal) {

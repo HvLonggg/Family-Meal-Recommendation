@@ -153,6 +153,20 @@ describe('apiRequest session renewal', () => {
     expect(expired).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the session when renewal fails because the network dropped', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(jsonResponse(401, { code: 'INVALID_TOKEN', message: 'expired' })),
+    );
+    setAccessToken('old-token');
+    const expired = vi.fn();
+    const networkDown = Object.assign(new Error('offline'), { status: 0, code: 'NETWORK_ERROR' });
+    setSessionHandlers({ refresh: () => Promise.reject(networkDown), expired });
+
+    await expect(apiRequest('/planner/items')).rejects.toBe(networkDown);
+    expect(expired).not.toHaveBeenCalled();
+  });
+
   it('does not renew on sign-in errors such as a wrong password', async () => {
     const fetchMock = vi
       .fn()

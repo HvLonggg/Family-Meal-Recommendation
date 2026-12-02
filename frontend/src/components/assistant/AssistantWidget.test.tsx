@@ -7,6 +7,7 @@ import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 import type * as AssistantApi from '@/features/assistant/assistantApi';
 import { I18nProvider } from '@/features/i18n/I18nContext';
 import * as networkToast from '@/features/system/networkToastStore';
+import { UserFacingError } from '@/lib/errors';
 
 const api = vi.hoisted(() => ({
   getAssistantStatus: vi.fn(),
@@ -242,6 +243,33 @@ describe('AssistantWidget', () => {
     expect(alert).not.toHaveTextContent('internal');
     fireEvent.click(within(panel).getByRole('button', { name: /Gửi lại/ }));
     expect(await within(panel).findByRole('link', { name: /Canh chua cá/ })).toBeInTheDocument();
+  });
+
+  it('keeps the partial reply and the question when the stream is cut off', async () => {
+    api.sendAssistantMessage.mockRejectedValueOnce(
+      new UserFacingError(
+        'Kết nối bị gián đoạn khi Chú Rồng đang trả lời. Bấm “Gửi lại” để thử lại nhé.',
+      ),
+    );
+    renderWidget();
+    fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+    const panel = screen.getByRole('dialog');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Gợi ý mâm cơm 4 người' }));
+    expect(await within(panel).findByRole('alert')).toHaveTextContent('Kết nối bị gián đoạn');
+    // Phần đã viết vẫn còn, có ghi chú bị gián đoạn; không kẹt ở trạng thái "đang viết".
+    expect(within(panel).getByText('Đang viết…')).toBeInTheDocument();
+    expect(within(panel).getByText('Câu trả lời bị gián đoạn do mất kết nối.')).toBeInTheDocument();
+    expect(panel.querySelector('.rc-typing')).toBeNull();
+
+    fireEvent.click(within(panel).getByRole('button', { name: /Gửi lại/ }));
+    expect(await within(panel).findByRole('link', { name: /Canh chua cá/ })).toBeInTheDocument();
+    expect(
+      within(panel).queryByText('Câu trả lời bị gián đoạn do mất kết nối.'),
+    ).not.toBeInTheDocument();
+    const [resent] = api.sendAssistantMessage.mock.calls[1] as [AssistantApi.ChatPayload];
+    expect(resent.message).toBe('Gợi ý mâm cơm 4 người');
+    // Phần trả lời dở dang không bị gửi lại làm lịch sử.
+    expect(resent.history?.some((entry) => entry.content === 'Đang viết…')).toBe(false);
   });
 
   it('saves member chats on the server', async () => {

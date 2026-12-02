@@ -26,6 +26,7 @@ export function CookedMark({ servings, slug }: { servings: number; slug: string 
   });
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['cook-logs'] });
   const mark = useMutation({
+    meta: { networkFailureToast: 'planner' },
     mutationFn: () => logCooked({ recipe_slug: slug, servings, source: 'manual' }),
     onSuccess: (log) => {
       setJustLogged(log.id);
@@ -33,6 +34,7 @@ export function CookedMark({ servings, slug }: { servings: number; slug: string 
     },
   });
   const undo = useMutation({
+    meta: { networkFailureToast: 'planner' },
     mutationFn: (id: string) => deleteCookLog(id),
     onSuccess: () => {
       setJustLogged(null);

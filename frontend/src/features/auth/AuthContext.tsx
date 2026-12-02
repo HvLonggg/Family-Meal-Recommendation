@@ -33,7 +33,11 @@ interface AuthContextValue {
 const LOGOUT_SIGNAL_KEY = 'bep-viet.auth.logout';
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-let bootstrapPromise: Promise<AuthSession | null> | null = null;
+interface RefreshOutcome {
+  session: AuthSession | null;
+  failure?: unknown;
+}
+let bootstrapPromise: Promise<RefreshOutcome> | null = null;
 
 // Gợi ý (không phải bí mật) rằng trình duyệt này có thể đang có phiên: refresh token vẫn nằm trong
 // cookie HttpOnly. '0' = đã biết là chưa đăng nhập → khách không gọi /auth/refresh (tránh 401 thừa).
@@ -71,17 +75,24 @@ function isOAuthReturn() {
   return window.location.pathname.startsWith('/oauth-callback');
 }
 
-function revalidateSession() {
-  if (readSessionHint() === '0' && !isOAuthReturn()) return Promise.resolve(null);
+/**
+ * Gia hạn phiên (dùng chung một yêu cầu cho mọi nơi gọi cùng lúc). `failure` có giá trị khi không
+ * gia hạn được vì mạng/máy chủ (chưa biết phiên còn hay không), khác với máy chủ từ chối phiên.
+ */
+function refreshOutcome(): Promise<RefreshOutcome> {
+  if (readSessionHint() === '0' && !isOAuthReturn()) return Promise.resolve({ session: null });
   if (!bootstrapPromise) {
     const pending = apiPost<AuthSession>('/auth/refresh').then(
-      (session) => {
+      (session): RefreshOutcome => {
         writeSessionHint(true);
-        return session;
+        return { session };
       },
-      (error: unknown) => {
-        if (isRejectedSession(error)) writeSessionHint(false);
-        return null;
+      (error: unknown): RefreshOutcome => {
+        if (isRejectedSession(error)) {
+          writeSessionHint(false);
+          return { session: null };
+        }
+        return { session: null, failure: error };
       },
     );
     bootstrapPromise = pending;
@@ -90,6 +101,10 @@ function revalidateSession() {
     });
   }
   return bootstrapPromise;
+}
+
+function revalidateSession() {
+  return refreshOutcome().then((outcome) => outcome.session);
 }
 
 export function AuthProvider({ children }: PropsWithChildren) {
@@ -108,7 +123,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     setSessionHandlers({
       refresh: async () => {
-        const session = await revalidateSession();
+        const { session, failure } = await refreshOutcome();
+        // Mất mạng/máy chủ đang khởi động khi gia hạn: báo lỗi cho yêu cầu đang chạy nhưng
+        // không đăng xuất. Chỉ đăng xuất khi máy chủ thật sự từ chối refresh token.
+        if (failure !== undefined) {
+          throw failure instanceof Error ? failure : new Error('Session refresh failed');
+        }
         if (session) acceptSession(session);
         return Boolean(session);
       },

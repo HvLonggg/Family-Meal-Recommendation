@@ -71,6 +71,23 @@ export const en: Record<string, string> = {
   'Không thể kết nối API. Hãy kiểm tra backend.': 'Cannot reach the API. Please check the backend.',
   'Nền tảng API đã sẵn sàng': 'API platform is ready',
   'Đã có lỗi xảy ra. Vui lòng thử lại.': 'Something went wrong. Please try again.',
+  'Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.':
+    'Could not reach the server. Check your connection and try again.',
+  'Máy chủ phản hồi quá lâu. Vui lòng thử lại sau ít giây.':
+    'The server is taking too long to respond. Please try again in a few seconds.',
+  'Máy chủ đang khởi động hoặc tạm thời gián đoạn. Vui lòng thử lại sau ít giây.':
+    'The server is starting up or temporarily unavailable. Please try again in a few seconds.',
+  'Nội dung gửi lên quá lớn. Hãy giảm dung lượng tệp rồi thử lại.':
+    'What you sent is too large. Please use a smaller file and try again.',
+  'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại.':
+    'The server sent an invalid response. Please try again.',
+  'Bạn đang ngoại tuyến. Tính năng này cần kết nối mạng.':
+    'You are offline. This feature needs a connection.',
+  'Chú Rồng phản hồi quá lâu. Bấm “Gửi lại” để thử lại nhé.':
+    'The Dragon is taking too long to answer. Tap “Resend” to try again.',
+  'Kết nối bị gián đoạn khi Chú Rồng đang trả lời. Bấm “Gửi lại” để thử lại nhé.':
+    'The connection dropped while the Dragon was answering. Tap “Resend” to try again.',
+  'Câu trả lời bị gián đoạn do mất kết nối.': 'This answer was cut off by a lost connection.',
   'Thử lại': 'Try again',
   'Thử tải lại': 'Reload',
   'Đang tải…': 'Loading…',
