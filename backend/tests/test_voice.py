@@ -426,3 +426,30 @@ def test_spoken_text_cleanup() -> None:
     assert "180 độ C" in full and "nửa thìa cà phê" in full
     english = spoken.to_speech("- Add **2 tbsp** fish sauce, simmer 5-7 minutes.", "en")
     assert english == "Add 2 tablespoons fish sauce, simmer 5 to 7 minutes."
+
+
+def test_tts_falls_back_to_next_model_when_primary_is_rejected(
+    client: TestClient, gemini_key: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    not_found = httpx.Response(404, json={"error": {"status": "NOT_FOUND", "message": "no model"}})
+    fake = use_fake(monkeypatch, FakeGemini(not_found, audio_response()))
+    response = client.post(TTS, json={"text": "Bước một, rửa sạch cá."})
+    assert response.status_code == 200
+    assert response.content[:4] == b"RIFF"
+    assert "gemini-3.8-flash-lite-tts" in fake.calls[0]["url"]
+    assert "gemini-3.8-flash-tts" in fake.calls[1]["url"]
+
+    # Model đọc được được nhớ: câu sau gọi thẳng model đó.
+    fake.calls.clear()
+    client.post(TTS, json={"text": "Bước hai, phi thơm hành."})
+    assert len(fake.calls) == 1
+    assert "gemini-3.8-flash-tts" in fake.calls[0]["url"]
+
+
+def test_tts_cools_down_when_every_model_is_rejected(
+    client: TestClient, gemini_key: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = use_fake(monkeypatch, FakeGemini(httpx.Response(403, json={"error": {}})))
+    assert client.post(TTS, json={"text": "Xin chào."}).json()["code"] == "TTS_UNAVAILABLE"
+    assert len(fake.calls) == 3
+    assert client.get(STATUS).json()["tts"] == "unavailable"

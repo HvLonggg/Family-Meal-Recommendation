@@ -97,6 +97,11 @@ class Settings(BaseSettings):
     # giọng đọc có sẵn của trình duyệt.
     tts_enabled: bool = True
     gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
+    # Model dự phòng khi model chính bị từ chối (400/404: tên model/kiểu yêu cầu chưa đúng).
+    gemini_tts_fallback_models: list[str] = [
+        "gemini-3.8-flash-tts",
+        "gemini-2.5-flash-preview-tts",
+    ]
     # Giọng dựng sẵn của Gemini (dùng được cho mọi ngôn ngữ): Sulafat "Warm", Achird "Friendly".
     gemini_tts_voice_vi: str = "Sulafat"
     gemini_tts_voice_en: str = "Achird"

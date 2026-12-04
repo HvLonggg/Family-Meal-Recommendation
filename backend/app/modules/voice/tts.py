@@ -34,6 +34,8 @@ MAX_COOLDOWN = 3600.0
 DAILY_QUOTA_COOLDOWN = 3600.0
 # Lỗi tạm thời (5xx, quá thời gian): nghỉ ngắn để không dồn request vào Google đang chập chờn.
 TRANSIENT_COOLDOWN = 10.0
+# Mọi model đều từ chối (cấu hình sai): nghỉ lâu để khỏi gọi Google vô ích mỗi câu.
+REJECTED_COOLDOWN = 600.0
 
 # Chỉ dẫn giọng: ở chế độ metadata nằm trong speech_metadata.style (không bị đọc thành tiếng);
 # ở chế độ prompt là câu dẫn trước lời đọc theo cách các model TTS đời cũ hiểu.
@@ -125,14 +127,17 @@ _cooldown_until = 0.0
 _quota_strikes = 0
 # Model không nhận speech_metadata (400): từ đó gửi lời đọc trơn, không chỉ dẫn giọng.
 _metadata_rejected = False
+# Model đã đọc được gần nhất (ưu tiên dùng lại); rỗng là chưa biết.
+_working_model = ""
 
 
 def reset_state() -> None:
-    global _cooldown_until, _quota_strikes, _metadata_rejected
+    global _cooldown_until, _quota_strikes, _metadata_rejected, _working_model
     with _state_lock:
         _cooldown_until = 0.0
         _quota_strikes = 0
         _metadata_rejected = False
+        _working_model = ""
     _cache.clear()
 
 
@@ -298,11 +303,28 @@ def _body(text: str, *, language: str, style: str, style_mode: str) -> dict[str,
     }
 
 
-def _request(text: str, *, language: str, style: str, style_mode: str) -> httpx.Response:
+def _models() -> list[str]:
+    settings = get_settings()
+    ordered = [_working_model, settings.gemini_tts_model, *settings.gemini_tts_fallback_models]
+    return list(dict.fromkeys(m for m in ordered if m))
+
+
+def _google_error(response: httpx.Response) -> str:
+    """Thông điệp lỗi của Google (ngắn, không chứa key) để ghi log chẩn đoán."""
+    try:
+        error = response.json().get("error") or {}
+        return f"{error.get('status', '')}: {str(error.get('message', ''))[:200]}"
+    except (ValueError, AttributeError):
+        return response.text[:200]
+
+
+def _request(
+    text: str, *, language: str, style: str, style_mode: str, model: str = ""
+) -> httpx.Response:
     settings = get_settings()
     try:
         return httpx.post(
-            GEMINI_TTS_URL.format(model=settings.gemini_tts_model),
+            GEMINI_TTS_URL.format(model=model or settings.gemini_tts_model),
             headers={"x-goog-api-key": _api_key()},
             json=_body(text, language=language, style=style, style_mode=style_mode),
             timeout=settings.tts_timeout_seconds,
@@ -316,22 +338,48 @@ def _request(text: str, *, language: str, style: str, style_mode: str) -> httpx.
         raise TtsUnavailableError("Giọng đọc đang bận, dùng giọng của máy nhé.") from exc
 
 
+def _request_any_model(text: str, *, language: str, style: str, style_mode: str) -> httpx.Response:
+    """Thử lần lượt model chính rồi model dự phòng khi Google từ chối (400/403/404)."""
+    global _metadata_rejected, _working_model
+    response: httpx.Response | None = None
+    for model in _models():
+        mode = style_mode
+        response = _request(text, language=language, style=style, style_mode=mode, model=model)
+        if response.status_code == 400 and mode == "metadata":
+            # Model chưa nhận speech_metadata: thử đọc trơn; được thì nhớ cho lần sau.
+            response = _request(
+                text, language=language, style=style, style_mode="none", model=model
+            )
+            if response.status_code == 200:
+                logger.warning(
+                    "Gemini TTS không nhận speech_metadata; đọc không kèm chỉ dẫn giọng."
+                )
+                _metadata_rejected = True
+        if response.status_code in (400, 403, 404):
+            logger.warning(
+                "Gemini TTS model %s từ chối (%s) %s",
+                model,
+                response.status_code,
+                _google_error(response),
+            )
+            continue
+        if response.status_code == 200 and model != _working_model:
+            with _state_lock:
+                _working_model = model
+        return response
+    assert response is not None
+    return response
+
+
 def synthesize(text: str, *, language: str, style: str) -> Audio:
     """Gọi Gemini TTS; ném ``TtsUnavailableError`` khi không có key, đang nghỉ hoặc Google lỗi."""
-    global _quota_strikes, _metadata_rejected
+    global _quota_strikes
     ensure_available()
     etag = etag_for(text, language=language, style=style)
     style_mode = get_settings().gemini_tts_style_mode
     if style_mode == "metadata" and _metadata_rejected:
         style_mode = "none"
-    response = _request(text, language=language, style=style, style_mode=style_mode)
-    if response.status_code == 400 and style_mode == "metadata":
-        # Model/phiên bản API chưa nhận speech_metadata: thử đọc trơn; được thì nhớ cho lần sau
-        # (400 vì key sai thì lần thử lại cũng lỗi và không đổi gì).
-        response = _request(text, language=language, style=style, style_mode="none")
-        if response.status_code == 200:
-            logger.warning("Gemini TTS không nhận speech_metadata; đọc không kèm chỉ dẫn giọng.")
-            _metadata_rejected = True
+    response = _request_any_model(text, language=language, style=style, style_mode=style_mode)
     if response.status_code == 429:
         seconds = _on_quota_exhausted(response)
         logger.warning("Gemini TTS hết hạn mức; tạm nghỉ %.0f giây.", seconds)
@@ -342,7 +390,10 @@ def synthesize(text: str, *, language: str, style: str) -> Audio:
         raise TtsUnavailableError("Giọng đọc đang bận, dùng giọng của máy nhé.")
     if response.status_code != 200:
         # 400/403/404: key, model hoặc giọng chưa đúng (hoặc gói không hỗ trợ TTS).
-        logger.warning("Gemini TTS từ chối yêu cầu (%s).", response.status_code)
+        logger.warning(
+            "Gemini TTS từ chối yêu cầu (%s) %s", response.status_code, _google_error(response)
+        )
+        _cool_down(REJECTED_COOLDOWN)
         raise TtsUnavailableError("Giọng đọc AI chưa sẵn sàng, dùng giọng của máy nhé.")
     try:
         audio = _extract_audio(response.json())
