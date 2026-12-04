@@ -187,7 +187,11 @@ async function send(path: string, init?: RequestInit) {
       reportBusy(retryAfter);
       return response;
     }
+    // Giọng đọc neural tạm hết: bộ đọc tự chuyển sang giọng của trình duyệt, không báo sự cố.
+    if (payload?.code === 'TTS_UNAVAILABLE') return response;
   }
+  // Giọng đọc neural bị giới hạn tần suất: cũng chỉ chuyển sang giọng trình duyệt.
+  if (response.status === 429 && path.startsWith('/voice/')) return response;
   if (response.status === 429 && !isAuthEndpoint(path)) {
     // Giới hạn riêng từng tính năng (*_RATE_LIMITED) đã có thông báo tại chỗ; 429 chung
     // (từ proxy hay giới hạn tần suất toàn hệ thống) nghĩa là máy chủ đang đông.

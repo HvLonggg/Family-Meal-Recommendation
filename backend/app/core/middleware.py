@@ -150,7 +150,20 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
                 request.headers.get("Authorization") or request.headers.get("Cookie")
             )
             is_auth_response = request.url.path.startswith("/api/v1/auth/")
-            if request.url.path.startswith("/api/") and (has_identity or is_auth_response):
+            # Nội dung đánh địa chỉ theo băm (giọng đọc TTS), giống nhau với mọi người: giữ nguyên
+            # "public, immutable" kể cả khi trình duyệt gửi kèm cookie.
+            cache_control = response.headers.get("Cache-Control", "")
+            content_addressed = (
+                not is_auth_response
+                and "ETag" in response.headers
+                and "public" in cache_control
+                and "immutable" in cache_control
+            )
+            if (
+                request.url.path.startswith("/api/")
+                and (has_identity or is_auth_response)
+                and not content_addressed
+            ):
                 if "ETag" in response.headers and not is_auth_response:
                     # Dữ liệu công khai có ETag (kho món): cho trình duyệt giữ bản riêng nhưng
                     # luôn hỏi lại máy chủ, để nhận 304 thay vì tải lại hàng MB mỗi lần.

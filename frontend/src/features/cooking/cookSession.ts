@@ -197,3 +197,29 @@ export function saveProgress(progress: CookProgress | null) {
     // Không lưu được thì vẫn nấu bình thường trong phiên hiện tại.
   }
 }
+
+/**
+ * Nguyên liệu nhắc tới trong lời bước (so tên nguyên liệu, không phân biệt hoa thường) để hiện
+ * thành chip nhỏ dưới bước. `items` là danh sách của bước chuẩn bị ("Cá lóc: 300 g").
+ */
+export function stepIngredients(text: string, items: string[], limit = 6) {
+  const haystack = text.normalize('NFC').toLowerCase();
+  const found: { name: string; amount: string }[] = [];
+  for (const item of items) {
+    const [rawName = '', ...rest] = item.split(':');
+    const name = rawName.trim();
+    const key = name
+      .replace(/\s*\(.*\)\s*/g, ' ')
+      .trim()
+      .normalize('NFC')
+      .toLowerCase();
+    if (key.length < 2) continue;
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(haystack)) {
+      continue;
+    }
+    found.push({ name, amount: rest.join(':').trim() });
+    if (found.length >= limit) break;
+  }
+  return found;
+}

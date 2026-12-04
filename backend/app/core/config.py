@@ -92,6 +92,21 @@ class Settings(BaseSettings):
     # RAG: embedding Gemini cho tìm kiếm ngữ nghĩa; không có key thì chỉ dùng BM25.
     gemini_embedding_model: str = "gemini-embedding-2"
     rag_top_k: int = Field(default=6, ge=1, le=12)
+    # Giọng đọc thần kinh (Gemini TTS, cùng API key Gemini) cho chế độ rảnh tay khi vào bếp.
+    # Không có key, tắt cờ hoặc hết hạn mức: /voice/status báo "unavailable" và máy khách dùng
+    # giọng đọc có sẵn của trình duyệt.
+    tts_enabled: bool = True
+    gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
+    # Giọng dựng sẵn của Gemini (dùng được cho mọi ngôn ngữ): Sulafat "Warm", Achird "Friendly".
+    gemini_tts_voice_vi: str = "Sulafat"
+    gemini_tts_voice_en: str = "Achird"
+    # metadata: gửi chỉ dẫn giọng trong speech_metadata.style (model 3.8, không bị đọc thành
+    # tiếng); prompt: ghi chỉ dẫn trước lời đọc (model TTS đời cũ); none: không chỉ dẫn.
+    gemini_tts_style_mode: Literal["metadata", "prompt", "none"] = "metadata"
+    tts_max_chars: int = Field(default=400, ge=50, le=2000)
+    tts_timeout_seconds: float = Field(default=12, ge=2, le=60)
+    tts_cache_mb: int = Field(default=30, ge=0, le=256)
+    tts_per_ip_per_minute: int = Field(default=20, ge=1, le=600)
     # AI riêng của Bếp Việt (bepviet_ai): off | shadow (chỉ ghi log dự đoán, vẫn dùng LLM) |
     # auto (in-house cho intent đã qua cổng chấm điểm) | inhouse_only (không dùng LLM).
     ai_mode: Literal["off", "shadow", "auto", "inhouse_only"] = "shadow"

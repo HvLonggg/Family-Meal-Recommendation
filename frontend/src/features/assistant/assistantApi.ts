@@ -61,6 +61,10 @@ export interface ChatPayload {
   history?: { role: 'user' | 'assistant'; content: string }[];
   attachments?: AssistantAttachmentUpload[];
   recent_recipes?: string[];
+  /** `voice`: trò chuyện bằng giọng nói — câu trả lời ngắn, viết để đọc thành lời. */
+  mode?: 'voice';
+  /** Ngữ cảnh khi hỏi trong chế độ nấu: món đang nấu và bước (0-based: sơ chế rồi nấu). */
+  context?: { recipe_slug: string; step_index?: number };
 }
 
 export interface ChatResult {

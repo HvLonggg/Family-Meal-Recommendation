@@ -8,6 +8,7 @@ import type * as AssistantApi from '@/features/assistant/assistantApi';
 import { I18nProvider } from '@/features/i18n/I18nContext';
 import * as networkToast from '@/features/system/networkToastStore';
 import { UserFacingError } from '@/lib/errors';
+import { setTtsEngineForTesting, TtsEngine } from '@/features/voice/ttsEngine';
 
 const api = vi.hoisted(() => ({
   getAssistantStatus: vi.fn(),
@@ -285,5 +286,111 @@ describe('AssistantWidget', () => {
         expect.objectContaining({ conversation_id: 'conv-1', history: undefined }),
       ),
     );
+  });
+});
+
+describe('AssistantWidget — trò chuyện bằng giọng nói', () => {
+  class FakeRecognition {
+    static last: FakeRecognition | null = null;
+    lang = '';
+    continuous = false;
+    interimResults = false;
+    onresult: ((event: unknown) => void) | null = null;
+    onerror: ((event: { error: string }) => void) | null = null;
+    onend: (() => void) | null = null;
+    constructor() {
+      FakeRecognition.last = this;
+    }
+    start() {}
+    stop() {}
+    abort() {}
+    say(text: string) {
+      this.onresult?.({
+        resultIndex: 0,
+        results: [Object.assign([{ transcript: text }], { isFinal: true })],
+      });
+    }
+  }
+  const spoken: string[] = [];
+
+  beforeEach(() => {
+    spoken.length = 0;
+    vi.stubGlobal('webkitSpeechRecognition', FakeRecognition);
+    class Utterance {
+      lang = '';
+      voice = null;
+      rate = 1;
+      pitch = 1;
+      volume = 1;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      onboundary = null;
+      constructor(public text: string) {}
+    }
+    const synth = Object.assign(new EventTarget(), {
+      speaking: false,
+      pending: false,
+      paused: false,
+      getVoices: () => [{ name: 'Linh', lang: 'vi-VN', default: true, localService: true }],
+      speak: (utterance: Utterance) => {
+        if (!utterance.text.trim()) return;
+        spoken.push(utterance.text);
+        setTimeout(() => utterance.onend?.(), 0);
+      },
+      cancel: () => undefined,
+      resume: () => undefined,
+    });
+    setTtsEngineForTesting(
+      new TtsEngine({
+        synth: synth as unknown as SpeechSynthesis,
+        Utterance: Utterance as unknown as typeof SpeechSynthesisUtterance,
+        createAudio: () => null,
+      }),
+    );
+  });
+
+  afterEach(() => {
+    setTtsEngineForTesting(null);
+    vi.unstubAllGlobals();
+  });
+
+  it('nghe, gửi mode "voice", hiện lời như tin nhắn và đọc câu trả lời', async () => {
+    renderWidget();
+    fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+    const panel = screen.getByRole('dialog', { name: 'Trò chuyện với Chú Rồng' });
+    const toggle = within(panel).getByRole('button', { name: 'Trò chuyện bằng giọng nói' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(toggle);
+    expect(await within(panel).findByText('Chú Rồng đang nghe…')).toBeInTheDocument();
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    FakeRecognition.last!.say('tối nay ăn gì');
+    await waitFor(
+      () =>
+        expect(api.sendAssistantMessage).toHaveBeenCalledWith(
+          expect.objectContaining({ message: 'tối nay ăn gì', mode: 'voice' }),
+        ),
+      { timeout: 4000 },
+    );
+    // Lời nói hiện như một tin nhắn thường trong khung chat.
+    const log = panel.querySelector<HTMLElement>('.rc-log')!;
+    expect(await within(log).findByText('tối nay ăn gì')).toBeInTheDocument();
+    await waitFor(() => expect(spoken.join(' ')).toContain('Chú Rồng chọn giúp bạn Canh chua cá'), {
+      timeout: 4000,
+    });
+    await within(panel).findByText('Chú Rồng đang nghe…');
+
+    fireEvent.click(within(panel).getByRole('button', { name: 'Kết thúc' }));
+    expect(within(panel).queryByText('Chú Rồng đang nghe…')).not.toBeInTheDocument();
+  });
+
+  it('gõ chữ vẫn không gửi mode "voice"', async () => {
+    renderWidget();
+    fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+    const panel = screen.getByRole('dialog', { name: 'Trò chuyện với Chú Rồng' });
+    fireEvent.click(within(panel).getByRole('button', { name: 'Tối nay ăn gì?' }));
+    await waitFor(() => expect(api.sendAssistantMessage).toHaveBeenCalled());
+    const [payload] = api.sendAssistantMessage.mock.calls[0] as [AssistantApi.ChatPayload];
+    expect(payload.mode).toBeUndefined();
   });
 });

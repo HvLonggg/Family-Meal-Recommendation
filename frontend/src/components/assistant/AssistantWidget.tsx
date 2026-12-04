@@ -14,6 +14,7 @@ import {
 import { flushSync } from 'react-dom';
 
 import { AssistantMessageView } from '@/components/assistant/AssistantMessageView';
+import { AssistantVoicePanel } from '@/components/assistant/AssistantVoicePanel';
 import { DragonMascot, type DragonMood } from '@/components/assistant/DragonMascot';
 import { AppIcon } from '@/components/common/AppIcon';
 import {
@@ -40,13 +41,18 @@ import {
 import { guestStore } from '@/features/assistant/guestStore';
 import { dayPart, dayPartPrompts } from '@/features/assistant/dayPart';
 import { pickTeaser, teaserReplies } from '@/features/assistant/teasers';
-import { useSpeechRecognition, useSpeechSynthesis } from '@/features/assistant/useSpeech';
+import { useSpeechRecognition } from '@/features/assistant/useSpeech';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useI18n } from '@/features/i18n/I18nContext';
+import {
+  createTextStream,
+  useTts,
+  useVoiceConversation,
+  type StreamingReply,
+} from '@/features/voice';
 import { errorMessage } from '@/lib/errors';
 
 type View = 'chat' | 'history';
-type VoiceState = 'off' | 'listening' | 'thinking' | 'speaking' | 'paused';
 
 const TEASER_SNOOZE_KEY = 'bep-viet.assistant.teaser-snooze';
 const TEASER_COUNT_KEY = 'bep-viet.assistant.teaser-count';
@@ -123,8 +129,6 @@ export function AssistantWidget() {
   const [dragging, setDragging] = useState(false);
   const [teaser, setTeaser] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
-  const [voice, setVoice] = useState<VoiceState>('off');
-  const [voiceTranscript, setVoiceTranscript] = useState('');
   const [historySearch, setHistorySearch] = useState('');
   const [renaming, setRenaming] = useState<{ id: string; title: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
@@ -140,16 +144,30 @@ export function AssistantWidget() {
   // Luồng trả lời đang mở: hủy khi khung chat bị gỡ khỏi trang để không treo kết nối.
   const streamAbortRef = useRef<AbortController | null>(null);
   useEffect(() => () => streamAbortRef.current?.abort(), []);
-  // Giữ trạng thái giọng đọc mới nhất giữa các lần render.
-  const voiceRef = useRef<VoiceState>('off');
   const messagesRef = useRef<AssistantMessage[]>(messages);
-  const changeVoice = useCallback((next: VoiceState) => {
-    voiceRef.current = next;
-    setVoice(next);
-  }, []);
 
   const recognition = useSpeechRecognition();
-  const synthesis = useSpeechSynthesis();
+  const tts = useTts();
+  // Trò chuyện rảnh tay: lượt nói gửi như tin nhắn thường (mode "voice"), câu trả lời được đọc
+  // ngay từ câu đầu tiên của luồng.
+  const voiceChat = useVoiceConversation({
+    language,
+    onUserTurn: (text, signal): StreamingReply => {
+      const stream = createTextStream();
+      const final = sendRef.current(text, [], { voice: true, onDelta: stream.push, signal }).then(
+        (reply) => {
+          stream.end();
+          return reply?.content ?? null;
+        },
+        (error: unknown) => {
+          stream.end();
+          throw error;
+        },
+      );
+      return { deltas: stream.iterable, final };
+    },
+  });
+  const voice = voiceChat.state === 'idle' ? 'off' : voiceChat.state;
 
   const status = useQuery({
     queryKey: assistantKeys.status,
@@ -223,12 +241,12 @@ export function AssistantWidget() {
   };
 
   // ---------------- Mở / đóng ----------------
+  const { stop: stopConversation } = voiceChat;
+  const { cancel: cancelSpeech } = tts;
   const stopVoice = useCallback(() => {
-    recognition.abort();
-    synthesis.cancel();
-    changeVoice('off');
-    setVoiceTranscript('');
-  }, [changeVoice, recognition, synthesis]);
+    stopConversation();
+    cancelSpeech();
+  }, [cancelSpeech, stopConversation]);
 
   /** Cuộn khung tin nhắn xuống cuối (tin mới nhất, ngay trên ô nhập). */
   const scrollToLatest = useCallback((behavior: ScrollBehavior) => {
@@ -297,7 +315,11 @@ export function AssistantWidget() {
   );
 
   const send = useCallback(
-    async (rawText: string, pending: PendingAttachment[] = files) => {
+    async (
+      rawText: string,
+      pending: PendingAttachment[] = files,
+      options: { voice?: boolean; onDelta?: (text: string) => void; signal?: AbortSignal } = {},
+    ) => {
       const text = rawText.trim();
       if ((!text && !pending.length) || sending || inFlightRef.current) return null;
       // Như các ứng dụng chat: ngoại tuyến thì không gửi, giữ nguyên nội dung đang gõ và báo ngoại tuyến.
@@ -308,6 +330,8 @@ export function AssistantWidget() {
       inFlightRef.current = true;
       const controller = new AbortController();
       streamAbortRef.current = controller;
+      // Trò chuyện bằng giọng nói: người dùng ngắt lời ("thôi") thì hủy câu trả lời đang tới.
+      options.signal?.addEventListener('abort', () => controller.abort(), { once: true });
       setNotice(null);
       const tempId = localId();
       const optimistic: AssistantMessage = {
@@ -339,12 +363,14 @@ export function AssistantWidget() {
         const onDelta = (chunk: string) => {
           streamed += chunk;
           setStreamText(streamed);
+          options.onDelta?.(chunk);
         };
         const result = await streamAssistantMessage(
           {
             message: text,
             conversation_id: member ? conversationId : null,
             language,
+            ...(options.voice ? { mode: 'voice' as const } : {}),
             history: member
               ? undefined
               : before.slice(-12).map((message) => ({
@@ -501,54 +527,17 @@ export function AssistantWidget() {
     });
   };
 
-  const listenRef = useRef<() => void>(() => undefined);
-  const listenInVoiceMode = useCallback(() => {
-    changeVoice('listening');
-    setVoiceTranscript('');
-    let heard = false;
-    const ok = recognition.start({
-      lang: speechLang,
-      onInterim: setVoiceTranscript,
-      onFinal: (text) => {
-        heard = true;
-        setVoiceTranscript(text);
-        changeVoice('thinking');
-        void sendRef.current(text, []).then((reply) => {
-          if (voiceRef.current === 'off') return;
-          if (!reply) {
-            changeVoice('paused');
-            return;
-          }
-          changeVoice('speaking');
-          synthesis.speak(reply.id, reply.content, speechLang, () => {
-            if (voiceRef.current === 'speaking') listenRef.current();
-          });
-        });
-      },
-      onError: (error) => {
-        if (error === 'not-allowed') {
-          setNotice(t('Trình duyệt chưa cho phép dùng micro. Hãy bật quyền micro cho trang này.'));
-          changeVoice('off');
-        }
-      },
-      onEnd: () => {
-        if (!heard && voiceRef.current === 'listening') changeVoice('paused');
-      },
-    });
-    if (!ok) changeVoice('off');
-  }, [changeVoice, recognition, speechLang, synthesis, t]);
-
   useEffect(() => {
     messagesRef.current = messages;
     sendRef.current = send;
-    listenRef.current = listenInVoiceMode;
   });
 
   const startVoiceMode = () => {
     setNotice(null);
     setView('chat');
-    synthesis.cancel();
-    listenInVoiceMode();
+    tts.cancel();
+    if (recognition.listening) recognition.abort();
+    voiceChat.start();
   };
 
   // ---------------- Lịch sử ----------------
@@ -958,19 +947,18 @@ export function AssistantWidget() {
                 ) : (
                   messages.map((message, index) => (
                     <AssistantMessageView
-                      canSpeak={synthesis.supported}
+                      canSpeak={tts.supported}
                       isLatest={index === messages.length - 1}
                       key={message.id}
                       message={message}
                       onNavigate={() => setExpanded(false)}
                       onRetry={() => retry(message)}
-                      onSpeak={() =>
-                        synthesis.speakingId === message.id
-                          ? synthesis.cancel()
-                          : synthesis.speak(message.id, message.content, speechLang)
-                      }
+                      onSpeak={() => {
+                        if (tts.speakingId === message.id) tts.cancel();
+                        else tts.speak(message.content, { language, id: message.id });
+                      }}
                       onSuggestion={(text) => void send(text, [])}
-                      speaking={synthesis.speakingId === message.id}
+                      speaking={tts.speakingId === message.id}
                     />
                   ))
                 )}
@@ -1015,46 +1003,18 @@ export function AssistantWidget() {
               </ol>
 
               {voice !== 'off' ? (
-                <div className="rc-voice" role="status">
-                  <div className={`rc-voice__orb is-${voice}`}>
-                    <DragonMascot mood={mood} size={150} />
-                  </div>
-                  <strong>
-                    {voice === 'listening'
-                      ? t('Chú Rồng đang nghe…')
-                      : voice === 'thinking'
-                        ? t('Chú Rồng đang nghĩ…')
-                        : voice === 'speaking'
-                          ? t('Chú Rồng đang trả lời…')
-                          : t('Mình chưa nghe rõ')}
-                  </strong>
-                  <p>{voiceTranscript || t('Hãy nói điều bạn muốn hỏi, ví dụ “Tối nay ăn gì?”')}</p>
-                  <div className="rc-voice__actions">
-                    {voice === 'paused' ? (
-                      <button
-                        className="rc-voice__primary"
-                        onClick={listenInVoiceMode}
-                        type="button"
-                      >
-                        <AppIcon name="mic" size={16} /> {t('Nói tiếp')}
-                      </button>
-                    ) : null}
-                    {voice === 'speaking' ? (
-                      <button
-                        onClick={() => {
-                          synthesis.cancel();
-                          listenInVoiceMode();
-                        }}
-                        type="button"
-                      >
-                        <AppIcon name="skipForward" size={16} /> {t('Bỏ qua')}
-                      </button>
-                    ) : null}
-                    <button className="rc-voice__stop" onClick={stopVoice} type="button">
-                      <AppIcon name="stop" size={16} /> {t('Kết thúc')}
-                    </button>
-                  </div>
-                </div>
+                <AssistantVoicePanel
+                  blockedReason={voiceChat.blockedReason}
+                  mood={mood}
+                  onResume={voiceChat.start}
+                  onSkip={voiceChat.interrupt}
+                  onStop={stopVoice}
+                  state={voice}
+                  transcript={
+                    voiceChat.interimTranscript ||
+                    (voice === 'thinking' ? voiceChat.lastUserText : '')
+                  }
+                />
               ) : null}
 
               {notice ? (
@@ -1161,11 +1121,12 @@ export function AssistantWidget() {
                   ) : (
                     <button
                       aria-label={t('Trò chuyện bằng giọng nói')}
-                      className="rc-composer__send is-voice"
-                      disabled={!recognition.supported || !synthesis.supported || sending}
+                      aria-pressed={voice !== 'off'}
+                      className={`rc-composer__send is-voice${voice !== 'off' ? ' is-active' : ''}`}
+                      disabled={!voiceChat.supported.conversation || (sending && voice === 'off')}
                       onClick={voice === 'off' ? startVoiceMode : stopVoice}
                       title={
-                        recognition.supported && synthesis.supported
+                        voiceChat.supported.conversation
                           ? t('Trò chuyện rảnh tay bằng giọng nói')
                           : t('Trình duyệt này chưa hỗ trợ trò chuyện bằng giọng nói')
                       }

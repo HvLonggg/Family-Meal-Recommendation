@@ -14,6 +14,7 @@ from app.modules.reminders.router import router as reminders_router
 from app.modules.saved_meals.router import router as saved_meals_router
 from app.modules.submissions.router import router as submissions_router
 from app.modules.support.router import router as support_router
+from app.modules.voice.router import router as voice_router
 
 api_router = APIRouter()
 api_router.include_router(health_router, tags=["health"])
@@ -29,4 +30,5 @@ api_router.include_router(articles_router, tags=["articles"])
 api_router.include_router(submissions_router, tags=["submissions"])
 api_router.include_router(support_router, tags=["support"])
 api_router.include_router(assistant_router, tags=["assistant"])
+api_router.include_router(voice_router, tags=["voice"])
 api_router.include_router(admin_router, tags=["admin"])

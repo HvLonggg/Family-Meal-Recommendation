@@ -677,6 +677,42 @@ function timerCommand(raw: string, text: string, now: Date): VoiceCommand | null
   return label ? { type: 'timer', seconds, label } : { type: 'timer', seconds };
 }
 
+// Câu nhắc tới chuông/bước: dù hỏi kiểu "được không?" vẫn là yêu cầu làm việc (phụ bếp xử lý).
+const ACTION_HINTS = [
+  'chuông',
+  'hẹn',
+  'nhắc',
+  'báo thức',
+  'canh giờ',
+  'bước tiếp',
+  'bước sau',
+  'bước trước',
+  'sang bước',
+  'qua bước',
+  'quay lại',
+  'timer',
+  'alarm',
+  'remind',
+  'next step',
+  'go back',
+  'previous step',
+];
+// "chuẩn bị", "thiết bị": chữ "bị" ở đây không phải dấu hiệu câu hỏi ("cá bị dính chảo").
+const NOT_QUESTION_BI = new Set(['chuẩn', 'thiết', 'trang']);
+
+/**
+ * Câu hỏi tự do ("không có me thì thay bằng gì?", "lửa to hay nhỏ?") — gửi thẳng Chú Rồng trả
+ * lời. Câu có thời lượng hoặc nhắc tới chuông/bước thì không tính (để phụ bếp làm hành động).
+ */
+export function isFreeQuestion(raw: string) {
+  const words = normalizeSpeech(raw).split(' ');
+  const text = words
+    .filter((word, index) => !(word === 'bị' && NOT_QUESTION_BI.has(words[index - 1] ?? '')))
+    .join(' ');
+  if (parseSpokenDuration(raw) !== null || has(text, ACTION_HINTS)) return false;
+  return raw.includes('?') || (words.length >= 3 && has(text, QUESTION_CUES));
+}
+
 export function parseVoiceCommand(raw: string, now: Date = new Date()): VoiceCommand {
   const text = normalizeSpeech(raw);
   if (!text) return { type: 'unknown' };

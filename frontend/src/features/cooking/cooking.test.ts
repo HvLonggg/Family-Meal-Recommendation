@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
 import { getRecipe } from '@/data/recipes';
-import { CLOSING, stepCue, stepSpeech } from '@/features/cooking/cookScript';
+import {
+  CLOSING,
+  setVoiceRandom,
+  stepCue,
+  stepSpeech,
+  vary,
+  voiceLines,
+} from '@/features/cooking/cookScript';
 import {
   buildCookSteps,
   cookPath,
   parseCookDishes,
   scaleStepText,
+  stepIngredients,
 } from '@/features/cooking/cookSession';
 import {
   detectStepTimer,
@@ -19,6 +27,7 @@ import {
 } from '@/features/cooking/durations';
 import {
   isBargeInStop,
+  isFreeQuestion,
   isStopSpeaking,
   parseVoiceCommand,
   type VoiceCommand,
@@ -343,5 +352,54 @@ describe('scaleStepText', () => {
       text: 'Thêm 3 muỗng canh dầu, đun 5 phút.',
       unscaled: true,
     });
+  });
+});
+
+describe('natural cook voice', () => {
+  it('never says the same phrasing twice in a row', () => {
+    setVoiceRandom(() => 0);
+    try {
+      const picks = Array.from({ length: 6 }, () => vary('test', ['a', 'b', 'c']));
+      picks.slice(1).forEach((pick, index) => expect(pick).not.toBe(picks[index]));
+      const back = [voiceLines.vi.back(), voiceLines.vi.back()];
+      expect(back[0]).not.toBe(back[1]);
+    } finally {
+      setVoiceRandom();
+    }
+  });
+
+  it('keeps step speech short: one opener, the step and an optional timer hint', () => {
+    const recipe = getRecipe('canh-chua-ca')!;
+    const steps = buildCookSteps([{ recipe, servings: 2 }], 'vi');
+    const context = { dishName: recipe.name, servings: 2, dishNumber: 1, dishCount: 1 };
+    const second = stepSpeech(steps[2]!, context, 'vi');
+    expect(second).toMatch(/bước 2/i);
+    expect(second).not.toMatch(/bước 2 trên/i);
+    // Danh sách nguyên liệu dài không đọc hết mà mời hỏi khi cần.
+    const intro = stepSpeech(steps[0]!, context, 'vi');
+    if (steps[0]!.items!.length > 6) expect(intro).toContain('"nguyên liệu"');
+    expect(stepSpeech(steps[1]!, context, 'en')).toContain('step 1 of');
+  });
+
+  it('finds the ingredients a step mentions, by whole words', () => {
+    const items = ['Cá: 300 g', 'Cà chua: 2 quả', 'Hành lá: 2 cây', 'Muối: 1 muỗng cà phê'];
+    expect(stepIngredients('Cho cà chua vào xào, nêm muối.', items)).toEqual([
+      { name: 'Cà chua', amount: '2 quả' },
+      { name: 'Muối', amount: '1 muỗng cà phê' },
+    ]);
+    // "cá" không khớp nhầm trong "các".
+    expect(stepIngredients('Rửa sạch các loại rau.', items)).toEqual([]);
+  });
+});
+
+describe('free questions vs. actions', () => {
+  it.each([
+    ['Không có me thì thay bằng gì?', true],
+    ['lửa to hay nhỏ thế nào', true],
+    ['ok mình chuẩn bị đủ đồ rồi đó', false],
+    ['cho nồi xương thêm hai phút nữa được không', false],
+    ['nhắc mình khi ngâm me xong nhé', false],
+  ])('%s → %s', (text, expected) => {
+    expect(isFreeQuestion(text)).toBe(expected);
   });
 });

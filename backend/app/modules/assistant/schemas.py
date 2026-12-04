@@ -39,6 +39,16 @@ class HistoryItem(BaseModel):
     content: str = Field(max_length=6000)
 
 
+class CookContextIn(BaseModel):
+    """Món đang nấu và bước đang làm (chỉ số từ 0 trong các bước sơ chế rồi bước nấu của món,
+    tức ``dishStep - 1`` ở chế độ vào bếp)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    recipe_slug: str = Field(min_length=1, max_length=180, pattern=r"^[a-z0-9-]+$")
+    step_index: int | None = Field(default=None, ge=0, le=500)
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -49,6 +59,9 @@ class ChatRequest(BaseModel):
     history: list[HistoryItem] = Field(default_factory=list, max_length=20)
     attachments: list[AttachmentIn] = Field(default_factory=list, max_length=3)
     recent_recipes: list[str] = Field(default_factory=list, max_length=40)
+    # voice: câu trả lời để đọc thành tiếng (1-3 câu ngắn, không markdown); mặc định như cũ.
+    mode: Literal["text", "voice"] = "text"
+    context: CookContextIn | None = None
 
     @field_validator("message")
     @classmethod

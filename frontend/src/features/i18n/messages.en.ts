@@ -1933,6 +1933,15 @@ export const en: Record<string, string> = {
     "I'm Chef Dragon — tell me your ingredients, tastes or how much time you have and I'll suggest dishes right away!",
   'Chú Rồng đang soạn trả lời': 'Chef Dragon is typing',
   'Chú Rồng đang nghe…': 'Listening…',
+  'Đã tạm dừng nghe': 'Listening paused',
+  'Bạn đang ngoại tuyến': 'You are offline',
+  'Chưa dùng được micro': 'Microphone unavailable',
+  'Không tìm thấy micro trên thiết bị này.': 'No microphone was found on this device.',
+  'Có mạng lại là Chú Rồng nghe tiếp ngay.':
+    'The dragon will keep listening as soon as you are back online.',
+  'Lâu rồi không nghe bạn nói. Bấm “Nói tiếp” khi cần nhé.':
+    'I have not heard you for a while. Tap “Speak again” when you need me.',
+  'Nói “dừng lại” để ngắt lời Chú Rồng.': 'Say “stop” to interrupt the dragon.',
   'Chú Rồng đang nghĩ…': 'Thinking…',
   'Chú Rồng đang trả lời…': 'Speaking…',
   'Mình chưa nghe rõ': "I didn't catch that",
@@ -2715,4 +2724,25 @@ export const en: Record<string, string> = {
   'Đổi món ngẫu nhiên': 'Shuffle dishes',
   '{rows} hàng': '{rows} rows',
   'Cá nhân': 'Personal',
+  // ---------- Vào bếp: giao diện mới + trò chuyện rảnh tay ----------
+  'Nguyên liệu, các bước và cài đặt': 'Ingredients, steps and settings',
+  'Chú Rồng đọc từng bước và chờ bạn. Cứ nói “xong rồi”, “đọc lại”, “hẹn giờ 15 phút” hoặc hỏi bất cứ khi nào bị vướng.':
+    'The Dragon reads each step and waits for you. Just say “done”, “repeat”, “set a timer for 15 minutes”, or ask whenever you get stuck.',
+  'Trò chuyện rảnh tay với Chú Rồng': 'Talk hands-free with the Dragon',
+  'Nguyên liệu cho bước này': 'Ingredients for this step',
+  'Điều khiển bước': 'Step controls',
+  'Hẹn giờ & giọng nói': 'Timers & voice',
+  'Hẹn giờ': 'Timer',
+  'Giọng nói': 'Voice',
+  'Tự đọc từng bước': 'Read steps aloud',
+  'Sang bước mới là Chú Rồng đọc to.': 'The Dragon reads each new step out loud.',
+  'Tắt tiếng Chú Rồng': 'Mute the Dragon',
+  'Chỉ hiện chữ, không đọc và không nghe.': 'Text only: no speaking, no listening.',
+  'Chưa xong, nhắc lại bước này': 'Not yet, remind me of this step',
+  'Cứ nói “xong rồi”, “đọc lại”, “hẹn giờ 10 phút” hoặc hỏi mình bất cứ điều gì.':
+    'Say “done”, “repeat”, “set a timer for 10 minutes”, or ask me anything.',
+  'Gõ câu hỏi': 'Type a question',
+  'Trò chuyện': 'Talk',
+  'Hỏi Chú Rồng… (vd: cá bị dính chảo thì sao?)':
+    'Ask the Dragon… (e.g. the fish is sticking, what now?)',
 };

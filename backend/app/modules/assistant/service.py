@@ -24,6 +24,7 @@ from app.core.images import InvalidImageError, decode_image_data_url
 from app.modules.account.preferences import read_preferences
 from app.modules.assistant import (
     ai,
+    cook_context,
     engine,
     household,
     identity,
@@ -33,6 +34,7 @@ from app.modules.assistant import (
     rag,
     seed,
     smalltalk,
+    spoken,
     traits,
     weather,
 )
@@ -776,9 +778,25 @@ def begin_turn(session: Session, *, payload: ChatRequest, user: User | None) -> 
         # Người dùng kể về mình ("nhà tôi có trẻ nhỏ", "tôi không ăn bề bề"): ghi nhớ âm thầm để
         # áp dụng từ lượt này và các phiên sau. Khách chỉ dùng lịch sử của phiên hiện tại.
         memory.capture(session, user, payload.message)
+    # Đang nấu một món (vào bếp): trả lời bám đúng công thức và bước đang làm.
+    cooking = (
+        cook_context.load(
+            session, payload.context.recipe_slug, payload.context.step_index, payload.language
+        )
+        if payload.context is not None and not files
+        else None
+    )
+    cook_answer = (
+        cook_context.answer(cooking, payload.message, payload.language, _last_reply(history))
+        if cooking is not None
+        else None
+    )
+    if cook_answer is not None and not ai.ai_enabled():
+        turn.reply = _plain_reply(cook_answer)
+        return turn
     inhouse = (
         None
-        if files or weather.detect(payload.message)
+        if files or cooking is not None or weather.detect(payload.message)
         else _inhouse_reply(session, payload=payload, user=user, history=history, avoid=avoid)
     )
     if inhouse is not None:
@@ -794,11 +812,50 @@ def begin_turn(session: Session, *, payload: ChatRequest, user: User | None) -> 
         attachment_text=attachment_text,
         tone=tone,
     )
+    if cooking is not None:
+        if cook_answer is not None:
+            # AI im lặng/lỗi thì vẫn có câu trả lời đúng công thức thay vì gợi ý món chung chung.
+            draft.fallback = _plain_reply(cook_answer)
+        if draft.ai_args is not None:
+            draft.ai_args["knowledge"] = (
+                cook_context.prompt_block(cooking) + draft.ai_args["knowledge"]
+            )
+    if payload.mode == "voice" and draft.ai_args is not None:
+        draft.ai_args["persona"] = "\n".join(
+            block
+            for block in (draft.ai_args["persona"], spoken.VOICE_BLOCK[payload.language])
+            if block
+        )
     if draft.ai_args is None:
         turn.reply = draft.fallback
     else:
         turn.draft = draft
     return turn
+
+
+def _last_reply(history: list[tuple[str, str]]) -> str:
+    return next((content for role, content in reversed(history) if role == "assistant"), "")
+
+
+def _plain_reply(content: str) -> dict[str, Any]:
+    return {
+        "content": content,
+        "recipes": [],
+        "suggestions": [],
+        "actions": [],
+        "sources": [],
+        "mode": "local",
+    }
+
+
+def _for_listening(turn: Turn, reply: dict[str, Any]) -> dict[str, Any]:
+    """Chế độ giọng nói: nội dung thành vài câu nói ngắn (bỏ markdown, đọc số/đơn vị)."""
+    if turn.payload.mode != "voice":
+        return reply
+    content = spoken.to_speech(
+        str(reply.get("content") or ""), turn.payload.language, message=turn.payload.message
+    )
+    return {**reply, "content": content or str(reply.get("content") or "")}
 
 
 def _inhouse_reply(
@@ -906,7 +963,7 @@ def chat(session: Session, *, payload: ChatRequest, user: User | None) -> ChatRe
     if reply is None:
         assert turn.draft is not None and turn.draft.ai_args is not None
         reply = _final_reply(turn.draft, ai.generate_reply(**turn.draft.ai_args))
-    return finish_turn(session, turn, reply)
+    return finish_turn(session, turn, _for_listening(turn, reply))
 
 
 def _sse(event: str, data: dict[str, Any]) -> str:
@@ -923,18 +980,19 @@ def stream_turn(turn: Turn, factory: sessionmaker[Session]) -> Iterator[str]:
             yield _sse("start", {})
             parts: list[str] = []
             guard = identity.StreamGuard(turn.payload.language)
+            voice = turn.payload.mode == "voice"
             for chunk in ai.stream_reply(**turn.draft.ai_args):
                 text = guard.feed(chunk)
                 if text:
                     parts.append(text)
-                    yield _sse("delta", {"text": text})
+                    yield _sse("delta", {"text": spoken.clean_chunk(text) if voice else text})
             tail = guard.close()
             if tail:
                 parts.append(tail)
-                yield _sse("delta", {"text": tail})
+                yield _sse("delta", {"text": spoken.clean_chunk(tail) if voice else tail})
             reply = _final_reply(turn.draft, "".join(parts).strip() or None)
         with factory() as session:
-            response = finish_turn(session, turn, reply)
+            response = finish_turn(session, turn, _for_listening(turn, reply))
         yield _sse("done", response.model_dump(mode="json"))
     except Exception as exc:  # Không để lộ chi tiết lỗi qua luồng đã mở.
         logger.error("Assistant stream failed (%s).", type(exc).__name__)

@@ -4,11 +4,14 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { DragonMascot, type DragonMood } from '@/components/assistant/DragonMascot';
 import { useLipSync } from '@/components/assistant/lipSync';
+import { AlarmSetup } from '@/components/cooking/AlarmSetup';
+import { CookSheet } from '@/components/cooking/CookSheet';
+import { CookTimerTray } from '@/components/cooking/CookTimerTray';
+import { CookVoiceDock, type DockState } from '@/components/cooking/CookVoiceDock';
 import { AppIcon } from '@/components/common/AppIcon';
 import { hasRecipeSteps, type Recipe } from '@/data/recipes';
 import { useUserPreferences } from '@/features/account/preferences';
-import { sendAssistantMessage } from '@/features/assistant/assistantApi';
-import { useSpeechRecognition } from '@/features/assistant/useSpeech';
+import { sendAssistantMessage, streamAssistantMessage } from '@/features/assistant/assistantApi';
 import {
   closeTimerNotification,
   enableTimerNotifications,
@@ -28,12 +31,13 @@ import {
   savePushSubscription,
   type CompanionReply,
 } from '@/features/cooking/cookingApi';
-import { spokenLine, stepCue, stepSpeech, voiceLines } from '@/features/cooking/cookScript';
+import { resetVoiceVariety, stepLines, vary, voiceLines } from '@/features/cooking/cookScript';
 import {
   buildCookSteps,
   loadProgress,
   parseCookDishes,
   saveProgress,
+  stepIngredients,
   type CookProgress,
   type CookStep,
 } from '@/features/cooking/cookSession';
@@ -45,7 +49,6 @@ import {
   spokenDuration,
   type ClockTarget,
 } from '@/features/cooking/durations';
-import { speakSequence } from '@/features/cooking/speech';
 import {
   isRinging,
   MIN_TIMER_SECONDS,
@@ -54,18 +57,21 @@ import {
   type CookTimer,
 } from '@/features/cooking/useCookTimers';
 import {
-  isBargeInStop,
+  isFreeQuestion,
   parseVoiceCommand,
   type AdjustMode,
   type VoiceCommand,
 } from '@/features/cooking/voiceCommands';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { useRecipeCatalog } from '@/features/i18n/recipeContent';
+import { createTextStream, useVoiceConversation, type StreamingReply } from '@/features/voice';
 import { errorMessage } from '@/lib/errors';
 import { fitDishCutout } from '@/lib/fitDishCutout';
 
 type Phase = 'intro' | 'cooking' | 'done';
 type Dish = { recipe: Recipe; servings: number; planItemId?: string };
+type SheetTabId = 'ingredients' | 'steps' | 'settings';
+type VoicePrefs = { autoRead: boolean; muted: boolean };
 
 const SNOOZE_SECONDS = 300;
 // Im lặng quá lâu ở một bước (không có chuông nào chạy): Chú Rồng hỏi thăm một lần.
@@ -85,15 +91,15 @@ const QUICK_COMMANDS = new Set<VoiceCommand['type']>([
 // Lệnh về chuông có thể dài hơn ("thêm 5 phút cho nồi xương"), vẫn xử lý ngay trên máy.
 const TIMER_COMMANDS = new Set<VoiceCommand['type']>(['adjustTimer', 'cancelTimer', 'timerStatus']);
 const ALARM_REPLIES = new Set<VoiceCommand['type']>(['done', 'stopAlarm', 'notDone']);
-const MAX_LOG = 6;
+const MAX_LOG = 8;
 const COMPANION_TIMEOUT_MS = 10_000;
-// Ngắt lời: nghe từ khóa dừng cả khi rồng đang nói (chờ một nhịp để không bắt tiếng đầu câu).
-// Trên điện thoại, bật micro lúc đang phát giọng hay làm tắt tiếng/ngắt giọng đọc nên chỉ dùng nút.
-const BARGE_IN_DELAY_MS = 700;
+// Ngắt lời bằng giọng ("dừng lại") khi rồng đang nói. Trên điện thoại, mở micro lúc đang phát loa
+// hay làm tắt tiếng/ngắt giọng đọc nên chỉ dùng nút "Dừng nói".
 const BARGE_IN_SUPPORTED =
   typeof navigator !== 'undefined' && !/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
 
 const ALARM_HINT_KEY = 'bep-viet-cook-alarm-hint-hidden';
+const VOICE_PREFS_KEY = 'bep-viet-cook-voice';
 
 type Talk = { id: number; role: 'user' | 'dragon'; text: string };
 
@@ -101,6 +107,31 @@ type Talk = { id: number; role: 'user' | 'dragon'; text: string };
 function localSeconds() {
   const date = new Date();
   return date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
+}
+
+function loadVoicePrefs(): VoicePrefs {
+  try {
+    const stored = JSON.parse(
+      localStorage.getItem(VOICE_PREFS_KEY) ?? 'null',
+    ) as Partial<VoicePrefs> | null;
+    return { autoRead: stored?.autoRead ?? true, muted: stored?.muted ?? false };
+  } catch {
+    return { autoRead: true, muted: false };
+  }
+}
+
+const joinSpeech = (...parts: (string | undefined)[]) =>
+  parts
+    .filter((part) => part && part.trim())
+    .join(' ')
+    .trim();
+
+function isTypingTarget(target: EventTarget | null) {
+  const element = target as HTMLElement | null;
+  return Boolean(
+    element &&
+    (element.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName)),
+  );
 }
 
 export function CookModePage() {
@@ -174,7 +205,6 @@ export function CookModePage() {
 function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: string }) {
   const { language, t } = useI18n();
   const lines = voiceLines[language];
-  const speechLang = language === 'vi' ? 'vi-VN' : 'en-US';
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [params, setParams] = useSearchParams();
@@ -193,24 +223,41 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
   const stepIndex = Math.min(progress.stepIndex, steps.length - 1);
   const step = steps[stepIndex]!;
   const dish = dishes[step.dishIndex]!;
-  const [voiceOn, setVoiceOn] = useState(true);
-  const [heard, setHeard] = useState('');
-  const [notice, setNotice] = useState('');
-  // Hội thoại gần nhất hiện cạnh Chú Rồng; trạng thái nói/khẩu hình/cảm xúc của rồng.
+  const dishStart = steps.findIndex((item) => item.dishIndex === step.dishIndex);
+  const dishItems = steps[dishStart]?.items ?? [];
+
+  // Bật trò chuyện rảnh tay khi bắt đầu (màn mở đầu); đọc tự động/tắt tiếng lưu lại cho lần sau.
+  const [handsFree, setHandsFree] = useState(true);
+  const [prefs, setPrefs] = useState<VoicePrefs>(loadVoicePrefs);
+  const prefsRef = useRef(prefs);
+  useEffect(() => {
+    prefsRef.current = prefs;
+    try {
+      localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // Không lưu được thì chỉ giữ trong phiên.
+    }
+  }, [prefs]);
+
+  // Hội thoại gần nhất (phụ đề cạnh Chú Rồng + lịch sử ngắn gửi kèm câu hỏi).
   const [talkLog, setTalkLog] = useState<Talk[]>([]);
-  const [speaking, setSpeaking] = useState(false);
-  const [flash, setFlash] = useState<DragonMood | null>(null);
-  const [typed, setTyped] = useState('');
+  const talkRef = useRef<Talk[]>([]);
   const talkId = useRef(0);
-  const logRef = useRef<HTMLOListElement>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const speakingRef = useRef(false);
+  const sayToken = useRef(0);
+  const [routing, setRouting] = useState(false);
+  const routingRef = useRef(false);
+  const routeToken = useRef(0);
+  const [flash, setFlash] = useState<DragonMood | null>(null);
   const flashTimer = useRef<number | undefined>(undefined);
-  const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  // Khẩu hình theo âm tiết của câu đang đọc (tự căn lại theo sự kiện ranh giới từ của giọng).
+  const conversationRef = useRef<string | null>(null);
+  // Lời báo (chuông kêu, hỏi thăm) chờ tới lúc không ai đang nói/nghĩ.
+  const pendingRef = useRef<string[]>([]);
+  const [sheet, setSheet] = useState<SheetTabId | null>(null);
+  const [sheetTab, setSheetTab] = useState<SheetTabId>('ingredients');
   const { viseme, openness, begin: lipBegin, sync: lipSync, end: lipEnd } = useLipSync();
-  const [pushState, setPushState] = useState<PushState>(() => {
-    const permission = notificationPermission();
-    return permission;
-  });
+  const [pushState, setPushState] = useState<PushState>(() => notificationPermission());
   // Gợi ý "Bật chuông" trong lúc nấu: chỉ hiện khi còn bật được và người dùng chưa đóng.
   const [alarmHintHidden, setAlarmHintHidden] = useState(() => {
     try {
@@ -234,24 +281,14 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
     ? '/planner'
     : `/recipes/${dishes[0]!.recipe.slug}`;
 
-  // --- Giọng nói: đọc xong mới nghe, nghe xong thì xử lý rồi lại đọc -------------------------
-  const recognition = useSpeechRecognition();
-  const { abort: abortRecognition, start: startRecognition } = recognition;
-  const voiceOnRef = useRef(voiceOn);
-  const speakingRef = useRef(false);
-  const sayToken = useRef(0);
-  const cancelSpeech = useRef<() => void>(() => undefined);
-  const restartTimer = useRef<number | undefined>(undefined);
-  const listenRef = useRef<() => void>(() => undefined);
-  const handleRef = useRef<(text: string) => void>(() => undefined);
-  const conversationRef = useRef<string | null>(null);
-  const bargeTimer = useRef<number | undefined>(undefined);
-  const bargeInRef = useRef<(token: number, text: string) => void>(() => undefined);
-  const stopCommandRef = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    resetVoiceVariety();
+  }, []);
 
   const pushTalk = useCallback((role: Talk['role'], text: string) => {
     const id = ++talkId.current;
-    setTalkLog((current) => [...current, { id, role, text }].slice(-MAX_LOG));
+    talkRef.current = [...talkRef.current, { id, role, text }].slice(-MAX_LOG);
+    setTalkLog(talkRef.current);
   }, []);
 
   const showMood = useCallback((mood: DragonMood, ms = 2600) => {
@@ -259,156 +296,123 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
     window.clearTimeout(flashTimer.current);
     flashTimer.current = window.setTimeout(() => setFlash(null), ms);
   }, []);
+  useEffect(() => () => window.clearTimeout(flashTimer.current), []);
 
-  // `shown`: lời hiện trong bóng thoại khi khác lời đọc (bỏ phần trùng với chữ to của bước).
+  const setRoutingState = (value: boolean) => {
+    routingRef.current = value;
+    setRouting(value);
+  };
+
+  // --- Giọng nói: hội thoại rảnh tay (lệnh tại chỗ trước, câu hỏi gửi Chú Rồng) -------------
+  const voice = useVoiceConversation({
+    language,
+    style: 'warm',
+    bargeIn: BARGE_IN_SUPPORTED,
+    commandsFirst: (text) => routeTurn(text),
+    onUserTurn: (text, signal) => askDragonStream(text, signal),
+  });
+  const { speak: voiceSpeak, interrupt: voiceInterrupt, stop: voiceStop } = voice;
+  const voiceStateRef = useRef({ state: voice.state, interim: voice.interimTranscript });
+  useEffect(() => {
+    voiceStateRef.current = { state: voice.state, interim: voice.interimTranscript };
+  }, [voice.state, voice.interimTranscript]);
+
+  /** Nói một câu (đọc bước, xác nhận lệnh). `shown`: lời hiện ở phụ đề khi khác lời đọc. */
   const say = useCallback(
     (text: string, shown: string = text) => {
       if (shown.trim()) pushTalk('dragon', shown.trim());
-      const spokenText = spokenLine(text, language);
       const token = ++sayToken.current;
-      if (!voiceOnRef.current) return;
-      window.clearTimeout(restartTimer.current);
-      abortRecognition();
+      if (prefsRef.current.muted || !text.trim()) return Promise.resolve();
       speakingRef.current = true;
       setSpeaking(true);
       lipEnd();
-      cancelSpeech.current = speakSequence(
-        spokenText,
-        speechLang,
-        () => {
-          if (token !== sayToken.current) return;
-          lipEnd();
-          speakingRef.current = false;
-          setSpeaking(false);
-          listenRef.current();
-        },
-        (_length, charIndex) => {
-          if (token === sayToken.current) lipSync(charIndex);
-        },
-        (spoken) => {
+      return voiceSpeak(text, {
+        onStart: (spoken) => {
           if (token === sayToken.current) lipBegin(spoken);
         },
-      );
-      // Nghe từ khóa "dừng" trong lúc đang nói (ngắt lời).
-      window.clearTimeout(bargeTimer.current);
-      bargeTimer.current = window.setTimeout(
-        () => bargeInRef.current(token, spokenText),
-        BARGE_IN_DELAY_MS,
-      );
-    },
-    [abortRecognition, language, pushTalk, speechLang, lipBegin, lipSync, lipEnd],
-  );
-
-  const listen = useCallback(() => {
-    if (!voiceOnRef.current || speakingRef.current || !recognition.supported) return;
-    let finalText = '';
-    const started = startRecognition({
-      lang: speechLang,
-      onInterim: setHeard,
-      onFinal: (text) => {
-        finalText = text;
-      },
-      onError: (error) => {
-        if (error === 'not-allowed') {
-          voiceOnRef.current = false;
-          setVoiceOn(false);
-          setNotice(lines.noMic);
-        }
-      },
-      onEnd: () => {
-        if (finalText) {
-          setHeard(finalText);
-          handleRef.current(finalText);
-          return;
-        }
-        // Im lặng quá lâu thì trình duyệt tự dừng nghe: nghe lại ngay.
-        if (voiceOnRef.current && !speakingRef.current) {
-          restartTimer.current = window.setTimeout(() => listenRef.current(), 400);
-        }
-      },
-    });
-    if (!started && voiceOnRef.current) {
-      restartTimer.current = window.setTimeout(() => listenRef.current(), 1500);
-    }
-  }, [lines.noMic, recognition.supported, startRecognition, speechLang]);
-
-  useEffect(() => {
-    listenRef.current = listen;
-  }, [listen]);
-
-  /**
-   * Ngắt lời: trong lúc rồng nói, micro chỉ chờ từ khóa dừng ("dừng lại", "thôi", "stop"), bỏ qua
-   * mọi thứ khác (kể cả tiếng rồng lọt vào micro). Nghe được thì dừng nói như bấm nút.
-   */
-  const bargeIn = useCallback(
-    (token: number, spokenText: string) => {
-      if (!BARGE_IN_SUPPORTED || !recognition.supported || !voiceOnRef.current) return;
-      if (token !== sayToken.current || !speakingRef.current) return;
-      const check = (heard: string) => {
-        if (token === sayToken.current && speakingRef.current && isBargeInStop(heard, spokenText)) {
-          stopCommandRef.current();
-        }
-      };
-      startRecognition({
-        lang: speechLang,
-        onInterim: check,
-        onFinal: check,
-        onEnd: () => {
-          if (token !== sayToken.current || !speakingRef.current) return;
-          bargeTimer.current = window.setTimeout(() => bargeInRef.current(token, spokenText), 300);
+        onWord: (_length, charIndex) => {
+          if (token === sayToken.current) lipSync(charIndex);
         },
+      }).then(() => {
+        if (token !== sayToken.current) return;
+        speakingRef.current = false;
+        setSpeaking(false);
+        lipEnd();
       });
     },
-    [recognition.supported, speechLang, startRecognition],
+    [lipBegin, lipEnd, lipSync, pushTalk, voiceSpeak],
   );
 
+  /** Im ngay ("Dừng nói", "dừng lại"): không đổi bước, không tắt chuông, nghe tiếp nếu đang bật. */
+  const hush = useCallback(() => {
+    sayToken.current += 1;
+    pendingRef.current = [];
+    voiceInterrupt();
+    speakingRef.current = false;
+    setSpeaking(false);
+    lipEnd();
+  }, [lipEnd, voiceInterrupt]);
+
+  // Rời trang: im ngay cả khi đang đọc mà không bật nghe rảnh tay.
+  useEffect(() => () => voiceInterrupt(), [voiceInterrupt]);
+
+  /** Đang có người nói/nghĩ: lời báo phải chờ, không nói đè. */
+  const isBusy = () => {
+    const { state, interim } = voiceStateRef.current;
+    return (
+      speakingRef.current ||
+      routingRef.current ||
+      state === 'thinking' ||
+      state === 'speaking' ||
+      (state === 'listening' && interim.trim() !== '')
+    );
+  };
+
+  /** Lời báo không được cắt ngang ai: hiện ngay trên phụ đề, đọc khi đến lượt. */
+  const announce = (text: string) => {
+    if (!isBusy()) {
+      void say(text);
+      return;
+    }
+    pushTalk('dragon', text);
+    pendingRef.current.push(text);
+  };
+
+  // Hết bận (nói xong, trả lời xong, người dùng nói xong) thì đọc các lời báo đang chờ.
+  const busyNow =
+    speaking ||
+    routing ||
+    voice.state === 'thinking' ||
+    voice.state === 'speaking' ||
+    (voice.state === 'listening' && voice.interimTranscript.trim() !== '');
   useEffect(() => {
-    bargeInRef.current = bargeIn;
-  }, [bargeIn]);
-
-  /** Nút/lệnh "Dừng nói": im ngay, không thoát chế độ nấu, không tắt chuông, không đổi bước. */
-  const stopSpeaking = useCallback(() => {
-    sayToken.current += 1;
-    window.clearTimeout(bargeTimer.current);
-    cancelSpeech.current();
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window)
-      window.speechSynthesis.cancel();
-    speakingRef.current = false;
-    setSpeaking(false);
-    lipEnd();
-    abortRecognition();
-    listenRef.current();
-  }, [abortRecognition, lipEnd]);
-
-  const stopVoice = useCallback(() => {
-    voiceOnRef.current = false;
-    sayToken.current += 1;
-    window.clearTimeout(restartTimer.current);
-    window.clearTimeout(bargeTimer.current);
-    cancelSpeech.current();
-    speakingRef.current = false;
-    setSpeaking(false);
-    lipEnd();
-    abortRecognition();
-  }, [abortRecognition, lipEnd]);
-
-  useEffect(() => stopVoice, [stopVoice]);
+    if (busyNow || !pendingRef.current.length) return;
+    const text = pendingRef.current.join(' ');
+    pendingRef.current = [];
+    void say(text, '');
+    // talkLog: lời báo vừa thêm (phụ đề đổi) thì kiểm tra lại ngay.
+  }, [busyNow, say, talkLog]);
 
   // --- Chuông hẹn giờ -------------------------------------------------------------------------
-  const onRing = useCallback(
-    (timer: CookTimer) => {
-      if (document.visibilityState !== 'visible') {
-        void showTimerNotification({
-          id: timer.id,
-          label: timer.label,
-          url: `${returnPath}&timer=${timer.id}`,
-        });
-      }
-      say(lines.ring(timer.label));
-    },
-    [lines, returnPath, say],
-  );
-  const { timers, now, start, snooze, adjust, finish } = useCookTimers({ returnPath, onRing });
+  const onRing = (timer: CookTimer) => {
+    if (document.visibilityState !== 'visible') {
+      void showTimerNotification({
+        id: timer.id,
+        label: timer.label,
+        url: `${returnPath}&timer=${timer.id}`,
+      });
+    }
+    announce(lines.ring(timer.label));
+  };
+  const onRingRef = useRef(onRing);
+  useEffect(() => {
+    onRingRef.current = onRing;
+  });
+  const handleRing = useCallback((timer: CookTimer) => onRingRef.current(timer), []);
+  const { timers, now, start, snooze, adjust, finish } = useCookTimers({
+    returnPath,
+    onRing: handleRing,
+  });
   const ringingTimers = timers.filter((timer) => isRinging(timer, now));
   const hasRinging = ringingTimers.length > 0;
 
@@ -426,17 +430,17 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
   const startTimer = (seconds: number, label?: string) => {
     const name = label ?? timerLabel();
     start(name, seconds, dish.recipe.slug);
-    say(lines.timerSet(spokenDuration(seconds, language), name, pushState === 'push'));
+    void say(lines.timerSet(spokenDuration(seconds, language), name, pushState === 'push'));
   };
 
   const stopAlarm = (timer: CookTimer, action: 'done' | 'snooze', seconds = SNOOZE_SECONDS) => {
     void closeTimerNotification(timer.id);
     if (action === 'done') {
       finish(timer.id);
-      say(lines.alarmDone(timer.label));
+      void say(lines.alarmDone(timer.label));
     } else {
       snooze(timer.id, seconds);
-      say(lines.snoozed(timer.label, spokenDuration(seconds, language)));
+      void say(lines.snoozed(timer.label, spokenDuration(seconds, language)));
     }
   };
 
@@ -447,9 +451,9 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
   const resolveTimer = (target: string | undefined, fallback: 'latest' | 'ask') => {
     const pick = pickTimer(timers, target, Date.now(), fallback);
     if (pick.kind === 'one') return pick.timer;
-    if (pick.kind === 'none') say(lines.noTimers);
-    else if (pick.kind === 'missing') say(lines.timerMissing(target ?? '', labelsOf(timers)));
-    else say(lines.whichTimer(labelsOf(pick.timers)));
+    if (pick.kind === 'none') void say(lines.noTimers());
+    else if (pick.kind === 'missing') void say(lines.timerMissing(target ?? '', labelsOf(timers)));
+    else void say(lines.whichTimer(labelsOf(pick.timers)));
     return null;
   };
 
@@ -459,11 +463,12 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
     const target =
       mode === 'add' ? remaining + seconds : mode === 'subtract' ? remaining - seconds : seconds;
     if (target < MIN_TIMER_SECONDS) {
-      return say(lines.cantShorten(timer.label, roughDuration(remaining, language)));
+      void say(lines.cantShorten(timer.label, roughDuration(remaining, language)));
+      return;
     }
     void closeTimerNotification(timer.id);
     const left = adjust(timer.id, target);
-    say(
+    void say(
       lines.adjusted(
         mode,
         timer.label,
@@ -483,7 +488,7 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
   const startClockTimer = (clock: ClockTarget, label?: string) => {
     const time = clockText(clock.hour, clock.minute);
     start(label ?? lines.clockLabel(time), clock.seconds, dish.recipe.slug);
-    say(lines.timerAt(time, roughDuration(clock.seconds, language), clock.tomorrow));
+    void say(lines.timerAt(time, roughDuration(clock.seconds, language), clock.tomorrow));
   };
 
   // Bấm nút trên thông báo hệ thống (service worker gửi về) hoặc mở trang từ thông báo.
@@ -554,7 +559,14 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
     dishCount: dishes.length,
   });
 
-  const goTo = (index: number, prefix = '') => {
+  /**
+   * Sang bước `index`. `reply`: lời luôn nói (trả lời người dùng, "đã ghi nhận"); `lead`: lời dẫn
+   * nhẹ. Bước chỉ được đọc to khi bật "Tự đọc từng bước".
+   */
+  const goTo = (
+    index: number,
+    { reply = '', lead = '' }: { reply?: string; lead?: string } = {},
+  ) => {
     const target = steps[index]!;
     const slug = dishes[target.dishIndex]!.recipe.slug;
     setProgress((current) => ({
@@ -564,50 +576,48 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
         ? current.dishStartedAt
         : { ...current.dishStartedAt, [slug]: Date.now() },
     }));
-    say(
-      `${prefix}${stepSpeech(target, context(target), language)}`,
-      `${prefix}${stepCue(target, language)}`,
-    );
+    const { speech, cue } = stepLines(target, context(target), language);
+    if (prefsRef.current.autoRead) {
+      // Phụ đề không hiện lời dẫn đứng một mình ("Ok.") khi bước không có lời nhắc.
+      void say(joinSpeech(reply, lead, speech), joinSpeech(reply, cue && lead, cue));
+    } else if (reply || cue) {
+      void say(reply, joinSpeech(reply, cue));
+    }
   };
 
-  const completeStep = (lead = '') => {
+  const completeStep = (reply = '') => {
     if (step.kind !== 'finish') {
-      goTo(stepIndex + 1, lead ? `${lead} ` : '');
+      goTo(stepIndex + 1, reply ? { reply } : { lead: lines.next() });
       return;
     }
-    let prefix = lead ? `${lead} ` : '';
+    let said = reply;
     if (!progress.logged.includes(dish.recipe.slug)) {
       logMutation.mutate({ dish, startedAt: progress.dishStartedAt[dish.recipe.slug] });
       setProgress((current) => ({ ...current, logged: [...current.logged, dish.recipe.slug] }));
-      prefix += `${lines.logged(dish.recipe.name)} `;
+      said = joinSpeech(said, lines.logged(dish.recipe.name));
     }
     if (stepIndex + 1 < steps.length) {
-      goTo(stepIndex + 1, prefix);
+      goTo(stepIndex + 1, { reply: said });
       return;
     }
     setPhase('done');
     const seconds = Math.max(60, Math.round((Date.now() - progress.startedAt) / 1000));
-    say(
-      `${prefix}${lines.finished(dishes.length, spokenDuration(seconds - (seconds % 60), language))}`,
+    void say(
+      joinSpeech(
+        said,
+        lines.finished(dishes.length, spokenDuration(seconds - (seconds % 60), language)),
+      ),
     );
   };
 
-  const askAssistant = useMutation({
-    mutationFn: (question: string) =>
-      sendAssistantMessage({
-        message:
-          language === 'vi'
-            ? `[Mình đang nấu ${dish.recipe.name}, tới bước: "${step.text || step.kind}"] ${question}`
-            : `[I'm cooking ${dish.recipe.name}, at the step: "${step.text || step.kind}"] ${question}`,
-        language,
-        conversation_id: conversationRef.current,
-      }),
-    onSuccess: (result) => {
-      conversationRef.current = result.conversation_id;
-      say(`${result.reply.content} ${lines.answerTail}`);
-    },
-    onError: () => say(lines.answerFailed),
-  });
+  const repeatStep = (lead = '') => {
+    const { speech, cue } = stepLines(step, context(step), language, { repeat: true });
+    void say(joinSpeech(lead, speech), joinSpeech(lead, cue));
+  };
+
+  const pauseListening = (reply?: string) => {
+    void say(reply || lines.paused()).then(() => voiceStop());
+  };
 
   const runCommand = (command: VoiceCommand) => {
     const alarm = ringingTimers.at(-1);
@@ -618,10 +628,10 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
         return stopAlarm(alarm, 'snooze', command.seconds);
       }
       if (command.type === 'stopSpeaking') {
-        // "Dừng đi" khi chuông đang kêu: tắt chuông và im luôn (chỉ ghi vào khung hội thoại).
+        // "Dừng đi" khi chuông đang kêu: tắt chuông và im luôn (chỉ ghi lên phụ đề).
         void closeTimerNotification(alarm.id);
         finish(alarm.id);
-        stopSpeaking();
+        hush();
         pushTalk('dragon', lines.alarmDone(alarm.label));
         return;
       }
@@ -630,26 +640,24 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
       case 'done':
         return completeStep();
       case 'notDone':
-        return say(
-          lines.waiting(
-            step.kind === 'ingredients' ? lines.ingredients(step.items ?? []) : step.text,
-          ),
-          lines.waitingCue,
+        return void say(
+          lines.waiting(step.kind === 'ingredients' ? lines.ingredients(dishItems) : step.text),
+          lines.waitingCue(),
         );
       case 'repeat':
-        return say(stepSpeech(step, context(step), language), stepCue(step, language));
+        return repeatStep();
       case 'back':
-        return stepIndex > 0 ? goTo(stepIndex - 1, `${lines.back} `) : say(lines.first);
-      case 'ingredients': {
-        const first = steps.find((item) => item.dishIndex === step.dishIndex);
-        return say(lines.ingredients(first?.items ?? []));
-      }
+        return stepIndex > 0
+          ? goTo(stepIndex - 1, { reply: lines.back() })
+          : void say(lines.first());
+      case 'ingredients':
+        return void say(lines.ingredients(dishItems));
       case 'stopSpeaking':
-        return stopSpeaking();
+        return hush();
       case 'timer': {
         if (command.clock) return startClockTimer(command.clock, command.label);
         const seconds = command.seconds ?? step.timerSeconds;
-        return seconds ? startTimer(seconds, command.label) : say(lines.askDuration);
+        return seconds ? startTimer(seconds, command.label) : void say(lines.askDuration());
       }
       case 'timers': {
         const items = command.timers.map((item) => ({
@@ -657,7 +665,7 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
           label: item.label ?? timerLabel(),
         }));
         for (const item of items) start(item.label, item.seconds, dish.recipe.slug);
-        return say(
+        return void say(
           lines.timersSet(
             items.map((item) =>
               lines.timerItem(spokenDuration(item.seconds, language), item.label),
@@ -668,31 +676,31 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
       case 'adjustTimer': {
         // Chưa có chuông: "thêm 5 phút" nghĩa là chờ thêm 5 phút → đặt chuông mới.
         if (!timers.length) {
-          return command.mode === 'add' ? startTimer(command.seconds) : say(lines.noTimers);
+          return command.mode === 'add' ? startTimer(command.seconds) : void say(lines.noTimers());
         }
         const timer = resolveTimer(command.target, 'latest');
         return timer ? changeTimer(timer, command.mode, command.seconds) : undefined;
       }
       case 'cancelTimer': {
-        if (!timers.length) return say(lines.noTimers);
+        if (!timers.length) return void say(lines.noTimers());
         if (command.all) {
           const count = timers.length;
           cancelTimers(timers);
-          return say(lines.cancelledAll(count));
+          return void say(lines.cancelledAll(count));
         }
         // Hủy là thao tác mất dữ liệu: nhiều chuông mà không nêu tên thì hỏi lại.
         const timer = resolveTimer(command.target, 'ask');
         if (!timer) return;
         cancelTimers([timer]);
-        return say(lines.cancelled(timer.label));
+        return void say(lines.cancelled(timer.label));
       }
       case 'stopAlarm':
-        return say(timers.length ? lines.noRinging : lines.noTimers);
+        return void say(timers.length ? lines.noRinging() : lines.noTimers());
       case 'timerStatus': {
-        if (!timers.length) return say(lines.noTimers);
+        if (!timers.length) return void say(lines.noTimers());
         const picked = command.target ? resolveTimer(command.target, 'latest') : null;
         if (command.target && !picked) return;
-        return say(
+        return void say(
           (picked ? [picked] : timers)
             .map((timer) =>
               lines.remaining(
@@ -704,42 +712,25 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
         );
       }
       case 'pause':
-        say(lines.paused);
-        voiceOnRef.current = false;
-        setVoiceOn(false);
-        return;
+        return pauseListening();
       case 'exit':
-        stopVoice();
+        hush();
+        voiceStop();
         void navigate(exitPath);
         return;
-      case 'question':
-        return askAssistant.mutate(command.text);
       default:
         showMood('confused');
-        return say(lines.unknown);
+        return void say(lines.unknown());
     }
   };
 
-  // --- Chú Rồng phụ bếp: hiểu câu tự nhiên theo bối cảnh và chọn hành động --------------------
-  const companion = useMutation({
-    mutationFn: async (utterance: string) => {
-      // Quá 10 giây thì thôi chờ AI: bộ hiểu lệnh trên máy xử lý ngay (onError).
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), COMPANION_TIMEOUT_MS);
-      try {
-        return await askCompanion(companionRequest(utterance), controller.signal);
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    },
-  });
-
+  // --- Chú Rồng phụ bếp (hiểu câu tự nhiên → hành động) và Chú Rồng trò chuyện (hỏi đáp) ------
   const companionRequest = (utterance: string) => ({
     utterance,
     language,
     recipe_name: dish.recipe.name,
     servings: dish.servings,
-    ingredients: steps.find((item) => item.dishIndex === step.dishIndex)?.items ?? [],
+    ingredients: dishItems,
     steps: steps
       .filter((item) => item.dishIndex === step.dishIndex)
       .map((item) => ({
@@ -749,47 +740,55 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
           1150,
         ),
       })),
-    step_index: stepIndex - steps.findIndex((item) => item.dishIndex === step.dishIndex),
+    step_index: stepIndex - dishStart,
     timers: timers.map((timer) => ({
       id: timer.id,
       label: timer.label,
       remaining_seconds: Math.round((timer.dueAt - now) / 1000),
     })),
     local_seconds: localSeconds(),
-    history: talkLog.slice(-6).map((item) => ({
+    history: talkRef.current.slice(-6).map((item) => ({
       role: item.role === 'user' ? ('user' as const) : ('assistant' as const),
       content: item.text.slice(0, 900),
     })),
   });
 
+  const askCompanionSoon = async (utterance: string) => {
+    // Quá 10 giây thì thôi chờ AI: bộ hiểu lệnh trên máy xử lý ngay.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), COMPANION_TIMEOUT_MS);
+    try {
+      return await askCompanion(companionRequest(utterance), controller.signal);
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  };
+
   const applyCompanion = (reply: CompanionReply, fallback: VoiceCommand) => {
-    if (!reply.handled) return runCommand(fallback);
     if (reply.off_topic) showMood('confused');
     const { action } = reply;
     const lead = reply.reply;
     const byId = action.timer_id ? timers.find((timer) => timer.id === action.timer_id) : undefined;
     const alarm = byId ?? ringingTimers.at(-1) ?? timers.at(-1);
-    const dishStart = steps.findIndex((item) => item.dishIndex === step.dishIndex);
     switch (action.type) {
       case 'next':
         return completeStep(lead);
       case 'back':
-        return stepIndex > 0 ? goTo(stepIndex - 1, `${lead} `) : say(lead || lines.first);
+        return stepIndex > 0
+          ? goTo(stepIndex - 1, { reply: lead })
+          : void say(lead || lines.first());
       case 'goto':
         return action.step !== null && dishStart + action.step < steps.length
-          ? goTo(dishStart + action.step, `${lead} `)
-          : say(lead);
+          ? goTo(dishStart + action.step, { reply: lead })
+          : void say(lead);
       case 'repeat':
-        return say(
-          `${lead} ${stepSpeech(step, context(step), language)}`.trim(),
-          `${lead} ${stepCue(step, language)}`,
-        );
+        return repeatStep(lead);
       case 'ingredients':
-        return say(`${lead} ${lines.ingredients(steps[dishStart]?.items ?? [])}`.trim());
+        return void say(joinSpeech(lead, lines.ingredients(dishItems)));
       case 'set_timer':
-        if (!action.seconds) return say(lead);
+        if (!action.seconds) return void say(lead);
         start(action.label || timerLabel(), action.seconds, dish.recipe.slug);
-        return say(
+        return void say(
           lead ||
             lines.timerSet(
               spokenDuration(action.seconds, language),
@@ -798,19 +797,19 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
             ),
         );
       case 'snooze_timer':
-        if (!alarm) return say(lead);
+        if (!alarm) return void say(lead);
         void closeTimerNotification(alarm.id);
         snooze(alarm.id, action.seconds ?? SNOOZE_SECONDS);
-        return say(lead);
+        return void say(lead);
       case 'stop_timer':
-        if (!alarm) return say(lead);
+        if (!alarm) return void say(lead);
         void closeTimerNotification(alarm.id);
         finish(alarm.id);
-        return say(lead);
+        return void say(lead);
       case 'adjust_timer': {
         const timer = byId ?? (timers.length === 1 ? timers[0] : undefined);
         if (!timer || !action.seconds || !action.mode) {
-          return say(lead || lines.whichTimer(labelsOf(timers)));
+          return void say(lead || lines.whichTimer(labelsOf(timers)));
         }
         // Lời xác nhận do máy tính từ chuông thật (số phút luôn đúng), không lấy số AI nói.
         return changeTimer(timer, action.mode, action.seconds);
@@ -819,37 +818,37 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
         if (action.all_timers) {
           const count = timers.length;
           cancelTimers(timers);
-          return say(lines.cancelledAll(count));
+          return void say(lines.cancelledAll(count));
         }
         const timer = byId ?? (timers.length === 1 ? timers[0] : undefined);
-        if (!timer) return say(lead || lines.whichTimer(labelsOf(timers)));
+        if (!timer) return void say(lead || lines.whichTimer(labelsOf(timers)));
         cancelTimers([timer]);
-        return say(lines.cancelled(timer.label));
+        return void say(lines.cancelled(timer.label));
       }
       case 'finish': {
         const finishIndex = steps.findIndex(
           (item) => item.dishIndex === step.dishIndex && item.kind === 'finish',
         );
         if (step.kind === 'finish' || finishIndex < 0) return completeStep(lead);
-        return goTo(finishIndex, `${lead} `);
+        return goTo(finishIndex, { reply: lead });
       }
       case 'pause_listening':
-        say(lead || lines.paused);
-        voiceOnRef.current = false;
-        setVoiceOn(false);
-        return;
+        return pauseListening(lead);
       default:
-        return say(lead || lines.unknown);
+        return lead ? void say(lead) : runCommand(fallback);
     }
   };
 
-  const handleUtterance = (text: string) => {
-    const clean = text.trim();
-    if (!clean) return;
-    pushTalk('user', clean);
-    setHeard('');
-    const command = parseVoiceCommand(clean);
-    const words = clean.split(/\s+/).length;
+  /**
+   * Một lượt nói/gõ của người dùng. true = đã xử lý tại chỗ (lệnh, chuông, hành động của phụ bếp);
+   * false = câu hỏi tự do → Chú Rồng trả lời (mode "voice", kèm món và bước đang nấu).
+   */
+  const routeTurn = async (raw: string): Promise<boolean> => {
+    const text = raw.trim();
+    if (!text) return true;
+    pushTalk('user', text);
+    const command = parseVoiceCommand(text);
+    const words = text.split(/\s+/).length;
     const quick =
       command.type === 'stopSpeaking' ||
       command.type === 'timers' ||
@@ -858,37 +857,109 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
       (QUICK_COMMANDS.has(command.type) && words <= 6) ||
       (TIMER_COMMANDS.has(command.type) && words <= 10) ||
       (command.type === 'timer' && command.seconds !== null);
-    if (quick) return runCommand(command);
-    companion.mutate(clean, {
-      onSuccess: (reply) => applyCompanion(reply, command),
-      // Mất mạng hoặc máy chủ lỗi: vẫn hiểu được câu lệnh cơ bản trên máy.
-      onError: () => runCommand(command),
-    });
+    if (quick) {
+      runCommand(command);
+      return true;
+    }
+    // Câu hỏi rõ ràng: hỏi thẳng Chú Rồng (nhanh hơn, không qua bước hiểu lệnh).
+    if (command.type === 'question' && isFreeQuestion(text)) return false;
+    const token = ++routeToken.current;
+    setRoutingState(true);
+    let reply: CompanionReply | null;
+    try {
+      reply = await askCompanionSoon(text);
+    } catch {
+      reply = null;
+    } finally {
+      if (token === routeToken.current) setRoutingState(false);
+    }
+    // Người dùng đã nói câu khác trong lúc chờ: bỏ kết quả cũ.
+    if (token !== routeToken.current) return true;
+    if (reply?.handled && (reply.action.type !== 'none' || reply.reply.trim())) {
+      applyCompanion(reply, command);
+      return true;
+    }
+    // AI tắt/mất mạng: câu hỏi vẫn gửi Chú Rồng (có bộ trả lời nội bộ), lệnh thì chạy trên máy.
+    if (command.type === 'question') return false;
+    runCommand(command);
+    return true;
   };
 
-  useEffect(() => {
-    handleRef.current = handleUtterance;
-    stopCommandRef.current = () => runCommand({ type: 'stopSpeaking' });
+  const dragonContext = () => ({
+    recipe_slug: dish.recipe.slug,
+    // 0-based: các bước sơ chế rồi các bước nấu (bước nguyên liệu/hoàn thiện không có số).
+    ...(step.dishStep ? { step_index: step.dishStep - 1 } : {}),
   });
 
-  // Luôn thấy câu mới nhất trong khung hội thoại.
-  useEffect(() => {
-    const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
-  }, [talkLog, heard]);
+  /** Câu hỏi bằng giọng: trả lời dạng luồng, đọc câu đầu ngay khi tới. */
+  const askDragonStream = (text: string, signal: AbortSignal): StreamingReply => {
+    const stream = createTextStream();
+    const final = streamAssistantMessage(
+      {
+        message: text,
+        language,
+        mode: 'voice',
+        context: dragonContext(),
+        conversation_id: conversationRef.current,
+      },
+      { onDelta: stream.push, signal },
+    ).then(
+      (result) => {
+        stream.end();
+        conversationRef.current = result.conversation_id;
+        pushTalk('dragon', result.reply.content);
+        return result.reply.content;
+      },
+      (error: unknown) => {
+        stream.end();
+        if (signal.aborted) throw error;
+        // Lỗi mạng/máy chủ: nói một câu ngắn thay vì im lặng.
+        const failed = lines.answerFailed();
+        pushTalk('dragon', failed);
+        return failed;
+      },
+    );
+    return { deltas: stream.iterable, final };
+  };
+
+  /** Câu gõ từ bàn phím: cùng luồng với giọng nói, câu hỏi tự do thì hỏi Chú Rồng. */
+  const submitTyped = async (text: string) => {
+    unlockAudio();
+    if (await routeTurn(text)) return;
+    setRoutingState(true);
+    try {
+      const result = await sendAssistantMessage({
+        message: text,
+        language,
+        mode: 'voice',
+        context: dragonContext(),
+        conversation_id: conversationRef.current,
+      });
+      conversationRef.current = result.conversation_id;
+      setRoutingState(false);
+      void say(result.reply.content);
+    } catch {
+      setRoutingState(false);
+      void say(lines.answerFailed());
+    }
+  };
 
   // Hỏi thăm khi người dùng im lặng quá lâu ở một bước (một lần mỗi bước, không khi đang chờ chuông).
   const checkedIn = useRef(-1);
   const hasTimers = timers.length > 0;
+  const checkInRef = useRef(() => undefined as void);
+  useEffect(() => {
+    checkInRef.current = () => {
+      if (isBusy() || hasTimers) return;
+      checkedIn.current = stepIndex;
+      announce(lines.checkIn());
+    };
+  });
   useEffect(() => {
     if (phase !== 'cooking' || checkedIn.current === stepIndex) return;
-    const timer = window.setTimeout(() => {
-      if (speakingRef.current || hasTimers) return;
-      checkedIn.current = stepIndex;
-      say(lines.checkIn);
-    }, CHECK_IN_MS);
+    const timer = window.setTimeout(() => checkInRef.current(), CHECK_IN_MS);
     return () => window.clearTimeout(timer);
-  }, [hasTimers, lines.checkIn, phase, say, stepIndex, talkLog.length]);
+  }, [phase, stepIndex, talkLog.length]);
 
   // --- Giữ màn hình sáng khi đang nấu --------------------------------------------------------
   useEffect(() => {
@@ -934,24 +1005,77 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
   const begin = () => {
     unlockAudio();
     void registerCookWorker();
-    voiceOnRef.current = voiceOn && (recognition.supported || ttsSupported);
     setPhase('cooking');
+    if (handsFree && voice.supported.conversation && !prefs.muted) voice.start();
     goTo(stepIndex);
   };
 
-  const toggleVoice = () => {
-    if (voiceOnRef.current) {
-      stopVoice();
-      setVoiceOn(false);
-      setHeard('');
+  const toggleConversation = () => {
+    if (voice.active) {
+      voiceStop();
       return;
     }
     unlockAudio();
-    voiceOnRef.current = true;
-    setVoiceOn(true);
-    setNotice('');
-    say(stepSpeech(step, context(step), language), stepCue(step, language));
+    if (prefs.muted) {
+      prefsRef.current = { ...prefsRef.current, muted: false };
+      setPrefs(prefsRef.current);
+    }
+    voice.start();
+    if (!speakingRef.current) {
+      void say(
+        vary(
+          `listening-${language}`,
+          language === 'vi'
+            ? ['Mình nghe đây.', 'Bạn cứ nói nhé.', 'Ừ, mình đang nghe.']
+            : ["I'm listening.", 'Go ahead.', "I'm all ears."],
+        ),
+        '',
+      );
+    }
   };
+
+  const toggleMuted = () => {
+    const muted = !prefs.muted;
+    prefsRef.current = { ...prefsRef.current, muted };
+    setPrefs(prefsRef.current);
+    if (muted) {
+      hush();
+      voiceStop();
+    }
+  };
+
+  const toggleAutoRead = () => {
+    prefsRef.current = { ...prefsRef.current, autoRead: !prefs.autoRead };
+    setPrefs(prefsRef.current);
+  };
+
+  const openSheet = (tab: SheetTabId) => {
+    setSheetTab(tab);
+    setSheet(tab);
+  };
+
+  // Phím tắt khi nấu bằng bàn phím: → bước tiếp, ← bước trước, Esc dừng nói.
+  const keyRef = useRef<(event: KeyboardEvent) => void>(() => undefined);
+  useEffect(() => {
+    keyRef.current = (event) => {
+      if (phase !== 'cooking' || sheet || event.defaultPrevented) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || isTypingTarget(event.target)) return;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        runCommand({ type: 'done' });
+      } else if (event.key === 'ArrowLeft' && stepIndex > 0) {
+        event.preventDefault();
+        runCommand({ type: 'back' });
+      } else if (event.key === 'Escape' && (speaking || voice.state === 'speaking')) {
+        hush();
+      }
+    };
+  });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => keyRef.current(event);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   const elapsed = Math.max(0, Math.round((now - progress.startedAt) / 1000));
   const percent = Math.round(((stepIndex + (phase === 'done' ? 1 : 0)) / steps.length) * 100);
@@ -960,25 +1084,19 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
     /iphone|ipad|ipod/i.test(navigator.userAgent) &&
     !window.matchMedia?.('(display-mode: standalone)').matches;
 
+  const thinking = routing || voice.state === 'thinking';
+  const talking = speaking || voice.state === 'speaking';
   // Cảm xúc của rồng: ưu tiên chuông kêu > đang nghĩ > đang nói > thoáng qua > đang nghe > chờ.
   const mood: DragonMood = hasRinging
     ? 'alarm'
-    : companion.isPending || askAssistant.isPending
+    : thinking
       ? 'thinking'
-      : speaking
+      : talking
         ? 'speaking'
-        : (flash ?? (recognition.listening ? 'listening' : timers.length ? 'waiting' : 'happy'));
-  const moodLabel: Record<DragonMood, string> = {
-    idle: t('Chú Rồng đang chờ bạn'),
-    happy: t('Chú Rồng đang chờ bạn'),
-    thinking: t('Chú Rồng đang nghĩ…'),
-    speaking: t('Chú Rồng đang nói…'),
-    listening: t('Đang nghe…'),
-    waiting: t('Đang canh chuông cho bạn'),
-    alarm: t('Hết giờ rồi!'),
-    celebrate: t('Hoàn thành!'),
-    confused: t('Chú Rồng chưa hiểu lắm'),
-  };
+        : (flash ?? (voice.state === 'listening' ? 'listening' : hasTimers ? 'waiting' : 'happy'));
+  const dockState: DockState = voice.state === 'idle' ? 'off' : voice.state;
+  const lastUser = [...talkLog].reverse().find((item) => item.role === 'user')?.text ?? '';
+  const lastDragon = talkLog.at(-1)?.role === 'dragon' ? talkLog.at(-1)!.text : '';
 
   const stepTitle =
     step.kind === 'ingredients'
@@ -1000,14 +1118,46 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
             number: step.dishStep ?? step.number,
             total: step.dishSteps ?? step.groupSize,
           });
+  const chips =
+    step.kind === 'preparation' || step.kind === 'cooking'
+      ? stepIngredients(step.text, dishItems)
+      : [];
+
+  const toggleChecked = (item: string) =>
+    setChecked((current) => {
+      const next = new Set(current);
+      if (next.has(item)) next.delete(item);
+      else next.add(item);
+      return next;
+    });
+
+  const checklist = (items: string[]) => (
+    <ul className="cook-checklist">
+      {items.map((item) => (
+        <li key={item}>
+          <label>
+            <input
+              checked={checked.has(item)}
+              onChange={() => toggleChecked(item)}
+              type="checkbox"
+            />
+            <span>{item}</span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <div className="cook">
+    <div className={`cook cook--${phase}`}>
       <header className="cook__bar">
         <Link
           aria-label={t('Thoát chế độ vào bếp')}
-          className="cook__exit"
-          onClick={stopVoice}
+          className="cook-icon-button"
+          onClick={() => {
+            hush();
+            voiceStop();
+          }}
           to={exitPath}
         >
           <AppIcon name="close" size={20} />
@@ -1023,16 +1173,17 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
         </div>
         {phase === 'cooking' ? (
           <button
-            aria-label={voiceOn ? t('Tắt trợ lý giọng nói') : t('Bật trợ lý giọng nói')}
-            aria-pressed={voiceOn}
-            className={`cook__mic${voiceOn ? ' is-on' : ''}${recognition.listening ? ' is-listening' : ''}`}
-            disabled={!recognition.supported && !ttsSupported}
-            onClick={toggleVoice}
+            aria-haspopup="dialog"
+            aria-label={t('Nguyên liệu, các bước và cài đặt')}
+            className="cook-icon-button"
+            onClick={() => openSheet('steps')}
             type="button"
           >
-            <AppIcon name={voiceOn ? 'mic' : 'volumeOff'} size={20} />
+            <AppIcon name="menu" size={20} />
           </button>
-        ) : null}
+        ) : (
+          <span aria-hidden="true" />
+        )}
         <div
           aria-label={t('Tiến độ nấu')}
           aria-valuemax={100}
@@ -1047,11 +1198,6 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
 
       {phase === 'intro' ? (
         <main className="cook__intro">
-          <h1>
-            {dishes.length > 1
-              ? t('Nấu {count} món cho bữa này', { count: dishes.length })
-              : dish.recipe.name}
-          </h1>
           <ul className="cook-dishes">
             {dishes.map((item) => (
               <li key={item.recipe.slug}>
@@ -1074,22 +1220,27 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
               </li>
             ))}
           </ul>
+          <h1>
+            {dishes.length > 1
+              ? t('Nấu {count} món cho bữa này', { count: dishes.length })
+              : dish.recipe.name}
+          </h1>
           <p className="cook__lead">
             {t(
-              'Chú Rồng sẽ đọc từng bước và chờ bạn làm xong. Nói "xong rồi" để sang bước tiếp, "chưa xong" để được nhắc lại, "hẹn giờ 15 phút" để đặt chuông, hoặc hỏi bất cứ khi nào bị vướng.',
+              'Chú Rồng đọc từng bước và chờ bạn. Cứ nói “xong rồi”, “đọc lại”, “hẹn giờ 15 phút” hoặc hỏi bất cứ khi nào bị vướng.',
             )}
           </p>
           <label className="cook-toggle">
             <input
-              checked={voiceOn && (recognition.supported || ttsSupported)}
-              disabled={!recognition.supported && !ttsSupported}
-              onChange={(event) => setVoiceOn(event.target.checked)}
+              checked={handsFree && voice.supported.conversation}
+              disabled={!voice.supported.conversation}
+              onChange={(event) => setHandsFree(event.target.checked)}
               type="checkbox"
             />
             <span>
-              <strong>{t('Điều khiển bằng giọng nói')}</strong>
+              <strong>{t('Trò chuyện rảnh tay với Chú Rồng')}</strong>
               <small>
-                {recognition.supported
+                {voice.supported.recognition
                   ? t('Cần cho phép dùng micro. Bạn vẫn có thể bấm nút bất cứ lúc nào.')
                   : t(
                       'Trình duyệt này chưa hỗ trợ nhận giọng nói; hãy dùng Chrome, Edge hoặc Safari.',
@@ -1098,31 +1249,33 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
             </span>
           </label>
           <AlarmSetup isIos={isIos} onEnable={() => void enableAlarms()} state={pushState} />
-          <button className="button button--primary cook__start" onClick={begin} type="button">
-            <AppIcon name="chef" size={20} />
-            {progress.stepIndex > 0
-              ? dishes.length > 1
-                ? `${resumeLabel} · ${dish.recipe.name}`
-                : resumeLabel
-              : t('Bắt đầu nấu')}
-          </button>
-          {progress.stepIndex > 0 ? (
-            <button
-              className="button button--outline"
-              onClick={() =>
-                setProgress({
-                  key: sessionKey,
-                  stepIndex: 0,
-                  startedAt: Date.now(),
-                  dishStartedAt: {},
-                  logged: [],
-                })
-              }
-              type="button"
-            >
-              {t('Nấu lại từ đầu')}
+          <div className="cook__intro-actions">
+            <button className="button button--primary cook__start" onClick={begin} type="button">
+              <AppIcon name="chef" size={20} />
+              {progress.stepIndex > 0
+                ? dishes.length > 1
+                  ? `${resumeLabel} · ${dish.recipe.name}`
+                  : resumeLabel
+                : t('Bắt đầu nấu')}
             </button>
-          ) : null}
+            {progress.stepIndex > 0 ? (
+              <button
+                className="button button--outline"
+                onClick={() =>
+                  setProgress({
+                    key: sessionKey,
+                    stepIndex: 0,
+                    startedAt: Date.now(),
+                    dishStartedAt: {},
+                    logged: [],
+                  })
+                }
+                type="button"
+              >
+                {t('Nấu lại từ đầu')}
+              </button>
+            ) : null}
+          </div>
         </main>
       ) : phase === 'done' ? (
         <main className="cook__done">
@@ -1162,324 +1315,274 @@ function CookSession({ dishes, sessionKey }: { dishes: Dish[]; sessionKey: strin
       ) : (
         <>
           <main className="cook__stage">
-            {step.kind === 'ingredients' ? null : <p className="cook__phase">{stepTitle}</p>}
-            {step.kind === 'ingredients' ? (
-              <>
-                <h1 className="cook__step">
-                  {t('Chuẩn bị nguyên liệu cho {count} người', { count: dish.servings })}
-                </h1>
-                {!step.items?.length ? (
-                  <p className="cook__note">{t('Món này chưa có danh sách nguyên liệu.')}</p>
-                ) : null}
-                <ul className="cook-checklist">
-                  {(step.items ?? []).map((item) => (
-                    <li key={item}>
-                      <label>
-                        <input
-                          checked={checked.has(item)}
-                          onChange={() =>
-                            setChecked((current) => {
-                              const next = new Set(current);
-                              if (next.has(item)) next.delete(item);
-                              else next.add(item);
-                              return next;
-                            })
-                          }
-                          type="checkbox"
-                        />
-                        <span>{item}</span>
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <h1 className="cook__step">
-                {step.kind === 'finish'
-                  ? step.text || t('Nếm lại, trình bày và dọn món ra mâm.')
-                  : step.text}
-              </h1>
-            )}
-            {step.writtenFor ? (
-              <p className="cook__note">
-                {t('Lời bước tính cho {count} người', { count: step.writtenFor })}
-              </p>
-            ) : null}
-            {step.timerSeconds ? (
-              <button
-                className="cook__suggest"
-                onClick={() => {
-                  unlockAudio();
-                  startTimer(step.timerSeconds!);
-                }}
-                type="button"
-              >
-                <AppIcon name="bell" size={18} />
-                {t('Hẹn giờ {time}', { time: formatClock(step.timerSeconds) })}
-              </button>
-            ) : null}
-            <section aria-label={t('Chú Rồng phụ bếp')} className="cook-buddy">
-              <div className="cook-buddy__dragon">
-                <DragonMascot
-                  mood={mood}
-                  size={190}
-                  viseme={speaking ? viseme : undefined}
-                  openness={speaking ? openness : undefined}
-                />
-                <span className={`cook-buddy__status is-${mood}`} role="status">
-                  {moodLabel[mood]}
-                </span>
-                {speaking ? (
-                  <button
-                    aria-label={t('Dừng nói ngay')}
-                    className="cook-buddy__hush"
-                    onClick={stopSpeaking}
-                    type="button"
-                  >
-                    <AppIcon name="stop" size={14} />
-                    <span>{t('Dừng nói')}</span>
-                  </button>
-                ) : null}
-              </div>
-              <ol aria-live="polite" className="cook-buddy__log" ref={logRef}>
-                {talkLog.map((item) => (
-                  <li className={`cook-bubble is-${item.role}`} key={item.id}>
-                    {item.text}
-                  </li>
-                ))}
-                {heard ? <li className="cook-bubble is-user is-interim">{heard}</li> : null}
-              </ol>
-              <form
-                className="cook-buddy__ask"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (!typed.trim()) return;
-                  unlockAudio();
-                  handleUtterance(typed);
-                  setTyped('');
-                }}
-              >
-                <input
-                  aria-label={t('Nói với Chú Rồng')}
-                  maxLength={500}
-                  onChange={(event) => setTyped(event.target.value)}
-                  placeholder={t('Hỏi hoặc nói với Chú Rồng… (vd: cá bị dính chảo thì sao?)')}
-                  value={typed}
-                />
-                <button
-                  aria-label={t('Gửi cho Chú Rồng')}
-                  className="button button--primary"
-                  disabled={companion.isPending || !typed.trim()}
-                  type="submit"
-                >
-                  <AppIcon name="send" size={18} />
-                </button>
-              </form>
-              {notice ? (
-                <p className="cook__error" role="alert">
-                  {notice}
+            <p aria-live="polite" className="visually-hidden">
+              {`${stepTitle}. ${dish.recipe.name}`}
+            </p>
+            <article className="cook-step" key={step.key}>
+              {step.kind === 'ingredients' ? (
+                <>
+                  <h1 className="cook__step cook__step--compact">
+                    {t('Chuẩn bị nguyên liệu cho {count} người', { count: dish.servings })}
+                  </h1>
+                  {!step.items?.length ? (
+                    <p className="cook__note">{t('Món này chưa có danh sách nguyên liệu.')}</p>
+                  ) : (
+                    checklist(step.items)
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className="cook__phase">{stepTitle}</p>
+                  <h1 className={`cook__step${step.text.length > 220 ? ' is-long' : ''}`}>
+                    {step.kind === 'finish'
+                      ? step.text || t('Nếm lại, trình bày và dọn món ra mâm.')
+                      : step.text}
+                  </h1>
+                </>
+              )}
+              {step.writtenFor ? (
+                <p className="cook__note">
+                  {t('Lời bước tính cho {count} người', { count: step.writtenFor })}
                 </p>
               ) : null}
-            </section>
+              {chips.length || step.timerSeconds ? (
+                <div className="cook-step__extras">
+                  {chips.length ? (
+                    <ul aria-label={t('Nguyên liệu cho bước này')} className="cook-chips">
+                      {chips.map((chip) => (
+                        <li className="cook-chip" key={chip.name}>
+                          <span>{chip.name}</span>
+                          {chip.amount ? <small>{chip.amount}</small> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {step.timerSeconds ? (
+                    <button
+                      className="cook__suggest"
+                      onClick={() => {
+                        unlockAudio();
+                        startTimer(step.timerSeconds!);
+                      }}
+                      type="button"
+                    >
+                      <AppIcon name="bell" size={18} />
+                      {t('Hẹn giờ {time}', { time: formatClock(step.timerSeconds) })}
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+            </article>
           </main>
 
-          <section aria-label={t('Chuông hẹn giờ')} className="cook__timers">
-            {timers.map((timer) => {
-              const ringing = isRinging(timer, now);
-              return (
-                <article className={`cook-timer${ringing ? ' is-ringing' : ''}`} key={timer.id}>
-                  <AppIcon name="bell" size={20} />
-                  <div>
-                    <strong>{timer.label}</strong>
-                    <span className="cook-timer__clock">
-                      {ringing ? t('Hết giờ!') : formatClock((timer.dueAt - now) / 1000)}
-                    </span>
-                  </div>
-                  {ringing ? (
-                    <div className="cook-timer__actions">
-                      <button
-                        className="button button--primary"
-                        onClick={() => stopAlarm(timer, 'done')}
-                        type="button"
-                      >
-                        {t('Xong rồi')}
-                      </button>
-                      <button
-                        className="button button--outline"
-                        onClick={() => stopAlarm(timer, 'snooze')}
-                        type="button"
-                      >
-                        {t('+5 phút')}
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="cook-timer__actions">
-                      <button
-                        aria-label={t('Thêm 1 phút cho {label}', { label: timer.label })}
-                        className="button button--outline"
-                        onClick={() =>
-                          snooze(timer.id, Math.round((timer.dueAt - now) / 1000) + 60)
-                        }
-                        type="button"
-                      >
-                        +1
-                      </button>
-                      <button
-                        aria-label={t('Hủy chuông {label}', { label: timer.label })}
-                        className="button button--outline"
-                        onClick={() => finish(timer.id, 'cancel')}
-                        type="button"
-                      >
-                        <AppIcon name="close" size={16} />
-                      </button>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-            <form
-              className="cook-timer-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                const seconds =
-                  parseSpokenDuration(`${customMinutes} phút`) ?? Number(customMinutes) * 60;
-                if (seconds >= 5) {
-                  unlockAudio();
-                  startTimer(Math.min(seconds, 86_400));
-                }
-              }}
-            >
-              <label>
-                <span>{t('Hẹn giờ (phút)')}</span>
-                <input
-                  inputMode="decimal"
-                  max={1440}
-                  step="any"
-                  min={1}
-                  onChange={(event) => setCustomMinutes(event.target.value)}
-                  type="number"
-                  value={customMinutes}
-                />
-              </label>
-              <button className="button button--outline" type="submit">
-                <AppIcon name="bell" size={16} /> {t('Đặt chuông')}
+          <div className="cook__dock">
+            <CookTimerTray
+              now={now}
+              onAddMinute={(timer) => snooze(timer.id, Math.round((timer.dueAt - now) / 1000) + 60)}
+              onCancel={(timer) => finish(timer.id, 'cancel')}
+              onDone={(timer) => stopAlarm(timer, 'done')}
+              onSnooze={(timer) => stopAlarm(timer, 'snooze')}
+              timers={timers}
+            />
+            <CookVoiceDock
+              blockedReason={voice.blockedReason}
+              lastDragon={lastDragon}
+              lastUser={lastUser}
+              mood={mood}
+              onHush={hush}
+              onResume={() => voice.resume()}
+              onSend={(text) => void submitTyped(text)}
+              onToggle={toggleConversation}
+              openness={openness}
+              speaking={talking}
+              state={dockState}
+              supported={voice.supported.conversation}
+              thinking={thinking}
+              transcript={voice.interimTranscript}
+              viseme={speaking ? viseme : undefined}
+            />
+            <nav aria-label={t('Điều khiển bước')} className="cook__controls">
+              <button
+                aria-keyshortcuts="ArrowLeft"
+                aria-label={t('Bước trước')}
+                className="cook-icon-button cook-icon-button--large"
+                disabled={stepIndex === 0}
+                onClick={() => runCommand({ type: 'back' })}
+                type="button"
+              >
+                <AppIcon name="skipBack" size={22} />
               </button>
-            </form>
-            {(pushState === 'default' || pushState === 'granted') && !alarmHintHidden ? (
-              <AlarmSetup
-                compact
-                isIos={isIos}
-                onDismiss={hideAlarmHint}
-                onEnable={() => void enableAlarms()}
-                state={pushState}
-              />
-            ) : null}
-          </section>
+              <button
+                aria-label={t('Đọc lại')}
+                className="cook-icon-button cook-icon-button--large"
+                onClick={() => runCommand({ type: 'repeat' })}
+                type="button"
+              >
+                <AppIcon name="refresh" size={22} />
+              </button>
+              <button
+                aria-keyshortcuts="ArrowRight"
+                className="button button--primary cook__next"
+                onClick={() => runCommand({ type: 'done' })}
+                type="button"
+              >
+                <span>
+                  {step.kind === 'finish'
+                    ? stepIndex + 1 < steps.length
+                      ? t('Xong món, sang món tiếp')
+                      : t('Hoàn thành')
+                    : t('Xong, bước tiếp')}
+                </span>
+                <AppIcon name="arrow" size={20} />
+              </button>
+            </nav>
+          </div>
 
-          <footer className="cook__controls">
-            <button
-              className="button button--outline"
-              disabled={stepIndex === 0}
-              onClick={() => runCommand({ type: 'back' })}
-              type="button"
-            >
-              <AppIcon name="skipBack" size={18} />
-              <span>{t('Bước trước')}</span>
-            </button>
-            <button
-              className="button button--outline"
-              onClick={() => runCommand({ type: 'repeat' })}
-              type="button"
-            >
-              <AppIcon name="refresh" size={18} />
-              <span>{t('Đọc lại')}</span>
-            </button>
-            <button
-              className="button button--outline"
-              onClick={() => runCommand({ type: 'notDone' })}
-              type="button"
-            >
-              <AppIcon name="clock" size={18} />
-              <span>{t('Chưa xong')}</span>
-            </button>
-            <button
-              className="button button--primary cook__next"
-              onClick={() => runCommand({ type: 'done' })}
-              type="button"
-            >
-              <span>
-                {step.kind === 'finish'
-                  ? stepIndex + 1 < steps.length
-                    ? t('Xong món, sang món tiếp')
-                    : t('Hoàn thành')
-                  : t('Xong, bước tiếp')}
-              </span>
-              <AppIcon name="arrow" size={18} />
-            </button>
-          </footer>
+          <CookSheet
+            onClose={() => setSheet(null)}
+            onTab={setSheetTab}
+            open={sheet !== null}
+            tab={sheetTab}
+            tabs={[
+              { id: 'steps', label: t('Các bước') },
+              { id: 'ingredients', label: t('Nguyên liệu') },
+              { id: 'settings', label: t('Cài đặt') },
+            ]}
+            title={dish.recipe.name}
+          >
+            {sheetTab === 'ingredients' ? (
+              dishItems.length ? (
+                checklist(dishItems)
+              ) : (
+                <p className="cook__note">{t('Món này chưa có danh sách nguyên liệu.')}</p>
+              )
+            ) : sheetTab === 'steps' ? (
+              <ol className="cook-steplist">
+                {steps.map((item, index) =>
+                  item.dishIndex === step.dishIndex ? (
+                    <li key={item.key}>
+                      <button
+                        aria-current={index === stepIndex ? 'step' : undefined}
+                        className={index < stepIndex ? 'is-done' : undefined}
+                        onClick={() => {
+                          setSheet(null);
+                          if (index !== stepIndex) goTo(index);
+                        }}
+                        type="button"
+                      >
+                        <span className="cook-steplist__num">
+                          {item.kind === 'ingredients' ? (
+                            <AppIcon name="leaf" size={16} />
+                          ) : item.kind === 'finish' ? (
+                            <AppIcon name="check" size={16} />
+                          ) : (
+                            item.dishStep
+                          )}
+                        </span>
+                        <span className="cook-steplist__text">
+                          {item.kind === 'ingredients'
+                            ? t('Chuẩn bị nguyên liệu')
+                            : item.kind === 'finish'
+                              ? t('Hoàn thiện món')
+                              : item.text}
+                        </span>
+                      </button>
+                    </li>
+                  ) : null,
+                )}
+              </ol>
+            ) : (
+              <div className="cook-settings">
+                <section aria-labelledby="cook-settings-timer">
+                  <h3 id="cook-settings-timer">{t('Hẹn giờ')}</h3>
+                  <form
+                    className="cook-timer-form"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const seconds =
+                        parseSpokenDuration(`${customMinutes} phút`) ?? Number(customMinutes) * 60;
+                      if (seconds >= 5) {
+                        unlockAudio();
+                        startTimer(Math.min(seconds, 86_400));
+                        setSheet(null);
+                      }
+                    }}
+                  >
+                    <label>
+                      <span>{t('Hẹn giờ (phút)')}</span>
+                      <input
+                        inputMode="decimal"
+                        max={1440}
+                        min={1}
+                        onChange={(event) => setCustomMinutes(event.target.value)}
+                        step="any"
+                        type="number"
+                        value={customMinutes}
+                      />
+                    </label>
+                    <button className="button button--primary" type="submit">
+                      <AppIcon name="bell" size={16} /> {t('Đặt chuông')}
+                    </button>
+                  </form>
+                  {(pushState === 'default' || pushState === 'granted') && !alarmHintHidden ? (
+                    <AlarmSetup
+                      compact
+                      isIos={isIos}
+                      onDismiss={hideAlarmHint}
+                      onEnable={() => void enableAlarms()}
+                      state={pushState}
+                    />
+                  ) : pushState !== 'default' && pushState !== 'granted' ? (
+                    <AlarmSetup
+                      compact
+                      isIos={isIos}
+                      onEnable={() => void enableAlarms()}
+                      state={pushState}
+                    />
+                  ) : null}
+                </section>
+                <section aria-labelledby="cook-settings-voice">
+                  <h3 id="cook-settings-voice">{t('Giọng nói')}</h3>
+                  <label className="cook-switch">
+                    <span>
+                      <strong>{t('Tự đọc từng bước')}</strong>
+                      <small>{t('Sang bước mới là Chú Rồng đọc to.')}</small>
+                    </span>
+                    <input
+                      checked={prefs.autoRead}
+                      onChange={toggleAutoRead}
+                      role="switch"
+                      type="checkbox"
+                    />
+                  </label>
+                  <label className="cook-switch">
+                    <span>
+                      <strong>{t('Tắt tiếng Chú Rồng')}</strong>
+                      <small>{t('Chỉ hiện chữ, không đọc và không nghe.')}</small>
+                    </span>
+                    <input
+                      checked={prefs.muted}
+                      onChange={toggleMuted}
+                      role="switch"
+                      type="checkbox"
+                    />
+                  </label>
+                  <button
+                    className="button button--outline cook-settings__wait"
+                    onClick={() => {
+                      setSheet(null);
+                      runCommand({ type: 'notDone' });
+                    }}
+                    type="button"
+                  >
+                    <AppIcon name="clock" size={18} /> {t('Chưa xong, nhắc lại bước này')}
+                  </button>
+                </section>
+              </div>
+            )}
+          </CookSheet>
         </>
       )}
-    </div>
-  );
-}
-
-function AlarmSetup({
-  compact = false,
-  isIos,
-  onDismiss,
-  onEnable,
-  state,
-}: {
-  compact?: boolean;
-  isIos: boolean;
-  onDismiss?: () => void;
-  onEnable: () => void;
-  state: PushState;
-}) {
-  const { t } = useI18n();
-  if (state === 'unsupported') {
-    return compact ? null : (
-      <p className="cook-alarm cook-alarm--muted">
-        <AppIcon name="bell" size={18} />
-        {isIos
-          ? t(
-              'Trên iPhone: bấm Chia sẻ → "Thêm vào MH chính" rồi mở Bếp Việt từ đó để chuông kêu cả khi khóa máy.',
-            )
-          : t('Trình duyệt này không hỗ trợ thông báo; chuông chỉ kêu khi ứng dụng đang mở.')}
-      </p>
-    );
-  }
-  return (
-    <div className={`cook-alarm${compact ? ' cook-alarm--compact' : ''}`}>
-      <AppIcon name="bell" size={18} />
-      <span>
-        {state === 'push'
-          ? t('Chuông sẽ báo cả khi bạn tắt màn hình.')
-          : state === 'local'
-            ? t(
-                'Chuông báo khi ứng dụng còn mở. Trình duyệt hoặc máy chủ chưa hỗ trợ thông báo đẩy nên khi khóa máy có thể không kêu.',
-              )
-            : state === 'granted'
-              ? t('Bấm "Bật chuông" để nhận chuông cả khi bạn khóa màn hình.')
-              : state === 'denied'
-                ? t('Bạn đã chặn thông báo. Mở cài đặt trang web của trình duyệt để cho phép lại.')
-                : t('Cho phép thông báo để chuông kêu cả khi bạn tắt màn hình.')}
-      </span>
-      {state === 'default' || state === 'granted' ? (
-        <button className="button button--outline" onClick={onEnable} type="button">
-          {t('Bật chuông')}
-        </button>
-      ) : null}
-      {onDismiss ? (
-        <button
-          aria-label={t('Ẩn gợi ý bật chuông')}
-          className="cook-alarm__dismiss"
-          onClick={onDismiss}
-          type="button"
-        >
-          <AppIcon name="close" size={16} />
-        </button>
-      ) : null}
     </div>
   );
 }
