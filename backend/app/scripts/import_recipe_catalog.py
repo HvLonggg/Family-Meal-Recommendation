@@ -289,6 +289,7 @@ def read_curated_recipe_batches(
             "cooking_steps",
             "finished_dish",
             "serving",
+            "servings",
             "tips",
             "media",
             "sources",
