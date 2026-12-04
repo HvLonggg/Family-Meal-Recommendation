@@ -2,13 +2,15 @@
 
 Ngày rà soát: 11/11/2026  
 Catalog đối chiếu: snapshot 812 món và ghi chú batch 95–99  
-Mã tạm: `BV842`–`BV847`; chưa tạo batch, chưa công khai.
+Các mã trong tiêu đề cũ là placeholder, không phải ID catalog; ứng viên chưa được nhập.
 
 Các món dưới đây được chọn từ công thức có nguồn trực tiếp. Tên, nguyên liệu và thao tác đã được rà với catalog; một món có nguyên liệu chung không tự động bị xem là trùng, nhưng cần khác rõ ở thành phần định danh và kỹ thuật. Trước khi phát hành, Bếp Việt phải biên tập bằng lời riêng, kiểm tra khẩu phần và thử nấu. Không dùng lại ảnh nguồn; ảnh Bếp Việt đúng món và có nền trong suốt vẫn chưa có.
 
+**Cập nhật 29/11/2026:** catalog hiện có 841 món, curated import kết thúc ở `BV837`. Các placeholder cũ `BV842`–`BV847` không hợp lệ; chỉ gán mã mới từ `BV838` sau khi chọn ứng viên.
+
 ## Ứng viên ưu tiên
 
-### BV842 — Gà xào măng tây
+### Gà xào măng tây — mã chưa gán
 
 - **Nhóm dự kiến:** món mặn gia đình; chưa gán vùng miền.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Gà xào măng tây](https://monngonmoingay.com/ga-xao-mang-tay/). Nguồn nêu má đùi gà, măng tây, ớt chuông vàng, hành tây, tỏi và cách áp chảo gà trước rồi xào nhanh cùng rau.
@@ -16,7 +18,7 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 - **Hướng biên tập:** giữ măng tây vừa chín để còn độ giòn; viết lại sốt bằng gia vị phổ thông, không giữ nhãn hiệu trong nguồn.
 - **Còn thiếu:** chuẩn hóa lượng gia vị và thời gian thực tế cho khẩu phần dự án.
 
-### BV843 — Vịt nấu cơm rượu
+### Vịt nấu cơm rượu — mã chưa gán
 
 - **Nhóm dự kiến:** món mặn dùng với cơm, bún hoặc bánh mì; chưa gán vùng miền.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Vịt nấu cơm rượu](https://monngonmoingay.com/vit-nau-com-ruou/). Nguồn ghi vịt, cơm rượu, gừng, hành tím, rau cải và nước dừa; vịt được áp chảo, ướp với cơm rượu rồi nấu mềm.
@@ -24,7 +26,7 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 - **Hướng biên tập:** trình bày vị chua dịu của cơm rượu và cách nấu nước dùng vừa đủ; không gắn với dịp lễ hay vùng miền nếu chưa có nguồn độc lập.
 - **Còn thiếu:** kiểm tra độ chua/ngọt giữa các loại cơm rượu và xác nhận thời gian làm mềm vịt; nguồn ghi 35 phút cần thử bếp.
 
-### BV844 — Thịt vịt xào củ cải muối
+### Thịt vịt xào củ cải muối — mã chưa gán
 
 - **Nhóm dự kiến:** món mặn; chưa gán vùng miền.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Thịt vịt xào củ cải muối](https://monngonmoingay.com/thit-vit-xao-cu-cai-muoi/). Nguồn mô tả thịt vịt áp chảo/xào, củ cải muối được ngâm giảm mặn và xào riêng, sau đó kết hợp với gừng cùng rau củ.
@@ -32,7 +34,7 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 - **Hướng biên tập:** ưu tiên củ cải muối dễ tìm tại Việt Nam; ghi rõ cách nếm trước khi thêm muối vì độ mặn của nguyên liệu thay đổi. Không mô tả dưa gừng kiểu Nhật trong nguồn như nguyên liệu bắt buộc của món Việt.
 - **Còn thiếu:** thử tỷ lệ củ cải/vịt, lượng nước rửa và độ mặn sau sơ chế; nguồn dùng thêm một số nguyên liệu không phổ biến trong bữa cơm thường ngày nên cần giản lược có kiểm soát.
 
-### BV845 — Gà hấp riềng sả
+### Gà hấp riềng sả — mã chưa gán
 
 - **Nhóm dự kiến:** món mặn hấp; chưa gán vùng miền.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Gà hấp riềng sả](https://monngonmoingay.com/ga-hap-rieng-sa/). Nguồn nêu gà, riềng, sả, lá chúc/lá chanh, hành tím và ớt; gà được ướp rồi hấp chín.
@@ -40,7 +42,7 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 - **Hướng biên tập:** mô tả cách giã gia vị và hấp miếng gà vừa chín; bỏ gia vị mang nhãn hiệu, giữ lựa chọn muối lá chanh/tắc nếu thử thấy phù hợp.
 - **Còn thiếu:** kiểm tra chồng lấn với các món gà hấp đang có bằng nguyên liệu chi tiết và rà soát định lượng theo khẩu phần.
 
-### BV846 — Ức gà cuộn rau củ hấp
+### Ức gà cuộn rau củ hấp — mã chưa gán
 
 - **Nhóm dự kiến:** món gà hấp dùng trong bữa cơm; chưa gắn nhãn dinh dưỡng.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Gợi ý 5 công thức chế biến ức gà](https://monngonmoingay.com/goi-y-5-cong-thuc-che-bien-uc-ga-giam-can-hieu-qua-cuc-ngon/). Phần công thức nêu ức gà cán mỏng, cuộn cùng cà rốt, măng tây và ớt chuông rồi hấp khoảng 30 phút.
@@ -50,7 +52,7 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 
 ## Ứng viên dự phòng
 
-### BV847 — Gà rim ngũ vị
+### Gà rim ngũ vị — mã chưa gán
 
 - **Nhóm dự kiến:** món mặn rim; chưa gán vùng miền.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Gà rim ngũ vị](https://monngonmoingay.com/ga-rim-ngu-vi/). Nguồn ghi đùi tỏi gà, sả, hoa hồi, ngũ vị hương, mật ong và nước dừa; gà được áp chảo rồi rim nhỏ lửa đến khi nước sốt sệt.
@@ -65,6 +67,6 @@ Các món dưới đây được chọn từ công thức có nguồn trực ti�
 
 ## Trạng thái phát hành
 
-- `BV842`–`BV846` là ứng viên, `BV847` là dự phòng; chưa tạo sidecar, chưa đồng bộ catalog và chưa tính vào tổng số món.
+- Các ứng viên trên chưa có ID phát hành, chưa tạo sidecar và chưa tính vào tổng số món.
 - Nội dung nguồn chỉ đối chiếu tên, thành phần và kỹ thuật. Không sao chép câu chữ hoặc ảnh; cần biên tập lại và dẫn nguồn theo chính sách repo.
 - Chưa món nào được thử nấu trong lô nghiên cứu này. Ảnh phù hợp do Bếp Việt tạo riêng, có nền trong suốt, vẫn còn thiếu.

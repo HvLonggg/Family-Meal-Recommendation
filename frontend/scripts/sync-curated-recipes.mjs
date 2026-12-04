@@ -9,6 +9,12 @@ const batchDirectory = path.join(projectRoot, 'backend/app/data/curated_recipe_b
 const snapshotPath = path.join(frontendRoot, 'public/data/recipe-catalog.json');
 const imageRegistryPath = path.join(frontendRoot, 'src/data/recipeImageAssets.json');
 const translationPath = path.join(frontendRoot, 'src/features/i18n/recipeContent.en.json');
+const syncOnlyIds = new Set(
+  String(process.env.BEPVIET_SYNC_ONLY_IDS ?? '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean),
+);
 
 const [batchNames, snapshotText, imageText, translationText] = await Promise.all([
   readdir(batchDirectory).catch((error) => {
@@ -25,7 +31,9 @@ const batches = batchNames
 const snapshot = JSON.parse(snapshotText);
 const imageRegistry = JSON.parse(imageText);
 const translations = JSON.parse(translationText);
-snapshot.data = snapshot.data.filter((recipe) => recipe.slug !== 'thit-kho-trung-qa');
+if (!syncOnlyIds.size) {
+  snapshot.data = snapshot.data.filter((recipe) => recipe.slug !== 'thit-kho-trung-qa');
+}
 snapshot.total = snapshot.data.length;
 const recipes = [];
 const sidecars = new Map();
@@ -289,6 +297,7 @@ if (missingEarlier.length) {
 let added = 0;
 let updated = 0;
 for (const recipe of recipes) {
+  if (syncOnlyIds.size && !syncOnlyIds.has(recipe.id)) continue;
   if (recipe.catalog_sync_status === 'identity_conflict') continue;
   mergeTranslation(recipe, sidecars.get(recipe.id) ?? sidecars.get(recipe.slug));
   if (Number(recipe.id.slice(2)) < 496 && !refreshCuratedIds.has(recipe.id)) {
@@ -323,7 +332,7 @@ for (const recipe of recipes) {
   const media = primaryMedia(recipe);
   const imageBase = media.image_url.replace(/-(?:480|960|1536|1600|3840)\.webp$/, '');
   const availableVariants = [];
-  for (const width of [480, 960, 1536, 3840]) {
+  for (const width of [480, 960, 1536, 1600]) {
     const imagePath = `${imageBase}-${width}.webp`;
     try {
       await stat(path.join(frontendRoot, 'public', imagePath.replace(/^\//, '')));
@@ -340,7 +349,11 @@ for (const recipe of recipes) {
   const image = {
     src: availableVariants.find((variant) => variant.width === 960).imagePath,
     srcSet: availableVariants.map((variant) => `${variant.imagePath} ${variant.width}w`).join(', '),
-    master: availableVariants.at(-1).imagePath,
+      master:
+        availableVariants.find((variant) => variant.width === 1600)?.imagePath ??
+        availableVariants.find((variant) => variant.width === 1536)?.imagePath ??
+        availableVariants.find((variant) => variant.width === 960)?.imagePath ??
+        availableVariants[0].imagePath,
     alt: media.alt_text ?? recipe.image_alt,
   };
   imageRegistry[recipe.slug] = image;
@@ -357,45 +370,46 @@ for (const recipe of recipes) {
   }
 }
 
-for (const recipe of snapshot.data) {
-  if (imageRegistry[recipe.slug] || !recipe.image_path?.startsWith('/images/')) continue;
-  const imageBase = recipe.image_path.replace(/-(?:480|960|1536|1600|3840)\.webp$/, '');
-  const variants = [];
-  for (const width of [480, 960, 1536, 1600, 3840]) {
-    const src = `${imageBase}-${width}.webp`;
-    try {
-      await stat(path.join(frontendRoot, 'public', src.replace(/^\//, '')));
-      variants.push({ src, width });
-    } catch (error) {
-      if (error?.code !== 'ENOENT') throw error;
+if (!syncOnlyIds.size) {
+  for (const recipe of snapshot.data) {
+    if (imageRegistry[recipe.slug] || !recipe.image_path?.startsWith('/images/')) continue;
+    const imageBase = recipe.image_path.replace(/-(?:480|960|1536|1600|3840)\.webp$/, '');
+    const variants = [];
+    for (const width of [480, 960, 1536, 1600]) {
+      const src = `${imageBase}-${width}.webp`;
+      try {
+        await stat(path.join(frontendRoot, 'public', src.replace(/^\//, '')));
+        variants.push({ src, width });
+      } catch (error) {
+        if (error?.code !== 'ENOENT') throw error;
+      }
     }
+    const imageExists =
+      variants.length > 0
+        ? true
+        : await stat(path.join(frontendRoot, 'public', recipe.image_path.replace(/^\//, '')))
+            .then(() => true)
+            .catch((error) => {
+              if (error?.code === 'ENOENT') return false;
+              throw error;
+            });
+    if (!imageExists) continue;
+    imageRegistry[recipe.slug] = {
+      src:
+        variants.find((variant) => variant.width === 960)?.src ??
+        variants[0]?.src ??
+        recipe.image_path,
+      ...(variants.length > 1
+        ? { srcSet: variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ') }
+        : {}),
+      master:
+        variants.find((variant) => variant.width === 1600)?.src ??
+        variants.find((variant) => variant.width === 1536)?.src ??
+        variants.find((variant) => variant.width === 960)?.src ??
+        recipe.image_path,
+      alt: recipe.image_alt,
+    };
   }
-  const imageExists =
-    variants.length > 0
-      ? true
-      : await stat(path.join(frontendRoot, 'public', recipe.image_path.replace(/^\//, '')))
-          .then(() => true)
-          .catch((error) => {
-            if (error?.code === 'ENOENT') return false;
-            throw error;
-          });
-  if (!imageExists) continue;
-  imageRegistry[recipe.slug] = {
-    src:
-      variants.find((variant) => variant.width === 960)?.src ??
-      variants[0]?.src ??
-      recipe.image_path,
-    ...(variants.length > 1
-      ? { srcSet: variants.map((variant) => `${variant.src} ${variant.width}w`).join(', ') }
-      : {}),
-    master:
-      variants.find((variant) => variant.width === 3840)?.src ??
-      variants.find((variant) => variant.width === 1600)?.src ??
-      variants.find((variant) => variant.width === 1536)?.src ??
-      variants.find((variant) => variant.width === 960)?.src ??
-      recipe.image_path,
-    alt: recipe.image_alt,
-  };
 }
 
 snapshot.data.sort((left, right) => {
@@ -405,8 +419,10 @@ snapshot.data.sort((left, right) => {
 });
 snapshot.total = snapshot.data.length;
 const catalogSlugs = new Set(snapshot.data.map((recipe) => recipe.slug));
-for (const slug of Object.keys(imageRegistry)) {
-  if (!catalogSlugs.has(slug)) delete imageRegistry[slug];
+if (!syncOnlyIds.size) {
+  for (const slug of Object.keys(imageRegistry)) {
+    if (!catalogSlugs.has(slug)) delete imageRegistry[slug];
+  }
 }
 
 async function writeJsonAtomically(filename, contents) {

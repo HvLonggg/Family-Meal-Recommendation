@@ -1,0 +1,639 @@
+{
+  "batch": 119,
+  "description": "Hai món bữa cơm gia đình dễ thực hiện, một món chay và một món tôm đậu hũ; nội dung đã đối chiếu nguồn, đang chờ ảnh riêng.",
+  "recipes": [
+    {
+      "id": "BV885",
+      "slug": "sup-nam-kim-cham-dau-hu-non",
+      "name": "Súp nấm kim châm đậu hũ non chay",
+      "aliases": [
+        "Súp đậu hũ non nấm kim châm",
+        "Súp nấm đậu hũ thuần thực vật"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn bát súp nhỏ ăn khai vị hoặc một bữa nhẹ; dùng nước dùng rau củ và gia vị có thành phần phù hợp nếu cần món thuần chay.",
+      "prep_time": 15,
+      "cook_time": 18,
+      "passive_time": 0,
+      "description": "Bắp ngọt, cà rốt và nấm kim châm làm bát súp có vị dịu, còn đậu hũ non giữ độ mềm mượt. Nước súp sánh nhẹ, thơm hành boa-rô; món chay dễ nấu khi nhà có sẵn rau củ và đậu hũ.",
+      "finished_dish": "Nước súp sánh vừa, bắp ngọt và cà rốt mềm nhưng không nát. Nấm kim châm chín hoàn toàn, đậu hũ còn nguyên miếng và mặt súp điểm hành ngò.",
+      "serving": "Múc súp ra bát khi còn nóng, rắc hành lá, ngò rí và chút tiêu. Dùng làm món khai vị hoặc ăn nhẹ cùng bánh mì.",
+      "tips": [
+        "Cắt bỏ trọn phần gốc nấm, rửa nhanh rồi để ráo; không ngâm nấm lâu trong nước.",
+        "Cho nấm vào gần cuối nhưng nấu đến khi chín hoàn toàn trước khi dùng.",
+        "Dùng nước dùng rau củ và kiểm tra nhãn nước tương, hạt nêm nếu cần bảo đảm món thuần chay."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món súp",
+        "Món nhẹ"
+      ],
+      "main_ingredient": [
+        "nấm kim châm",
+        "đậu hũ non",
+        "bắp ngọt",
+        "cà rốt"
+      ],
+      "cooking_method": [
+        "nấu",
+        "làm sánh"
+      ],
+      "search_terms": [
+        "súp nấm kim châm đậu hũ non chay",
+        "súp đậu hũ non nấm kim châm",
+        "món chay dễ nấu",
+        "súp chay thanh nhẹ",
+        "enoki mushroom silken tofu soup",
+        "vegetarian enoki tofu soup"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Bát súp chay nấm kim châm đậu hũ non với bắp ngọt và cà rốt, nước súp sánh nhẹ; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Khoảng 33 phút cho bốn phần. Thời gian ước tính; điều chỉnh theo độ mềm của rau củ và loại bếp. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Bánh mì",
+        "Cơm trắng",
+        "Rau trộn theo mùa"
+      ],
+      "ingredients": [
+        {
+          "name": "Nấm kim châm",
+          "quantity": 150,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Cắt bỏ gốc, tách nhẹ thành nhánh, rửa nhanh và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Đậu hũ non",
+          "quantity": 300,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Cắt khối vừa ăn, thao tác nhẹ để không vỡ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Bắp ngọt tách hạt",
+          "quantity": 100,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Dùng hạt tươi hoặc đông lạnh đã rã đông.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 60,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, thái hạt lựu nhỏ để nhanh mềm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước dùng rau củ",
+          "quantity": 1000,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Chọn loại không có thành phần từ thịt hoặc cá nếu nấu thuần chay.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hành boa-rô",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ; chọn loại phù hợp chế độ ăn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Hạt nêm nấm",
+          "quantity": 4,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn; kiểm tra nhãn thành phần và độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Bột năng",
+          "quantity": 12,
+          "unit": "g",
+          "role": "other",
+          "notes": "Hòa tan với 30 ml nước nguội trước khi cho vào nồi.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi boa-rô.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Hành lá và ngò rí",
+          "quantity": 10,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Rửa sạch, thái nhỏ để rắc lên súp.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm tùy khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cắt bỏ gốc nấm kim châm, tách thành nhánh nhỏ, rửa nhanh rồi để ráo. Cắt đậu hũ thành khối vừa ăn; thái hạt lựu cà rốt và chuẩn bị bắp."
+        },
+        {
+          "step": 2,
+          "instruction": "Hòa bột năng với nước nguội cho tan đều. Thái mỏng hành boa-rô, hành lá và ngò rí; để riêng phần rau thơm để rắc sau."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun nóng dầu trong nồi, cho boa-rô vào phi thơm. Thêm cà rốt và bắp, đảo nhẹ khoảng một phút rồi rót nước dùng rau củ vào."
+        },
+        {
+          "step": 2,
+          "instruction": "Đun sôi, hạ lửa vừa và nấu khoảng sáu phút cho cà rốt mềm. Nêm nước tương và hạt nêm nấm từng ít một, nếm lại cho vừa."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho đậu hũ và nấm kim châm vào nồi. Nấu thêm khoảng ba đến bốn phút, đến khi nấm chín hoàn toàn; khuấy nhẹ để đậu không nát."
+        },
+        {
+          "step": 4,
+          "instruction": "Rót từ từ phần bột năng đã hòa tan vào nồi, vừa rót vừa khuấy nhẹ đến khi súp sánh vừa. Tắt bếp, rắc hành lá, ngò rí và tiêu rồi múc ra bát."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/mon-ngon-voi-nam-kim-cham/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Lợi ích sức khỏe và 12+ món ngon từ nấm kim châm dễ làm",
+          "use": "Đối chiếu công thức súp nấm kim châm đậu hũ non, nhóm nguyên liệu, trình tự nấu rau củ, tạo độ sánh và khuyến nghị nấu nấm chín kỹ. Bếp Việt bỏ trứng, thay bằng nước dùng rau củ để biên tập một phiên bản chay; không sao chép nội dung nguồn.",
+          "accessed_at": "2026-12-02",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 33,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "sup-nam-kim-cham-dau-hu-non",
+      "keywords": [
+        "súp chay",
+        "nấm kim châm",
+        "đậu hũ non",
+        "bắp ngọt",
+        "món nhẹ"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món súp",
+          "Món nhẹ"
+        ],
+        "main_ingredient": [
+          "nấm kim châm",
+          "đậu hũ non",
+          "bắp ngọt",
+          "cà rốt"
+        ],
+        "cooking_method": [
+          "nấu",
+          "làm sánh"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 18,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Bánh mì",
+          "Cơm trắng",
+          "Rau trộn theo mùa"
+        ],
+        "keywords": [
+          "súp chay",
+          "nấm kim châm",
+          "đậu hũ non",
+          "bắp ngọt",
+          "món nhẹ"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nước tương và hạt nêm từng chút rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh độ sánh bằng cách thêm bột năng đã hòa tan từng ít một."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng nguyên liệu chính; nêm gia vị từ từ và dùng nồi đủ rộng để súp sôi đều."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/sup-nam-kim-cham-dau-hu-non-960.webp",
+          "page_url": "https://monngonmoingay.com/mon-ngon-voi-nam-kim-cham/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Tô súp nấm kim châm đậu hũ non chay với bắp và cà rốt, thấy rõ viền bát; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Bếp Việt biên tập từ nguồn tham khảo, bỏ trứng và dùng nước dùng rau củ để tạo phiên bản chay. Ảnh riêng và nội dung chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo ảnh minh họa riêng, kiểm tra ảnh đúng món và xuất đủ kích thước web.",
+          "Thử bếp để xác nhận độ sánh, thời gian nấu rau củ và khẩu vị."
+        ]
+      }
+    },
+    {
+      "id": "BV886",
+      "slug": "dau-hu-nhoi-tom-chien",
+      "name": "Đậu hũ nhồi tôm chiên",
+      "aliases": [
+        "Đậu phụ nhồi tôm chiên giòn",
+        "Đậu hũ nhồi tôm áp chảo"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Vừa",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn kèm cơm; mỗi phần một đến hai miếng đậu tùy kích thước.",
+      "prep_time": 20,
+      "cook_time": 18,
+      "passive_time": 10,
+      "description": "Vỏ đậu hũ vàng giòn ôm phần nhân tôm ngọt, nấm mèo giòn nhẹ và chút gừng thơm. Chiên lửa vừa để mặt đậu lên màu đẹp mà nhân bên trong chín đều; dùng nóng với cơm và rau xanh.",
+      "finished_dish": "Miếng đậu hũ vàng đều, ngoài ráo giòn nhẹ, bên trong nhân tôm chín hồng đục và kết dính. Nấm mèo còn độ giòn, không có mùi dầu cũ.",
+      "serving": "Dọn đậu hũ lúc còn nóng, ăn cùng cơm trắng, dưa leo hoặc rau sống. Có thể chấm nước mắm chua ngọt pha loãng.",
+      "tips": [
+        "Thấm khô mặt đậu trước khi khoét và nhồi để hạn chế dầu bắn.",
+        "Không nhồi nhân quá đầy; chiên mặt có nhân trước trên lửa vừa rồi trở nhẹ tay.",
+        "Cắt thử một miếng lớn nhất để kiểm tra phần nhân tôm đã chín đều, không còn trong."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món chiên",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "đậu hũ",
+        "tôm",
+        "nấm mèo"
+      ],
+      "cooking_method": [
+        "chiên",
+        "áp chảo"
+      ],
+      "search_terms": [
+        "đậu hũ nhồi tôm chiên",
+        "đậu phụ nhồi tôm chiên giòn",
+        "đậu hũ nhồi tôm áp chảo",
+        "món tôm dễ nấu",
+        "shrimp stuffed tofu",
+        "crispy tofu stuffed with shrimp"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa đậu hũ nhồi tôm chiên vàng, thấy phần nhân tôm và nấm mèo bên trong; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Khoảng 48 phút cho bốn phần, gồm 10 phút để nhân thấm gia vị. Thời gian thực tế tùy kích thước miếng đậu và lượng nhân. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Dưa leo",
+        "Rau sống"
+      ],
+      "ingredients": [
+        {
+          "name": "Đậu hũ trắng miếng vuông",
+          "quantity": 400,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Chọn miếng chắc, thấm khô rồi khoét túi nhỏ ở giữa, chừa đáy và thành miếng đậu.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tôm tươi đã bóc vỏ",
+          "quantity": 160,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Bỏ chỉ lưng, thấm khô rồi băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nấm mèo khô",
+          "quantity": 6,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Ngâm nở, rửa sạch, vắt ráo và băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Gừng",
+          "quantity": 5,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Gọt vỏ, băm nhuyễn.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 15,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Rửa sạch, thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 8,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa đủ vì nước chấm sẽ dùng thêm khi ăn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Bột bắp",
+          "quantity": 10,
+          "unit": "g",
+          "role": "other",
+          "notes": "Trộn vào phần nhân để hỗn hợp kết dính.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Bột gạo",
+          "quantity": 25,
+          "unit": "g",
+          "role": "grain",
+          "notes": "Rắc một lớp mỏng ngoài miếng đậu trước khi chiên.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 150,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để chiên áp chảo; có thể cần thêm tùy kích thước chảo.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Dưa leo và rau sống",
+          "quantity": 150,
+          "unit": "g",
+          "role": "accompaniment",
+          "notes": "Rửa sạch, để ráo và dùng ăn kèm.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm nấm mèo trong nước ấm khoảng mười phút, rửa sạch rồi băm nhỏ. Băm tôm, gừng và hành lá; để riêng một ít hành để rắc khi dọn."
+        },
+        {
+          "step": 2,
+          "instruction": "Thấm khô đậu hũ, cắt thành bốn miếng dày. Dùng dao nhỏ khoét một túi ở giữa từng miếng, chừa nguyên đáy và thành để đậu không bị thủng."
+        },
+        {
+          "step": 3,
+          "instruction": "Trộn tôm, nấm mèo, gừng, hành lá, nước mắm, tiêu và bột bắp. Để nhân nghỉ khoảng mười phút cho kết dính và thấm vị."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Dùng muỗng nhỏ nhồi nhân vào từng miếng đậu, chỉ lấp vừa đầy miệng túi. Rắc một lớp bột gạo thật mỏng bên ngoài để mặt đậu ráo khi chiên."
+        },
+        {
+          "step": 2,
+          "instruction": "Làm nóng dầu trong chảo ở lửa vừa. Đặt mặt có nhân xuống trước, chiên khoảng ba phút đến khi mặt đậu vàng và nhân se lại."
+        },
+        {
+          "step": 3,
+          "instruction": "Trở nhẹ từng miếng, chiên các mặt còn lại thêm khoảng sáu đến tám phút. Hạ lửa nhỏ và đậy nắp hai phút để nhiệt vào đều phần nhân."
+        },
+        {
+          "step": 4,
+          "instruction": "Gắp một miếng lớn nhất ra cắt thử; nhân tôm cần chín hẳn, chuyển màu hồng đục và không còn trong. Vớt đậu ra giấy thấm dầu, rắc hành lá rồi dọn nóng với rau xanh."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/dau-hu-nhoi-tom-chien/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Đậu hũ nhồi tôm chiên",
+          "use": "Đối chiếu đúng tên món, cách khoét đậu, phối tôm với phần đậu lấy ra và nấm mèo, rồi chiên đến khi vàng. Bếp Việt tăng định lượng cho bốn phần, thay lớp bột chế biến sẵn bằng bột gạo và làm rõ bước kiểm tra nhân chín; chưa thử bếp.",
+          "accessed_at": "2026-12-02",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 48,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "dau-hu-nhoi-tom-chien",
+      "keywords": [
+        "đậu hũ nhồi tôm",
+        "tôm tươi",
+        "nấm mèo",
+        "món chiên",
+        "mâm cơm gia đình"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món chiên",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "đậu hũ",
+          "tôm",
+          "nấm mèo"
+        ],
+        "cooking_method": [
+          "chiên",
+          "áp chảo"
+        ],
+        "difficulty": "Vừa",
+        "prep_time": 20,
+        "cook_time": 18,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Dưa leo",
+          "Rau sống"
+        ],
+        "keywords": [
+          "đậu hũ nhồi tôm",
+          "tôm tươi",
+          "nấm mèo",
+          "món chiên",
+          "mâm cơm gia đình"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nhân vừa phải vì món còn ăn cùng nước chấm."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; chiên theo mẻ để chảo không bị nguội."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng nhân và đậu tương ứng; chiên thành nhiều mẻ để các mặt lên màu đều."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dau-hu-nhoi-tom-chien-960.webp",
+          "page_url": "https://monngonmoingay.com/dau-hu-nhoi-tom-chien/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa đậu hũ chiên vàng nhồi tôm, nấm mèo và hành lá, thấy rõ phần nhân; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; nội dung và ảnh chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo ảnh minh họa riêng, rà ảnh đúng phần nhân tôm và viền đĩa, xuất đủ biến thể web.",
+          "Thử bếp để xác nhận lượng nhân, cách chiên, thời gian làm chín phần nhân và khẩu vị."
+        ]
+      }
+    }
+  ]
+}

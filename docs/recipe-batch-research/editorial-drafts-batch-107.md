@@ -1,10 +1,12 @@
 # Bản thảo biên tập — batch 107
 
-**Trạng thái:** tài liệu nghiên cứu nội bộ; chưa thử bếp, chưa nhập kho, chưa có ảnh Bếp Việt.
+**Trạng thái:** các công thức vẫn là bản biên tập chưa thử bếp. Bò kho chay, cuốn chả chay, cá cơm than chiên cà ri và vịt om dưa cải khoai sọ đã được nhập ở batch 99 cùng ảnh Bếp Việt PNG nền trong suốt đã rà trực quan. Các ứng viên còn lại chưa nhập kho.
 
 Các mô tả và trình tự dưới đây được viết lại để chuẩn bị biên tập. Số lượng được giữ như mốc đối chiếu từ nguồn, chưa phải định lượng Bếp Việt đã chốt. Cần thử nấu, xác nhận khẩu phần, thời gian tổng, dị ứng và lựa chọn gia vị trước khi đưa lên phần mềm.
 
 ## Gà lên mâm
+
+**Đã dừng theo yêu cầu ngày 28/11/2026** vì có lòng gà; không tiếp tục biên tập, tạo ảnh hoặc nhập catalog.
 
 - **Định hướng:** một mâm gia đình gồm gà luộc, gỏi hoa chuối, lòng gà xào và xôi; phục vụ cùng muối ớt xanh. Không xem đây là một món đơn lẻ hoặc gắn vùng miền khi chưa có nguồn chứng minh.
 - **Thành phần nguồn để đối chiếu:** một con gà ta, một bộ lòng, hai chén xôi trắng, 200 g hoa chuối bào, hai củ hành tây, củ nén, chanh, sả, ớt xanh, rau răm, ngò gai, lá chanh và gia vị.
@@ -75,6 +77,12 @@ Các mô tả và trình tự dưới đây được viết lại để chuẩn 
 - **Cách làm biên tập sơ bộ:** Làm sạch cá, để thật ráo rồi trộn với cà ri và gia vị. Áo cá qua lòng trắng trứng và lớp bột mỏng có mè, chiên từng mẻ cho chín giòn; chiên lá cà ri riêng để rắc sau. Nấu xốt me chua ngọt, để riêng khi dọn.
 - **Cần thử:** nguồn sử dụng hạt nêm heo nên không xếp món vào nhóm chay. Kiểm tra lớp bột để cá chín bên trong mà không hút quá nhiều dầu; chuẩn hóa lượng đường trong xốt.
 - **Nguồn:** [Món Ngon Mỗi Ngày — Cá cơm than chiên cà ri](https://monngonmoingay.com/ca-com-than-chien-ca-ri/)
+
+## Trạng thái ảnh và nhập kho
+
+- Ảnh của bốn món trên có PNG gốc 1536 × 1024, alpha trong suốt; đã xuất các bản WebP 480, 960, 1536 và 3840 px cho ứng dụng.
+- Đã đối chiếu trực quan món, phần bát/đĩa và mép ảnh; ảnh là tài sản Bếp Việt, nguồn tham khảo chỉ dùng cho biên tập công thức.
+- Các món vẫn cần thử bếp và duyệt lại định lượng, thời gian cùng nhãn gia vị trước khi đánh dấu sẵn sàng phát hành.
 
 ## Điều kiện chuyển thành công thức phát hành
 

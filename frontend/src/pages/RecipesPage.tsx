@@ -8,11 +8,11 @@ import { RecipeCard } from '@/components/recipes/RecipeCard';
 import { CatalogFilters } from '@/components/recipes/CatalogFilters';
 import {
   getCookingMethodOptions,
-  getIngredientFacetOptions,
+  getIngredientFacetGroups,
+  defaultCatalogSort,
   matchesCatalogCategory,
   matchesCookingMethods,
-  matchesIngredientFacets,
-  defaultCatalogSort,
+  matchesIngredientFacetGroups,
   sortCatalogRecipes,
   type CatalogFacetOption,
   type CatalogSort,
@@ -129,9 +129,13 @@ export function RecipesPage() {
       ),
     [catalog, category, favoriteSlugs, favoritesOnly, user],
   );
-  const ingredientOptions = useMemo(
-    () => getIngredientFacetOptions(favoritesOnly ? 'Tất cả' : category, categoryRecipes),
+  const ingredientGroups = useMemo(
+    () => getIngredientFacetGroups(favoritesOnly ? 'Tất cả' : category, categoryRecipes),
     [category, categoryRecipes, favoritesOnly],
+  );
+  const ingredientOptions = useMemo(
+    () => ingredientGroups.flatMap(({ options }) => options),
+    [ingredientGroups],
   );
   const methodOptions = useMemo(
     () => getCookingMethodOptions(favoritesOnly ? 'Tất cả' : category, categoryRecipes),
@@ -193,7 +197,7 @@ export function RecipesPage() {
       categoryRecipes.filter(
         (recipe) =>
           matchesRecipeSearch(recipe, query) &&
-          matchesIngredientFacets(recipe, ingredients) &&
+          matchesIngredientFacetGroups(recipe, ingredientGroups, ingredients) &&
           matchesCookingMethods(recipe, methods) &&
           (region === 'Tất cả' || matchesRecipeRegion(recipe, region)) &&
           (!fitMe ||
@@ -211,6 +215,7 @@ export function RecipesPage() {
     categoryRecipes,
     englishIndexVersion,
     fitMe,
+    ingredientGroups,
     ingredients,
     locale,
     methods,
@@ -418,7 +423,7 @@ export function RecipesPage() {
                   updateFilters({ sort: event.target.value });
                 }}
               >
-                {query.trim() ? <option value="relevant">{t('Khớp từ khóa nhất')}</option> : null}
+                {query.trim() ? <option value="relevant">{t('Phù hợp nhất')}</option> : null}
                 {sortOptions.map((option) => (
                   <option key={option.id} value={option.id}>
                     {t(option.label)}
@@ -428,7 +433,7 @@ export function RecipesPage() {
             </div>
             {!favoritesUnavailable ? (
               <CatalogFilters
-                ingredientOptions={ingredientOptions}
+                ingredientGroups={ingredientGroups}
                 methodOptions={methodOptions}
                 ingredients={ingredients}
                 methods={methods}

@@ -1,0 +1,801 @@
+{
+  "batch": 116,
+  "description": "Ba món rau gia đình dễ nấu, được biên tập song ngữ, ghi nguồn và có ảnh riêng đã rà trực quan; công thức chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV877",
+      "slug": "bi-ngoi-xao-toi",
+      "name": "Bí ngòi xào tỏi",
+      "aliases": [
+        "Bí ngòi xanh xào tỏi",
+        "Bí ngòi xào tỏi chay"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một đĩa rau ăn kèm cơm cho bốn người; lượng gia vị có thể giảm nếu bữa ăn còn món mặn.",
+      "prep_time": 10,
+      "cook_time": 8,
+      "passive_time": 0,
+      "description": "Bí ngòi thái khoanh được xào nhanh với tỏi, nêm nhẹ để giữ vị ngọt tự nhiên và độ giòn mềm. Món rau ít bước, hợp bữa cơm ngày thường.",
+      "finished_dish": "Khoanh bí chín trong nhưng còn nguyên hình, mặt ngoài xanh tươi, không nhũn hay đọng nhiều nước; tỏi thơm nhẹ và không cháy.",
+      "serving": "Dọn ngay khi còn nóng, ăn cùng cơm và một món đạm hoặc món canh thanh nhẹ.",
+      "tips": [
+        "Chọn quả bí ngòi non, vỏ căng và không bị mềm; rửa sạch rồi để ráo trước khi cắt.",
+        "Xào từng mẻ vừa chảo trên lửa lớn, không đảo quá lâu để bí không tiết nhiều nước.",
+        "Nước tương có thể chứa đậu nành và lúa mì; kiểm tra nhãn nếu gia đình có người dị ứng."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm gia đình",
+        "Món chay"
+      ],
+      "main_ingredient": [
+        "bí ngòi",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "bí ngòi xào tỏi",
+        "bí ngòi xanh xào tỏi",
+        "món rau xào nhanh",
+        "zucchini garlic stir-fry"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa bí ngòi xào tỏi xanh tươi, khoanh bí còn nguyên hình và tỏi phi vàng nhạt; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian nấu là ước tính biên tập; độ chín phụ thuộc độ dày khoanh bí và nhiệt của chảo. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Cá kho hoặc đậu phụ",
+        "Canh rau nhẹ"
+      ],
+      "ingredients": [
+        {
+          "name": "Bí ngòi",
+          "quantity": 600,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Chọn quả non, rửa sạch, để ráo và cắt khoanh dày khoảng 7 mm.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ; chia một phần để phi thơm và một phần rắc cuối.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng lượng vừa đủ làm nóng tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm nhẹ; dùng loại phù hợp chế độ ăn của gia đình.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo độ mặn của nước tương.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc tùy khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa bí ngòi dưới vòi nước, lau ráo rồi cắt bỏ hai đầu. Cắt thành khoanh dày khoảng 7 mm để các miếng chín đều."
+        },
+        {
+          "step": 2,
+          "instruction": "Bóc vỏ tỏi, băm nhỏ. Đong sẵn nước tương và muối để nêm nhanh khi xào."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Bắc chảo lên bếp, để lửa vừa lớn. Khi chảo nóng, cho dầu vào rồi phi một nửa tỏi đến khi dậy mùi, chưa để tỏi sậm màu."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho bí ngòi vào, dàn thành lớp vừa chảo rồi đảo nhẹ khoảng 3–4 phút. Khi mặt bí hơi trong mà miếng vẫn giữ dáng, mình chuyển sang nêm."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm nước tương và muối, đảo thêm 1–2 phút cho bí vừa chín tới. Cho phần tỏi còn lại và tiêu vào, đảo nhanh rồi tắt bếp. Dọn ngay để bí giữ độ giòn mềm."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cenfood.vn/bi-ngoi-xao-toi",
+          "publisher": "CenFood",
+          "title": "Công thức và cách làm món bí ngòi xào tỏi",
+          "use": "Đối chiếu tên món, cách cắt bí, phi tỏi rồi xào nhanh trên lửa lớn. Bếp Việt tự biên tập lượng gia vị, thời gian và câu chữ; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://cookbeo.com/recipes/bi-ngoi-xao-toi",
+          "publisher": "Cookbeo",
+          "title": "Cách nấu bí ngòi xanh xào tỏi",
+          "use": "Đối chiếu cách giữ bí xanh, giòn và tránh xào quá lâu làm chảy nước; không sử dụng ảnh nguồn.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 18,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "bi-ngoi-xao-toi",
+      "keywords": [
+        "bí ngòi",
+        "tỏi",
+        "món rau chay",
+        "món xào nhanh"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm gia đình",
+          "Món chay"
+        ],
+        "main_ingredient": [
+          "bí ngòi",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 8,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Cá kho hoặc đậu phụ",
+          "Canh rau nhẹ"
+        ],
+        "keywords": [
+          "bí ngòi",
+          "tỏi",
+          "món rau chay",
+          "món xào nhanh"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nước tương và muối từ từ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm lại trước khi dọn."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; xào thành nhiều mẻ nếu chảo nhỏ để bí không bị om nước."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bi-ngoi-xao-toi-960.webp",
+          "page_url": "https://cenfood.vn/bi-ngoi-xao-toi",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bí ngòi xào tỏi xanh tươi, khoanh bí còn nguyên hình và tỏi phi vàng nhạt; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo và duyệt ảnh nền trong suốt đúng món.",
+          "Thử bếp xác nhận độ dày bí, thời gian xào và lượng gia vị."
+        ]
+      }
+    },
+    {
+      "id": "BV878",
+      "slug": "cai-thao-xao-toi",
+      "name": "Cải thảo xào tỏi",
+      "aliases": [
+        "Cải thảo xào tỏi chay",
+        "Cải bẹ trắng xào tỏi"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một đĩa rau xào vừa cho bốn người ăn cùng cơm; có thể giảm lượng muối nếu dùng thêm món kho.",
+      "prep_time": 10,
+      "cook_time": 6,
+      "passive_time": 0,
+      "description": "Cải thảo được xào nhanh với tỏi và chút nước tương, phần bẹ giữ độ giòn còn lá vừa mềm. Đây là món rau thanh nhẹ, làm nhanh cho bữa cơm nhà.",
+      "finished_dish": "Bẹ cải trắng trong và còn độ giòn nhẹ, lá xanh vừa chín; tỏi vàng nhạt, chảo không đọng nhiều nước.",
+      "serving": "Dọn nóng cùng cơm; dùng như món rau ăn kèm cá, thịt hoặc đậu phụ.",
+      "tips": [
+        "Để cải thật ráo trước khi xào để rau không ra nhiều nước.",
+        "Cho phần bẹ dày vào trước, lá xanh vào sau; xào lửa lớn và dừng ngay khi vừa chín.",
+        "Nước tương thường chứa đậu nành và có thể có lúa mì; kiểm tra nhãn nếu cần tránh dị ứng."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm gia đình",
+        "Món chay"
+      ],
+      "main_ingredient": [
+        "cải thảo",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "cải thảo xào tỏi",
+        "cải bẹ trắng xào tỏi",
+        "món rau xào nhanh",
+        "garlic napa cabbage stir-fry"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa cải thảo xào tỏi với bẹ trắng bóng nhẹ, lá xanh vừa chín và tỏi vàng nhạt; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian nấu là ước tính biên tập; cải thảo chín nhanh và có thể ra nước tùy chảo, lượng rau và độ ráo. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Thịt kho hoặc cá rán",
+        "Canh bí"
+      ],
+      "ingredients": [
+        {
+          "name": "Cải thảo",
+          "quantity": 600,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Tách bẹ, rửa sạch, để ráo; cắt phần bẹ và lá thành khúc riêng.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi thơm tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 12,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm vừa; có thể thay bằng muối nếu muốn vị nhẹ hơn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Muối",
+          "quantity": 1.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm sau khi thêm nước tương, gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 0.5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc tùy chọn khi dọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Tách từng bẹ cải thảo, rửa kỹ và để ráo. Cắt phần bẹ trắng thành khúc ngắn hơn phần lá để rau chín đều."
+        },
+        {
+          "step": 2,
+          "instruction": "Bóc vỏ tỏi, băm nhỏ; đong sẵn nước tương và muối."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu ở lửa vừa lớn. Cho tỏi vào phi đến khi dậy mùi và vàng nhạt, đừng để cháy."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho phần bẹ trắng vào trước, đảo khoảng 2 phút. Khi bẹ bắt đầu mềm, thêm lá xanh rồi đảo nhẹ tay."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm nước tương và muối, xào thêm 1–2 phút đến khi lá vừa mềm, bẹ còn giòn nhẹ. Rắc tiêu nếu thích rồi tắt bếp."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cooponline.vn/cong-thuc-nau-an/cai-thao-xao-toi/",
+          "publisher": "Co.op Online",
+          "title": "Cải thảo xào tỏi – Món xào thơm ngon cho bữa cơm nhanh gọn",
+          "use": "Đối chiếu nguyên liệu chính, cách phi tỏi và xào nhanh trên lửa lớn để cải giữ độ giòn. Bếp Việt tự biên tập lượng gia vị, thứ tự cho bẹ/lá và câu chữ; không sử dụng ảnh nguồn.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://cookpad.com/vn/cong-thuc/24041893",
+          "publisher": "Cookpad",
+          "title": "Cải thảo xào tỏi",
+          "use": "Đối chiếu cách dùng cải thảo và tỏi cho món xào gia đình; Bếp Việt tự biên tập nội dung.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 16,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "cai-thao-xao-toi",
+      "keywords": [
+        "cải thảo",
+        "tỏi",
+        "món rau",
+        "món xào nhanh"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm gia đình",
+          "Món chay"
+        ],
+        "main_ingredient": [
+          "cải thảo",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 6,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Thịt kho hoặc cá rán",
+          "Canh bí"
+        ],
+        "keywords": [
+          "cải thảo",
+          "tỏi",
+          "món rau",
+          "món xào nhanh"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ từ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm lại trước khi dọn."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; xào nhiều mẻ nếu chảo nhỏ."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/cai-thao-xao-toi-960.webp",
+          "page_url": "https://cooponline.vn/cong-thuc-nau-an/cai-thao-xao-toi/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa cải thảo xào tỏi với bẹ trắng bóng nhẹ, lá xanh vừa chín và tỏi vàng nhạt; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo và duyệt ảnh nền trong suốt đúng món.",
+          "Thử bếp xác nhận thứ tự cho bẹ và lá, thời gian xào và độ mặn."
+        ]
+      }
+    },
+    {
+      "id": "BV879",
+      "slug": "dau-ha-lan-xao-ca-rot",
+      "name": "Đậu Hà Lan xào cà rốt",
+      "aliases": [
+        "Đậu Hà Lan quả xào cà rốt",
+        "Đậu Hà Lan xào cà rốt chay"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một đĩa rau xào nhỏ cho bốn người; hợp dùng như món ăn kèm trong mâm cơm.",
+      "prep_time": 12,
+      "cook_time": 8,
+      "passive_time": 0,
+      "description": "Đậu Hà Lan quả và cà rốt được xào nhanh cùng tỏi, nêm nhẹ để hai loại rau giữ màu và độ giòn. Món có màu sắc tươi, dùng được trong bữa cơm chay hoặc ăn kèm món mặn.",
+      "finished_dish": "Đậu xanh bóng nhẹ, chín tới và còn giòn; cà rốt mềm vừa, màu cam rõ; gia vị bám mỏng, không có nước sốt đọng dưới đĩa.",
+      "serving": "Dọn nóng như món rau ăn kèm cơm; nếu muốn bữa chay, dùng nước tương và dụng cụ riêng không dính thực phẩm động vật.",
+      "tips": [
+        "Chọn đậu Hà Lan quả non, tước bỏ xơ dọc hai bên và cắt bỏ đầu cứng.",
+        "Cắt cà rốt mỏng để chín cùng lúc với đậu; thêm vài thìa nước nếu đậu còn cứng nhưng chảo đã khô.",
+        "Nước tương đóng chai thường có đậu nành và lúa mì; kiểm tra nhãn dị ứng trước khi dùng."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm gia đình",
+        "Món chay"
+      ],
+      "main_ingredient": [
+        "đậu Hà Lan",
+        "cà rốt"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "đậu Hà Lan xào cà rốt",
+        "đậu Hà Lan quả xào cà rốt",
+        "đậu Hà Lan xào chay",
+        "stir-fried snow peas and carrots"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa đậu Hà Lan quả xanh xào cùng cà rốt thái mỏng, tỏi phi; ảnh Bếp Việt trên nền trong suốt.",
+      "time_note": "Thời gian là ước tính biên tập; đậu già có thể cần thêm nước và thời gian làm chín. Công thức chưa được thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Đậu phụ",
+        "Món kho hoặc món hấp"
+      ],
+      "ingredients": [
+        {
+          "name": "Đậu Hà Lan quả",
+          "quantity": 350,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Tước xơ, rửa sạch và cắt bỏ hai đầu; chọn quả non để xào nhanh.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 150,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, rửa sạch và thái lát mỏng hoặc sợi ngắn.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 12,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi thơm tỏi và xào rau.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 12,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Nêm nhẹ; có thể thay bằng muối nếu không dùng nước tương.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Muối",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Nêm sau khi nếm nước tương.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Nước",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Thêm từng ít nếu rau chưa mềm mà chảo khô.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Tước bỏ xơ hai bên đậu Hà Lan, rửa sạch và để ráo. Tỉa hai đầu quả, cắt khúc nếu quả dài."
+        },
+        {
+          "step": 2,
+          "instruction": "Gọt vỏ cà rốt, rửa sạch rồi thái lát mỏng hoặc sợi ngắn để chín đều với đậu. Bóc vỏ và băm tỏi."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu ở lửa vừa. Phi tỏi đến thơm, rồi cho cà rốt vào đảo khoảng 2 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm đậu Hà Lan, tăng lửa vừa lớn và đảo khoảng 3 phút. Nếu chảo khô, rưới thêm 1–2 thìa canh nước, đảo tiếp đến khi đậu vừa chín."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm nước tương và muối, đảo thêm khoảng 1 phút. Tắt bếp khi đậu còn giòn nhẹ, cà rốt vừa mềm. Nếm lại trước khi dọn."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.24h.com.vn/am-thuc/30-bua-com-nha-ngon-mieng-ca-thang-khong-trung-mon-c460a1705839.html",
+          "publisher": "24h.com.vn",
+          "title": "30 bữa cơm nhà ngon miệng cả tháng không trùng món",
+          "use": "Đối chiếu cách kết hợp đậu Hà Lan với cà rốt trong bữa cơm gia đình. Bài nguồn có thêm thịt băm; phiên bản rau riêng của Bếp Việt là biến thể biên tập, không nhận là công thức nguyên bản của nguồn.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://doisongphapluat.com.vn/mon-ngon-moi-ngay-dau-ha-lan-xao-ot-don-gian-cho-bua-toi-a249759.html",
+          "publisher": "Đời sống & Pháp luật",
+          "title": "Món ngon mỗi ngày: Đậu Hà Lan xào ớt đơn giản cho bữa tối",
+          "use": "Đối chiếu cách xào đậu Hà Lan với tỏi và nêm gia vị; Bếp Việt thay ớt bằng cà rốt để tạo món rau dịu vị và tự biên tập định lượng, trình tự cùng câu chữ.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 20,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dau-ha-lan-xao-ca-rot",
+      "keywords": [
+        "đậu Hà Lan",
+        "cà rốt",
+        "món rau xào",
+        "món chay"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm gia đình",
+          "Món chay"
+        ],
+        "main_ingredient": [
+          "đậu Hà Lan",
+          "cà rốt"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 12,
+        "cook_time": 8,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Đậu phụ",
+          "Món kho hoặc món hấp"
+        ],
+        "keywords": [
+          "đậu Hà Lan",
+          "cà rốt",
+          "món rau xào",
+          "món chay"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nước tương từ từ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm lại trước khi dọn."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; xào nhiều mẻ để rau không bị hấp trong chảo."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dau-ha-lan-xao-ca-rot-960.webp",
+          "page_url": "https://satrafoods.com.vn/vn/mon-ngon-moi-ngay/rau-cu-xao-chay.html",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa đậu Hà Lan quả xanh xào cùng cà rốt thái mỏng, tỏi phi; ảnh Bếp Việt trên nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo và duyệt ảnh nền trong suốt đúng món.",
+          "Thử bếp xác nhận thời gian làm chín đậu Hà Lan và lượng nước thêm."
+        ]
+      }
+    }
+  ]
+}

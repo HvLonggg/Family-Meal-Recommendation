@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
-import { describeHomeMeal, resolveHomeMealRecipes } from '@/data/homeMealPresentation';
+import { resolveHomeMealRecipes } from '@/data/homeMealPresentation';
 import { getMealRole } from '@/data/mealComposition';
 import { formatMinutes, recipeMinutes, type mealSets } from '@/data/recipes';
 import { useI18n } from '@/features/i18n/I18nContext';
@@ -29,8 +29,6 @@ export function MealCard({ meal, eager = false }: { meal: Meal; eager?: boolean 
   const activeRecipe = platterItems.find((recipe) => recipe.slug === activeSlug) ?? platterItems[0];
   // Mâm cơm luôn được gọi theo món chính, không theo món canh/rau dùng để ghép mâm.
   const anchor = platterItems.find((recipe) => getMealRole(recipe) === 'main') ?? platterItems[0];
-  const description = describeHomeMeal(platterItems, t, locale);
-
   if (!activeRecipe || !anchor) return null;
 
   const platterSize = platterItems.length;
@@ -100,14 +98,27 @@ export function MealCard({ meal, eager = false }: { meal: Meal; eager?: boolean 
             <AppIcon name="clock" size={16} />{' '}
             {t('Món lâu nhất: {time}', { time: formatMinutes(minutes, t) })}
           </span>
-          <span>
-            <AppIcon name="users" size={16} /> {t('{count} người', { count: meal.servings })}
-          </span>
         </div>
         <h3>{meal.anchorName ? t('Mâm cơm cùng {name}', { name: anchor.name }) : t(meal.title)}</h3>
         <div className="meal-card__summary">
           <span className="meal-card__summary-label">{t('Gợi ý phối vị')}</span>
-          <p>{description}</p>
+          <ul className="meal-card__roles">
+            {platterItems.map((recipe) => {
+              const role = getMealRole(recipe);
+              const roleLabel =
+                role === 'main'
+                  ? t('Món chính')
+                  : role === 'soup'
+                    ? t('Món canh')
+                    : t('Món rau');
+              return (
+                <li key={recipe.slug}>
+                  <span>{roleLabel}</span>
+                  <strong>{recipe.name}</strong>
+                </li>
+              );
+            })}
+          </ul>
         </div>
         <Link
           className="button button--outline"

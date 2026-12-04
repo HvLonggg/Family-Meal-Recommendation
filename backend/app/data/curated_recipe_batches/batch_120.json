@@ -1,0 +1,652 @@
+{
+  "batch": 120,
+  "description": "Hai món cơm nhà mới, một món chay và một món cá; công thức song ngữ đã biên tập từ nguồn đối chiếu, ảnh riêng đã rà khớp.",
+  "recipes": [
+    {
+      "id": "BV887",
+      "slug": "bun-xao-nam-kim-cham-chay",
+      "name": "Bún xào nấm kim châm chay",
+      "aliases": [
+        "Bún gạo xào nấm kim châm chay",
+        "Bún xào chay nấm và cải thìa"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa sáng",
+        "bữa trưa"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn chính; ngâm và làm mềm bún theo hướng dẫn trên bao bì để sợi không bị nhũn.",
+      "prep_time": 15,
+      "cook_time": 15,
+      "passive_time": 10,
+      "description": "Sợi bún gạo mềm tơi quyện với nấm kim châm, nấm hương, đậu hũ và cải thìa. Hành boa-rô phi thơm cùng chút nước tương làm món chay dậy vị, gọn nhanh cho bữa sáng hoặc bữa trưa.",
+      "finished_dish": "Sợi bún mềm nhưng không nát, thấm gia vị vừa đủ; cải thìa còn xanh, đậu hũ nguyên miếng và nấm kim châm chín kỹ.",
+      "serving": "Xới bún ra đĩa khi còn nóng, rắc mè rang và tiêu nếu thích. Có thể ăn riêng như bữa nhẹ hoặc dùng cùng dưa leo và rau thơm.",
+      "tips": [
+        "Ngâm hoặc trụng bún theo hướng dẫn trên bao bì, để thật ráo rồi trộn chút dầu để sợi đỡ dính.",
+        "Xào rau trước, cho bún vào sau và đảo bằng đũa hoặc kẹp để sợi không gãy.",
+        "Nấu nấm kim châm chín hoàn toàn; kiểm tra dầu hào và nước tương nếu cần món thuần chay."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món bún xào",
+        "Món ăn sáng"
+      ],
+      "main_ingredient": [
+        "bún gạo",
+        "nấm kim châm",
+        "đậu hũ",
+        "cải thìa"
+      ],
+      "cooking_method": [
+        "xào"
+      ],
+      "search_terms": [
+        "bún xào nấm kim châm chay",
+        "bún gạo xào chay",
+        "bún xào chay nấm và cải thìa",
+        "món chay dễ nấu",
+        "vegetarian rice vermicelli stir fry",
+        "enoki mushroom vegetarian rice noodles"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa bún gạo xào chay với nấm kim châm, nấm hương, đậu hũ, cà rốt và cải thìa; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 40 phút cho bốn phần, gồm thời gian ngâm bún; thời lượng cụ thể theo hướng dẫn trên bao bì. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Dưa leo",
+        "Rau thơm",
+        "Canh rau củ"
+      ],
+      "ingredients": [
+        {
+          "name": "Bún gạo khô",
+          "quantity": 200,
+          "unit": "g",
+          "role": "grain",
+          "notes": "Ngâm hoặc trụng theo hướng dẫn trên bao bì, để ráo và trộn một ít dầu.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nấm kim châm",
+          "quantity": 200,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Cắt bỏ gốc, tách nhẹ nhánh, rửa nhanh và để ráo.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Đậu hũ chiên",
+          "quantity": 200,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Cắt miếng vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 60,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, thái sợi mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Cải thìa",
+          "quantity": 200,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Tách bẹ, rửa sạch; cắt khúc khoảng 3 cm.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nấm hương tươi",
+          "quantity": 50,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Lau sạch, bỏ chân cứng và thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hành boa-rô",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 25,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ vì độ mặn tùy nhãn hiệu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu hào chay",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "condiment",
+          "notes": "Chọn loại có thành phần thực vật nếu nấu thuần chay; có thể thay bằng nước tương.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Đường",
+          "quantity": 4,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Tùy chọn, giúp vị xào dịu hơn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Chia để trộn bún và xào rau củ.",
+          "scaling_rule": "linear",
+          "sequence": 11
+        },
+        {
+          "name": "Tiêu xay và mè rang",
+          "quantity": 5,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Tùy chọn, rắc khi dọn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm hoặc trụng bún gạo theo hướng dẫn trên bao bì. Khi sợi vừa mềm, vớt ra để ráo rồi trộn một ít dầu."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt bỏ gốc nấm kim châm, tách nhẹ và rửa nhanh. Thái cà rốt thành sợi, cắt cải thìa, nấm hương và đậu hũ thành miếng vừa ăn."
+        },
+        {
+          "step": 3,
+          "instruction": "Khuấy đều nước tương, dầu hào chay và đường. Thái mỏng boa-rô để sẵn."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo rộng với một ít dầu. Phi boa-rô cho thơm, thêm cà rốt và nấm hương, đảo khoảng hai phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho cải thìa và đậu hũ vào chảo, đảo nhẹ đến khi cải vừa xẹp mà vẫn còn xanh. Rải bún vào, rưới phần gia vị đã pha rồi đảo đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Thêm nấm kim châm sau cùng. Xào thêm khoảng ba phút đến khi nấm chín hoàn toàn và bún nóng đều; nếu chảo khô, thêm một đến hai thìa nước."
+        },
+        {
+          "step": 4,
+          "instruction": "Nếm lại, tắt bếp rồi rắc tiêu và mè rang nếu thích. Xới ra đĩa và dùng nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/mon-ngon-voi-nam-kim-cham/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Lợi ích sức khỏe và 12+ món ngon từ nấm kim châm dễ làm",
+          "use": "Đối chiếu tên món bún xào chay, bún gạo, nấm kim châm, đậu hũ, cà rốt, cải thìa, nấm hương và thứ tự xào. Bếp Việt biên tập lại định lượng, lời dẫn và cách xử lý bún theo hướng dẫn bao bì; không sao chép nội dung nguồn.",
+          "accessed_at": "2026-12-03",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 40,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "bun-xao-nam-kim-cham-chay",
+      "keywords": [
+        "bún gạo",
+        "nấm kim châm",
+        "đậu hũ",
+        "cải thìa",
+        "món chay"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa sáng",
+          "bữa trưa"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món bún xào",
+          "Món ăn sáng"
+        ],
+        "main_ingredient": [
+          "bún gạo",
+          "nấm kim châm",
+          "đậu hũ",
+          "cải thìa"
+        ],
+        "cooking_method": [
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Dưa leo",
+          "Rau thơm",
+          "Canh rau củ"
+        ],
+        "keywords": [
+          "bún gạo",
+          "nấm kim châm",
+          "đậu hũ",
+          "cải thìa",
+          "món chay"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nước tương và dầu hào chay từ từ."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; để bún ráo trước khi xào để món không bị nhão."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng nguyên liệu theo khẩu phần và xào thành hai mẻ nếu chảo nhỏ."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bun-xao-nam-kim-cham-chay-960.webp",
+          "page_url": "https://monngonmoingay.com/mon-ngon-voi-nam-kim-cham/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bún gạo xào chay với nấm kim châm, nấm hương, đậu hũ, cà rốt và cải thìa; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-03",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; kiểm tra nhãn gia vị cho chế độ thuần chay. Ảnh riêng và nội dung chưa thử bếp. Ảnh alpha riêng của Bếp Việt đã rà đúng món và đủ viền đĩa; bản 3840 × 2160 được xuất phóng từ PNG gốc 1536 × 1024.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Thử bếp để xác nhận độ mềm bún, lượng gia vị và thời gian xào.",
+          "Thử bếp để xác nhận định lượng, thời gian nấu và khẩu vị trước khi phát hành."
+        ]
+      }
+    },
+    {
+      "id": "BV888",
+      "slug": "ca-chim-sot-ca-chua",
+      "name": "Cá chim sốt cà chua",
+      "aliases": [
+        "Cá chim chiên sốt cà",
+        "Cá chim sốt cà chua ăn cơm"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một con cá chim cỡ nhỏ khoảng 500 g cho bốn phần ăn cùng cơm và rau.",
+      "prep_time": 15,
+      "cook_time": 25,
+      "passive_time": 0,
+      "description": "Cá chim áp chảo cho se mặt rồi om nhẹ trong sốt cà chua chín mềm, thơm tỏi và hành. Thịt cá ngọt, sốt chua dịu bám quanh từng khúc; một món cơm nhà dễ ăn, dễ làm trong ngày thường.",
+      "finished_dish": "Cá chín tới, thịt trắng đục và dễ tách thớ nhưng vẫn giữ khúc. Sốt cà chua đỏ cam sánh nhẹ, có vị chua dịu và mặn ngọt cân bằng.",
+      "serving": "Bày cá ra đĩa, rưới sốt cà chua lên trên và rắc hành lá, rau mùi. Dùng nóng với cơm trắng; gắp nhẹ để cá không vỡ.",
+      "tips": [
+        "Thấm cá thật khô trước khi áp chảo để hạn chế bắn dầu và giúp mặt cá se vàng.",
+        "Chỉ trở cá khi mặt dưới đã se; khi om, rưới sốt lên mặt thay vì đảo mạnh.",
+        "Kiểm tra phần thịt dày gần xương đã chín trắng đục, dễ tách thớ trước khi dọn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món cá",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "cá chim",
+        "cà chua"
+      ],
+      "cooking_method": [
+        "áp chảo",
+        "om sốt"
+      ],
+      "search_terms": [
+        "cá chim sốt cà chua",
+        "cá chim chiên sốt cà",
+        "cá chim sốt cà chua ăn cơm",
+        "món cá dễ nấu",
+        "pomfret with tomato sauce",
+        "Vietnamese tomato braised pomfret"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Cá chim áp chảo phủ sốt cà chua, điểm hành lá và rau mùi trên đĩa trắng; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 40 phút cho bốn phần. Thời gian om phụ thuộc kích thước cá; kiểm tra phần thịt sát xương trước khi dọn. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau muống luộc",
+        "Dưa leo"
+      ],
+      "ingredients": [
+        {
+          "name": "Cá chim đã làm sạch",
+          "quantity": 500,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Cạo vảy, bỏ mang và ruột, rửa sạch, khứa nhẹ hai bên rồi thấm thật khô.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Cà chua chín",
+          "quantity": 400,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, cắt hạt lựu hoặc múi cau nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành tím",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 8,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhuyễn.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Chia để ướp cá nhẹ và nêm sốt.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Đường",
+          "quantity": 6,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Gia giảm theo độ chua của cà chua.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng ướp cá; lượng có thể giảm theo độ mặn của nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chia một phần ướp cá, phần còn lại rắc sau cùng.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 35,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để áp chảo cá và phi hành tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Hành lá và rau mùi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "garnish",
+          "notes": "Rửa sạch, thái nhỏ để rắc khi món đã chín.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 80,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Thêm vào sốt để om cá vừa đủ mềm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn, thái lát nếu muốn cay nhẹ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cạo vảy, bỏ mang và ruột cá; rửa sạch, khứa nhẹ hai bên rồi thấm khô. Ướp cá với một ít muối, tiêu và nước mắm trong khoảng mười phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt cà chua thành hạt lựu hoặc múi nhỏ. Băm hành tím, tỏi; thái hành lá và rau mùi để riêng."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng một ít dầu trong chảo rộng. Đặt cá vào áp chảo trên lửa vừa đến khi hai mặt se vàng, rồi gắp ra đĩa."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm chút dầu nếu chảo khô, phi thơm hành tím và tỏi. Cho cà chua vào đảo đến khi mềm và ra nước; thêm nước lọc, nước mắm, đường và tiêu, nấu thành sốt sánh nhẹ."
+        },
+        {
+          "step": 3,
+          "instruction": "Đặt cá trở lại chảo, rưới sốt lên mặt. Đậy nắp và om lửa nhỏ khoảng mười đến mười lăm phút, trở nhẹ một lần nếu cá không ngập sốt."
+        },
+        {
+          "step": 4,
+          "instruction": "Kiểm tra phần thịt dày gần xương đã chín trắng đục và dễ tách thớ. Nếm lại sốt, rắc hành lá, rau mùi và ớt nếu dùng; tắt bếp rồi dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/ca-chim-sot-ca-chua-160807",
+          "publisher": "FPT Shop",
+          "title": "Cá chim sốt cà chua: Món ăn đậm vị, hấp dẫn và cách làm đơn giản",
+          "use": "Đối chiếu loại cá, cà chua, hành, tỏi, cách làm se vàng cá trước rồi nấu sốt cà chua và om cùng cá. Bếp Việt giản lược lớp bột chiên, biên tập lượng gia vị và hướng dẫn kiểm tra cá chín; không sử dụng ảnh nguồn.",
+          "accessed_at": "2026-12-03",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-ca-chim-sot-ca-chua-thom-mem-chua-ngot-hao-com-voi-23056",
+          "publisher": "Điện máy Xanh",
+          "title": "Cách làm cá chim sốt cà chua thơm mềm, chua ngọt hao cơm với chảo sâu lòng",
+          "use": "Đối chiếu cỡ cá chim khoảng 500 g, lượng cà chua xấp xỉ 400 g và cách nấu sốt cà chua cho món cá. Bếp Việt biên tập lại định lượng gia đình và lời dẫn riêng.",
+          "accessed_at": "2026-12-03",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 40,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "ca-chim-sot-ca-chua",
+      "keywords": [
+        "cá chim",
+        "cà chua",
+        "món cá",
+        "món cơm gia đình",
+        "món dễ nấu"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món cá",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "cá chim",
+          "cà chua"
+        ],
+        "cooking_method": [
+          "áp chảo",
+          "om sốt"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau muống luộc",
+          "Dưa leo"
+        ],
+        "keywords": [
+          "cá chim",
+          "cà chua",
+          "món cá",
+          "món cơm gia đình",
+          "món dễ nấu"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Dùng cá nhỏ hoặc cắt đôi khẩu phần; nêm sốt từ từ để tránh mặn."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; om lửa nhỏ và kiểm tra cá gần xương đã chín."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng lượng cá và sốt tương ứng; dùng chảo rộng, không xếp chồng cá."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ca-chim-sot-ca-chua-960.webp",
+          "page_url": "https://fptshop.com.vn/tin-tuc/dien-may/ca-chim-sot-ca-chua-160807",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Cá chim áp chảo phủ sốt cà chua, điểm hành lá và rau mùi trên đĩa trắng; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-03",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ các nguồn tham khảo; thời gian om tùy kích thước cá. Ảnh riêng và nội dung chưa thử bếp. Ảnh alpha riêng của Bếp Việt đã rà đúng món và đủ viền đĩa; bản 3840 × 2160 được xuất phóng từ PNG gốc 1536 × 1024.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Thử bếp để xác nhận độ chín cá, thời gian om và cân bằng vị chua mặn ngọt.",
+          "Thử bếp để xác nhận định lượng, thời gian nấu và khẩu vị trước khi phát hành."
+        ]
+      }
+    }
+  ]
+}

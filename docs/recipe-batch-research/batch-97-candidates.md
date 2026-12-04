@@ -1,65 +1,65 @@
 # Batch 97 — món chờ ảnh gốc
 
-**Trạng thái:** candidate, chưa công khai. BV814–BV818 chưa chốt để phát hành. Ứng viên BV818 ban đầu đã bị loại do trùng; ID được dùng lại cho món thay thế đã rà trùng bên dưới. ImageGen hiện báo hết hạn mức; chưa tạo hay thêm ảnh cho các ứng viên này. Không dùng ảnh lấy từ nguồn tham khảo. Chỉ tạo ảnh sau khi nội dung được chốt và rà trùng lần cuối.
+**Trạng thái:** BV814–BV816 đã vào Batch 97 và được đồng bộ vào catalog cùng bản dịch, sidecar và ảnh gốc Bếp Việt nền trong suốt. Cả ba vẫn là bản biên tập chưa nấu thử. Ốc xào khế và bông thiên lý xào hải sản vẫn là ứng viên chờ ảnh đúng món, chưa được gán ID phát hành; mã BV817–BV818 trước đây chỉ là mã dự kiến. BV817 đã được gán cho Củ hũ dừa kho nấm trong Batch 98; BV818 dành cho Canh cá thác lác nấu hoa sau khi có ảnh đạt yêu cầu. Bồn bồn xào tép bị loại vì gần trùng BV468 bồn bồn xào tôm khô. Mọi định lượng chưa nấu thử phải giữ nhãn biên tập.
 
 ## BV814 — Cá linh kho mía
 
 - **Slug dự kiến:** `ca-linh-kho-mia`
-- **Vùng / nhóm:** Nam Bộ, món mặn; món cá mùa nước nổi An Giang–Đồng Tháp.
-- **Nội dung Bếp Việt dự thảo:** Cá linh được làm sạch, ướp gia vị rồi đặt trên lớp mía chẻ trong nồi đất. Nước dừa làm nền kho; nấu liu riu đến khi cá thấm và phần nước rút sánh. Bản truyền thống cần thời gian kho dài, không nên gắn nhãn món nhanh. Dùng với cơm nóng, rau sống hoặc bông điên điển theo mùa.
-- **Khung nguyên liệu 4 người:** Cá linh tươi, mía, nước dừa tươi, hành tím, tỏi, nước mắm, đường, tiêu và ớt. Khối lượng cần chốt sau khi nấu thử; nguồn địa phương xác nhận phương pháp và nguyên liệu nhưng không đưa định lượng chuẩn.
-- **Các bước dự thảo:** làm sạch cá; chẻ mía lót đáy nồi; ướp cá với hành tỏi, nước mắm, tiêu và lượng đường vừa phải; xếp cá lên mía, thêm nước dừa; kho thật nhỏ lửa, không đảo để cá không nát; nếm và hoàn tất khi nước kho cô lại.
-- **Nguồn đã đối chiếu:** [Báo Đồng Tháp — Nhớ món cá linh kho mía](https://baodongthap.vn/nho-mon-ca-linh-kho-mia-a77630.html) nêu cách sơ chế, lót mía, thêm nước dừa và kho lửa riu riu; [HAY ĂN — Cá linh kho mía và kho me](https://hayan.vn/vao-bep/2-cach-lam-ca-linh-kho-mia-va-kho-me-thom-ngon-dam-chat-mien-tay-p3493.html) có công thức tham khảo, trang trả lời chậm khi mở trực tiếp.
+- **Vùng / nhóm:** Tân Châu, An Giang; món mặn. Cá linh gắn với mùa nước nổi ở đầu nguồn sông Tiền–sông Hậu.
+- **Nội dung Bếp Việt dự thảo:** Cá linh được moi ruột, ướp ngắn rồi xếp lên lớp mía chẻ trong nồi. Nước dừa vừa xâm xấp cá; kho liu riu đến khi cá săn, thấm và nước rút gần cạn. Đây là món kho lâu, không gắn nhãn nấu nhanh. Dọn với cơm nóng; rau sống, chuối chát hoặc bông điên điển là món ăn kèm theo mùa.
+- **Khung nguyên liệu khoảng 3–4 người:** 500 g cá linh, 1 khúc mía dài khoảng 30 cm, nước dừa của 1 trái; hành tím băm 1/2 thìa cà phê, tỏi băm 1/2 thìa cà phê, ớt băm 1/4 thìa cà phê, đường 1 thìa cà phê, bột ngọt 1/4 thìa cà phê, nước mắm 1 thìa canh, tiêu 1/4 thìa cà phê, dầu ăn 1 thìa canh. Nguồn không ghi khẩu phần; mức 3–4 người là ước tính biên tập theo 500 g cá.
+- **Các bước dự thảo:** moi ruột cá, giữ đầu và vảy, rửa sạch rồi để ráo; ướp lạnh 30 phút với đường, bột ngọt, nước mắm, hành tím, tiêu và ớt; róc vỏ mía, cắt khúc 5–7 cm rồi chẻ, lấy nước dừa; lót mía dưới nồi, xếp cá lên, thêm nước dừa xâm xấp và dầu ăn; kho lửa nhỏ 2–5 giờ, hạn chế đảo; nêm lại khi nước gần cạn. Báo Đồng Tháp mô tả cách kho truyền thống ở An Giang thường mất hơn 4 giờ.
+- **Nguồn đã đối chiếu:** [Báo Đồng Tháp — Nhớ món cá linh kho mía](https://baodongthap.vn/nho-mon-ca-linh-kho-mia-a77630.html) xác nhận xuất xứ Tân Châu, cách làm sạch, lót mía, dùng nước dừa và thời gian kho truyền thống hơn 4 giờ; [Znews — Nấu cá linh kho mía ngon như người miền Tây](https://znews.vn/nau-ca-linh-kho-mia-ngon-nhu-nguoi-mien-tay-post683495.html) cung cấp định lượng cho 500 g cá, cách ướp 30 phút và khoảng kho 2–5 giờ.
 - **Rà trùng:** Catalog có cá linh kho lạt, cá linh tẩm bột chiên và canh chua cá linh; không thấy `cá linh kho mía` trong tên, alias, từ khóa hoặc family. Khác cách chế biến: dùng mía và nước dừa, kho chậm thay vì kho lạt.
-- **Ảnh còn thiếu:** ảnh riêng một nồi đất cá linh kho mía; phải thể hiện cá nguyên khúc và mía/nước kho đúng món, nền trong suốt.
+- **Ảnh còn thiếu:** nồi đất nhỏ có cá linh nguyên con, nước kho màu hổ phách và vài thanh mía lót được gợi vừa đủ; không thêm bông điên điển vào nồi; nền trong suốt.
 
 ## BV815 — Gỏi xoài khô cá sặc miền Tây
 
 - **Slug dự kiến:** `goi-xoai-kho-ca-sac`
-- **Vùng / nhóm:** Nam Bộ, món trộn; có thể dùng làm món ăn kèm cơm hoặc khai vị.
-- **Nội dung Bếp Việt dự thảo:** Khô cá sặc nướng hoặc áp chảo cho thơm rồi xé sợi, trộn sát giờ ăn với xoài xanh bào, cà rốt, rau răm và nước mắm chua ngọt. Đậu phộng rang và hành phi thêm sau cùng để giữ độ giòn. Nêm nước trộn nhẹ tay vì cá khô đã mặn.
-- **Khung nguyên liệu 4 người:** 3 con khô cá sặc, 2 quả xoài xanh, 1 củ cà rốt nhỏ, rau răm, đậu phộng rang, hành phi; nước mắm, đường, chanh, tỏi và ớt. Có thể giảm nước mắm sau khi nếm cá.
-- **Các bước dự thảo:** ngâm/rửa cá nếu mặn, để thật ráo; nướng hoặc chiên cá chín thơm rồi xé; bào xoài và cà rốt; pha nước trộn, nếm theo độ mặn của cá; trộn xoài-cà rốt trước, thêm cá và rau răm gần lúc ăn; rắc đậu phộng, hành phi.
-- **Nguồn đã đối chiếu:** [KHOCA — Gỏi khô cá sặc, phiên bản xoài](https://khoca.com.vn/blogs/mon-ngon/goi-kho-ca-sac) có nguyên liệu và các bước cho 3–4 người; [Hải Sản Phố — Gỏi khô cá sặc xoài xanh](https://haisanpho.com.vn/goi-kho-ca) nêu cách phối xoài, cá, rau răm và đậu phộng, hiện chuyển hướng nên ưu tiên nguồn KHOCA khi biên tập.
+- **Vùng / nhóm:** Nam Bộ, món trộn/món ăn kèm.
+- **Nội dung Bếp Việt dự thảo:** Xoài xanh bào sợi được trộn với khô cá sặc nướng xé, rau thơm và nước mắm chua ngọt. Húng cây, húng lủi, đậu phộng và hành phi tạo vị thơm bùi; trộn sát lúc dọn để xoài giữ độ giòn.
+- **Nguyên liệu 4 người, theo Món Ngon Mỗi Ngày:** xoài tứ quý xanh 300 g, 1 con khô cá sặc lạt, đậu phộng rang 2 thìa canh, 1 trái ớt sừng, húng cây, húng lủi, hành phi; nước trộn gồm nước mắm 1 thìa canh, đường 1 thìa canh, giấm gạo 1 thìa canh, tỏi và ớt băm 1 thìa cà phê. Ướp cá với đường 1 thìa canh, giấm 1 thìa canh và hành phi 1/2 thìa canh. Nguồn ghi 4 người, 20 phút.
+- **Các bước dự thảo:** cắt xoài sợi khoảng 2 mm và ngâm nước đá; nướng khô cá đến thơm, xé sợi rồi ngâm giấm đường, để ráo và trộn hành phi; cắt rau thơm, giã dập đậu phộng; hòa nước mắm, đường, giấm, tỏi và ớt; trộn xoài, cá, rau và nước trộn vừa đủ, dọn sớm để không ra nước.
+- **Nguồn đã đối chiếu:** [Món Ngon Mỗi Ngày — Gỏi xoài khô cá sặc](https://monngonmoingay.com/goi-xoai-kho-ca-sac/) ghi định lượng, khẩu phần, thời gian và các bước của phiên bản dùng 1 con cá, xoài tứ quý, húng cây/húng lủi; không trộn lẫn với biến thể KHOCA dùng 3 con cá, cà rốt và 2 xoài.
 - **Rà trùng:** Không thấy cụm tên/family `gỏi xoài khô cá sặc`. Catalog có gỏi sầu đâu khô cá lóc An Giang; món này dùng xoài xanh và cá sặc, không thay thế món sầu đâu/cá lóc.
-- **Ảnh còn thiếu:** ảnh riêng đĩa gỏi xoài cá sặc, thấy rõ sợi xoài xanh, cá sặc xé và rau răm; nền trong suốt.
+- **Ảnh còn thiếu:** đĩa gỏi xoài sợi xanh cùng cá sặc xé, húng cây/húng lủi, đậu phộng và hành phi; không thêm cà rốt vì phiên bản đã chọn không dùng; nền trong suốt.
 
 ## BV816 — Măng tây xào thịt bò
 
 - **Slug dự kiến:** `mang-tay-xao-thit-bo`
-- **Vùng / nhóm:** món mặn, món xào dùng trong bữa cơm gia đình.
+- **Vùng / nhóm:** món rau xào dùng trong bữa cơm gia đình; măng tây là nguyên liệu chính, thịt bò là phần đạm ăn kèm.
 - **Nội dung Bếp Việt dự thảo:** Thịt bò xào nhanh ở lửa lớn rồi để riêng; măng tây chần rất nhanh, xào với tỏi và gừng, cuối cùng đảo lại cùng thịt. Cách chia hai lượt giúp bò mềm và măng tây xanh giòn. Nêm dầu hào, nước mắm và tiêu ở mức vừa để giữ vị rau.
-- **Khung nguyên liệu 4 người:** khoảng 650 g măng tây, 270 g thịt bò, tỏi, gừng, dầu ăn, dầu hào, nước mắm, muối và tiêu. Đây là lượng dự kiến điều chỉnh từ nguồn 3 phần ăn; cần xác nhận khi nấu thử.
+- **Nguyên liệu 3 người, theo Cookbeo:** măng tây 500 g, thịt bò 200 g, tỏi 10–12 tép, 1 đốt gừng. Phần ướp bò dùng 1 thìa cà phê dầu hào, 1/2 thìa cà phê đường, 1–2 thìa canh dầu ăn, mỗi loại 1/2 thìa cà phê bột canh, bột ngọt và bột nêm; khi xào dùng thêm 1 thìa cà phê dầu hào và 1/2–1 thìa cà phê nước mắm. Nguồn ghi 25 phút sơ chế và 12 phút nấu; tổng lượng dầu thực tế còn phụ thuộc chảo.
 - **Các bước dự thảo:** rửa và cắt bỏ gốc xơ; chần măng tây khoảng 15 giây rồi làm nguội và để ráo; thái bò mỏng, ướp ngắn với gừng, tỏi và chút gia vị; xào bò tái chín rồi trút ra; xào tỏi và măng tây trên lửa lớn; cho bò trở lại, nêm, đảo nhanh và tắt bếp.
-- **Nguồn đã đối chiếu:** [Cookbeo — Cách làm măng tây xào thịt bò](https://www.cookbeo.com/recipes/mang-tay-xao-thit-bo) ghi nguyên liệu, khẩu phần, bước chần măng và xào bò riêng; [ADC Foods — Măng tây xào thịt bò](https://www.adcfoods.com/cach-nau-mang-tay-xao-thit-bo-thom-ngon-nhung-cach-lam-mon-mang-tay-xao-thit-bo/) là nguồn đối chiếu thứ hai.
-- **Rà trùng:** Không tìm thấy măng tây trong tên, alias, từ khóa hoặc family của 812 món hiện công khai. Không nhầm với các món rau xào thịt bò khác vì nguyên liệu chính là măng tây.
+- **Nguồn đã đối chiếu:** [Cookbeo — Cách làm măng tây xào thịt bò](https://cookbeo.com/recipes/mang-tay-xao-thit-bo) ghi 3 phần ăn, thời gian sơ chế/nấu, bước chần măng tây và xào bò riêng. Bếp Việt xếp vào “Món rau” theo nguyên liệu chính, dù một số nguồn xếp món vào “Món mặn”.
+- **Rà trùng:** Không thấy tên/slug/family trùng trong catalog 817 món hoặc các sidecar đã kiểm tra. Măng tây chỉ xuất hiện làm nguyên liệu phụ ở một món khác; món này có tên và cách chế biến riêng.
 - **Ảnh còn thiếu:** ảnh riêng đĩa măng tây xanh giòn xào cùng lát bò chín tới; nền trong suốt.
 
-## BV817 — Bồn bồn xào tép Cà Mau
+## Ứng viên chưa gán ID — Ốc xào khế
 
-- **Slug dự kiến:** `bon-bon-xao-tep-ca-mau`
-- **Vùng / nhóm:** Nam Bộ, món rau xào dân dã trong mâm cơm Cà Mau.
-- **Nội dung Bếp Việt dự thảo:** Lõi non bồn bồn tươi được xào nhanh với tép đồng, tỏi và nước mắm. Giữ lửa lớn và thời gian ngắn để bồn bồn còn giòn, tép vừa săn; không dùng dưa bồn bồn muối chua cho phiên bản này.
-- **Khung nguyên liệu 4 người:** khoảng 400 g lõi bồn bồn tươi, 250 g tép đồng/tép bạc, tỏi, hành lá, nước mắm, dầu ăn hoặc mỡ, tiêu và ớt tùy chọn. Định lượng dự kiến, cần nấu thử theo độ non của bồn bồn.
-- **Các bước dự thảo:** tước bỏ phần già, rửa lõi non và cắt khúc; làm sạch tép, giữ vỏ mỏng nếu tép nhỏ; phi tỏi, xào tép đến khi đổi màu và săn; cho bồn bồn vào đảo nhanh 2–3 phút; nêm nước mắm, thêm hành tiêu rồi tắt bếp.
-- **Nguồn đã đối chiếu:** [GoVietnam — Bồn bồn xào tép Cà Mau](https://govietnam.travel/food/bon-bon-xao-tep-2/) phân biệt bồn bồn tươi với dưa muối và mô tả cách xào lửa lớn; [Tạp chí Công Thương — Về miền Tây thưởng thức đặc sản bồn bồn xào tép](https://tapchicongthuong.vn/ve-mien-tay-thuong-thuc-dac-san-bon-bon-xao-tep-73996.htm) xác nhận nguyên liệu, vùng Cà Mau/Bạc Liêu/Sóc Trăng và cách xào.
-- **Rà trùng:** Không thấy bồn bồn trong tên, alias, từ khóa hoặc family của catalog. Phân biệt rõ với bông súng, rau dớn và dưa bồn bồn muối chua đã là món khác.
-- **Ảnh còn thiếu:** ảnh riêng lõi bồn bồn trắng ngà xào tép nhỏ đỏ hồng, không biến thành măng hay bông súng; nền trong suốt.
+- **Slug dự kiến:** `oc-xao-khe`
+- **Vùng / nhóm:** món mặn/món xào; chưa gán vùng cụ thể cho phiên bản dùng tía tô này.
+- **Nội dung Bếp Việt dự thảo:** Thịt ốc bươu được làm sạch, ướp nghệ rồi xào nhanh riêng để giữ độ giòn. Khế chua xào mềm vừa, sau đó đảo lại với ốc, hành lá và tía tô; dùng nóng cùng cơm.
+- **Nguyên liệu 4 người, theo Món Ngon Mỗi Ngày:** thịt ốc bươu 200 g, khế chua 2 trái, tía tô 5 lá, hành lá, hành tím băm và tỏi băm mỗi thứ 1/2 thìa canh, nước nghệ tươi 2 thìa canh, giấm gạo 1 thìa canh, muối 1/2 thìa cà phê, bột ngọt 1/2 thìa cà phê, đường 1 thìa cà phê, nước mắm 1/2 thìa canh, nước 4 thìa canh, dầu ăn và ớt tùy khẩu vị. Nguồn ghi 4 người, 15 phút.
+- **Các bước dự thảo:** rửa ốc với nước pha giấm, xả sạch và để ráo; ướp 5–10 phút với một phần hành tỏi, nước nghệ, giấm, muối, bột ngọt và nước; bỏ rìa khế, thái lát mỏng, xóc với đường rồi ép ráo; phi thơm hành và đầu hành, xào ốc lửa lớn rồi trút ra; xào khế, cho ốc trở lại cùng nước mắm, phần nước còn lại, hành lá và ớt; tắt bếp, rắc tía tô.
+- **Nguồn đã đối chiếu:** [Món Ngon Mỗi Ngày — Ốc xào khế](https://monngonmoingay.com/oc-xao-khe/) ghi nguyên liệu, lượng gia vị, khẩu phần 4 người, thời gian 15 phút và mẹo xào ốc riêng trước khi đảo lại với khế.
+- **Rà trùng:** Không thấy tên, slug, alias hoặc family trùng trong catalog 817 món và curated sidecars đã kiểm tra. Khác với các món ốc xào chuối xanh/ốc xào thơm: món này dùng khế chua và tía tô. Không gán địa phương theo biến thể khác: nguồn ATTP Hà Nội mô tả cách kết hợp ốc–khế kiểu Hà Nội với lá gừng, không phải công thức tía tô đang dùng.
+- **Ảnh còn thiếu:** đĩa ốc bươu xào khế có miếng khế vàng xanh, thịt ốc và tía tô; không thêm chuối xanh hay dứa; nền trong suốt.
 
-## BV818 — Bông thiên lý xào hải sản
+## Ứng viên chưa gán ID — Bông thiên lý xào hải sản
 
 - **Slug dự kiến:** `bong-thien-ly-xao-hai-san`.
-- **Vùng / nhóm:** món xào mặn dùng trong bữa cơm; chưa gán vùng miền.
+- **Vùng / nhóm:** món rau xào cho bữa cơm gia đình; bông thiên lý là nguyên liệu chính, tôm và mực tạo phần đạm.
 - **Mô tả Bếp Việt dự thảo:** Hoa thiên lý xanh non được đảo nhanh cùng tôm và mực vừa chín tới. Hành tây làm vị ngọt dịu, tiêu và ớt điểm nhẹ; ăn nóng với cơm.
-- **Khung nguyên liệu 4 người:** bông thiên lý 300 g, tôm sú 100 g, mực 100 g, hành tây 50 g; thêm tỏi, hành tím, cà chua, ngò rí, ớt, rượu trắng, bột năng, dầu ăn, muối, đường, tiêu và nước tương. Nguồn không định lượng phần lớn gia vị/cà chua nên cần cân lại.
-- **Các bước dự thảo:** nhặt bỏ cọng già của hoa, rửa và để ráo. Bóc vỏ, bỏ chỉ lưng tôm; làm sạch và khứa mặt trong mực. Ướp hải sản ngắn với hành tím, tiêu và một ít bột năng. Phi tỏi, xào tôm mực ở lửa lớn với chút rượu trắng tới vừa chín, thêm hành tây rồi trút ra. Xào riêng hoa thiên lý, nêm nhẹ và thêm ít nước để hoa chín đều. Cho hải sản trở lại, đảo nhanh rồi tắt bếp.
-- **Nguồn đã đối chiếu:** [Món Ngon Mỗi Ngày — Bông thiên lý xào hải sản](https://monngonmoingay.com/bong-thien-ly-xao-hai-san/) ghi tôm 100 g, mực 100 g, hoa 300 g, hành tây 50 g; hướng dẫn xào hải sản riêng trước, xào hoa sau rồi đảo chung. Trang nêu 4 khẩu phần và 10 phút, nhưng thời gian sơ chế/chín hải sản cần thử lại.
-- **Rà trùng:** Không thấy tên/slug này trong catalog hoặc các batch ứng viên 96–102. Catalog có bông thiên lý xào tỏi và gỏi bông thiên lý chay; khác nhóm nguyên liệu, cách nấu và vai trò đạm.
+- **Nguyên liệu 4 người, theo Món Ngon Mỗi Ngày:** bông thiên lý 300 g, tôm sú 100 g, mực 100 g, hành tây 50 g; hành tím băm 1 thìa cà phê, hạt nêm 1 thìa cà phê, tiêu 1/2 thìa cà phê, bột năng 1 thìa cà phê, muối 1/2 thìa cà phê, thêm tỏi, chút rượu trắng và nước. Cà chua, ngò rí, ớt là đồ trang trí tùy chọn. Nguồn ghi 4 người, 10 phút; thời gian cần thử lại tại bếp.
+- **Các bước dự thảo:** bỏ cọng già của hoa, rửa và để ráo; sơ chế tôm, làm sạch rồi khứa mực; ướp hải sản với hành tím, hạt nêm, tiêu và bột năng; phi tỏi, xào hải sản lửa lớn với chút rượu đến vừa chín, thêm hành tây rồi trút ra; xào riêng hoa với muối và ít nước; cho hải sản trở lại, đảo nhanh rồi dọn nóng.
+- **Nguồn đã đối chiếu:** [Món Ngon Mỗi Ngày — Bông thiên lý xào hải sản](https://monngonmoingay.com/bong-thien-ly-xao-hai-san/) ghi đủ lượng chính, gia vị ướp và quy trình xào riêng hải sản/hoa. Nguồn gắn nhãn “Món mặn”; Bếp Việt xếp “Món rau” vì lượng hoa nhiều hơn phần hải sản, thống nhất cách phân loại theo nguyên liệu chính.
+- **Rà trùng:** Không thấy exact title/slug/family trong catalog 817 món; các món liên quan gồm bông thiên lý xào tỏi, canh hoa thiên lý nấu tôm, bò xào hoa thiên lý và gỏi bông thiên lý chay. Công thức này phối tôm+mực và xào riêng từng phần.
 - **Ảnh còn thiếu:** một đĩa bông thiên lý xào tôm mực, thấy rõ hoa xanh, tôm đỏ và mực trắng; nền trong suốt, không thêm rau/đồ trang trí không thuộc món.
 
-## Điều kiện trước khi chuyển sang batch công khai
+## Điều kiện trước khi nhập các ứng viên còn lại
 
-1. Tạo ảnh riêng cho năm ứng viên qua ImageGen khi hạn mức khả dụng; giữ alpha, chi tiết món rõ, không có khung đĩa cắt cụt hoặc chữ/watermark. Không dùng ảnh website nguồn.
-2. Kiểm tra trực quan từng ảnh đúng với món; không công bố món nào chưa có ảnh khớp.
-3. Nấu thử để chốt các định lượng còn ước tính, nhất là cá linh kho mía, bồn bồn xào tép và bông thiên lý xào hải sản.
-4. Sau khi đủ ảnh và nội dung, tạo batch JSON, bản dịch tiếng Anh, asset sidecar cho các món không trùng; chạy rà soát trùng và verifier catalog trước khi nhập.
+1. Tạo ảnh riêng cho từng món qua ImageGen khi hạn mức khả dụng; giữ alpha, chi tiết món rõ, không có khung đĩa cắt cụt hoặc chữ/watermark. Không dùng ảnh website nguồn.
+2. Kiểm tra trực quan ảnh đúng món; không nhập món nào chưa có ảnh khớp.
+3. Nấu thử để kiểm tra thời gian và gia vị trước khi đánh dấu sẵn sàng sản xuất. Cá linh kho mía và hai món Batch 97 hiện vẫn có trạng thái biên tập, chưa nấu thử.
+4. Khi hoàn tất ảnh và nội dung, rà trùng, bản dịch tiếng Anh, asset sidecar và catalog trước khi đồng bộ.

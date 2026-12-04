@@ -4,15 +4,17 @@ import { Link, useSearchParams } from 'react-router';
 import { AppIcon } from '@/components/common/AppIcon';
 import { fitDishPlate, guessDishPlateKind } from '@/components/recipes/dishPlate';
 import { dishImage } from '@/data/dishImages';
-import { createHomeMealSuggestions } from '@/data/homeMealSuggestions';
+import { describeHomeMeal, resolveHomeMealRecipes } from '@/data/homeMealPresentation';
 import {
-  describeMealComposition,
-  getMealRole,
-  getMealRoleLabel,
-  hasVegetarianMealLabel,
-  selectFreshMealSets,
-} from '@/data/mealComposition';
-import { formatMinutes, getMealRecipes } from '@/data/recipes';
+  createHomeMealSuggestions,
+  getHomeMealSuggestionKey,
+  readRecentHomeMealSuggestionKeys,
+  rememberHomeMealSuggestions,
+  selectHomeMealSuggestions,
+} from '@/data/homeMealSuggestions';
+import { getMealRole, getMealRoleLabel, hasVegetarianMealLabel } from '@/data/mealComposition';
+import { formatMinutes } from '@/data/recipes';
+import { seasonOf } from '@/data/seasonalPicks';
 import { useDefaultServings } from '@/features/account/preferences';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { useRecipeCatalog } from '@/features/i18n/recipeContent';
@@ -24,7 +26,7 @@ function createVisitSeed() {
 }
 
 export function MealSetsPage() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const householdServings = useDefaultServings(0) || null;
   const catalog = useRecipeCatalog();
   const [searchParams] = useSearchParams();
@@ -32,18 +34,17 @@ export function MealSetsPage() {
   const [visitSeed, setVisitSeed] = useState(createVisitSeed);
   const [mealFilter, setMealFilter] = useState<'all' | 'vegetarian'>('all');
   const [refreshCount, setRefreshCount] = useState(0);
-  // Món của bộ mâm vừa xem, để lần "Đổi mâm" kế tiếp tránh lặp lại.
-  const [previousSlugs, setPreviousSlugs] = useState<ReadonlySet<string>>(() => new Set());
+  const [recentMealKeys, setRecentMealKeys] = useState(readRecentHomeMealSuggestionKeys);
   const [failedDishImages, setFailedDishImages] = useState<Set<string>>(() => new Set());
   const allSuggestions = useMemo(
-    () => createHomeMealSuggestions(catalog, visitSeed),
+    () => createHomeMealSuggestions(catalog, visitSeed, seasonOf(new Date())),
     [catalog, visitSeed],
   );
   const suggestions = useMemo(() => {
     const eligibleMeals =
       mealFilter === 'vegetarian'
         ? allSuggestions.filter((meal) => {
-            const items = getMealRecipes(meal.recipeSlugs);
+            const items = resolveHomeMealRecipes(meal.recipeSlugs, catalog);
             return items.length === 3 && items.every(hasVegetarianMealLabel);
           })
         : allSuggestions;
@@ -51,18 +52,46 @@ export function MealSetsPage() {
       requestedMealId && refreshCount === 0
         ? eligibleMeals.find((meal) => meal.id === requestedMealId)
         : undefined;
-    if (!selected) return selectFreshMealSets(eligibleMeals, previousSlugs, 6);
+    const recentKeys = recentMealKeys;
+    if (!selected)
+      return selectHomeMealSuggestions(
+        eligibleMeals,
+        `${visitSeed}:${mealFilter}:${refreshCount}`,
+        recentKeys,
+        6,
+      );
+
+    const selectedSlugs = new Set(selected.recipeSlugs);
+    const complementaryMeals = eligibleMeals.filter(
+      (meal) =>
+        meal.id !== selected.id && !meal.recipeSlugs.some((slug) => selectedSlugs.has(slug)),
+    );
     return [
       selected,
-      ...selectFreshMealSets(
-        eligibleMeals.filter((meal) => meal.id !== selected.id),
-        previousSlugs,
+      ...selectHomeMealSuggestions(
+        complementaryMeals,
+        `${visitSeed}:${mealFilter}:anchor:${selected.id}`,
+        recentKeys.filter((key) => key !== getHomeMealSuggestionKey(selected)),
         5,
       ),
     ];
-  }, [allSuggestions, mealFilter, previousSlugs, refreshCount, requestedMealId]);
+  }, [
+    allSuggestions,
+    catalog,
+    mealFilter,
+    recentMealKeys,
+    refreshCount,
+    requestedMealId,
+    visitSeed,
+  ]);
+  useEffect(() => {
+    if (!suggestions.length) return;
+    rememberHomeMealSuggestions(suggestions, recentMealKeys);
+  }, [recentMealKeys, suggestions]);
   const shuffleMeals = () => {
-    setPreviousSlugs(new Set(suggestions.flatMap((meal) => meal.recipeSlugs)));
+    setRecentMealKeys((current) =>
+      [...new Set([...suggestions.map(getHomeMealSuggestionKey), ...current])].slice(0, 36),
+    );
     setVisitSeed(createVisitSeed());
     setRefreshCount((count) => count + 1);
   };
@@ -78,8 +107,8 @@ export function MealSetsPage() {
     });
   }, [requestedMealId, suggestions]);
   const featuredDishes = useMemo(
-    () => getMealRecipes(suggestions[0]?.recipeSlugs ?? []).slice(0, 3),
-    [suggestions],
+    () => resolveHomeMealRecipes(suggestions[0]?.recipeSlugs ?? [], catalog).slice(0, 3),
+    [catalog, suggestions],
   );
   const featuredPositions = ['main', 'soup', 'greens'] as const;
 
@@ -172,7 +201,6 @@ export function MealSetsPage() {
             <div className="meal-sets-page__list-controls">
               <button
                 className="button button--primary meal-sets-page__refresh"
-                key={`refresh-${refreshCount}`}
                 onClick={shuffleMeals}
                 title={t('Gợi ý mâm cơm mới')}
                 type="button"
@@ -213,7 +241,7 @@ export function MealSetsPage() {
           {suggestions.length ? (
             <div className="meal-sets-page__grid" key={`${visitSeed}-${mealFilter}`}>
               {suggestions.map((meal, index) => {
-                const items = getMealRecipes(meal.recipeSlugs);
+                const items = resolveHomeMealRecipes(meal.recipeSlugs, catalog);
                 const leadRecipe = items[0];
                 if (!leadRecipe) return null;
                 const isVegetarianMeal = items.every(hasVegetarianMealLabel);
@@ -223,7 +251,15 @@ export function MealSetsPage() {
                 const mealTitle = t('Mâm cơm cùng {name}', {
                   name: (mainRecipe ?? leadRecipe).name,
                 });
-                const mealDescription = describeMealComposition(items, t);
+                const mealDescription = describeHomeMeal(
+                  items.map((recipe) => ({
+                    slug: recipe.slug,
+                    name: recipe.name,
+                    mealRole: getMealRole(recipe),
+                  })),
+                  t,
+                  locale,
+                );
                 const plannerQuery = new URLSearchParams();
                 meal.recipeSlugs.forEach((slug) => plannerQuery.append('add', slug));
 

@@ -1,0 +1,566 @@
+{
+  "batch": 121,
+  "description": "Hai món cơm nhà dễ làm, nội dung song ngữ đã đối chiếu nguồn; ảnh alpha riêng đã rà khớp món.",
+  "recipes": [
+    {
+      "id": "BV889",
+      "slug": "tom-hap-sa",
+      "name": "Tôm hấp sả",
+      "aliases": [
+        "Tôm hấp sả gừng lá chanh",
+        "Tôm hấp sả chấm muối tiêu chanh"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khoảng 750 g tôm nguyên vỏ cho bốn người; ăn kèm cơm hoặc rau và nước chấm.",
+      "prep_time": 15,
+      "cook_time": 10,
+      "passive_time": 5,
+      "description": "Tôm hấp trên lớp sả, gừng và lá chanh giữ vị ngọt tự nhiên, thơm dịu. Món làm nhanh, dọn nóng cùng muối tiêu chanh hoặc nước mắm ớt để cả nhà vừa ăn vừa bóc tôm.",
+      "finished_dish": "Tôm chuyển đỏ cam, thịt săn và đục đều, còn mọng nước. Sả và lá chanh tỏa mùi thơm nhẹ, không có nhiều nước hấp đọng trên đĩa.",
+      "serving": "Xếp tôm ra đĩa, dùng nóng với muối tiêu chanh hoặc nước mắm ớt. Chuẩn bị thêm chén bỏ vỏ riêng để bữa ăn gọn gàng.",
+      "tips": [
+        "Rửa tôm dưới vòi nước, cắt râu và rút chỉ lưng; để ráo trước khi hấp.",
+        "Chỉ hấp khi nước trong nồi đã sôi; tôm nhỏ chín nhanh hơn nên kiểm tra từ phút thứ tám.",
+        "Tôm chín khi vỏ đỏ cam và thịt bên trong đục đều; tránh hấp quá lâu làm tôm khô."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món hải sản",
+        "Món hấp"
+      ],
+      "main_ingredient": [
+        "tôm",
+        "sả",
+        "gừng",
+        "lá chanh"
+      ],
+      "cooking_method": [
+        "hấp"
+      ],
+      "search_terms": [
+        "tôm hấp sả",
+        "tôm hấp sả gừng lá chanh",
+        "tôm hấp chấm muối tiêu chanh",
+        "món tôm dễ nấu",
+        "lemongrass steamed shrimp"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa tôm hấp sả đỏ cam với lát gừng, ớt và lá chanh; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 30 phút cho bốn phần, gồm năm phút ướp nhẹ. Thời gian hấp thay đổi theo cỡ tôm; kiểm tra thịt đục đều trước khi dọn. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau sống",
+        "Muối tiêu chanh"
+      ],
+      "ingredients": [
+        {
+          "name": "Tôm tươi nguyên vỏ",
+          "quantity": 750,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Rửa sạch, cắt bớt râu, rút chỉ lưng và để thật ráo.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Sả",
+          "quantity": 4,
+          "unit": "cây",
+          "role": "aromatic",
+          "notes": "Bóc lớp già, rửa sạch; đập dập phần gốc và cắt khúc.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Gừng",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái lát mỏng.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Lá chanh",
+          "quantity": 8,
+          "unit": "lá",
+          "role": "herb",
+          "notes": "Rửa sạch, xé nhẹ để dậy hương.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Ớt tươi",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn, thái lát.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Muối",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc một lượng nhỏ lên tôm trước khi hấp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Muối tiêu chanh",
+          "quantity": 40,
+          "unit": "g",
+          "role": "accompaniment",
+          "notes": "Dùng chấm khi ăn; có thể thay bằng nước mắm ớt.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa tôm, cắt bớt râu, rút chỉ đen dọc lưng rồi để ráo. Trộn nhẹ với muối và tiêu, nghỉ khoảng năm phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Bóc lớp sả già, rửa sạch và đập dập phần gốc. Thái gừng, rửa lá chanh; thái ớt nếu muốn cay nhẹ."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Đun sôi nước trong nồi hấp. Trải sả, gừng và một nửa lá chanh lên xửng làm lớp lót thơm."
+        },
+        {
+          "step": 2,
+          "instruction": "Xếp tôm thành một lớp trên xửng, rải lá chanh còn lại và ớt lên trên. Đặt xửng vào nồi khi nước đã sôi rồi đậy nắp."
+        },
+        {
+          "step": 3,
+          "instruction": "Hấp khoảng tám đến mười phút tùy cỡ tôm. Khi vỏ chuyển đỏ cam và thịt đục đều, tắt bếp; không hấp quá lâu để tôm giữ độ mọng."
+        },
+        {
+          "step": 4,
+          "instruction": "Gắp tôm ra đĩa, xếp cùng sả và gừng cho đẹp mắt. Dọn nóng với muối tiêu chanh hoặc nước mắm ớt."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/3-cach-che-bien-mon-tom-hap-ngon-don-gian-nhanh-chong-01741",
+          "publisher": "Điện máy Xanh",
+          "title": "3 cách chế biến món tôm hấp ngon, đơn giản nhanh chóng",
+          "use": "Đối chiếu tôm hấp sả, nguyên liệu sả, gừng, lá chanh, ớt và cách hấp trên xửng đến khi tôm đổi màu chín. Bếp Việt biên tập định lượng cho bốn phần, lời dẫn riêng và dấu hiệu kiểm tra tôm chín; không dùng ảnh nguồn.",
+          "accessed_at": "2026-12-03",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 30,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "tom-hap-sa",
+      "keywords": [
+        "tôm tươi",
+        "sả",
+        "gừng",
+        "lá chanh",
+        "món hấp"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món hải sản",
+          "Món hấp"
+        ],
+        "main_ingredient": [
+          "tôm",
+          "sả",
+          "gừng",
+          "lá chanh"
+        ],
+        "cooking_method": [
+          "hấp"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 10,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau sống",
+          "Muối tiêu chanh"
+        ],
+        "keywords": [
+          "tôm tươi",
+          "sả",
+          "gừng",
+          "lá chanh",
+          "món hấp"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa tôm và gia vị; kiểm tra sớm vì lượng tôm ít sẽ chín nhanh."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; xếp tôm thành một lớp để chín đều."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng lượng tôm và hấp theo mẻ nếu xửng chật, tránh xếp quá dày."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/tom-hap-sa-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/3-cach-che-bien-mon-tom-hap-ngon-don-gian-nhanh-chong-01741",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa tôm hấp sả đỏ cam với lát gừng, ớt và lá chanh; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-03",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; cỡ tôm ảnh hưởng thời gian hấp. Ảnh riêng và nội dung chưa thử bếp. Ảnh alpha riêng của Bếp Việt đã rà đúng món và đủ viền đĩa; bản 3840 × 2160 được xuất phóng từ PNG gốc 1536 × 1024.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-03",
+        "needs": [
+          "Thử bếp để xác nhận lượng gia vị, thời gian hấp theo cỡ tôm và cách chấm.",
+          "Thử bếp để xác nhận định lượng, thời gian nấu và khẩu vị trước khi phát hành."
+        ]
+      }
+    },
+    {
+      "id": "BV890",
+      "slug": "bong-cai-xanh-xao-toi",
+      "name": "Bông cải xanh xào tỏi",
+      "aliases": [
+        "Súp lơ xanh xào tỏi",
+        "Bông cải xanh xào tỏi giòn xanh"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món rau",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Một đĩa rau cho bốn người ăn kèm cơm; dùng cả phần cuống non sau khi gọt lớp xơ.",
+      "prep_time": 10,
+      "cook_time": 10,
+      "passive_time": 0,
+      "description": "Bông cải xanh xào tỏi giữ màu tươi và độ giòn nhẹ. Chần nhanh giúp rau chín đều trước khi xào; vị tỏi thơm làm món rau dễ ăn cùng cơm nhà.",
+      "finished_dish": "Bông cải xanh tươi màu, hoa chín mềm vừa và cuống không còn xơ cứng. Tỏi vàng nhạt, thơm nhưng không cháy; rau ráo, không đọng nhiều nước.",
+      "serving": "Bày rau ra đĩa khi còn nóng, rắc ít tiêu xay. Dùng cùng cơm trắng và một món đạm hoặc món kho.",
+      "tips": [
+        "Rửa kỹ các kẽ bông cải rồi để ráo; gọt lớp vỏ xơ ở cuống non và thái lát để tận dụng.",
+        "Chần rau một đến hai phút, vớt ráo rồi xào nhanh trên lửa vừa đến lớn.",
+        "Chia tỏi làm hai phần: phi một phần đầu chảo, phần còn lại cho vào gần cuối để thơm mà không bị đắng."
+      ],
+      "dish_type": [
+        "Món rau",
+        "Món xào",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "bông cải xanh",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "chần",
+        "xào"
+      ],
+      "search_terms": [
+        "bông cải xanh xào tỏi",
+        "súp lơ xanh xào tỏi",
+        "bông cải xanh xào tỏi giòn xanh",
+        "món rau dễ nấu",
+        "garlic stir-fried broccoli"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa bông cải xanh xào tỏi xanh tươi, điểm tỏi vàng nhạt; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 20 phút cho bốn phần. Chần rau nhanh và xào vừa chín để giữ độ giòn. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Thịt kho",
+        "Cá sốt cà"
+      ],
+      "ingredients": [
+        {
+          "name": "Bông cải xanh",
+          "quantity": 500,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Tách nhánh vừa ăn; gọt phần cuống non và thái lát.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ; chia làm hai phần để phi đầu và cuối.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi tỏi và xào rau.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ vì độ mặn tùy nhãn hiệu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Muối",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể giảm hoặc bỏ nếu nước tương đã mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Đường",
+          "quantity": 2,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Tùy chọn để cân vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Thêm từng thìa nếu chảo khô trong lúc xào.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc sau cùng nếu thích.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Tách bông cải thành nhánh vừa ăn, bỏ cuống già. Gọt lớp xơ ở cuống non rồi thái lát. Rửa kỹ các kẽ hoa và để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Đun sôi một nồi nước, chần bông cải một đến hai phút rồi vớt ra để ráo. Bóc vỏ, băm tỏi và chia làm hai phần."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo với dầu ăn. Cho một nửa tỏi vào phi đến khi thơm và vừa vàng nhạt, không để tỏi sậm màu."
+        },
+        {
+          "step": 2,
+          "instruction": "Thêm bông cải, đảo trên lửa vừa đến lớn khoảng hai đến ba phút. Rưới nước tương, thêm muối và đường nếu dùng; nếu rau khô, thêm một thìa nước."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho phần tỏi còn lại vào, đảo thêm khoảng nửa phút đến một phút. Nếm lại, rắc tiêu nếu thích rồi tắt bếp khi rau vừa chín tới."
+        },
+        {
+          "step": 4,
+          "instruction": "Bày rau ra đĩa và dùng ngay khi còn nóng để giữ màu xanh cùng độ giòn nhẹ."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cooponline.vn/cong-thuc-nau-an/bong-cai-xanh-xao-toi/",
+          "publisher": "Co.op Online",
+          "title": "Bông cải xanh xào tỏi xanh mướt, thanh lọc cơ thể",
+          "use": "Đối chiếu định lượng bông cải 500 g, tỏi, dầu, nước tương và cách chần ngắn rồi xào nhanh. Bếp Việt bỏ tuyên bố sức khỏe không cần thiết, biên tập câu chữ và hướng dẫn tận dụng cuống non; không dùng ảnh nguồn.",
+          "accessed_at": "2026-12-03",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 20,
+      "time_unit": "minutes",
+      "width": 1536,
+      "height": 1024,
+      "recipe_family": "bong-cai-xanh-xao-toi",
+      "keywords": [
+        "bông cải xanh",
+        "súp lơ xanh",
+        "tỏi",
+        "món rau",
+        "món xào"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món rau",
+          "Món xào",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "bông cải xanh",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "chần",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Thịt kho",
+          "Cá sốt cà"
+        ],
+        "keywords": [
+          "bông cải xanh",
+          "súp lơ xanh",
+          "tỏi",
+          "món rau",
+          "món xào"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa rau và gia vị; nêm nước tương sau khi xào rồi điều chỉnh."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; chần ngắn và xào nhanh."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.25,
+            "instruction": "Tăng nguyên liệu chính và xào thành hai mẻ nếu chảo nhỏ để rau không ra nhiều nước."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/bong-cai-xanh-xao-toi-960.webp",
+          "page_url": "https://cooponline.vn/cong-thuc-nau-an/bong-cai-xanh-xao-toi/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa bông cải xanh xào tỏi xanh tươi, điểm tỏi vàng nhạt; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-03",
+          "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức Bếp Việt biên tập từ nguồn tham khảo; thời gian chần và xào là ước tính. Ảnh riêng và nội dung chưa thử bếp. Ảnh alpha riêng của Bếp Việt đã rà đúng món và đủ viền đĩa; bản 3840 × 2160 được xuất phóng từ PNG gốc 1536 × 1024.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-03",
+        "needs": [
+          "Thử bếp để xác nhận thời gian chần, độ giòn và cân bằng gia vị.",
+          "Thử bếp để xác nhận định lượng, thời gian nấu và khẩu vị trước khi phát hành."
+        ]
+      }
+    }
+  ]
+}

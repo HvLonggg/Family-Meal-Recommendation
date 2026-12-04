@@ -1,0 +1,111 @@
+{
+  "batch": 120,
+  "canvas": {
+    "width": 3840,
+    "height": 2160,
+    "format": "WebP",
+    "background": "transparent"
+  },
+  "native_format": "PNG",
+  "export_master_format": "PNG",
+  "assets": [
+    {
+      "id": "BV887",
+      "slug": "bun-xao-nam-kim-cham-chay",
+      "status": "generated",
+      "generated_with": "built-in ImageGen",
+      "generation_prompt": "Use case: photorealistic Vietnamese recipe-card cutout for Bếp Việt. Accurately depict a home-style vegetarian Vietnamese stir-fried rice noodle dish with enoki mushrooms (bún xào nấm kim châm chay): loose but tidy soft rice vermicelli, visible pale enoki clusters cooked through, golden fried tofu, sliced shiitake, carrot threads and bright green bok choy; lightly glossed with a thin soy-based seasoning, no thick sauce. Garnish with a little leek and toasted sesame. No meat, seafood or egg. One complete white ceramic plate centered, three-quarter overhead view, full plate rim visible with generous safe margins, landscape composition, plate and food fill about 68% of canvas. Soft natural warm daylight, realistic Vietnamese home cooking, detailed noodle and vegetable texture. Genuine transparent alpha background. No table, no utensils, no bowl of soup, no text, logo, watermark, border, cropped rim or fake checkerboard.",
+      "native_file": "output/recipe-images/native/bun-xao-nam-kim-cham-chay.png",
+      "export_master_file": "output/recipe-images/4k/bun-xao-nam-kim-cham-chay.png",
+      "web_variants": [
+        {
+          "path": "frontend/public/images/recipes/edited/bun-xao-nam-kim-cham-chay-480.webp",
+          "has_alpha": true,
+          "pixels": [
+            480,
+            270
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/bun-xao-nam-kim-cham-chay-960.webp",
+          "has_alpha": true,
+          "pixels": [
+            960,
+            540
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/bun-xao-nam-kim-cham-chay-1536.webp",
+          "has_alpha": true,
+          "pixels": [
+            1536,
+            864
+          ]
+        }
+      ],
+      "verified_dish_match": true,
+      "rights_status": "project",
+      "source_reference": "https://monngonmoingay.com/mon-ngon-voi-nam-kim-cham/",
+      "native_pixels": [
+        1536,
+        1024
+      ],
+      "has_alpha": true,
+      "export_master_pixels": [
+        3840,
+        2160
+      ],
+      "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K.",
+      "visual_review_date": "2026-12-03"
+    },
+    {
+      "id": "BV888",
+      "slug": "ca-chim-sot-ca-chua",
+      "status": "generated",
+      "generated_with": "built-in ImageGen",
+      "generation_prompt": "Use case: photorealistic Vietnamese recipe-card cutout for Bếp Việt. Accurately depict Vietnamese pomfret with tomato sauce (cá chim sốt cà chua): one small whole pomfret around 500 g, cleaned and lightly cross-scored, pan-seared golden but not battered, gently simmered under a generous chunky red-orange fresh tomato sauce with visible minced garlic and shallot, topped with a few scallion and cilantro pieces. Fish remains recognizable and intact, sauce does not obscure the body. Center one complete oval white ceramic plate, three-quarter overhead view, full rim visible with generous transparent safe margins; plate and food fill about 68% of a landscape canvas. Soft warm daylight, realistic home-cooked Vietnamese rice-table main dish, appetizing natural texture. Genuine transparent alpha background. No rice, no extra fish, no table, no utensils, no text, logo, watermark, border, cropped plate or fake checkerboard.",
+      "native_file": "output/recipe-images/native/ca-chim-sot-ca-chua.png",
+      "export_master_file": "output/recipe-images/4k/ca-chim-sot-ca-chua.png",
+      "web_variants": [
+        {
+          "path": "frontend/public/images/recipes/edited/ca-chim-sot-ca-chua-480.webp",
+          "has_alpha": true,
+          "pixels": [
+            480,
+            270
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/ca-chim-sot-ca-chua-960.webp",
+          "has_alpha": true,
+          "pixels": [
+            960,
+            540
+          ]
+        },
+        {
+          "path": "frontend/public/images/recipes/edited/ca-chim-sot-ca-chua-1536.webp",
+          "has_alpha": true,
+          "pixels": [
+            1536,
+            864
+          ]
+        }
+      ],
+      "verified_dish_match": true,
+      "rights_status": "project",
+      "source_reference": "https://fptshop.com.vn/tin-tuc/dien-may/ca-chim-sot-ca-chua-160807",
+      "native_pixels": [
+        1536,
+        1024
+      ],
+      "has_alpha": true,
+      "export_master_pixels": [
+        3840,
+        2160
+      ],
+      "photo_variant_note": "PNG alpha gốc 1536 × 1024; bản PNG 3840 × 2160 là bản xuất phóng, không phải ảnh render gốc 4K.",
+      "visual_review_date": "2026-12-03"
+    }
+  ]
+}

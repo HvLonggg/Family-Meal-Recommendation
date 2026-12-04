@@ -981,7 +981,7 @@ html[data-reduce-motion='true'] .hero-dish__steam {
 }
 
 .recipe-card:hover .recipe-card__media img {
-  transform: scale(1.04);
+  transform: translateY(-1px);
 }
 
 .recipe-card__region {
@@ -6645,7 +6645,7 @@ html[data-reduce-motion='true'] .hero-dish__steam {
 }
 
 .showcase-carousel .recipe-card:hover .recipe-card__media img {
-  transform: scale(1.045) translateY(-2px);
+  transform: translateY(-1px);
   filter: saturate(1.1) contrast(1.035) drop-shadow(0 17px 18px rgb(74 47 27 / 19%));
 }
 

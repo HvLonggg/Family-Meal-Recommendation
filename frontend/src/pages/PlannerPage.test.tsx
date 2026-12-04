@@ -228,9 +228,9 @@ describe('planner page', () => {
     expect(screen.queryByRole('navigation', { name: 'Phân trang danh sách món' })).toBeNull();
     expect(within(dialog).getAllByRole('button', { name: /^Chọn / })).toHaveLength(24);
     fireEvent.click(screen.getAllByRole('button', { name: /^Chọn / })[0]!);
-    expect(screen.getByText(/Đã chọn 1 món/)).toBeInTheDocument();
+    expect(screen.getByText('Đã chọn 1 món', { exact: true })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /^Chọn / })[10]!);
-    expect(screen.getByText(/Đã chọn 2 món/)).toBeInTheDocument();
+    expect(screen.getByText('Đã chọn 2 món', { exact: true })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Lưu bữa ăn' }));
     expect(await screen.findByText('Đã lưu bữa ăn!')).toBeInTheDocument();
     expect(savedMealPayloads).toHaveLength(1);

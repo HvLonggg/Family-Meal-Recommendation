@@ -10,7 +10,7 @@ from PIL import Image
 SCRIPT_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = SCRIPT_DIR.parent
 PROJECT_DIR = FRONTEND_DIR.parent
-SIZES = (480, 960, 1536, 3840)
+SIZES = (480, 960, 1536)
 EXPORT_SIZE = (3840, 2160)
 ALPHA_THRESHOLD = 12
 WEBP_METHOD = 4

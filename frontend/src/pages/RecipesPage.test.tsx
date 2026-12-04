@@ -93,6 +93,11 @@ function openFilters() {
   const toggle = screen.queryByRole('button', { name: /^Bộ lọc/ });
   if (toggle) fireEvent.click(toggle);
 }
+function advancedGroup(label: string) {
+  const advancedFilters = document.querySelector<HTMLElement>('.catalog-filters__body');
+  if (!advancedFilters) throw new Error('Advanced filters are not rendered.');
+  return within(advancedFilters).getByRole('group', { name: label });
+}
 beforeEach(() => {
   mocks.user = null;
   mocks.loading = false;
@@ -139,12 +144,20 @@ describe('catalog browsing workflow', () => {
   it('combines multi-select ingredients with cooking methods and clears stale selections on tab change', () => {
     renderCatalog('/recipes?category=Món%20mặn');
     openFilters();
-    fireEvent.click(screen.getByRole('button', { name: 'Thịt lợn' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Gà' }));
+    fireEvent.click(
+      within(advancedGroup('Thịt, cá, trứng & hải sản')).getByRole('button', {
+        name: 'Thịt lợn',
+      }),
+    );
+    fireEvent.click(
+      within(advancedGroup('Thịt, cá, trứng & hải sản')).getByRole('button', { name: 'Gà' }),
+    );
     expect(names()).toEqual(['Gà luộc', 'Thịt lợn kho']);
-    fireEvent.click(screen.getByRole('button', { name: 'Kho, rim' }));
+    fireEvent.click(
+      within(advancedGroup('Cách chế biến')).getByRole('button', { name: 'Kho, rim' }),
+    );
     expect(names()).toEqual(['Thịt lợn kho']);
-    fireEvent.click(screen.getByRole('button', { name: 'Luộc' }));
+    fireEvent.click(within(advancedGroup('Cách chế biến')).getByRole('button', { name: 'Luộc' }));
     expect(names()).toEqual(['Gà luộc', 'Thịt lợn kho']);
     fireEvent.click(screen.getByRole('button', { name: 'Món rau' }));
     expect(names()).toEqual(['Rau muống luộc']);
@@ -241,7 +254,9 @@ describe('catalog browsing workflow', () => {
     expect(currentParams().has('page')).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Trang tiếp' }));
     openFilters();
-    fireEvent.click(screen.getByRole('button', { name: 'Gà' }));
+    fireEvent.click(
+      within(advancedGroup('Thịt, cá, trứng & hải sản')).getByRole('button', { name: 'Gà' }),
+    );
     expect(currentParams().has('page')).toBe(false);
     expect(currentParams().get('category')).toBe('Món mặn');
   });
@@ -353,7 +368,7 @@ describe('catalog browsing workflow', () => {
     renderCatalog('/recipes?ingredients=chicken&methods=boil&page=2');
     const toggle = screen.getByRole('button', { name: /^Bộ lọc/ });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('group', { name: 'Nguyên liệu chính' })).not.toBeInTheDocument();
+    expect(document.querySelector('.catalog-filters__body')).toHaveAttribute('hidden');
     expect(names()).toEqual(['Gà luộc']);
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ lọc Gà' }));
     expect(currentParams().has('ingredients')).toBe(false);
@@ -365,9 +380,9 @@ describe('catalog browsing workflow', () => {
       'aria-expanded',
       'true',
     );
-    expect(screen.getByRole('group', { name: 'Cách chế biến' })).toBeInTheDocument();
+    expect(advancedGroup('Cách chế biến')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /^Ẩn bộ lọc/ }));
-    expect(screen.queryByRole('group', { name: 'Cách chế biến' })).not.toBeInTheDocument();
+    expect(document.querySelector('.catalog-filters__body')).toHaveAttribute('hidden');
     expect(currentParams().get('methods')).toBe('boil');
   });
   it('reveals extra ingredient choices on demand while keeping URL selections visible', () => {
@@ -383,7 +398,7 @@ describe('catalog browsing workflow', () => {
     ];
     renderCatalog('/recipes?ingredients=fish');
     openFilters();
-    const group = screen.getByRole('group', { name: 'Nguyên liệu chính' });
+    const group = advancedGroup('Nguyên liệu chính');
     expect(within(group).getByRole('button', { name: 'Cá' })).toHaveAttribute(
       'aria-pressed',
       'true',
