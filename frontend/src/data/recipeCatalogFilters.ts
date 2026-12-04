@@ -1,16 +1,16 @@
 import { recipeMinutes, type Recipe } from '@/data/recipes';
 import { recipeSearchRank } from '@/data/recipeSearch';
-import {
-  getCatalogCategory,
-  isSoupDish,
-  isVegetableDish,
-  isVegetarianRecipe,
-} from '@/data/recipeTaxonomy';
+import { getCatalogCategory, isSoupDish, isVegetarianRecipe } from '@/data/recipeTaxonomy';
 import { normalizeSearchText } from '@/lib/search';
 
 export { getCatalogCategory } from '@/data/recipeTaxonomy';
 export type CatalogSort = 'quick' | 'easy' | 'few-ingredients' | 'name' | 'relevant';
 export type CatalogFacetOption = { id: string; label: string };
+export type CatalogIngredientGroup = {
+  id: 'protein' | 'plant-protein' | 'produce' | 'staple' | 'fruit';
+  label: string;
+  options: CatalogFacetOption[];
+};
 
 type IngredientFacet = CatalogFacetOption & { pattern: RegExp; animal?: boolean };
 const ingredientFacets: IngredientFacet[] = [
@@ -160,8 +160,15 @@ function hasIngredient(recipe: Recipe, facet: IngredientFacet) {
 export function matchesCatalogCategory(recipe: Recipe, category: string) {
   if (category === 'Tất cả') return true;
   if (category === 'Món chay') return isVegetarianRecipe(recipe);
-  if (category === 'Món rau') return !isSoupDish(recipe) && isVegetableDish(recipe);
+  if (category === 'Món rau') return getCatalogCategory(recipe) === 'Món rau';
   if (category === 'Món canh') return isSoupDish(recipe);
+  if (category === 'Món mặn') {
+    const savoryProtein = [...animalIds, 'egg'].some((id) => {
+      const facet = ingredientFacets.find((option) => option.id === id);
+      return facet ? hasIngredient(recipe, facet) : false;
+    });
+    return getCatalogCategory(recipe) === 'Món mặn' && !isVegetarianRecipe(recipe) && savoryProtein;
+  }
   return getCatalogCategory(recipe) === category;
 }
 
@@ -173,11 +180,11 @@ export function getIngredientFacetOptions(
     category === 'Món chay'
       ? [...plantIds, 'rice', 'noodles']
       : category === 'Món rau'
-        ? [...plantIds, 'egg', 'pork', 'beef', 'shrimp']
+        ? [...plantIds, 'egg', ...animalIds]
         : category === 'Món tráng miệng'
           ? [...fruitIds, 'beans', 'rice']
           : category === 'Món mặn'
-            ? [...animalIds, 'egg', 'tofu']
+            ? [...animalIds, 'egg']
             : category === 'Món nước' || category === 'Món ăn sáng'
               ? ['rice', 'noodles', ...animalIds, 'egg', 'tofu', 'mushroom']
               : [...animalIds, 'egg', ...plantIds, 'rice', 'noodles'];
@@ -189,6 +196,51 @@ export function getIngredientFacetOptions(
       ? [{ id: option.id, label: option.label }]
       : [];
   });
+}
+
+function ingredientGroupId(id: string, category: string): CatalogIngredientGroup['id'] {
+  if (animalIds.includes(id) || id === 'egg' || (id === 'tofu' && category !== 'Món chay')) {
+    return 'protein';
+  }
+  if (category === 'Món chay' && ['tofu', 'mushroom', 'beans'].includes(id)) {
+    return 'plant-protein';
+  }
+  if (category === 'Món tráng miệng' && ['beans', 'rice'].includes(id)) return 'staple';
+  if (fruitIds.includes(id)) return 'fruit';
+  if (['rice', 'noodles'].includes(id)) return 'staple';
+  return 'produce';
+}
+
+function ingredientGroupLabel(id: CatalogIngredientGroup['id'], category: string): string {
+  if (id === 'protein') {
+    if (category === 'Món rau') return 'Đạm ăn kèm';
+    if (category === 'Món mặn') return 'Thịt, cá, trứng & hải sản';
+    return 'Nguyên liệu chính';
+  }
+  if (id === 'plant-protein') return 'Đạm thực vật';
+  if (id === 'produce') return category === 'Món rau' ? 'Rau củ chính' : 'Rau củ, nấm';
+  if (id === 'staple')
+    return category === 'Món tráng miệng' ? 'Đậu, gạo, nếp' : 'Bún, mì, gạo, nếp';
+  return category === 'Món tráng miệng' ? 'Hoa quả' : 'Trái cây';
+}
+
+export function getIngredientFacetGroups(
+  category: string,
+  catalog: Recipe[],
+): CatalogIngredientGroup[] {
+  const options = getIngredientFacetOptions(category, catalog);
+  const groups = new Map<CatalogIngredientGroup['id'], CatalogFacetOption[]>();
+
+  for (const option of options) {
+    const id = ingredientGroupId(option.id, category);
+    groups.set(id, [...(groups.get(id) ?? []), option]);
+  }
+
+  return [...groups].map(([id, groupOptions]) => ({
+    id,
+    label: ingredientGroupLabel(id, category),
+    options: groupOptions,
+  }));
 }
 
 const methodFacets = [
@@ -234,6 +286,28 @@ export function matchesIngredientFacets(recipe: Recipe, ids: readonly string[]) 
     ids.length === 0 ||
     ingredientFacets.some((facet) => ids.includes(facet.id) && hasIngredient(recipe, facet))
   );
+}
+
+export function matchesIngredientFacetGroups(
+  recipe: Recipe,
+  groups: readonly CatalogIngredientGroup[],
+  selectedIds: readonly string[],
+) {
+  if (selectedIds.length === 0) return true;
+
+  const availableIds = new Set(groups.flatMap(({ options }) => options.map(({ id }) => id)));
+  if (selectedIds.some((id) => !availableIds.has(id))) return false;
+
+  return groups.every((group) => {
+    const selectedInGroup = group.options.filter(({ id }) => selectedIds.includes(id));
+    return (
+      selectedInGroup.length === 0 ||
+      selectedInGroup.some((option) => {
+        const facet = ingredientFacets.find(({ id }) => id === option.id);
+        return facet ? hasIngredient(recipe, facet) : false;
+      })
+    );
+  });
 }
 
 export function matchesCookingMethods(recipe: Recipe, ids: readonly string[]) {

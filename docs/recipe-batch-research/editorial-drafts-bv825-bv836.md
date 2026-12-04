@@ -1,10 +1,10 @@
-# Bản biên tập nháp — BV825–BV836
+# Bản biên tập nháp cũ — ID trong tiêu đề không còn là ID nhập
 
 Ngày rà soát nguồn: 11/11/2026  
 Trạng thái: **draft, chưa công khai**  
 Đối chiếu catalog: 812 món. Các ID dưới đây lấy từ ghi chú batch 99–100 và 102.
 
-Đây là nội dung Bếp Việt viết lại từ các nguồn liệt kê cho từng món. Chưa thử bếp, chưa chốt các định lượng ghi chú “cần thử”, chưa tính dinh dưỡng, chưa có ảnh gốc Bếp Việt. Không đưa file này vào luồng import catalog.
+Đây là nội dung Bếp Việt viết lại từ các nguồn liệt kê cho từng món. Chưa thử bếp, chưa chốt các định lượng ghi chú “cần thử”, chưa tính dinh dưỡng, chưa có ảnh gốc Bếp Việt. Không đưa file này vào luồng import catalog. Các mã trong tiêu đề được giữ lại như dấu vết biên tập cũ; chúng không được dùng để gán ID mới và có thể đã thuộc về món khác trong catalog hiện tại.
 
 Các nguyên liệu thay thế và lượng gia vị khác với nguồn được xem là đề xuất biên tập, không phải định lượng đã kiểm chứng. Khi thử bếp cần ghi lại thay đổi và ngày thử trước khi công khai.
 
@@ -48,7 +48,7 @@ Các nguyên liệu thay thế và lượng gia vị khác với nguồn đượ
 - **Cần thử:** nguồn dùng hạt nêm và chia đường cho nước màu/nước luộc; nháp bỏ hạt nêm và chưa chốt tỷ lệ đường, nước mắm, muối. Dầu ăn trong danh sách nguyên liệu cũng là đề xuất chưa có trong bước nguồn, cần xác nhận có cần dùng hay bỏ. Kiểm tra độ mặn/ngọt, thời gian kho và độ chín đồng đều.
 - **Ảnh cần tạo:** nồi hoặc đĩa cá lóc kho có khoanh củ cải trắng và nước kho màu hổ phách; không biến thành cá kho tiêu hoặc thêm chuối xanh.
 
-## BV836 — Khổ qua kho chay
+## Khổ qua kho chay — mã chưa gán
 
 - **Nguồn đối chiếu:** [Món Ngon Mỗi Ngày — Booklet Tết 2013, trang 8](https://monngonmoingay.com/wp-content/uploads/2015/08/Booklet-TET-2013_rev_C.pdf).
 - **Mô tả Bếp Việt:** Khoanh khổ qua nhồi đậu hũ, nấm mèo và miến, áp chảo rồi om cùng nước dừa và nước tương. Món chay ăn với cơm.

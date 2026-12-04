@@ -1,0 +1,823 @@
+{
+  "batch": 115,
+  "description": "Ba món gia đình dễ nấu được đối chiếu nguồn, rà trùng và biên tập theo giọng Bếp Việt. Công thức còn ở bản nháp, chưa thử bếp; ảnh riêng đã được tạo và rà trực quan.",
+  "recipes": [
+    {
+      "id": "BV874",
+      "slug": "thit-heo-xao-gung",
+      "name": "Thịt heo xào gừng",
+      "aliases": [
+        "Thịt lợn xào gừng",
+        "Thịt nạc vai xào gừng"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Phần món mặn cho bốn người, ăn cùng cơm và rau hoặc canh. Nêm nước tương, mật mía từ từ.",
+      "prep_time": 15,
+      "cook_time": 15,
+      "passive_time": 15,
+      "description": "Thịt nạc vai thái mỏng được xào cùng gừng tươi và phần gia vị mặn ngọt nhẹ. Gừng dậy hương, sốt mỏng bám quanh miếng thịt, hợp với bữa cơm nhà.",
+      "finished_dish": "Thịt chín kỹ, mềm và được áo lớp sốt nâu mỏng; gừng thơm nhưng không cháy, trong chảo còn chút sốt để chan cơm.",
+      "serving": "Dọn nóng cùng cơm trắng, rau luộc hoặc một bát canh thanh.",
+      "tips": [
+        "Thái thịt ngang thớ, giữ miếng có độ dày đồng đều để thịt chín nhanh và không dai.",
+        "Để chảo nóng vừa trước khi cho thịt vào; dàn thịt thành lớp mỏng và đảo đều đến khi săn, chín kỹ.",
+        "Nếm phần sốt trước khi nấu cạn vì độ mặn của nước tương và hạt nêm có thể khác nhau."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "thịt heo",
+        "gừng"
+      ],
+      "cooking_method": [
+        "xào",
+        "áp chảo"
+      ],
+      "search_terms": [
+        "thịt heo xào gừng",
+        "thịt lợn xào gừng",
+        "thịt nạc vai xào gừng",
+        "thịt xào gừng ăn cơm"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa thịt heo xào gừng với lát nạc vai chín bóng nhẹ và sợi gừng vàng nhạt; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Thời gian ước tính cho bốn phần, gồm 15 phút ướp; giữ thịt trong ngăn mát trong lúc chờ. Công thức đang ở bản biên tập và chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau muống luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Thịt nạc vai heo",
+          "quantity": 500,
+          "unit": "g",
+          "role": "main",
+          "notes": "Chọn miếng có chút mỡ, thái lát mỏng ngang thớ.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Gừng tươi",
+          "quantity": 40,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Cạo vỏ; băm một nửa để ướp, phần còn lại thái sợi.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Dùng để ướp và nêm; gia giảm theo độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Mật mía",
+          "quantity": 18,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể thay bằng đường; giảm lượng nếu thích vị nhạt.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Rượu trắng nấu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn; bỏ qua nếu không dùng rượu.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 12,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng để phi gừng và xào thịt.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hạt nêm",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể bỏ hoặc thay bằng muối.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Muối",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chỉ dùng một lượng nhỏ để làm sạch thịt nếu cần; không bắt buộc nêm thêm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Thái thịt heo thành lát mỏng ngang thớ rồi thấm khô. Cạo vỏ gừng, băm một nửa và thái sợi phần còn lại."
+        },
+        {
+          "step": 2,
+          "instruction": "Ướp thịt với gừng băm, nước tương, mật mía, rượu nấu ăn và hạt nêm khoảng 15 phút trong ngăn mát."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo với dầu, cho gừng thái sợi vào đảo đến khi dậy mùi."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho thịt cùng phần gia vị ướp vào chảo. Dàn thịt thành lớp mỏng, đảo đều đến khi thịt săn và chín kỹ; nếu sốt cạn quá nhanh, thêm 1–2 muỗng canh nước."
+        },
+        {
+          "step": 3,
+          "instruction": "Nếm lại, đảo đến khi sốt áo mỏng quanh thịt rồi tắt bếp. Không để chảo khô cháy."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-thit-lon-thit-heo-xao-gung-thom-lung-dam-vi-cuc-dua-14601",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm thịt lợn (thịt heo) xào gừng thơm lừng đậm vị cực đưa cơm",
+          "use": "Đối chiếu tên món, cách dùng thịt nạc vai, gừng, nước tương, mật mía và trình tự ướp rồi xào. Bếp Việt biên tập lại định lượng cho bốn phần; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 45,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "thit-heo-xao-gung",
+      "keywords": [
+        "thịt heo",
+        "gừng",
+        "món xào",
+        "bữa cơm gia đình"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "thịt heo",
+          "gừng"
+        ],
+        "cooking_method": [
+          "xào",
+          "áp chảo"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau muống luộc"
+        ],
+        "keywords": [
+          "thịt heo",
+          "gừng",
+          "món xào",
+          "bữa cơm gia đình"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu cần dùng; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm nước tương, mật mía và tiêu theo khẩu vị."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu chính tương ứng; nêm gia vị từng phần để tránh quá mặn hoặc ngọt."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/thit-heo-xao-gung-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-thit-lon-thit-heo-xao-gung-thom-lung-dam-vi-cuc-dua-14601",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho dự án; liên kết nguồn chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa thịt heo xào gừng với lát nạc vai chín bóng nhẹ và sợi gừng vàng nhạt; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh món được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp để xác nhận định lượng, thời gian và trạng thái chín; rà soát trước khi phát hành."
+        ]
+      }
+    },
+    {
+      "id": "BV875",
+      "slug": "trung-cut-chien-nuoc-mam",
+      "name": "Trứng cút chiên nước mắm",
+      "aliases": [
+        "Trứng cút rim nước mắm",
+        "Trứng cút áo mắm"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Khoảng sáu quả trứng cút mỗi người khi dùng làm món ăn kèm cơm; gia giảm lượng ớt theo khẩu vị.",
+      "prep_time": 15,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Trứng cút luộc chín, bóc vỏ, áp chảo đến vàng nhẹ rồi áo lớp mắm đường vừa đủ. Món nhỏ gọn, mặn ngọt hài hòa, dùng ngon cùng cơm nóng.",
+      "finished_dish": "Trứng cút chín chắc, mặt ngoài vàng nhẹ và phủ lớp sốt mắm bóng mỏng; hành lá xanh, vị sốt không quá ngọt hoặc mặn.",
+      "serving": "Dùng nóng với cơm trắng; có thể thêm dưa leo hoặc rau luộc để cân vị.",
+      "tips": [
+        "Luộc trứng vừa chín, ngâm nước mát rồi bóc nhẹ để giữ nguyên quả.",
+        "Pha loãng sốt trước khi cho vào chảo và nếm lại; độ mặn của nước mắm thay đổi theo nhãn hiệu.",
+        "Chiên áp chảo với lượng dầu vừa đủ, không cần để trứng ngập dầu."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món trứng",
+        "Món áp chảo",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "trứng cút",
+        "nước mắm"
+      ],
+      "cooking_method": [
+        "luộc",
+        "chiên"
+      ],
+      "search_terms": [
+        "trứng cút chiên nước mắm",
+        "trứng cút rim mắm",
+        "trứng cút áo mắm",
+        "trứng cút mặn ngọt ăn cơm"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Đĩa trứng cút chiên vàng nhẹ, phủ sốt nước mắm sánh mỏng và hành lá; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Thời gian ước tính cho bốn phần; công thức biên tập và chưa thử bếp. Pha lượng sốt vừa áo trứng, nếm lại trước khi rim vì nước mắm có độ mặn khác nhau.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Dưa leo",
+        "Rau luộc"
+      ],
+      "ingredients": [
+        {
+          "name": "Trứng cút",
+          "quantity": 24,
+          "unit": "quả",
+          "role": "main",
+          "notes": "Chọn trứng nguyên vỏ, rửa sạch trước khi luộc.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 18,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Pha cùng nước và nếm trước khi rim.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 2
+        },
+        {
+          "name": "Đường",
+          "quantity": 18,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Lượng khởi điểm; gia giảm theo độ mặn của nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": 12,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn; bỏ nếu không ăn cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Nước",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Giúp sốt loãng vừa đủ để áo trứng.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng áp chảo trứng.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 12,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa sạch, thái nhỏ để rắc sau cùng.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Rửa trứng cút, cho vào nồi nước lạnh ngập trứng. Đun sôi rồi luộc khoảng 5–6 phút; làm nguội trong nước sạch và bóc vỏ."
+        },
+        {
+          "step": 2,
+          "instruction": "Trộn nước mắm, đường, tương ớt và nước trong bát nhỏ đến khi đường tan. Rửa và thái nhỏ hành lá."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo với một phần dầu, cho trứng vào áp chảo và lăn nhẹ đến khi mặt ngoài vàng lấm tấm."
+        },
+        {
+          "step": 2,
+          "instruction": "Rót hỗn hợp nước mắm vào chảo, hạ lửa vừa nhỏ và đảo nhẹ 3–5 phút để sốt bám quanh trứng."
+        },
+        {
+          "step": 3,
+          "instruction": "Khi sốt sánh mỏng, nếm lại rồi tắt bếp. Rắc hành lá và dùng nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-trung-cut-chien-nuoc-mam-la-mieng-dua-com-cho-ca-nha-00977",
+          "publisher": "Điện máy XANH",
+          "title": "2 Cách làm trứng cút chiên nước mắm lạ miệng đưa cơm cho cả nhà",
+          "use": "Đối chiếu cách luộc, chiên trứng cút và pha sốt nước mắm, đường, tương ớt rồi rim. Bếp Việt điều chỉnh định lượng cho bốn phần và khuyến nghị nêm từ từ; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 35,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "trung-cut-chien-nuoc-mam",
+      "keywords": [
+        "trứng cút",
+        "nước mắm",
+        "món áp chảo",
+        "món ăn kèm cơm"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món trứng",
+          "Món áp chảo",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "trứng cút",
+          "nước mắm"
+        ],
+        "cooking_method": [
+          "luộc",
+          "chiên"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Dưa leo",
+          "Rau luộc"
+        ],
+        "keywords": [
+          "trứng cút",
+          "nước mắm",
+          "món áp chảo",
+          "món ăn kèm cơm"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu cần dùng; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm nước mắm, đường và tiêu theo khẩu vị."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu chính tương ứng; nêm gia vị từng phần để tránh quá mặn hoặc ngọt."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/trung-cut-chien-nuoc-mam-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-trung-cut-chien-nuoc-mam-la-mieng-dua-com-cho-ca-nha-00977",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho dự án; liên kết nguồn chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa trứng cút chiên vàng nhẹ, phủ sốt nước mắm sánh mỏng và hành lá; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh món được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp để xác nhận định lượng, thời gian và trạng thái chín; rà soát trước khi phát hành."
+        ]
+      }
+    },
+    {
+      "id": "BV876",
+      "slug": "dau-hu-kho-tieu",
+      "name": "Đậu hũ kho tiêu",
+      "aliases": [
+        "Đậu phụ kho tiêu",
+        "Đậu hũ chiên kho tiêu"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Món chay ăn cùng cơm cho bốn người; chọn nước tương và hạt nêm chay, nêm tiêu tùy khẩu vị.",
+      "prep_time": 10,
+      "cook_time": 20,
+      "passive_time": 0,
+      "description": "Đậu hũ vàng nhẹ được kho liu riu với nước tương, tỏi và tiêu xay. Miếng đậu thấm sốt mà vẫn giữ dáng, thành món chay giản dị cho bữa cơm nóng.",
+      "finished_dish": "Miếng đậu mềm bên trong, mặt ngoài vàng nhẹ; nước kho sánh vừa, thơm tiêu và tỏi, không mặn gắt.",
+      "serving": "Dọn nóng với cơm; thêm rau luộc hoặc dưa chua cho bữa chay cân vị.",
+      "tips": [
+        "Thấm khô đậu trước khi áp chảo để mặt đậu vàng đều và hạn chế bắn dầu.",
+        "Nếu dùng đậu chiên sẵn, giảm lượng dầu và nếm lại gia vị ở cuối.",
+        "Thêm tiêu sau khi kho để giữ mùi thơm; chọn hạt nêm và nước tương phù hợp chế độ ăn chay."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món kho",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "đậu hũ",
+        "nước tương",
+        "tiêu"
+      ],
+      "cooking_method": [
+        "áp chảo"
+      ],
+      "search_terms": [
+        "đậu hũ kho tiêu",
+        "đậu phụ kho tiêu",
+        "đậu hũ chiên kho tiêu",
+        "đậu hũ kho nước tương tiêu"
+      ],
+      "spicy_level": 1,
+      "image_alt": "Đĩa đậu hũ kho tiêu màu nâu cánh gián nhẹ, điểm tiêu đen và hành lá; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Thời gian ước tính cho bốn phần; công thức biên tập và chưa thử bếp. Dùng nguyên liệu thuần chay; kiểm tra nhãn hạt nêm và nước tương trước khi nấu.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau cải luộc",
+        "Dưa chua"
+      ],
+      "ingredients": [
+        {
+          "name": "Đậu hũ trắng",
+          "quantity": 600,
+          "unit": "g",
+          "role": "main",
+          "notes": "Cắt miếng vuông khoảng 3 cm và thấm khô; có thể dùng đậu chiên sẵn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 12,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Chọn loại phù hợp chế độ ăn chay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Đường",
+          "quantity": 12,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Gia giảm tùy độ mặn của nước tương.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 4
+        },
+        {
+          "name": "Nước",
+          "quantity": 180,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Dùng tạo phần nước kho.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Hạt nêm chay",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Có thể bỏ nếu nước tương đã đủ đậm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu đen xay",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chia một phần để kho, phần còn lại rắc sau cùng.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng phi tỏi và áp chảo đậu.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 10,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa sạch, thái nhỏ; tùy chọn.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Cắt đậu hũ thành miếng vừa ăn, để ráo rồi thấm khô; nếu dùng đậu chiên sẵn, rửa nhanh và để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm tỏi, thái hành lá. Khuấy nước tương, đường, hạt nêm chay và nước cho hòa tan."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo với một nửa lượng dầu, áp chảo đậu đến khi các mặt vàng nhẹ rồi gắp ra."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho phần dầu còn lại và tỏi vào nồi, phi thơm. Rót hỗn hợp nước tương vào, đun sôi nhẹ rồi cho đậu vào."
+        },
+        {
+          "step": 3,
+          "instruction": "Hạ lửa nhỏ, đậy hé nắp và kho 8–10 phút; trở đậu nhẹ tay giữa chừng. Mở nắp, nấu thêm đến khi sốt áo quanh miếng đậu."
+        },
+        {
+          "step": 4,
+          "instruction": "Rắc tiêu và hành lá, nếm lại rồi tắt bếp. Dọn nóng."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dau-hu-kho-tieu-thom-ngon-bat-vi-cho-bua-com-13463",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm đậu hũ kho tiêu thơm ngon, bắt vị cho bữa cơm",
+          "use": "Đối chiếu đậu hũ chiên, tỏi, nước tương, hạt nêm chay, đường, tiêu và cách kho đến khi sốt sánh. Bếp Việt biên tập định lượng, thêm bước áp chảo đậu trắng và viết hướng dẫn riêng; công thức chưa thử bếp.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 30,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dau-hu-kho-tieu",
+      "keywords": [
+        "đậu hũ",
+        "món chay",
+        "kho tiêu",
+        "món ăn với cơm"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món kho",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "đậu hũ",
+          "nước tương",
+          "tiêu"
+        ],
+        "cooking_method": [
+          "áp chảo"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 10,
+        "cook_time": 20,
+        "servings": 4,
+        "spicy_level": 1,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau cải luộc",
+          "Dưa chua"
+        ],
+        "keywords": [
+          "đậu hũ",
+          "món chay",
+          "kho tiêu",
+          "món ăn với cơm"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa lượng nguyên liệu cần dùng; nêm gia vị từ từ rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; gia giảm nước tương, đường và tiêu theo khẩu vị."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu chính tương ứng; nêm gia vị từng phần để tránh quá mặn hoặc ngọt."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dau-hu-kho-tieu-960.webp",
+          "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dau-hu-kho-tieu-thom-ngon-bat-vi-cho-bua-com-13463",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh được tạo riêng cho dự án; liên kết nguồn chỉ dùng để đối chiếu món và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa đậu hũ kho tiêu màu nâu cánh gián nhẹ, điểm tiêu đen và hành lá; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; chưa thử bếp. Ảnh món được tạo riêng cho dự án.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-01",
+        "needs": [
+          "Thử bếp để xác nhận định lượng, thời gian và trạng thái chín; rà soát trước khi phát hành."
+        ]
+      }
+    }
+  ]
+}

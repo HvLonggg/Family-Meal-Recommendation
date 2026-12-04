@@ -21,7 +21,7 @@ Các mục dưới đây là candidate nghiên cứu, chưa phải công thức 
 
 ## Đã loại khỏi lô này
 
-- **Gà xào măng tây:** đã có trong shortlist batch 101 (`BV842`); không tính lại.
+- **Gà xào măng tây:** đã có trong shortlist batch 101; chưa có ID catalog và không tính lại.
 - **Vịt kho riềng ớt khô:** đã có trong shortlist batch 103; cần giải quyết rà trùng vịt kho/om ở lô đó.
 - **Gà hấp tứ quý chay:** đã được ghi ở batch 103; không tạo candidate lần nữa.
 - **Cải ngồng xào nấm:** batch 100 đã loại vì gần Cải làn xào nấm đùi gà chay về nguyên liệu và kỹ thuật.

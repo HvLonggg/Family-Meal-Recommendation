@@ -358,7 +358,7 @@ describe('planner page', () => {
     expect(screen.queryByRole('navigation', { name: 'Phân trang danh sách món' })).toBeNull();
     expect(within(dialog).getAllByRole('button', { name: /^Chọn / })).toHaveLength(24);
     fireEvent.click(screen.getAllByRole('button', { name: /^Chọn / })[0]!);
-    expect(screen.getByText(/Đã chọn 1 món/)).toBeInTheDocument();
+    expect(screen.getAllByText('Đã chọn 1 món', { exact: true }).length).toBeGreaterThan(0);
     // Nút lưu và số món đã chọn nằm ở thanh cố định ngoài vùng cuộn, không phải kéo hết danh sách.
     const results = within(dialog).getByLabelText('Kết quả tìm món');
     const saveBar = dialog.querySelector<HTMLElement>('.planner-add-dialog__bar')!;
@@ -366,7 +366,7 @@ describe('planner page', () => {
     expect(within(saveBar).getByRole('button', { name: 'Lưu bữa ăn' })).toBeEnabled();
     expect(saveBar).toHaveTextContent('Đã chọn 1 món');
     fireEvent.click(screen.getAllByRole('button', { name: /^Chọn / })[10]!);
-    expect(screen.getByText(/Đã chọn 2 món/)).toBeInTheDocument();
+    expect(saveBar).toHaveTextContent('Đã chọn 2 món');
     fireEvent.click(screen.getByRole('button', { name: 'Lưu bữa ăn' }));
     expect(await screen.findByText('Đã lưu bữa ăn!')).toBeInTheDocument();
     expect(savedMealPayloads).toHaveLength(1);

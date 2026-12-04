@@ -31,7 +31,7 @@ describe('suggested meal platter', () => {
       ).toHaveAttribute('href', `/recipes/${dish.slug}`);
     }
     expect(within(platter).getByText(`${dishes.length} món`)).toBeInTheDocument();
-    const summary = document.querySelector('.meal-card__summary > p')?.textContent ?? '';
+    const summary = document.querySelector('.meal-card__summary')?.textContent ?? '';
     expect(summary.length).toBeLessThan(dishes.map((dish) => dish.name).join(', ').length + 50);
     for (const dish of dishes) expect(summary).toContain(dish.name);
   });

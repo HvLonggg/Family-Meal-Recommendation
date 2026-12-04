@@ -1,5 +1,8 @@
 import type { Recipe } from '@/data/recipes';
+import type { MealRole } from '@/data/mealComposition';
 import type { Translate } from '@/features/i18n/I18nContext';
+
+type HomeMealItem = Pick<Recipe, 'slug' | 'name'> & { mealRole?: MealRole };
 
 export function resolveHomeMealRecipes(slugs: string[], catalog: Recipe[]): Recipe[] {
   const bySlug = new Map(catalog.map((recipe) => [recipe.slug, recipe]));
@@ -10,11 +13,22 @@ export function resolveHomeMealRecipes(slugs: string[], catalog: Recipe[]): Reci
 }
 
 export function describeHomeMeal(
-  items: Pick<Recipe, 'slug' | 'name'>[],
+  items: HomeMealItem[],
   translate: Translate,
   locale: string,
 ): string {
   if (!items.length) return '';
+
+  const main = items.find((item) => item.mealRole === 'main');
+  const soup = items.find((item) => item.mealRole === 'soup');
+  const vegetable = items.find((item) => item.mealRole === 'vegetable');
+  if (main && soup && vegetable) {
+    return translate('Món chính {main}, canh {soup} và rau {vegetable}, tròn vị bữa cơm.', {
+      main: main.name,
+      soup: soup.name,
+      vegetable: vegetable.name,
+    });
+  }
 
   const dishes = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(
     items.map((recipe) => recipe.name),

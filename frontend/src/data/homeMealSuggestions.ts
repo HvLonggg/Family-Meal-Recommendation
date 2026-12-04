@@ -110,12 +110,17 @@ export function selectHomeMealSuggestions(
     `${seed}:recent-fallback`,
     getHomeMealSuggestionKey,
   );
-  for (const meal of previouslyShown) {
-    const key = getHomeMealSuggestionKey(meal);
-    if (selectedKeys.has(key)) continue;
-    selected.push(meal);
-    selectedKeys.add(key);
-    if (selected.length === count) break;
+  for (const allowSharedRecipes of [false, true]) {
+    for (const meal of previouslyShown) {
+      const key = getHomeMealSuggestionKey(meal);
+      if (selectedKeys.has(key)) continue;
+      if (!allowSharedRecipes && meal.recipeSlugs.some((slug) => selectedRecipes.has(slug)))
+        continue;
+      selected.push(meal);
+      selectedKeys.add(key);
+      meal.recipeSlugs.forEach((slug) => selectedRecipes.add(slug));
+      if (selected.length === count) return selected;
+    }
   }
 
   return selected;

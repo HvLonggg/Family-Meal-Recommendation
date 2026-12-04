@@ -1,0 +1,911 @@
+{
+  "batch": 117,
+  "description": "Ba món gà và cá cho bữa cơm gia đình, được biên tập song ngữ, ghi nguồn và có ảnh riêng đã rà trực quan; công thức chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV880",
+      "slug": "ga-xao-hanh-tay",
+      "name": "Gà xào hành tây",
+      "aliases": [
+        "Thịt gà xào hành tây",
+        "Gà xào hành tây ăn cơm"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "serving_basis": "Bốn phần ăn cùng cơm; dùng thịt đùi gà lọc xương để món xào mềm và ít khô.",
+      "prep_time": 15,
+      "cook_time": 15,
+      "passive_time": 10,
+      "spicy_level": 0,
+      "description": "Thịt đùi gà ướp nhẹ rồi xào chín cùng hành tây. Hành vừa mềm vừa còn độ giòn, vị ngọt tự nhiên cân với nước mắm và tiêu, hợp bữa cơm ngày thường.",
+      "finished_dish": "Miếng gà chín hoàn toàn, mềm mọng, áo lớp gia vị mỏng; hành tây trong nhẹ nhưng vẫn giữ dáng, chảo không đọng nhiều nước.",
+      "serving": "Dọn nóng với cơm trắng, rắc hành lá và tiêu. Có thể ăn kèm dưa leo hoặc một món canh thanh.",
+      "tips": [
+        "Cắt thịt thành miếng đều để chín cùng lúc; giữ thịt trong ngăn mát khi chưa nấu.",
+        "Xào gà trước đến khi chín rồi mới cho hành tây vào để hành không mềm nhũn.",
+        "Nêm nước mắm từ từ; nếu dùng nước tương hoặc dầu hào thay thế thì kiểm tra thành phần dị ứng trên nhãn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món xào",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "thịt gà",
+        "hành tây",
+        "hành lá"
+      ],
+      "cooking_method": [
+        "ướp",
+        "xào"
+      ],
+      "search_terms": [
+        "gà xào hành tây",
+        "thịt gà xào hành tây",
+        "gà xào hành tây ăn cơm",
+        "chicken and onion stir-fry"
+      ],
+      "image_alt": "Đĩa gà xào hành tây với thịt gà chín vàng nhẹ, hành tây trong mềm và hành lá; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Tổng thời gian khoảng 40 phút gồm 10 phút ướp; thời gian xào tùy kích thước miếng gà và bếp. Công thức chưa thử bếp.",
+      "pairings": [
+        "Cơm trắng",
+        "Canh rau thanh nhẹ",
+        "Dưa leo"
+      ],
+      "ingredients": [
+        {
+          "name": "Thịt đùi gà lọc xương",
+          "quantity": 500,
+          "unit": "g",
+          "role": "meat",
+          "notes": "Cắt miếng vừa ăn; thấm khô và giữ lạnh trước khi nấu.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hành tây",
+          "quantity": 250,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Bóc vỏ, bổ múi cau vừa.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 20,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, cắt khúc; để riêng phần đầu trắng.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng phi tỏi và xào gà.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm từ từ theo độ mặn của loại nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Có thể giảm hoặc bỏ; kiểm tra nhãn dị ứng đậu nành.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Đường",
+          "quantity": 4,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị mặn; có thể bỏ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rắc sau cùng.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Nước",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Chỉ thêm nếu chảo khô trước khi gà chín.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bluestone.com.vn/blogs/vao-bep/ga-xao-hanh-tay",
+          "publisher": "BlueStone",
+          "title": "Cách làm gà xào hành tây ngọt mềm thơm lừng tại nhà",
+          "use": "Đối chiếu tên món, nguyên liệu gà và hành tây, cách xào thịt cùng hành. Bếp Việt tự biên tập định lượng và hướng dẫn riêng.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://cookpad.com/vn/cong-thuc/17292848",
+          "publisher": "Cookpad",
+          "title": "Cách làm món Gà xào hành tây",
+          "use": "Đối chiếu cách nấu gà với hành tây thành món cơm gia đình; không sao chép câu chữ hay hình ảnh.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "keywords": [
+        "gà",
+        "hành tây",
+        "món xào nhanh",
+        "cơm gia đình"
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Thấm khô thịt gà, cắt miếng vừa ăn; ướp trong ngăn mát với một phần nước mắm, nước tương, đường và tiêu khoảng 10 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Bóc vỏ hành tây, bổ múi cau; rửa hành lá, cắt khúc và băm tỏi. Rửa tay, dao và thớt sau khi sơ chế thịt sống."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng dầu ở lửa vừa, phi tỏi đến khi thơm. Cho thịt gà vào dàn đều rồi đảo đến khi mặt ngoài săn lại."
+        },
+        {
+          "step": 2,
+          "instruction": "Rưới nước mắm và nước tương vào chảo. Nấu đến khi miếng gà chín hẳn; nếu nước cạn nhanh, thêm chút nước và hạ lửa để gà chín đều."
+        },
+        {
+          "step": 3,
+          "instruction": "Cho hành tây và đầu hành vào, xào nhanh 2–3 phút đến khi hành vừa trong mà vẫn giòn nhẹ. Nếm lại, thêm hành lá và tiêu rồi tắt bếp."
+        }
+      ],
+      "total_time": 40,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ga-xao-hanh-tay",
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món xào",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "thịt gà",
+          "hành tây",
+          "hành lá"
+        ],
+        "cooking_method": [
+          "ướp",
+          "xào"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Canh rau thanh nhẹ",
+          "Dưa leo"
+        ],
+        "keywords": [
+          "gà",
+          "hành tây",
+          "món xào nhanh",
+          "cơm gia đình"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ từ và nếm lại trước khi dọn."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm và điều chỉnh gia vị ở bước cuối."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; gia vị nên thêm dần và nếm lại."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ga-xao-hanh-tay-960.webp",
+          "page_url": "https://www.bluestone.com.vn/blogs/vao-bep/ga-xao-hanh-tay",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa gà xào hành tây với thịt gà chín vàng nhẹ, hành tây trong mềm và hành lá; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-02",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "needs": [
+          "Tạo và rà ảnh gốc đúng món trước khi đồng bộ.",
+          "Thử bếp để xác nhận định lượng, độ chín và thời gian thực tế trước khi công bố."
+        ]
+      }
+    },
+    {
+      "id": "BV881",
+      "slug": "ca-basa-ap-chao-sot-tieu",
+      "name": "Cá basa áp chảo sốt tiêu",
+      "aliases": [
+        "Cá basa áp chảo sốt tiêu đen",
+        "Phi lê cá basa sốt tiêu"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "serving_basis": "Bốn phần ăn; dùng miếng phi lê dày vừa để cá dễ trở và không bị khô.",
+      "prep_time": 15,
+      "cook_time": 15,
+      "passive_time": 10,
+      "spicy_level": 0,
+      "description": "Phi lê cá basa được áp chảo cho mặt ngoài vàng nhẹ rồi phủ sốt tiêu đen mặn ngọt. Cá mềm, ít xương dăm, ăn cùng cơm nóng và rau luộc trong bữa cơm nhanh gọn.",
+      "finished_dish": "Miếng cá chín đục đều, giữ được độ mềm và nguyên dáng; sốt tiêu thơm, áo mỏng quanh cá, không quá sệt hay mặn.",
+      "serving": "Xếp cá ra đĩa, rưới sốt tiêu và rắc hành lá. Dùng nóng cùng cơm trắng và rau luộc.",
+      "tips": [
+        "Thấm thật ráo cá trước khi áp chảo để mặt cá vàng và ít bắn dầu.",
+        "Chỉ trở cá khi mặt dưới đã se; dùng xẻng bản rộng để tránh làm vỡ phi lê.",
+        "Nêm sốt từ từ vì nước mắm có độ mặn khác nhau; cá phải chín hoàn toàn trước khi dọn."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món áp chảo",
+        "Món hải sản"
+      ],
+      "main_ingredient": [
+        "cá basa",
+        "tiêu đen",
+        "tỏi"
+      ],
+      "cooking_method": [
+        "áp chảo",
+        "làm sốt"
+      ],
+      "search_terms": [
+        "cá basa áp chảo sốt tiêu",
+        "cá basa áp chảo sốt tiêu đen",
+        "phi lê cá basa sốt tiêu",
+        "pan-seared basa pepper sauce"
+      ],
+      "image_alt": "Miếng phi lê cá basa áp chảo vàng nhẹ phủ sốt tiêu đen và hành lá; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 40 phút gồm 10 phút ướp; thời gian áp chảo tùy độ dày phi lê và nhiệt bếp. Công thức chưa thử bếp.",
+      "pairings": [
+        "Cơm trắng",
+        "Rau muống luộc",
+        "Dưa leo"
+      ],
+      "ingredients": [
+        {
+          "name": "Phi lê cá basa",
+          "quantity": 600,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Rã đông trong ngăn mát nếu dùng cá đông lạnh; thấm thật ráo.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 12,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Hành lá",
+          "quantity": 15,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng áp chảo và phi tỏi.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm theo độ mặn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 5
+        },
+        {
+          "name": "Đường",
+          "quantity": 8,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị mặn của nước mắm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Tiêu đen xay",
+          "quantity": 3,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Điều chỉnh theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Nước",
+          "quantity": 45,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Dùng pha sốt.",
+          "scaling_rule": "linear",
+          "sequence": 8
+        },
+        {
+          "name": "Bột bắp",
+          "quantity": 3,
+          "unit": "g",
+          "role": "thickener",
+          "notes": "Tùy chọn; khuấy tan với 10 ml nước lạnh.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Muối",
+          "quantity": 2,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Ướp nhẹ cá; có thể giảm nếu cá đã được ướp sẵn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cookpad.com/vn/cong-thuc/12205747",
+          "publisher": "Cookpad",
+          "title": "Cá Basa áp Chảo Sốt Tiêu (Eat Clean)",
+          "use": "Đối chiếu tên món và cách áp chảo phi lê cá basa rồi làm sốt tiêu. Bếp Việt tự xây dựng định lượng, cách nêm và hướng dẫn riêng.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://amthucdinhduong.com.vn/mon-an/ca-basa-ap-chao/",
+          "publisher": "Ẩm thực Dinh dưỡng",
+          "title": "Cá basa áp chảo",
+          "use": "Đối chiếu phương pháp áp chảo cá basa và định hướng món ăn; không lấy ảnh hoặc sao chép nội dung.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "keywords": [
+        "cá basa",
+        "áp chảo",
+        "sốt tiêu",
+        "món cá nhanh"
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Nếu cá đông lạnh, rã đông trong ngăn mát. Thấm ráo, cắt thành bốn miếng; ướp nhẹ với muối và một phần tiêu trong khoảng 10 phút."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm tỏi, thái hành lá. Hòa nước mắm, đường và nước; nếu muốn sốt sánh nhẹ, hòa bột bắp với nước lạnh riêng."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo chống dính với một phần dầu. Đặt cá vào áp chảo ở lửa vừa, khoảng 3–4 phút mỗi mặt tùy độ dày. Khi thịt cá trắng đục và chín, gắp ra đĩa."
+        },
+        {
+          "step": 2,
+          "instruction": "Cho phần dầu còn lại và tỏi vào chảo, phi đến khi thơm. Rót hỗn hợp nước mắm, đường, nước và tiêu vào; đun lăn tăn rồi nếm lại."
+        },
+        {
+          "step": 3,
+          "instruction": "Muốn sốt sánh nhẹ thì rót từ từ phần bột bắp đã hòa nước, vừa rót vừa khuấy đến khi sốt áo thìa. Cho cá trở lại chảo, rưới sốt lên mặt, rắc hành lá rồi tắt bếp."
+        }
+      ],
+      "total_time": 40,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ca-basa-ap-chao-sot-tieu",
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món áp chảo",
+          "Món hải sản"
+        ],
+        "main_ingredient": [
+          "cá basa",
+          "tiêu đen",
+          "tỏi"
+        ],
+        "cooking_method": [
+          "áp chảo",
+          "làm sốt"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau muống luộc",
+          "Dưa leo"
+        ],
+        "keywords": [
+          "cá basa",
+          "áp chảo",
+          "sốt tiêu",
+          "món cá nhanh"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ từ và nếm lại trước khi dọn."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm và điều chỉnh gia vị ở bước cuối."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; gia vị nên thêm dần và nếm lại."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ca-basa-ap-chao-sot-tieu-960.webp",
+          "page_url": "https://cookpad.com/vn/cong-thuc/12205747",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Miếng phi lê cá basa áp chảo vàng nhẹ phủ sốt tiêu đen và hành lá; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-02",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "needs": [
+          "Tạo và rà ảnh gốc đúng món trước khi đồng bộ.",
+          "Thử bếp để xác nhận định lượng, độ chín và thời gian thực tế trước khi công bố."
+        ]
+      }
+    },
+    {
+      "id": "BV882",
+      "slug": "ca-keo-nuong-muoi-ot",
+      "name": "Cá kèo nướng muối ớt",
+      "aliases": [
+        "Cá kèo nướng muối ớt miền Tây",
+        "Cá kèo nướng ớt"
+      ],
+      "region": [
+        "Nam"
+      ],
+      "province": [
+        "Tây Nam Bộ"
+      ],
+      "category": "Món mặn",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "serving_basis": "Bốn phần ăn; cá nhỏ được nướng nguyên con, ăn nóng với rau sống và cơm hoặc cuốn bánh tráng.",
+      "prep_time": 20,
+      "cook_time": 18,
+      "passive_time": 15,
+      "spicy_level": 2,
+      "description": "Cá kèo được làm sạch nhớt, ướp muối ớt, sả và chút nước mắm rồi nướng đến khi da xém nhẹ. Thịt cá trắng mềm, vị mặn cay vừa, gợi món nướng dân dã miền Tây.",
+      "finished_dish": "Cá chín hoàn toàn, da xém nhẹ và dậy mùi sả ớt; thịt bên trong trắng, mềm, không khô. Lớp gia vị mỏng, không cháy đen.",
+      "serving": "Dọn nóng với rau sống đã rửa sạch, rau răm, dưa leo và cơm trắng; có thể cuốn bánh tráng, chấm nước mắm chua ngọt.",
+      "tips": [
+        "Chà cá với muối và chút giấm để làm sạch nhớt, sau đó rửa lại nhanh và thấm khô.",
+        "Ướp trong ngăn mát; không dùng lại phần sốt đã tiếp xúc với cá sống để chấm.",
+        "Lật cá giữa thời gian nướng và kiểm tra con lớn nhất đã chín trước khi dọn; thời gian tùy kích cỡ cá và thiết bị."
+      ],
+      "dish_type": [
+        "Món mặn",
+        "Món cá",
+        "Món nướng",
+        "Đặc sản miền Tây"
+      ],
+      "main_ingredient": [
+        "cá kèo",
+        "sả",
+        "ớt"
+      ],
+      "cooking_method": [
+        "ướp",
+        "nướng"
+      ],
+      "search_terms": [
+        "cá kèo nướng muối ớt",
+        "cá kèo nướng miền Tây",
+        "cá kèo nướng ớt",
+        "grilled goby with chili salt"
+      ],
+      "image_alt": "Đĩa cá kèo nguyên con nướng xém nhẹ với lớp muối ớt sả, ăn kèm rau răm; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 53 phút gồm 15 phút ướp; thời gian nướng tùy kích thước cá và bếp than, lò nướng hoặc nồi chiên. Công thức chưa thử bếp.",
+      "pairings": [
+        "Cơm trắng",
+        "Rau sống đã rửa sạch",
+        "Rau răm",
+        "Bánh tráng"
+      ],
+      "ingredients": [
+        {
+          "name": "Cá kèo tươi",
+          "quantity": 600,
+          "unit": "g",
+          "role": "seafood",
+          "notes": "Chọn cá còn tươi; giữ lạnh đến khi sơ chế.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Muối hạt",
+          "quantity": 20,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Dùng một phần để chà sạch nhớt, phần còn lại để ướp.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 2
+        },
+        {
+          "name": "Giấm gạo",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "acid",
+          "notes": "Dùng hỗ trợ làm sạch nhớt, rửa lại cá sau đó.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 3
+        },
+        {
+          "name": "Sả",
+          "quantity": 30,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc lớp già, rửa sạch, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 10,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Bóc vỏ, băm nhỏ.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Ớt đỏ",
+          "quantity": 8,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Băm nhỏ; gia giảm theo khẩu vị.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 6
+        },
+        {
+          "name": "Nước mắm",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Nêm vừa vì cá đã được ướp muối.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 7
+        },
+        {
+          "name": "Đường",
+          "quantity": 5,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Cân vị mặn và cay.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Trộn vào hỗn hợp ướp để cá đỡ khô.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Rau răm",
+          "quantity": 20,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa kỹ, để ráo; dùng ăn kèm.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/ca-keo-nuong-muoi-ot/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Cá kèo nướng muối ớt",
+          "use": "Đối chiếu tên món, cá kèo, muối ớt và hướng nướng; Bếp Việt tự biên tập định lượng, thời gian và cách nướng tại nhà. Chỉ dùng tham khảo nội dung, không dùng ảnh nguồn.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        },
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-ca-keo-nuong-muoi-ot-nuong-sa-te-thom-lung-hap-dan-01414",
+          "publisher": "Điện máy XANH",
+          "title": "Cách làm cá kèo nướng muối ớt, nướng sa tế",
+          "use": "Đối chiếu sơ chế cá kèo, hỗn hợp muối ớt và cách nướng; công thức Bếp Việt được biên tập lại cho nguyên liệu gọn và thời gian ước tính.",
+          "accessed_at": "2026-12-01",
+          "type": "editorial_reference"
+        }
+      ],
+      "keywords": [
+        "cá kèo",
+        "muối ớt",
+        "món nướng miền Tây",
+        "ăn với cơm"
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Giữ cá mát đến khi sơ chế. Chà nhẹ thân cá với một phần muối và giấm để làm sạch nhớt, rửa nhanh dưới vòi nước rồi thấm thật ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Băm sả, tỏi và ớt. Trộn với phần muối còn lại, nước mắm, đường và dầu; xoa đều lên cá, ướp trong ngăn mát khoảng 15 phút."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng vỉ nướng, lò nướng hoặc nồi chiên ở 190 độ C. Xếp cá thành một lớp, chừa khoảng hở để cá chín đều."
+        },
+        {
+          "step": 2,
+          "instruction": "Nướng 8–10 phút rồi lật nhẹ từng con. Nướng tiếp 6–8 phút, đến khi thịt cá trắng đục, chín hoàn toàn và da xém nhẹ. Canh thời gian theo cỡ cá và thiết bị."
+        },
+        {
+          "step": 3,
+          "instruction": "Gắp cá ra đĩa. Nếu lớp gia vị quá mặn, gạt bớt phần muối bám ngoài. Dọn nóng cùng rau răm, rau sống đã rửa sạch và cơm hoặc bánh tráng."
+        }
+      ],
+      "total_time": 53,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "ca-keo-nuong-muoi-ot",
+      "tags": {
+        "region": [
+          "Nam"
+        ],
+        "province": [
+          "Tây Nam Bộ"
+        ],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món mặn",
+          "Món cá",
+          "Món nướng",
+          "Đặc sản miền Tây"
+        ],
+        "main_ingredient": [
+          "cá kèo",
+          "sả",
+          "ớt"
+        ],
+        "cooking_method": [
+          "ướp",
+          "nướng"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 18,
+        "servings": 4,
+        "spicy_level": 2,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau sống đã rửa sạch",
+          "Rau răm",
+          "Bánh tráng"
+        ],
+        "keywords": [
+          "cá kèo",
+          "muối ớt",
+          "món nướng miền Tây",
+          "ăn với cơm"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ từ và nếm lại trước khi dọn."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; nếm và điều chỉnh gia vị ở bước cuối."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu theo khẩu phần; gia vị nên thêm dần và nếm lại."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/ca-keo-nuong-muoi-ot-960.webp",
+          "page_url": "https://monngonmoingay.com/ca-keo-nuong-muoi-ot/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa cá kèo nguyên con nướng xém nhẹ với lớp muối ớt sả, ăn kèm rau răm; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "reviewed_at": "2026-12-02",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "needs": [
+          "Tạo và rà ảnh gốc đúng món trước khi đồng bộ.",
+          "Thử bếp để xác nhận định lượng, độ chín và thời gian thực tế trước khi công bố."
+        ]
+      }
+    }
+  ]
+}

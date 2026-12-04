@@ -47,6 +47,338 @@
   color: #5b4e42;
 }
 
+.planner-page .planner-toolbar--modern {
+  flex-wrap: wrap;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.planner-page .planner-round-button:focus-visible,
+.planner-page .planner-tabs button:focus-visible,
+.planner-page .planner-toolbar__actions .button:focus-visible,
+.planner-page .planner-suggestions button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.planner-page .planner-suggestions {
+  display: grid;
+  gap: 18px;
+  margin: 20px 0 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: clamp(16px, 2.2vw, 24px);
+  background: linear-gradient(128deg, #fff 0%, #fffaf4 70%, #f7efe3 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.planner-page .planner-suggestions__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.planner-page .planner-suggestions__header > div {
+  min-width: 0;
+}
+
+.planner-page .planner-suggestions__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.planner-page .planner-suggestions__header h2 {
+  margin: 5px 0 4px;
+  color: var(--color-text);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+}
+
+.planner-page .planner-suggestions__header p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.planner-page .planner-suggestions__refresh {
+  min-height: 42px;
+  flex: 0 0 auto;
+  gap: 7px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.planner-page .planner-suggestions__refresh:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.planner-page .planner-suggestions__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.planner-page .planner-suggestion-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ebdfd1;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 6px 18px rgb(61 42 27 / 5%);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.planner-page .planner-suggestion-card:hover {
+  transform: translateY(-2px);
+  border-color: #d7bd9e;
+  box-shadow: 0 12px 26px rgb(61 42 27 / 10%);
+}
+
+.planner-page .planner-suggestion-card__dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 12px 9px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(177 131 79 / 12%), transparent 60%),
+    linear-gradient(135deg, #f8f2e8, #fffaf1);
+}
+
+.planner-page .planner-suggestion-card__dish {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 5px 3px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.planner-page .planner-suggestion-card__dish:hover {
+  transform: translateY(-2px);
+  color: var(--color-primary);
+  background: rgb(255 255 255 / 72%);
+}
+
+.planner-page .planner-suggestion-card__dish:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.planner-page .planner-suggestion-card__dish img {
+  width: 100%;
+  height: 74px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px rgb(59 42 26 / 14%));
+}
+
+.planner-page .planner-suggestion-card__dish span {
+  overflow: hidden;
+  max-width: 100%;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planner-page .planner-suggestion-card__content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 6px;
+  padding: 10px 14px 14px;
+}
+
+.planner-page .planner-suggestion-card__index {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.planner-page .planner-suggestion-card__content h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 2.5em;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.25;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.planner-page .planner-suggestion-card__content p {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 3em;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.planner-page .planner-suggestion-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #f0e7dc;
+  padding: 10px 13px;
+}
+
+.planner-page .planner-suggestion-card__footer > span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.planner-page .planner-suggestion-card__footer .button {
+  min-height: 40px;
+  gap: 5px;
+  padding-inline: 11px;
+  font-size: 12px;
+}
+
+.planner-page .planner-suggestions__empty {
+  margin: 0;
+  border: 1px dashed var(--color-border);
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--color-text-muted);
+  background: rgb(255 255 255 / 68%);
+  text-align: center;
+}
+
+.planner-page .planner-selected-meals {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #dce9dd;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #f7fbf6;
+}
+
+.planner-page .planner-selected-meals__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.planner-page .planner-selected-meals__heading span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.planner-page .planner-selected-meals ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planner-page .planner-selected-meals li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e4ecdf;
+  border-radius: 10px;
+  padding: 5px 7px;
+  background: white;
+}
+
+.planner-page .planner-selected-meals li img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: #f7f0e6;
+  object-fit: contain;
+}
+
+.planner-page .planner-selected-meals li > span {
+  display: -webkit-box;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.planner-page .planner-selected-meals li button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #9a493a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.planner-page .planner-selected-meals li button:hover {
+  border-color: #efd3cc;
+  background: #fff3f0;
+}
+
+.planner-page .planner-selected-meals li button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.planner-page .planner-dialog__selection-warning {
+  margin: 0;
+  color: #8a4512;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 /* Tiêu đề không bị header dính che khi tự cuộn tới. */
 .planner-page .planner-shopping,
 .planner-page .planner-meal {
@@ -276,6 +608,66 @@
     color 160ms ease,
     border-color 160ms ease,
     background-color 160ms ease;
+}
+
+.planner-page .planner-week-scroll {
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgb(54 39 27 / 7%);
+}
+
+.planner-page .planner-day__header {
+  min-height: 72px;
+  background: linear-gradient(180deg, #fff 0%, #fbf7f0 100%);
+}
+
+.planner-page .planner-day.is-today .planner-day__header {
+  background: linear-gradient(180deg, #fff8ee, #fdf1e2);
+}
+
+.planner-page .planner-day__meals {
+  gap: 10px;
+  padding: 10px;
+}
+
+.planner-page .planner-meal {
+  border-color: #e9dfd3;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 3px 10px rgb(57 40 28 / 4%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.planner-page .planner-meal:not(.is-empty) {
+  background: linear-gradient(180deg, #fff 0%, #fffdfa 100%);
+}
+
+.planner-page .planner-meal__heading h3 {
+  font-size: 12px;
+}
+
+.planner-page .planner-dish-list {
+  gap: 9px;
+}
+
+.planner-page .planner-dish__link {
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 11px;
+}
+
+.planner-page .planner-dish__link img {
+  width: 56px;
+  height: 50px;
+  border: 1px solid #efe7dc;
+  background: linear-gradient(135deg, #fffdf9, #f7f0e7);
+  object-fit: contain;
+}
+
+.planner-page .planner-meal__empty:hover {
+  transform: translateY(-1px);
 }
 
 .planner-page .planner-meal__empty:hover,
@@ -703,6 +1095,49 @@
     min-width: 0;
   }
 
+  .planner-page .planner-suggestions {
+    margin: 14px 0 20px;
+    border-radius: 18px;
+    padding: 14px;
+  }
+
+  .planner-page .planner-suggestions__header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .planner-page .planner-suggestions__refresh {
+    width: 100%;
+  }
+
+  .planner-page .planner-suggestions__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .planner-page .planner-suggestion-card {
+    border-radius: 15px;
+  }
+
+  .planner-page .planner-suggestion-card__dish img {
+    height: 66px;
+  }
+
+  .planner-page .planner-suggestion-card__footer .button {
+    min-width: 0;
+  }
+
+  .planner-page .planner-toolbar--modern {
+    gap: 10px;
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  .planner-page .planner-week-label {
+    min-width: 0;
+  }
+
   /* Lưới tuần: cột hẹp (~2,5 ngày trên một màn hình), cuộn ngang có điểm dừng theo ngày. */
   .planner-page .planner-week-scroll {
     position: relative;
@@ -990,6 +1425,13 @@
 
   .planner-page .planner-meal__empty,
   .planner-page .planner-dish__open {
+    transition: none;
+  }
+
+  .planner-page .planner-suggestion-card,
+  .planner-page .planner-suggestion-card__dish,
+  .planner-page .planner-suggestions__refresh,
+  .planner-page .planner-meal {
     transition: none;
   }
 }

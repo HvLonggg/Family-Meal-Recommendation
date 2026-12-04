@@ -1,0 +1,681 @@
+{
+  "batch": 118,
+  "description": "Hai món chay gia đình được biên tập song ngữ, ghi nguồn và có ảnh riêng đã rà trực quan; công thức chưa thử bếp.",
+  "recipes": [
+    {
+      "id": "BV883",
+      "slug": "suon-chay-kho-dau-hu",
+      "name": "Sườn chay kho đậu hũ",
+      "aliases": [
+        "Sườn chay kho đậu phụ",
+        "Đậu hũ kho sườn chay"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Dễ",
+      "servings": 4,
+      "serving_basis": "Món kho chay ăn cùng cơm cho bốn người; kiểm tra nhãn sườn chay và gia vị theo chế độ ăn của gia đình.",
+      "prep_time": 20,
+      "cook_time": 35,
+      "passive_time": 20,
+      "description": "Sườn chay mềm thấm nước dừa, kho cùng đậu hũ chiên, nấm đùi gà và cà rốt. Tiêu xanh làm dậy hương, nước sốt sánh nhẹ để chan cơm; món chay giản dị cho bữa cơm gia đình.",
+      "finished_dish": "Miếng sườn chay mềm nhưng còn nguyên dáng, đậu hũ thấm sốt, nấm và cà rốt chín tới. Nước kho nâu vàng sánh nhẹ, thơm nước dừa và tiêu xanh, không cạn khét.",
+      "serving": "Dọn nóng với cơm trắng và dưa kiệu chay hoặc rau luộc. Nếm lại độ mặn trước khi chan sốt lên cơm.",
+      "tips": [
+        "Ngâm sườn chay theo hướng dẫn trên bao bì; vắt ráo để khi chiên không bắn dầu.",
+        "Nêm nước tương và hạt nêm từng ít một vì độ mặn của mỗi nhãn hiệu khác nhau.",
+        "Kiểm tra nhãn sườn chay, tương ớt và hạt nêm nếu cần món thuần chay; sản phẩm có thể chứa trứng, sữa hoặc thành phần khác."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món kho",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "sườn chay",
+        "đậu hũ",
+        "nấm đùi gà",
+        "nước dừa"
+      ],
+      "cooking_method": [
+        "chiên sơ",
+        "kho"
+      ],
+      "search_terms": [
+        "sườn chay kho đậu hũ",
+        "sườn chay kho đậu phụ",
+        "đậu hũ kho sườn chay",
+        "món chay dễ nấu",
+        "món kho chay",
+        "vegetarian ribs braised with tofu"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đĩa sườn chay kho đậu hũ với nấm đùi gà và cà rốt, sốt nước dừa sánh nhẹ; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Tổng thời gian ước tính 75 phút cho bốn phần, gồm khoảng 20 phút ngâm sườn chay; thời gian thực tế tùy bao bì và độ mềm của sản phẩm. Công thức Bếp Việt biên tập, chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc theo mùa",
+        "Dưa kiệu chay"
+      ],
+      "ingredients": [
+        {
+          "name": "Sườn chay khô",
+          "quantity": 100,
+          "unit": "g",
+          "role": "plant_protein",
+          "notes": "Ngâm mềm theo hướng dẫn trên bao bì, vắt ráo và cắt miếng vừa ăn.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Đậu hũ chiên",
+          "quantity": 200,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Cắt miếng vuông vừa ăn; chọn loại phù hợp chế độ ăn chay.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nấm đùi gà",
+          "quantity": 100,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Rửa nhanh, để ráo và cắt khoanh dày khoảng 1 cm.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà rốt",
+          "quantity": 50,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Gọt vỏ, cắt lát dày khoảng 5 mm.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành boa-rô",
+          "quantity": 30,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái lát mỏng; để riêng ít phần xanh để trang trí.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Tiêu xanh",
+          "quantity": 10,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Rửa sạch, đập dập nhẹ để dậy mùi.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Nước dừa tươi",
+          "quantity": 240,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Dùng nước dừa không đường; có thể thay một phần bằng nước lọc.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước lọc",
+          "quantity": 180,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Thêm vừa đủ để nước kho gần ngập nguyên liệu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Nước tương",
+          "quantity": 15,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Chọn loại phù hợp chế độ ăn chay; nêm trước một nửa rồi điều chỉnh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 9
+        },
+        {
+          "name": "Hạt nêm nấm",
+          "quantity": 4,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Tùy chọn; kiểm tra thành phần và độ mặn trên nhãn.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 10
+        },
+        {
+          "name": "Đường",
+          "quantity": 8,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Gia giảm theo độ ngọt của nước dừa.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 30,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng một phần để chiên sơ sườn chay, phần còn lại để phi boa-rô.",
+          "scaling_rule": "linear",
+          "sequence": 12
+        },
+        {
+          "name": "Dầu điều",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn để tạo màu ấm cho nước kho.",
+          "scaling_rule": "linear",
+          "sequence": 13
+        },
+        {
+          "name": "Tương ớt",
+          "quantity": 10,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn; bỏ qua nếu không ăn cay và kiểm tra nhãn sản phẩm.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 14
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm sườn chay theo thời gian ghi trên bao bì cho mềm, vắt ráo rồi cắt miếng vừa ăn. Làm nóng dầu, chiên sơ đến khi bề mặt se nhẹ rồi gắp ra để ráo."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt đậu hũ và nấm đùi gà thành miếng vừa ăn. Thái cà rốt, boa-rô; đập dập nhẹ tiêu xanh. Chuẩn bị sẵn nước dừa và gia vị."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Chừa lại một ít dầu trong nồi, cho boa-rô và tiêu xanh vào phi thơm. Thêm dầu điều nếu dùng, rồi cho sườn chay, nấm và cà rốt vào đảo đều cho bề mặt bắt đầu săn."
+        },
+        {
+          "step": 2,
+          "instruction": "Rót nước dừa cùng nước lọc vào gần ngập nguyên liệu. Đun sôi nhẹ rồi cho đậu hũ vào; hạ lửa nhỏ để nước kho liu riu, không sôi mạnh làm vỡ đậu."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm nước tương, hạt nêm nấm và đường từng chút một. Kho khoảng 20 phút, thỉnh thoảng lắc nồi nhẹ, đến khi cà rốt mềm và phần sốt sánh quanh sườn chay."
+        },
+        {
+          "step": 4,
+          "instruction": "Nếm lại cho vừa vị, rắc boa-rô xanh rồi tắt bếp. Múc ra đĩa khi món còn nóng, giữ lại ít sốt để chan cơm."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/suon-chay-kho-dau-hu/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Sườn chay kho đậu hũ",
+          "use": "Đối chiếu tên món, nhóm nguyên liệu, ngâm và chiên sơ sườn chay, kho cùng đậu hũ, nấm, cà rốt và nước dừa. Bếp Việt biên tập lại định lượng, trình tự lời dẫn và lưu ý nhãn gia vị; chưa thử bếp.",
+          "accessed_at": "2026-12-02",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 75,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "suon-chay-kho-dau-hu",
+      "keywords": [
+        "sườn chay",
+        "đậu hũ",
+        "nấm đùi gà",
+        "món kho chay",
+        "món ăn gia đình"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món kho",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "sườn chay",
+          "đậu hũ",
+          "nấm đùi gà",
+          "nước dừa"
+        ],
+        "cooking_method": [
+          "chiên sơ",
+          "kho"
+        ],
+        "difficulty": "Dễ",
+        "prep_time": 20,
+        "cook_time": 35,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc theo mùa",
+          "Dưa kiệu chay"
+        ],
+        "keywords": [
+          "sườn chay",
+          "đậu hũ",
+          "nấm đùi gà",
+          "món kho chay",
+          "món ăn gia đình"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm nước tương và hạt nêm từng chút rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; điều chỉnh gia vị theo nhãn sườn chay và vị ngọt nước dừa."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu chính tương ứng; nêm gia vị từng phần và dùng nồi đủ rộng để kho đều."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/suon-chay-kho-dau-hu-960.webp",
+          "page_url": "https://monngonmoingay.com/suon-chay-kho-dau-hu/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đĩa sườn chay kho đậu hũ với nấm đùi gà và cà rốt, sốt nước dừa sánh nhẹ; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo ảnh alpha riêng, rà đúng món và xuất đủ biến thể.",
+          "Thử bếp xác nhận thời gian ngâm, lượng nước kho, độ mềm sườn chay và khẩu vị trước khi phát hành."
+        ]
+      }
+    },
+    {
+      "id": "BV884",
+      "slug": "dau-hu-nhoi-hat-sen",
+      "name": "Đậu hũ nhồi hạt sen",
+      "aliases": [
+        "Đậu phụ nhồi hạt sen",
+        "Đậu hũ nhồi sen sốt cà chua"
+      ],
+      "region": [
+        "Ba miền"
+      ],
+      "province": [],
+      "category": "Món chay",
+      "meal_type": [
+        "bữa trưa",
+        "bữa tối"
+      ],
+      "difficulty": "Vừa",
+      "servings": 4,
+      "serving_basis": "Bốn phần ăn gồm đậu hũ chiên nhồi nhân sen và nấm, rim trong sốt cà chua; chọn gia vị phù hợp chế độ ăn chay.",
+      "prep_time": 20,
+      "cook_time": 25,
+      "passive_time": 10,
+      "description": "Đậu hũ chiên được nhồi phần nhân mềm từ ruột đậu, nấm đông cô và hạt sen. Món rim nhỏ lửa trong sốt cà chua thơm boa-rô; hạt sen nguyên hạt điểm thêm vị bùi, dùng cùng cơm nóng cho bữa chay gia đình.",
+      "finished_dish": "Miếng đậu hũ còn nguyên dáng, phần nhân kết dính nhưng mềm; hạt sen chín bùi, sốt cà chua sánh nhẹ và bám quanh miếng đậu, không khô chảo.",
+      "serving": "Rắc ngò rí và tiêu ngay trước khi dọn. Dùng nóng với cơm trắng và rau luộc hoặc canh thanh.",
+      "tips": [
+        "Vắt ráo ruột đậu trước khi trộn để nhân kết dính, không bị nhão.",
+        "Nếu dùng hạt sen khô, ngâm và nấu mềm trước; thời gian sẽ dài hơn hạt sen tươi.",
+        "Chọn hạt nêm và đậu hũ có thành phần phù hợp với chế độ ăn chay của gia đình."
+      ],
+      "dish_type": [
+        "Món chay",
+        "Món đậu hũ",
+        "Món rim",
+        "Món cơm gia đình"
+      ],
+      "main_ingredient": [
+        "đậu hũ",
+        "hạt sen",
+        "nấm đông cô",
+        "cà chua"
+      ],
+      "cooking_method": [
+        "nhồi",
+        "áp chảo",
+        "rim"
+      ],
+      "search_terms": [
+        "đậu hũ nhồi hạt sen",
+        "đậu phụ nhồi hạt sen",
+        "đậu hũ nhồi sen sốt cà chua",
+        "món chay từ đậu hũ",
+        "món chay hạt sen",
+        "tofu stuffed with lotus seeds"
+      ],
+      "spicy_level": 0,
+      "image_alt": "Đậu hũ chiên nhồi hạt sen và nấm, rim sốt cà chua với hạt sen nguyên hạt; ảnh Bếp Việt nền trong suốt.",
+      "time_note": "Khoảng 55 phút gồm thời gian ngâm nấm và luộc hạt sen tươi; nếu dùng hạt sen khô, thời gian sơ chế có thể tăng. Thời lượng là ước tính biên tập; công thức chưa thử bếp.",
+      "suggested_pairings": [
+        "Cơm trắng",
+        "Rau luộc theo mùa",
+        "Canh rau thanh"
+      ],
+      "ingredients": [
+        {
+          "name": "Đậu hũ chiên",
+          "quantity": 400,
+          "unit": "g",
+          "role": "tofu",
+          "notes": "Chọn miếng vuông đủ dày để khoét ruột và nhồi nhân.",
+          "scaling_rule": "linear",
+          "sequence": 1
+        },
+        {
+          "name": "Hạt sen tươi",
+          "quantity": 50,
+          "unit": "g",
+          "role": "seed",
+          "notes": "Bỏ tâm sen nếu còn; luộc đến mềm. Để riêng một nửa hạt nguyên và nghiền dập phần còn lại.",
+          "scaling_rule": "linear",
+          "sequence": 2
+        },
+        {
+          "name": "Nấm đông cô khô",
+          "quantity": 20,
+          "unit": "g",
+          "role": "mushroom",
+          "notes": "Ngâm mềm, vắt ráo và thái nhỏ; lọc giữ nước ngâm để làm sốt.",
+          "scaling_rule": "linear",
+          "sequence": 3
+        },
+        {
+          "name": "Cà chua",
+          "quantity": 220,
+          "unit": "g",
+          "role": "vegetable",
+          "notes": "Rửa sạch, băm nhỏ để nấu sốt.",
+          "scaling_rule": "linear",
+          "sequence": 4
+        },
+        {
+          "name": "Hành boa-rô",
+          "quantity": 40,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Rửa sạch, thái lát; chia một phần để trộn nhân và phần còn lại phi thơm.",
+          "scaling_rule": "linear",
+          "sequence": 5
+        },
+        {
+          "name": "Tỏi",
+          "quantity": 5,
+          "unit": "g",
+          "role": "aromatic",
+          "notes": "Băm nhỏ, dùng phi cùng boa-rô cho phần sốt.",
+          "scaling_rule": "linear",
+          "sequence": 6
+        },
+        {
+          "name": "Ngò rí",
+          "quantity": 8,
+          "unit": "g",
+          "role": "herb",
+          "notes": "Rửa sạch, để ráo và cắt nhỏ để rắc khi dọn.",
+          "scaling_rule": "linear",
+          "sequence": 7
+        },
+        {
+          "name": "Nước ngâm nấm đã lọc",
+          "quantity": 150,
+          "unit": "ml",
+          "role": "liquid",
+          "notes": "Lọc qua rây mịn; thêm nước lọc nếu lượng nước ngâm không đủ.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 8
+        },
+        {
+          "name": "Dầu ăn",
+          "quantity": 20,
+          "unit": "ml",
+          "role": "frying_oil",
+          "notes": "Dùng áp chảo mặt nhân và phi boa-rô.",
+          "scaling_rule": "linear",
+          "sequence": 9
+        },
+        {
+          "name": "Dầu điều",
+          "quantity": 5,
+          "unit": "ml",
+          "role": "seasoning",
+          "notes": "Tùy chọn để sốt có màu ấm.",
+          "scaling_rule": "linear",
+          "sequence": 10
+        },
+        {
+          "name": "Hạt nêm nấm",
+          "quantity": 5,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chọn loại phù hợp chế độ ăn chay; nêm trước một phần rồi điều chỉnh.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 11
+        },
+        {
+          "name": "Đường",
+          "quantity": 8,
+          "unit": "g",
+          "role": "sweetener",
+          "notes": "Gia giảm theo vị chua ngọt của cà chua.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 12
+        },
+        {
+          "name": "Tiêu xay",
+          "quantity": 1,
+          "unit": "g",
+          "role": "seasoning",
+          "notes": "Chia một ít cho nhân, phần còn lại rắc sau khi nấu.",
+          "scaling_rule": "taste_adjusted",
+          "sequence": 13
+        }
+      ],
+      "preparation_steps": [
+        {
+          "step": 1,
+          "instruction": "Ngâm nấm đông cô đến khi mềm, rửa sạch rồi thái nhỏ; lọc giữ nước ngâm. Luộc hạt sen đến mềm, bỏ tâm sen nếu có, rồi chia đôi: một nửa để nguyên hạt, một nửa nghiền dập."
+        },
+        {
+          "step": 2,
+          "instruction": "Cắt đôi miếng đậu hũ theo chiều ngang. Dùng thìa khoét phần ruột ở giữa, giữ thành đậu đủ dày; vắt ráo ruột đậu rồi băm nhỏ để làm nhân."
+        },
+        {
+          "step": 3,
+          "instruction": "Trộn ruột đậu với nấm, hạt sen nghiền, một ít boa-rô, hạt nêm nấm và tiêu. Nhồi nhân vừa đầy vào từng miếng đậu, không nén quá chặt."
+        }
+      ],
+      "cooking_steps": [
+        {
+          "step": 1,
+          "instruction": "Làm nóng chảo với chút dầu. Đặt mặt có nhân xuống trước, áp chảo đến khi nhân se lại và giữ hình; gắp nhẹ ra đĩa."
+        },
+        {
+          "step": 2,
+          "instruction": "Phi thơm tỏi và boa-rô còn lại. Cho cà chua cùng dầu điều vào đảo đến khi mềm, rồi thêm nước ngâm nấm đã lọc và một ít nước nếu cần."
+        },
+        {
+          "step": 3,
+          "instruction": "Nêm hạt nêm nấm, đường và tiêu. Xếp đậu hũ vào chảo, rải hạt sen nguyên lên sốt; đậy hé nắp và rim lửa nhỏ khoảng 8–10 phút, lật nhẹ một lần cho thấm."
+        },
+        {
+          "step": 4,
+          "instruction": "Khi hạt sen mềm bùi, đậu hũ giữ nguyên miếng và sốt cà chua sánh nhẹ, nếm lại rồi tắt bếp. Rắc ngò rí, dùng nóng cùng cơm."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://monngonmoingay.com/dau-hu-nhoi-hat-sen/",
+          "publisher": "Món Ngon Mỗi Ngày",
+          "title": "Đậu hũ nhồi hạt sen",
+          "use": "Đối chiếu nguyên liệu đậu hũ chiên, nấm đông cô, hạt sen, cà chua và cách nhồi, áp chảo, rim. Bếp Việt biên tập lại lượng gia vị, làm rõ cách dùng tỏi và thời lượng sơ chế; chưa thử bếp.",
+          "accessed_at": "2026-12-02",
+          "type": "editorial_reference"
+        }
+      ],
+      "total_time": 55,
+      "time_unit": "minutes",
+      "width": 3840,
+      "height": 2160,
+      "recipe_family": "dau-hu-nhoi-hat-sen",
+      "keywords": [
+        "đậu hũ",
+        "hạt sen",
+        "nấm đông cô",
+        "món chay",
+        "món rim"
+      ],
+      "tags": {
+        "region": [
+          "Ba miền"
+        ],
+        "province": [],
+        "meal_type": [
+          "bữa trưa",
+          "bữa tối"
+        ],
+        "dish_type": [
+          "Món chay",
+          "Món đậu hũ",
+          "Món rim",
+          "Món cơm gia đình"
+        ],
+        "main_ingredient": [
+          "đậu hũ",
+          "hạt sen",
+          "nấm đông cô",
+          "cà chua"
+        ],
+        "cooking_method": [
+          "nhồi",
+          "áp chảo",
+          "rim"
+        ],
+        "difficulty": "Vừa",
+        "prep_time": 20,
+        "cook_time": 25,
+        "servings": 4,
+        "spicy_level": 0,
+        "suitable_for_family_meal": true,
+        "suggested_pairings": [
+          "Cơm trắng",
+          "Rau luộc theo mùa",
+          "Canh rau thanh"
+        ],
+        "keywords": [
+          "đậu hũ",
+          "hạt sen",
+          "nấm đông cô",
+          "món chay",
+          "món rim"
+        ]
+      },
+      "scaling": {
+        "base_servings": 4,
+        "targets": [
+          {
+            "servings": 2,
+            "main_factor": 0.5,
+            "seasoning_start_factor": 0.5,
+            "instruction": "Giảm một nửa nguyên liệu; nêm gia vị nấm từng chút rồi nếm lại."
+          },
+          {
+            "servings": 4,
+            "main_factor": 1,
+            "seasoning_start_factor": 1,
+            "instruction": "Theo lượng cơ sở; giữ riêng một nửa hạt sen nguyên để rải vào sốt."
+          },
+          {
+            "servings": 6,
+            "main_factor": 1.5,
+            "seasoning_start_factor": 1.5,
+            "instruction": "Tăng nguyên liệu chính tương ứng; rim theo mẻ nếu chảo nhỏ để miếng đậu không chồng lên nhau."
+          }
+        ]
+      },
+      "media": [
+        {
+          "image_url": "/images/recipes/edited/dau-hu-nhoi-hat-sen-960.webp",
+          "page_url": "https://monngonmoingay.com/dau-hu-nhoi-hat-sen/",
+          "source": "Bếp Việt",
+          "author": "Bếp Việt",
+          "license": null,
+          "rights_status": "project",
+          "rights_note": "Ảnh món ăn được tạo riêng cho Bếp Việt bằng ImageGen; nguồn tham khảo chỉ dùng để đối chiếu và biên tập công thức.",
+          "width": 3840,
+          "height": 2160,
+          "orientation": "landscape",
+          "preferred_width_met": true,
+          "alt_text": "Đậu hũ chiên nhồi hạt sen và nấm, rim sốt cà chua với hạt sen nguyên hạt; ảnh Bếp Việt nền trong suốt.",
+          "verified_dish_match": true,
+          "visual_review_date": "2026-12-02",
+          "photo_variant_note": "PNG alpha gốc 1536 x 1024; bản PNG 3840 x 2160 là bản xuất phóng, không phải ảnh render gốc 4K."
+        }
+      ],
+      "editorial": {
+        "status": "editorial_draft",
+        "production_ready": false,
+        "test_cook_status": "not_tested",
+        "variant_note": "Công thức do Bếp Việt biên tập từ nguồn tham khảo đã liên kết; ảnh được tạo riêng và rà trực quan. Công thức chưa thử bếp.",
+        "seed_recipe": null,
+        "reviewed_at": "2026-12-02",
+        "needs": [
+          "Tạo ảnh alpha riêng, rà đúng món và xuất đủ biến thể.",
+          "Thử bếp xác nhận độ kết dính nhân, thời gian chín hạt sen, lượng sốt và khẩu vị trước khi phát hành."
+        ]
+      }
+    }
+  ]
+}

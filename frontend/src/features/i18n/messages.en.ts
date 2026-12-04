@@ -2256,6 +2256,22 @@ export const en: Record<string, string> = {
   '{dishes} tạo mâm cơm hài hòa.': '{dishes} make a balanced family meal.',
   'Kết hợp {dishes}, vừa đủ vị nhà.': 'Pair {dishes} for a taste of home.',
   'Dọn {dishes}, tròn vị bữa cơm.': 'Serve {dishes} for a well-rounded meal.',
+  'Món chính {main}, canh {soup} và rau {vegetable}, tròn vị bữa cơm.':
+    'Main: {main}, soup: {soup}, and vegetables: {vegetable} for a balanced family meal.',
+  'Gợi ý theo kho món': 'Suggestions from our recipe collection',
+  'Gợi ý cho tuần này': 'Ideas for this week',
+  'Mâm cơm được ghép từ các món trong kho. Chọn một mâm để xem lại trước khi lưu vào lịch.':
+    'Each meal is assembled from the recipe collection. Choose one to review before adding it to your plan.',
+  'Đổi mâm gợi ý': 'Refresh meal ideas',
+  'Đã làm mới gợi ý lần {count}.': 'Meal ideas refreshed ({count}).',
+  'Chọn mâm này': 'Choose this meal',
+  'Xem & chỉnh mâm': 'Review and edit meal',
+  'Chưa có mâm mới phù hợp với kế hoạch tuần này.': 'No new meal ideas fit this week’s plan yet.',
+  'Mâm gợi ý {number}': 'Suggested meal {number}',
+  'Món đã chọn': 'Selected dishes',
+  'Bỏ món {name}': 'Remove {name}',
+  'Ngày ăn chay đã chọn. Bỏ các món không chay trước khi lưu.':
+    'This is a vegetarian day. Remove non-vegetarian dishes before saving.',
   'Dễ nấu trước': 'Easiest first',
   'Ít nguyên liệu trước': 'Fewest ingredients first',
   'Khớp từ khóa nhất': 'Best keyword match',

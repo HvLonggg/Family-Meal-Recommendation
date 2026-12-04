@@ -1,8 +1,8 @@
 # Danh sách món ứng viên tiếp theo
 
-Ngày đối chiếu nguồn: 11/11/2026  
-Catalog đối chiếu: 812 món  
-Trạng thái: **nghiên cứu, chưa nhập catalog**
+Ngày lập: 11/11/2026  
+Catalog khi lập: 812 món  
+Trạng thái hiện tại: **danh sách lưu trữ; xem cập nhật 27/11/2026 bên dưới**
 
 Các nguồn dưới đây dùng để xác minh tên món, nhóm nguyên liệu và hướng chế biến. Đây chưa phải công thức Bếp Việt đã thử bếp. Cần biên tập lại bằng lời riêng, chốt khẩu phần và định lượng, rà vùng miền, thử nấu, rồi tạo ảnh minh họa riêng trước khi phát hành. Không dùng ảnh từ website nguồn.
 
@@ -27,3 +27,20 @@ Các nguồn dưới đây dùng để xác minh tên món, nhóm nguyên liệu
 - Rà tên và slug với catalog hiện tại không thấy trùng chính xác cho 8 tên trên. Ếch xào lăn gần với Ếch xào sả ớt nhưng kỹ thuật và nhóm gia vị khác.
 - Chưa tạo ID hoặc batch công khai để tránh nhảy số khi chưa có hồ sơ hoàn chỉnh.
 - Chỉ đưa vào catalog sau khi có công thức biên tập, nguồn, khẩu phần/định lượng đã thử, phân loại món và ảnh minh họa Bếp Việt đúng món.
+
+## Cập nhật trạng thái — 27/11/2026
+
+Catalog hiện có 825 món. Các ứng viên được rà lại tên/slug và chuyển như sau:
+
+| Ứng viên | Trạng thái mới |
+| --- | --- |
+| Ếch xào lăn | Chuyển vào batch 147; còn chờ ảnh và thử bếp. |
+| Cà chua nhồi đậu hũ | Chuyển vào batch 146; bản chay chỉ giữ khi toàn bộ gia vị thuần chay. |
+| Súp chua cay chay | Chuyển vào batch 146; còn chờ ảnh và thử bếp. |
+| Mì căn xốt nấm | Chuyển vào batch 146; còn chờ ảnh và rà nhãn gia vị. |
+| Canh khoai rau đắng | Chuyển vào batch 146; còn chờ ảnh và thử bếp. |
+| Canh cá lóc rau cần | Chuyển vào batch 146; còn chờ ảnh và kiểm tra xương. |
+| Lẩu bò nhúng chay | Để lại trong danh sách chờ; xác minh thành phần sake/mirin và gia vị có phù hợp chế độ chay trước khi biên tập. |
+| Xào lăn chay thảo mộc | Để lại trong danh sách chờ; trang nguồn chưa xác minh được nên chưa dùng. |
+
+Các món chuyển lô vẫn là bản nháp, chưa được tính vào tổng catalog 825.

@@ -6,12 +6,21 @@ import { AppIcon } from '@/components/common/AppIcon';
 import { PlannerCalendarHeader, PlannerDayHeader } from '@/components/planner/PlannerCalendar';
 import { MealCelebration } from '@/components/recipes/MealCelebration';
 import { dishImage } from '@/data/dishImages';
+import { describeHomeMeal, resolveHomeMealRecipes } from '@/data/homeMealPresentation';
+import {
+  createHomeMealSuggestions,
+  getHomeMealSuggestionKey,
+  readRecentHomeMealSuggestionKeys,
+  rememberHomeMealSuggestions,
+  selectHomeMealSuggestions,
+} from '@/data/homeMealSuggestions';
+import { getMealRole } from '@/data/mealComposition';
 import {
   matchesRecipeSearch,
   recipeSearchRank,
   useEnglishSearchIndexVersion,
 } from '@/data/recipeSearch';
-import { recipeText, type Recipe } from '@/data/recipes';
+import { formatMinutes, recipeMinutes, recipeText, type Recipe } from '@/data/recipes';
 import {
   addPlanMeal,
   getPlanHistory,
@@ -46,6 +55,7 @@ import { errorMessage as translateError } from '@/lib/errors';
 import { fitDishCutout } from '@/lib/fitDishCutout';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { useRecipeCatalog } from '@/features/i18n/recipeContent';
+import { seasonOf } from '@/data/seasonalPicks';
 import {
   formatDateTime,
   formatDayMonth,
@@ -239,6 +249,11 @@ export function PlannerPage() {
   const weekScrollRef = useRef<HTMLDivElement>(null);
   const [servings, setServings] = useState(defaultServings);
   const [feedback, setFeedback] = useState('');
+  const [plannerVisitSeed] = useState(() => `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const [suggestionRound, setSuggestionRound] = useState(0);
+  const [shownMealKeys, setShownMealKeys] = useState(
+    () => new Set(readRecentHomeMealSuggestionKeys()),
+  );
   // Món vừa xóa: giữ lại vài giây để người dùng hoàn tác nếu bấm nhầm.
   const [removedItem, setRemovedItem] = useState<PlanItem | null>(null);
   const removedTimerRef = useRef<number | undefined>(undefined);
@@ -281,6 +296,7 @@ export function PlannerPage() {
   );
   const weekFrom = toDateInputValue(weekStart);
   const weekTo = toDateInputValue(days[6]!);
+  const suggestionPlanDate = weekFrom === currentWeekStart ? today : weekFrom;
   const itemsQuery = useQuery({
     queryKey: plannerItemsQueryKey(user?.id, weekFrom, weekTo),
     queryFn: ({ signal }) => getPlanItems(weekFrom, weekTo, signal),
@@ -488,6 +504,47 @@ export function PlannerPage() {
     () => new Map(catalog.map((recipe) => [recipe.slug, recipe])),
     [catalog],
   );
+  const suggestedMeals = useMemo(() => {
+    const plannedWeekStart = toDateInputValue(weekStart);
+    const planDate = plannedWeekStart === currentWeekStart ? today : plannedWeekStart;
+    const scheduledSlugs = new Set(plannedItems.map((item) => item.recipe.slug));
+    const vegetarianToday = resolveVegetarianDay(
+      planDate,
+      overrides,
+      preferences.vegetarian_lunar_days,
+    ).vegetarian;
+    const seed = `${plannerVisitSeed}:${plannedWeekStart}:${suggestionRound}:${user?.id ?? 'guest'}`;
+    const candidates = createHomeMealSuggestions(catalog, seed, seasonOf(parseLocalDate(today)))
+      .filter((meal) => !meal.recipeSlugs.some((slug) => scheduledSlugs.has(slug)))
+      .filter(
+        (meal) =>
+          !vegetarianToday ||
+          meal.recipeSlugs.every((slug) => {
+            const recipe = catalogBySlug.get(slug);
+            return recipe ? isVegetarianRecipe(recipe) : false;
+          }),
+      );
+    return selectHomeMealSuggestions(candidates, `${seed}:selection`, [...shownMealKeys], 3);
+  }, [
+    catalog,
+    catalogBySlug,
+    currentWeekStart,
+    overrides,
+    plannedItems,
+    plannerVisitSeed,
+    preferences.vegetarian_lunar_days,
+    shownMealKeys,
+    suggestionRound,
+    today,
+    user?.id,
+    weekStart,
+  ]);
+
+  useEffect(() => {
+    if (!suggestedMeals.length) return;
+    rememberHomeMealSuggestions(suggestedMeals, [...shownMealKeys]);
+  }, [shownMealKeys, suggestedMeals]);
+
   const isNonVegetarianDish = (slug: string) => {
     const recipe = catalogBySlug.get(slug);
     return Boolean(recipe && !isVegetarianRecipe(recipe));
@@ -501,6 +558,14 @@ export function PlannerPage() {
       ? lunarFromIsoDate(addTarget.date)
       : null;
   const vegetarianOnly = vegetarianFilter ?? targetIsVegetarian;
+  const selectedRecipes = selectedSlugs.flatMap((slug) => {
+    const recipe = catalogBySlug.get(slug);
+    return recipe ? [recipe] : [];
+  });
+  const selectedNonVegetarian = targetIsVegetarian
+    ? selectedRecipes.filter((recipe) => !isVegetarianRecipe(recipe))
+    : [];
+  const canSubmitSelection = selectedSlugs.length > 0 && selectedNonVegetarian.length === 0;
   const dialogRecipes = vegetarianOnly
     ? filteredRecipes.filter((recipe) => isVegetarianRecipe(recipe))
     : filteredRecipes;
@@ -555,6 +620,10 @@ export function PlannerPage() {
     : '';
   const detailVegetarian = detailTarget ? vegetarianStateOf(detailTarget.date).vegetarian : false;
   const detailReadOnly = Boolean(detailTarget?.readOnly);
+  const openSuggestedMeal = (slugs: string[]) => {
+    openAddDialog(suggestionPlanDate, 'dinner');
+    setSelectedSlugs(slugs);
+  };
 
   const requestedToken = JSON.stringify([...new Set(searchParams.getAll('add').filter(Boolean))]);
   const [handledAddToken, setHandledAddToken] = useState<string | null>(null);
@@ -605,7 +674,7 @@ export function PlannerPage() {
   }, [addTokenHandled, setSearchParams]);
 
   const submitAdd = () => {
-    if (!addTarget || requireLogin()) return;
+    if (!addTarget || !canSubmitSelection || requireLogin()) return;
     setFeedback('');
     const slot = `${addTarget.date}:${addTarget.mealType}`;
     addMutation.mutate(
@@ -807,6 +876,117 @@ export function PlannerPage() {
               </button>
             ) : null}
           </div>
+
+          {activeTab === 'week' && itemsQuery.isSuccess ? (
+            <section aria-labelledby="planner-suggestions-title" className="planner-suggestions">
+              <div className="planner-suggestions__header">
+                <div>
+                  <span className="planner-suggestions__eyebrow">
+                    <AppIcon name="sparkles" size={15} /> {t('Gợi ý theo kho món')}
+                  </span>
+                  <h2 id="planner-suggestions-title">{t('Gợi ý cho tuần này')}</h2>
+                  <p>
+                    {t(
+                      'Mâm cơm được ghép từ các món trong kho. Chọn một mâm để xem lại trước khi lưu vào lịch.',
+                    )}
+                  </p>
+                </div>
+                <button
+                  className="button button--outline planner-suggestions__refresh"
+                  onClick={() => {
+                    setShownMealKeys(
+                      (current) =>
+                        new Set([...suggestedMeals.map(getHomeMealSuggestionKey), ...current]),
+                    );
+                    setSuggestionRound((round) => round + 1);
+                  }}
+                  type="button"
+                >
+                  <AppIcon name="refresh" size={16} /> {t('Đổi mâm gợi ý')}
+                </button>
+              </div>
+              <p aria-live="polite" className="visually-hidden" role="status">
+                {suggestionRound > 0
+                  ? t('Đã làm mới gợi ý lần {count}.', { count: suggestionRound })
+                  : ''}
+              </p>
+              {suggestedMeals.length ? (
+                <div className="planner-suggestions__grid">
+                  {suggestedMeals.map((meal, index) => {
+                    const mealRecipes = resolveHomeMealRecipes(meal.recipeSlugs, catalog);
+                    const main = mealRecipes.find((recipe) => getMealRole(recipe) === 'main');
+                    if (!main) return null;
+                    const description = describeHomeMeal(
+                      mealRecipes.map((recipe) => ({
+                        slug: recipe.slug,
+                        name: recipe.name,
+                        mealRole: getMealRole(recipe),
+                      })),
+                      t,
+                      locale,
+                    );
+                    const minutes = Math.max(...mealRecipes.map(recipeMinutes));
+
+                    return (
+                      <article className="planner-suggestion-card" key={meal.id}>
+                        <div className="planner-suggestion-card__dishes">
+                          {mealRecipes.map((recipe) => {
+                            const role = getMealRole(recipe);
+                            const roleLabel =
+                              role === 'main'
+                                ? t('Món chính')
+                                : role === 'soup'
+                                  ? t('Món canh')
+                                  : t('Món rau');
+                            return (
+                              <Link
+                                aria-label={t('Xem chi tiết {name}', { name: recipe.name })}
+                                className="planner-suggestion-card__dish"
+                                key={recipe.slug}
+                                to={`/recipes/${recipe.slug}`}
+                              >
+                                <img
+                                  alt={recipe.imageAlt}
+                                  decoding="async"
+                                  loading={index === 0 ? 'eager' : 'lazy'}
+                                  {...dishImage(recipe.slug, recipe.image, '88px')}
+                                />
+                                <span>{roleLabel}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        <div className="planner-suggestion-card__content">
+                          <span className="planner-suggestion-card__index">
+                            {t('Mâm gợi ý {number}', { number: index + 1 })}
+                          </span>
+                          <h3>{t('Mâm cơm cùng {name}', { name: main.name })}</h3>
+                          <p title={description}>{description}</p>
+                        </div>
+                        <div className="planner-suggestion-card__footer">
+                          <span>
+                            {t('{count} món', { count: mealRecipes.length })} ·{' '}
+                            {formatMinutes(minutes, t)}
+                          </span>
+                          <button
+                            className="button button--outline"
+                            onClick={() => openSuggestedMeal(meal.recipeSlugs)}
+                            type="button"
+                          >
+                            <AppIcon name="plus" size={15} /> {t('Xem & chỉnh mâm')}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="planner-suggestions__empty" role="status">
+                  {t('Chưa có mâm mới phù hợp với kế hoạch tuần này.')}
+                </p>
+              )}
+            </section>
+          ) : null}
 
           {activeTab === 'week' ? (
             <>
@@ -1765,6 +1945,34 @@ export function PlannerPage() {
                 </span>
               ) : null}
             </div>
+            {selectedRecipes.length ? (
+              <section aria-label={t('Món đã chọn')} className="planner-selected-meals">
+                <div className="planner-selected-meals__heading">
+                  <strong>{t('Món đã chọn')}</strong>
+                  <span>{t('Đã chọn {count} món', { count: selectedRecipes.length })}</span>
+                </div>
+                {selectedNonVegetarian.length ? (
+                  <p className="planner-dialog__selection-warning" role="alert">
+                    {t('Ngày ăn chay đã chọn. Bỏ các món không chay trước khi lưu.')}
+                  </p>
+                ) : null}
+                <ul>
+                  {selectedRecipes.map((recipe) => (
+                    <li key={recipe.slug}>
+                      <img alt="" src={recipe.image} />
+                      <span>{recipe.name}</span>
+                      <button
+                        aria-label={t('Bỏ món {name}', { name: recipe.name })}
+                        onClick={() => toggleRecipe(recipe.slug)}
+                        type="button"
+                      >
+                        <AppIcon name="close" size={14} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {addMutation.isError ? (
               <p className="planner-inline-error" role="alert">
                 {errorMessage(addMutation.error)}
@@ -1848,7 +2056,7 @@ export function PlannerPage() {
               </span>
               <button
                 className="button button--primary"
-                disabled={!selectedSlugs.length || addMutation.isPending}
+                disabled={!canSubmitSelection || addMutation.isPending}
                 onClick={submitAdd}
                 type="button"
               >

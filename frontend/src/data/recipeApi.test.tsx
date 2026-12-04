@@ -83,7 +83,8 @@ describe('database recipe catalog', () => {
       new Map(),
     );
     expect(recipe.image).toContain('/images/recipes/edited/ca-chep-kho-rieng-');
-    expect(recipe.imageSrcSet).toContain('3840.webp');
+    expect(recipe.imageSrcSet).toContain('1536.webp');
+    expect(recipe.imageSrcSet).not.toContain('3840.webp');
     expect(recipe.imageKind).toBe('project');
   });
 

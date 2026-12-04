@@ -31,7 +31,7 @@
 }
 
 .showcase-carousel__item .meal-card--home .meal-platter {
-  width: min(100%, 336px);
+  width: min(100%, 356px);
   aspect-ratio: 1;
   filter: drop-shadow(0 13px 17px rgb(74 48 25 / 15%));
 }
@@ -221,7 +221,7 @@
 }
 
 .showcase-carousel__item .meal-card--home .meal-card__summary {
-  min-height: 78px;
+  min-height: 132px;
   border-color: #efe3d7;
   border-left-color: #b34d3a;
   border-radius: 0 16px 16px 0;
@@ -229,15 +229,36 @@
   background: linear-gradient(115deg, #fff7ef, #fffdfa 82%);
 }
 
-.showcase-carousel__item .meal-card--home .meal-card__summary > p {
-  display: -webkit-box;
-  min-height: 4.5em;
-  overflow: hidden;
-  font-size: 13px;
-  line-height: 1.5;
-  text-wrap: pretty;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.showcase-carousel__item .meal-card--home .meal-card__roles {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase-carousel__item .meal-card--home .meal-card__roles li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  color: #684638;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.showcase-carousel__item .meal-card--home .meal-card__roles li > span {
+  color: #8a6e5d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.showcase-carousel__item .meal-card--home .meal-card__roles li > strong {
+  min-width: 0;
+  color: #5f4436;
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .showcase-carousel__item .meal-card--home .meal-card__body > .button {
@@ -378,20 +399,24 @@
   font-size: 12px;
 }
 
-/* Ảnh chụp có nền (chưa tách nền) được cắt tròn trong đĩa sứ thay vì lộ khung vuông trắng. */
 .showcase-carousel__item .meal-card--home .meal-platter__dish.dish-plate[data-dish-kind='photo'] {
   aspect-ratio: 1;
-  padding: 7%;
-  background: radial-gradient(circle at 36% 30%, #fffefb 0, #f8f2e8 56%, #e9dfcf 100%);
-  border-radius: 50%;
-  box-shadow:
-    0 7px 14px rgb(58 37 21 / 24%),
-    inset 0 -2px 4px rgb(120 88 58 / 16%);
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.showcase-carousel__item .meal-card--home .meal-platter__dish[data-dish-kind='photo']::before {
+  display: none;
 }
 
 .showcase-carousel__item .meal-card--home .meal-platter__dish[data-dish-kind='photo'] img {
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
   scale: 1;
   translate: none;
+  box-shadow: none;
+  filter: saturate(1.055) contrast(1.025) drop-shadow(0 7px 7px rgb(55 37 23 / 16%));
 }
