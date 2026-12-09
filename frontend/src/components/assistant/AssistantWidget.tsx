@@ -52,6 +52,9 @@ import {
 } from '@/features/voice';
 import { errorMessage } from '@/lib/errors';
 
+/** Khớp với điểm ngắt trong assistant.css, nơi khung chat mở ra phủ kín màn hình. */
+const PHONE_PANEL_QUERY = '(max-width: 560px)';
+
 type View = 'chat' | 'history';
 
 const TEASER_SNOOZE_KEY = 'bep-viet.assistant.teaser-snooze';
@@ -283,6 +286,15 @@ export function AssistantWidget() {
     setOpen(false);
     setExpanded(false);
     window.setTimeout(() => launcherRef.current?.focus(), 0);
+  }, [stopVoice]);
+  // Bấm thẻ món/đường dẫn trong chat: trên điện thoại khung chat phủ kín màn hình nên phải
+  // đóng hẳn để người dùng thấy trang món vừa mở; màn hình rộng chỉ thu nhỏ khung chat.
+  const handleNavigate = useCallback(() => {
+    if (window.matchMedia?.(PHONE_PANEL_QUERY).matches) {
+      stopVoice();
+      setOpen(false);
+    }
+    setExpanded(false);
   }, [stopVoice]);
 
   useEffect(() => {
@@ -951,7 +963,7 @@ export function AssistantWidget() {
                       isLatest={index === messages.length - 1}
                       key={message.id}
                       message={message}
-                      onNavigate={() => setExpanded(false)}
+                      onNavigate={handleNavigate}
                       onRetry={() => retry(message)}
                       onSpeak={() => {
                         if (tts.speakingId === message.id) tts.cancel();
@@ -977,7 +989,7 @@ export function AssistantWidget() {
                       attachments: [],
                       mode: 'ai',
                     }}
-                    onNavigate={() => setExpanded(false)}
+                    onNavigate={handleNavigate}
                     onRetry={() => undefined}
                     onSpeak={() => undefined}
                     onSuggestion={() => undefined}

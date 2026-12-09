@@ -138,6 +138,46 @@ describe('AssistantWidget', () => {
     expect(second.recent_recipes).toEqual(['canh-chua-ca']);
   });
 
+  it.each([
+    ['phone', true, false],
+    ['wide screen', false, true],
+  ])(
+    'opening a suggested dish on a %s closes the chat only when it covers the page',
+    async (_, phone, staysOpen) => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn((query: string) => ({
+          matches: phone && query.includes('max-width'),
+          media: query,
+          onchange: null,
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          dispatchEvent: vi.fn(),
+        })),
+      );
+      try {
+        renderWidget();
+        fireEvent.click(screen.getByRole('button', { name: 'Mở trợ lý Chú Rồng' }));
+        const panel = screen.getByRole('dialog', { name: 'Trò chuyện với Chú Rồng' });
+        fireEvent.click(within(panel).getByRole('button', { name: 'Tối nay ăn gì?' }));
+        fireEvent.click(await within(panel).findByRole('link', { name: /Canh chua cá/ }));
+        if (staysOpen) {
+          expect(
+            screen.getByRole('dialog', { name: 'Trò chuyện với Chú Rồng' }),
+          ).toBeInTheDocument();
+        } else {
+          await waitFor(() =>
+            expect(screen.queryByRole('dialog', { name: 'Trò chuyện với Chú Rồng' })).toBeNull(),
+          );
+        }
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    },
+  );
+
   it('tapping the dragon scrolls to the latest message and focuses the input', () => {
     const scrollTo = vi.fn();
     const proto = HTMLOListElement.prototype as HTMLOListElement & { scrollTo: unknown };

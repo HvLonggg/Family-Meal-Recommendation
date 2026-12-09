@@ -235,19 +235,70 @@ def _title_from(message: str, attachments: list[AttachmentMeta], language: str) 
     return text or ("Cuộc trò chuyện mới" if language == "vi" else "New chat")
 
 
-def _mentioned(reply_text: str, candidates: list[engine.RecipeEntry]) -> list[engine.RecipeEntry]:
-    text = normalize_search(reply_text)
-    found: list[tuple[int, engine.RecipeEntry]] = []
-    for entry in candidates:
-        position = text.find(entry.name_norm)
-        if entry.name_norm and position >= 0:
-            found.append((position, entry))
-    found.sort(key=lambda item: item[0])
-    seen: set[str] = set()
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
+def _mentioned(
+    reply_text: str,
+    candidates: list[engine.RecipeEntry],
+    catalog: list[engine.RecipeEntry] | None = None,
+) -> list[engine.RecipeEntry]:
+    """Món được nhắc trong câu trả lời, theo thứ tự xuất hiện, để gắn thẻ bấm mở món.
+
+    So khớp trọn từ và ưu tiên tên dài nhất: "Canh chua cá lóc Nam Bộ" không kéo theo thẻ
+    "Canh chua cá" (món khác). Tên in đậm bị AI rút gọn ("Bê thui Cầu Mống") thì khớp với
+    món duy nhất có tên bắt đầu bằng cụm đó."""
+    text = f" {normalize_search(reply_text)} "
+    pool: list[tuple[int, engine.RecipeEntry]] = []
+    seen_slugs: set[str] = set()
+    for rank, entries in enumerate((candidates, catalog or [])):
+        for entry in entries:
+            if entry.name_norm and entry.slug not in seen_slugs:
+                seen_slugs.add(entry.slug)
+                pool.append((rank, entry))
+
+    spans: list[tuple[int, int, int, engine.RecipeEntry]] = []
+    for rank, entry in pool:
+        needle = f" {entry.name_norm} "
+        start = text.find(needle)
+        while start >= 0:
+            spans.append((start, start + len(needle) - 1, rank, entry))
+            start = text.find(needle, start + 1)
+    # Tên dài nhất thắng; cùng độ dài thì ưu tiên món ứng viên đã đưa cho AI.
+    spans.sort(key=lambda span: (-(span[1] - span[0]), span[2], span[0]))
+    taken: list[tuple[int, int, engine.RecipeEntry]] = []
+
+    def free(start: int, end: int) -> bool:
+        return all(end <= taken_start or start >= taken_end for taken_start, taken_end, _ in taken)
+
+    for start, end, _, entry in spans:
+        if free(start, end):
+            taken.append((start, end, entry))
+
+    for match in _BOLD.finditer(reply_text):
+        phrase = normalize_search(match.group(1))
+        if len(phrase.split()) < 2:
+            continue
+        start = text.find(f" {phrase} ")
+        if start < 0:
+            continue
+        end = start + len(phrase) + 1
+        if not free(start, end):
+            continue
+        prefixed = [
+            (rank, entry) for rank, entry in pool if entry.name_norm.startswith(phrase + " ")
+        ]
+        if not prefixed:
+            continue
+        best_rank = min(rank for rank, _ in prefixed)
+        best = [entry for rank, entry in prefixed if rank == best_rank]
+        if len(best) == 1:
+            taken.append((start, end, best[0]))
+
+    taken.sort(key=lambda item: item[0])
     ordered: list[engine.RecipeEntry] = []
-    for _, entry in found:
-        if entry.slug not in seen:
-            seen.add(entry.slug)
+    for _, _, entry in taken:
+        if entry not in ordered:
             ordered.append(entry)
     return ordered[:4]
 
@@ -381,6 +432,8 @@ class _Draft:
     ai_args: dict[str, Any] | None = None
     hits: list[rag.Hit] = field(default_factory=list)
     candidates: list[engine.RecipeEntry] = field(default_factory=list)
+    # Món hợp lệ (đã lọc dị ứng/kiêng) để gắn thẻ cho món AI nhắc ngoài danh sách ứng viên.
+    catalog: list[engine.RecipeEntry] = field(default_factory=list)
     # Người dùng có nhờ gợi ý/tìm món không; không thì câu trả lời không kèm thẻ món.
     dishes: bool = True
 
@@ -543,6 +596,7 @@ def _draft_reply(
             hit.chunk.source_type == "recipe" and rag.confident(query, hit.chunk) for hit in hits
         )
     )
+    allowed_catalog: list[engine.RecipeEntry] = []
     if use_ai:
         by_slug = {entry.slug: entry for entry in catalog}
         if forecast is not None:
@@ -559,6 +613,11 @@ def _draft_reply(
                 candidates.append(entry)
         # Món vi phạm dị ứng/kiêng trong ghi nhớ không bao giờ được đưa cho AI gợi ý.
         diet = local.intent.diet
+        allowed_catalog = [
+            entry
+            for entry in catalog
+            if engine.allowed(entry, prefs) and (diet is None or engine.diet_ok(entry, diet))
+        ]
         candidates = [
             entry
             for entry in candidates
@@ -632,6 +691,7 @@ def _draft_reply(
         ai_args=ai_args,
         hits=hits,
         candidates=candidates,
+        catalog=allowed_catalog,
         dishes=dishes,
     )
 
@@ -661,7 +721,10 @@ def _final_reply(draft: _Draft, ai_text: str | None) -> dict[str, Any]:
     return {
         **draft.fallback,
         "content": content,
-        "recipes": [_card(entry).model_dump() for entry in _mentioned(content, draft.candidates)]
+        "recipes": [
+            _card(entry).model_dump()
+            for entry in _mentioned(content, draft.candidates, draft.catalog)
+        ]
         if draft.dishes
         else [],
         "sources": [*_sources(cited), *(draft.ai_args or {}).get("web_sources", [])[:3]],
