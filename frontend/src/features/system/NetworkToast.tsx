@@ -25,7 +25,7 @@ const TEXT = {
     needsTitle: '{feature} cần kết nối mạng',
     needsBody: 'Hãy bật Wi‑Fi hoặc dữ liệu di động rồi thử lại.',
     failedTitle: '{feature} chưa thành công',
-    failedBody: 'Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.',
+    failedBody: 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.',
     close: 'Đóng thông báo',
     features: {
       assistant: 'Hỏi Chú Rồng',
@@ -48,7 +48,7 @@ const TEXT = {
     needsTitle: '{feature} needs a connection',
     needsBody: 'Turn on Wi‑Fi or mobile data and try again.',
     failedTitle: '{feature} did not go through',
-    failedBody: 'Could not reach the server. Check your connection and try again.',
+    failedBody: 'Could not connect. Check your network and try again.',
     close: 'Close notice',
     features: {
       assistant: 'Ask the Dragon',

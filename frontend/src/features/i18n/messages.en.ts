@@ -71,12 +71,11 @@ export const en: Record<string, string> = {
   'Không thể kết nối API. Hãy kiểm tra backend.': 'Cannot reach the API. Please check the backend.',
   'Nền tảng API đã sẵn sàng': 'API platform is ready',
   'Đã có lỗi xảy ra. Vui lòng thử lại.': 'Something went wrong. Please try again.',
-  'Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.':
-    'Could not reach the server. Check your connection and try again.',
-  'Máy chủ phản hồi quá lâu. Vui lòng thử lại sau ít giây.':
-    'The server is taking too long to respond. Please try again in a few seconds.',
-  'Máy chủ đang khởi động hoặc tạm thời gián đoạn. Vui lòng thử lại sau ít giây.':
-    'The server is starting up or temporarily unavailable. Please try again in a few seconds.',
+  'Không có kết nối. Kiểm tra mạng rồi thử lại nhé.':
+    'No connection. Check your network and try again.',
+  'Phản hồi hơi lâu. Bạn thử lại nhé.': 'This is taking too long. Please try again.',
+  'Bếp Việt đang khởi động, thử lại sau giây lát nhé.':
+    'Bep Viet is starting up. Try again in a moment.',
   'Nội dung gửi lên quá lớn. Hãy giảm dung lượng tệp rồi thử lại.':
     'What you sent is too large. Please use a smaller file and try again.',
   'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại.':

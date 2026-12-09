@@ -120,13 +120,13 @@ describe('system status', () => {
       reportUnreachable();
     });
 
-    expect(screen.getByRole('status')).toHaveTextContent('Chưa kết nối được máy chủ');
+    expect(screen.getByRole('status')).toHaveTextContent('Mất kết nối');
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra lại' }));
       await Promise.resolve();
     });
     expect(getSystemStatus().kind).toBe('ok');
-    expect(screen.queryByText(/Chưa kết nối được máy chủ/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Mất kết nối/)).not.toBeInTheDocument();
   });
 
   it('reports busy on 503 OVERLOADED, honours Retry-After and clears on the next success', async () => {
@@ -185,7 +185,8 @@ describe('system status', () => {
     const pending = apiRequest('/recipes').catch((caught: unknown) => caught);
     await vi.advanceTimersByTimeAsync(READ_TIMEOUT_MS + 1);
     expect(await pending).toMatchObject({ code: 'REQUEST_TIMEOUT' });
-    expect(getSystemStatus().kind).toBe('busy');
+    // Quá hạn chờ (thường do máy chủ khởi động lại) không bị báo nhầm là "đang đông".
+    expect(getSystemStatus().kind).toBe('ok');
   });
 
   it('explains a slow request (server waking up) instead of a silent spinner', async () => {
@@ -202,7 +203,7 @@ describe('system status', () => {
       await Promise.resolve();
     });
     act(() => reportSlowStart());
-    expect(screen.getByRole('status')).toHaveTextContent('Đang đánh thức máy chủ');
+    expect(screen.getByRole('status')).toHaveTextContent('Đang tải, chờ chút nhé');
     act(() => reportSlowEnd());
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
@@ -222,19 +223,19 @@ describe('system status', () => {
     act(() => reportBusy(10));
 
     const banner = screen.getByRole('status');
-    expect(banner).toHaveTextContent('Bếp Việt đang đông khách');
-    expect(banner).toHaveTextContent('Tự thử lại sau 10 giây');
+    expect(banner).toHaveTextContent('Bếp Việt đang hơi đông');
+    expect(banner).toHaveTextContent('Thử lại sau 10 giây');
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(4_000);
     });
-    expect(screen.getByRole('status')).toHaveTextContent('Tự thử lại sau 6 giây');
+    expect(screen.getByRole('status')).toHaveTextContent('Thử lại sau 6 giây');
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(7_000);
     });
     expect(getSystemStatus().kind).toBe('ok');
-    expect(screen.queryByText(/đông khách/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/đang hơi đông/)).not.toBeInTheDocument();
   });
 
   it('keeps maintenance above busy', () => {

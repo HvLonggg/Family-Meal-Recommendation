@@ -75,12 +75,11 @@ const GATEWAY_FAILURES = new Set([502, 503, 504]);
 export const READ_TIMEOUT_MS = 45_000;
 export const WRITE_TIMEOUT_MS = 60_000;
 // Chờ quá mốc này thì hiện gợi ý "máy chủ đang khởi động / mạng chậm" thay vì vòng xoay im lặng.
-export const SLOW_HINT_MS = 6_000;
-const TIMEOUT_MESSAGE = 'Máy chủ phản hồi quá lâu. Vui lòng thử lại sau ít giây.';
-const NETWORK_MESSAGE = 'Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.';
+export const SLOW_HINT_MS = 8_000;
+const TIMEOUT_MESSAGE = 'Phản hồi hơi lâu. Bạn thử lại nhé.';
+const NETWORK_MESSAGE = 'Không có kết nối. Kiểm tra mạng rồi thử lại nhé.';
 const GENERIC_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-const GATEWAY_MESSAGE =
-  'Máy chủ đang khởi động hoặc tạm thời gián đoạn. Vui lòng thử lại sau ít giây.';
+const GATEWAY_MESSAGE = 'Bếp Việt đang khởi động, thử lại sau giây lát nhé.';
 const TOO_LARGE_MESSAGE = 'Nội dung gửi lên quá lớn. Hãy giảm dung lượng tệp rồi thử lại.';
 const BAD_RESPONSE_MESSAGE = 'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại.';
 
@@ -165,7 +164,9 @@ async function send(path: string, init?: RequestInit) {
     response = await rawSend(path, init);
   } catch (error) {
     if (error instanceof ApiError && error.code === REQUEST_TIMEOUT_CODE) {
-      reportBusy();
+      // Quá hạn chờ thường là máy chủ đang khởi động lại, không phải đông khách: chỉ tính là
+      // một lần không tới được (đủ số lần mới hiện dải "mất kết nối").
+      reportUnreachable();
       throw error;
     }
     // Bị hủy chủ động (rời trang, đóng hộp thoại) không phải sự cố máy chủ: giữ nguyên AbortError

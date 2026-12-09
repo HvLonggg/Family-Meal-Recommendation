@@ -32,7 +32,7 @@ describe('apiRequest on unreliable networks', () => {
     const error = await failure(apiRequest('/favorites'));
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 0, code: NETWORK_ERROR_CODE });
-    expect((error as ApiError).message).toContain('Không kết nối được máy chủ');
+    expect((error as ApiError).message).toContain('Không có kết nối');
     expect(shouldRetryQuery(0, error)).toBe(true);
   });
 
@@ -41,7 +41,7 @@ describe('apiRequest on unreliable networks', () => {
     expect(await failure(apiRequest('/recipes'))).toMatchObject({
       status: 502,
       code: 'UNEXPECTED_ERROR',
-      message: expect.stringContaining('Máy chủ đang khởi động') as unknown,
+      message: expect.stringContaining('Bếp Việt đang khởi động') as unknown,
     });
 
     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(html(413, '')));

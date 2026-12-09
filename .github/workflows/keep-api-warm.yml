@@ -1,0 +1,36 @@
+name: Keep API warm
+
+# Render Free cho máy chủ ngủ sau 15 phút không có yêu cầu; lần mở app kế tiếp phải chờ khởi
+# động 30–60 giây và người dùng thấy thông báo "đang tải/mất kết nối". Gọi /livez (không chạm
+# cơ sở dữ liệu nên Neon vẫn được ngủ) mỗi 10 phút trong giờ người dùng hay vào: 6:00–24:00 giờ
+# Việt Nam (23:00–17:00 UTC). Khoảng 18 giờ/ngày ≈ 560 giờ/tháng, dưới hạn 750 giờ miễn phí
+# của Render. GitHub có thể trễ hoặc bỏ vài lượt khi hàng đợi đông; đó là giới hạn chấp nhận được.
+on:
+  schedule:
+    - cron: "*/10 0-16,23 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-api-warm
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      API_BASE_URL: ${{ vars.API_BASE_URL || 'https://bep-viet-api-jiu7.onrender.com' }}
+    steps:
+      - name: Ping API liveness
+        run: |
+          for attempt in 1 2 3; do
+            if curl --silent --show-error --fail --max-time 70 \
+              "$API_BASE_URL/api/v1/livez" > /dev/null; then
+              echo "API is awake"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::API did not answer /livez after 3 attempts"

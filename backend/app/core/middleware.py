@@ -35,9 +35,7 @@ DOC_PATHS = ("/docs", "/redoc", "/openapi.json")
 MAINTENANCE_MESSAGE = "Bếp Việt đang bảo trì để nâng cấp hệ thống. Vui lòng quay lại sau ít phút."
 # Vẫn trả lời khi bảo trì: để giao diện và giám sát biết khi nào hệ thống hoạt động lại.
 MAINTENANCE_OPEN_SUFFIXES = ("/status", "/livez", "/readyz")
-OVERLOADED_MESSAGE = (
-    "Bếp Việt đang đông khách, hệ thống đang xử lý chậm. Vui lòng thử lại sau ít giây."
-)
+OVERLOADED_MESSAGE = "Bếp Việt đang hơi đông, bạn thử lại sau ít giây nhé."
 # 429 không kèm Retry-After (vd. HTTPException ở router) vẫn cho client biết lúc nào thử lại.
 DEFAULT_RATE_LIMIT_RETRY_AFTER = "60"
 
