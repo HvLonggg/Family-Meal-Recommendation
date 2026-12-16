@@ -189,11 +189,12 @@ function renderCook(path = `/cook?dish=canh-chua-ca:2:${PLAN_ID}`) {
 }
 
 /** Gõ một câu cho Chú Rồng (mở ô gõ nếu chưa mở). */
-function typeToDragon(text: string) {
+async function typeToDragon(text: string) {
+  // Chờ (không lấy ngay) vì khi chạy song song trên CI máy chậm, dock có thể chưa vẽ xong.
   if (!screen.queryByLabelText('Nói với Chú Rồng')) {
-    fireEvent.click(screen.getByRole('button', { name: 'Gõ câu hỏi' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Gõ câu hỏi' }));
   }
-  fireEvent.change(screen.getByLabelText('Nói với Chú Rồng'), { target: { value: text } });
+  fireEvent.change(await screen.findByLabelText('Nói với Chú Rồng'), { target: { value: text } });
   fireEvent.click(screen.getByRole('button', { name: 'Gửi cho Chú Rồng' }));
 }
 
@@ -342,7 +343,7 @@ describe('CookModePage', () => {
     // Gõ câu hỏi cũng vậy (trả lời một lần, đọc to).
     assistant.sendAssistantMessage.mockResolvedValueOnce(dragonReply('Lửa vừa thôi bạn nhé.'));
     spoken = [];
-    typeToDragon('Lửa to hay nhỏ vậy?');
+    await typeToDragon('Lửa to hay nhỏ vậy?');
     await waitFor(() => expect(lastSpeech()).toContain('Lửa vừa thôi'));
     expect(assistant.sendAssistantMessage).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -388,7 +389,7 @@ describe('CookModePage', () => {
     // AI tắt (handled=false): dùng bộ lệnh trên máy.
     api.askCompanion.mockResolvedValueOnce({ ...companion('', 'none'), handled: false });
     spoken = [];
-    typeToDragon('mình làm xong cái bước này rồi đó nha bạn');
+    await typeToDragon('mình làm xong cái bước này rồi đó nha bạn');
     await waitFor(() => expect(lastSpeech()).toMatch(/bước 2/i));
 
     // Mất mạng: vẫn hiểu câu lệnh cơ bản.
@@ -595,7 +596,7 @@ describe('CookModePage', () => {
       await vi.advanceTimersByTimeAsync(2000);
     });
     expect(screen.getByText('Hết giờ!')).toBeInTheDocument();
-    typeToDragon('dừng đi');
+    await typeToDragon('dừng đi');
     await waitFor(() => expect(api.updateServerTimer).toHaveBeenCalledWith('ring', 'done'));
     expect(screen.queryByText('Hết giờ!')).not.toBeInTheDocument();
     expect(buddy()).toHaveTextContent('chuông Ngâm me');
@@ -623,7 +624,7 @@ describe('CookModePage', () => {
       await vi.advanceTimersByTimeAsync(2000);
     });
     expect(screen.getByText('Hết giờ!')).toBeInTheDocument();
-    typeToDragon('mình kiểm tra rồi, me ngâm xong rồi nha');
+    await typeToDragon('mình kiểm tra rồi, me ngâm xong rồi nha');
     await waitFor(() => expect(api.updateServerTimer).toHaveBeenCalledWith('ring', 'done'));
     expect(screen.queryByText('Hết giờ!')).not.toBeInTheDocument();
     expect(api.askCompanion).not.toHaveBeenCalled();
