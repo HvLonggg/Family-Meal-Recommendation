@@ -347,12 +347,54 @@ def _wants_block(intent: engine.Intent, language: str) -> str:
 
 
 OFF_CATALOG_BLOCK = (
-    "<mon_ngoai_kho>Món người dùng hỏi chưa có trong kho Bếp Việt. Nếu tra được Google Search: "
-    "dựa vào công thức từ nguồn uy tín, viết lại ngắn gọn bằng lời của mình (nguyên liệu chính, "
-    "các bước), không chép nguyên văn, cuối câu trả lời ghi ngắn tên nguồn. Không tra được thì "
-    "trả lời theo hiểu biết chung và nói rõ đây là cách làm tham khảo. Vẫn tránh thứ người dùng "
-    "dị ứng/kiêng.</mon_ngoai_kho>\n"
+    "<mon_ngoai_kho>Món người dùng hỏi/đề xuất chưa có trong kho Bếp Việt. Nói ấm áp một câu "
+    'rằng kho chưa có món này, rồi đưa công thức gọn: ghi tên món in đậm kèm nhãn "(món ngoài '
+    'kho Bếp Việt)" (tiếng Anh: "(not in the Bếp Việt catalog)"), một dòng nguyên liệu chính, '
+    '3–5 bước ngắn "- Bước 1: …". Nếu tra được Google Search: dựa vào nguồn uy tín, viết lại '
+    "bằng lời của mình, không chép nguyên văn, cuối câu ghi ngắn tên nguồn; không tra được thì nói "
+    "rõ đây là cách làm tham khảo. Không bịa đường link. Nếu <kho_mon> có món thật sự gần giống "
+    "thì gợi ý thêm 1–2 món đó (ghi đúng tên). Vẫn tránh thứ người dùng dị ứng/kiêng."
+    "</mon_ngoai_kho>\n"
 )
+
+
+def _pantry_block(
+    intent: engine.Intent, catalog: list[engine.RecipeEntry], allowed: list[engine.RecipeEntry]
+) -> tuple[str, bool, list[engine.RecipeEntry]]:
+    """Chỉ dẫn cho AI khi người dùng kể nguyên liệu đang có: món trong kho xếp theo độ phủ,
+    món thiếu gì, và có cần đề xuất món ngoài kho không (kho ít món hợp)."""
+    matches = engine.pantry_matches(intent, allowed or catalog)
+    picks = engine.pick_pantry(matches, limit=5)
+    weak = engine.pantry_weak(matches, intent.pantry)
+    have = ", ".join(item.label for item in intent.pantry)
+    lines = [
+        f"- {match.entry.name}: dùng {', '.join(match.used)}; "
+        + (
+            f"cần thêm {', '.join(match.missing[:4])}"
+            if match.missing
+            else "không cần mua thêm (ngoài gia vị cơ bản)"
+        )
+        for match in picks
+    ]
+    text = (
+        f"<nguyen_lieu_san_co>Người dùng đang có: {have}. Món trong kho Bếp Việt hợp nhất (đã lọc "
+        "kiêng/dị ứng, xếp theo độ phủ nguyên liệu; mắm, muối, đường, dầu, hành, tỏi coi như nhà "
+        "nào cũng có):\n"
+        + ("\n".join(lines) or "(kho chưa có món nào dùng các nguyên liệu này)")
+        + '\nTrả lời: chọn tối đa 3 món trong danh sách trên, mỗi món một dòng "- **Tên món** — '
+        'dùng …; cần thêm …" (ghi đúng tên món, nói rõ cần mua thêm gì).'
+    )
+    if weak:
+        text += (
+            " Kho có ít món hợp: đề xuất thêm 1–2 món NGOÀI KHO dùng tốt các nguyên liệu này, "
+            'đặt SAU các món trong kho; mỗi món ghi tên in đậm kèm nhãn "(món ngoài kho Bếp '
+            'Việt)" (tiếng Anh: "(not in the Bếp Việt catalog)"), một dòng nguyên liệu chính và '
+            "3–5 bước ngắn; dựa vào nguồn tra cứu nếu có, ghi ngắn tên nguồn, không bịa đường link."
+        )
+    avoid = ", ".join(engine.ingredient_label(word) for word in intent.exclude)
+    if avoid:
+        text += f" Món nào cũng tuyệt đối không dùng: {avoid}."
+    return text + "</nguyen_lieu_san_co>\n", weak, [match.entry for match in picks]
 
 
 def _intent_block(intent: engine.Intent) -> str:
@@ -444,7 +486,9 @@ def _wants_dishes(message: str, intent: engine.Intent, *, has_files: bool) -> bo
     if intent.kind in ("off_topic", "tip"):
         # Ngoài phạm vi, hỏi mẹo/xử lý sự cố: trả lời đúng câu đó, không chèn thẻ món.
         return has_files
-    if has_files or intent.full_meal or intent.kind in ("recipe", "pick", "plan"):
+    if has_files or intent.full_meal or intent.pantry:
+        return True
+    if intent.kind in ("recipe", "pick", "plan", "unknown_dish"):
         return True
     if engine.asks_for_dishes(message):
         return True
@@ -508,6 +552,7 @@ def _draft_reply(
         has_images=any(file.kind in ("image", "pdf") for file in files),
         preferences=prefs,
         hints=periodic,
+        previous=_last_reply(history),
     )
     show_hints = periodic or local.intent.kind == "fallback"
     dishes = _wants_dishes(payload.message, local.intent, has_files=bool(files))
@@ -568,6 +613,7 @@ def _draft_reply(
     specific = (
         local.intent.kind in ("suggest", "pick")
         and local.intent.diet is None
+        and not local.intent.pantry
         and rag.is_question(payload.message)
     ) or (
         # Hỏi số liệu ("hầm xương bao lâu") của một món có trong kho: số liệu lấy từ chính công
@@ -590,8 +636,8 @@ def _draft_reply(
         not files
         and forecast is None
         and local.intent.recipe is None
-        and not local.intent.candidates
-        and engine.asks_how_to(payload.message)
+        and (not local.intent.candidates or local.intent.kind == "unknown_dish")
+        and (engine.asks_how_to(payload.message) or local.intent.kind == "unknown_dish")
         and not any(
             hit.chunk.source_type == "recipe" and rag.confident(query, hit.chunk) for hit in hits
         )
@@ -623,6 +669,13 @@ def _draft_reply(
             for entry in candidates
             if engine.allowed(entry, prefs) and (diet is None or engine.diet_ok(entry, diet))
         ][:14]
+        pantry_block, pantry_weak = "", False
+        if local.intent.pantry and not files:
+            pantry_block, pantry_weak, ranked = _pantry_block(
+                local.intent, catalog, allowed_catalog
+            )
+            # Món xếp theo nguyên liệu đứng đầu danh sách đưa cho AI.
+            candidates = [*ranked, *(e for e in candidates if e not in ranked)][:14]
         ai_args = {
             # Câu nhắc ngôn ngữ chỉ gửi cho AI, không lưu vào lịch sử trò chuyện.
             "message": payload.message + identity.language_note(payload.message, payload.language)
@@ -637,6 +690,7 @@ def _draft_reply(
             + _intent_block(local.intent)
             + _turn_block(dishes, restricted)
             + (OFF_CATALOG_BLOCK if off_catalog else "")
+            + pantry_block
             + rag.context_block(hits),
             "memories": "\n".join(
                 block
@@ -646,7 +700,7 @@ def _draft_reply(
             # Bản sắc đã nằm trong prompt hệ thống; ở đây chỉ thêm giọng điệu.
             "persona": persona.tone_block(tone),
             "moment": engine.moment_block(),
-            "grounded": off_catalog,
+            "grounded": off_catalog or pantry_weak,
             # AI ghi nguồn web tìm được vào đây (chỉ khi có tra cứu).
             "web_sources": [],
         }
@@ -710,6 +764,21 @@ def _drop_name_brackets(content: str, draft: _Draft) -> str:
     return _BRACKET.sub(replace, content)
 
 
+# "**Phở cuốn chiên** (món ngoài kho Bếp Việt)": món AI đề xuất ngoài kho, không gắn thẻ món.
+_OFF_CATALOG_NAME = re.compile(
+    r"\*\*([^*\n]{2,80})\*\*\s*[(\[]\s*(?:món\s+)?(?:ngoài kho|not in (?:the )?(?:Bếp Việt )?"
+    r"catalog|outside (?:the |our )?catalog)",
+    re.IGNORECASE,
+)
+
+
+def _without_off_catalog(content: str) -> str:
+    """Bỏ tên các món ngoài kho khỏi đoạn dùng để dò thẻ món (chỉ món trong kho mới có thẻ)."""
+    for name in {match.group(1).strip() for match in _OFF_CATALOG_NAME.finditer(content)}:
+        content = re.sub(re.escape(name), " ", content, flags=re.IGNORECASE)
+    return content
+
+
 def _final_reply(draft: _Draft, ai_text: str | None) -> dict[str, Any]:
     """Ghép câu trả lời AI (nếu có) với chip/thao tác của bộ máy nội bộ."""
     if not ai_text:
@@ -723,7 +792,7 @@ def _final_reply(draft: _Draft, ai_text: str | None) -> dict[str, Any]:
         "content": content,
         "recipes": [
             _card(entry).model_dump()
-            for entry in _mentioned(content, draft.candidates, draft.catalog)
+            for entry in _mentioned(_without_off_catalog(content), draft.candidates, draft.catalog)
         ]
         if draft.dishes
         else [],

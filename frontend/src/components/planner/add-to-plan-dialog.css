@@ -1,0 +1,654 @@
+/*
+ * Hộp thoại "Thêm vào kế hoạch": lịch tuần dạng danh sách trong một hộp thoại giữa màn hình
+ * (máy tính) hoặc tấm trượt từ đáy (≤ 560px). Dùng lại màu và bo góc của trang Kế hoạch.
+ */
+.modal-backdrop.add-plan-backdrop {
+  z-index: 90;
+}
+
+.modal.add-plan {
+  /* Cùng bảng màu ngày ăn chay với trang Kế hoạch (ở đó khai báo trong .planner-page). */
+  --veg-bg: #fff6d1;
+  --veg-bg-strong: #ffe58a;
+  --veg-border: #efc94c;
+  --veg-text: #7a5600;
+
+  width: min(640px, 100%);
+  max-height: min(92vh, 860px);
+  max-height: min(92dvh, 860px);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 22px;
+  background: #fffdfa;
+  animation: add-plan-in 180ms ease-out;
+}
+
+@keyframes add-plan-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.add-plan__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 16px 14px 20px;
+}
+
+.add-plan__thumbs {
+  display: flex;
+  flex: none;
+}
+
+.add-plan__thumbs img {
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  border: 2px solid #fffdfa;
+  border-radius: 50%;
+  padding: 3px;
+  object-fit: contain;
+  background: #f3ece4;
+}
+
+.add-plan__thumbs img:first-child {
+  margin-left: 0;
+}
+
+.add-plan__title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.add-plan__title h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.add-plan__title p {
+  display: -webkit-box;
+  margin: 3px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.add-plan__close {
+  flex: none;
+}
+
+.add-plan__body {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 20px 16px;
+}
+
+.add-plan__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.add-plan__week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-plan__nav {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: white;
+}
+
+.add-plan__nav--prev svg {
+  transform: rotate(180deg);
+}
+
+.add-plan__nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.add-plan__nav:focus-visible,
+.add-plan__servings button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.add-plan__week-label {
+  display: grid;
+  min-width: 112px;
+  text-align: center;
+}
+
+.add-plan__week-label strong {
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.add-plan__week-label span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.add-plan__servings {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 3px;
+  background: white;
+}
+
+.add-plan__servings button {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: #f5eee6;
+  cursor: pointer;
+}
+
+.add-plan__servings button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.add-plan__servings span {
+  min-width: 64px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Lịch tuần ---------- */
+.add-plan__week {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.add-plan__day {
+  display: grid;
+  grid-template-columns: 104px repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 6px;
+  background: white;
+}
+
+.add-plan__day.is-today {
+  border-color: var(--color-primary);
+  box-shadow: inset 4px 0 0 var(--color-primary);
+}
+
+.add-plan__day.is-vegetarian {
+  background: var(--veg-bg);
+}
+
+.add-plan__day.is-past {
+  background: #f7f3ee;
+}
+
+.add-plan__day.is-past .add-plan__day-head {
+  opacity: 0.65;
+}
+
+.add-plan__day-head {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 4px 2px 8px;
+}
+
+.add-plan__weekday {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.add-plan__date {
+  color: var(--color-text);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.add-plan__day.is-today .add-plan__date {
+  color: var(--color-primary);
+}
+
+.add-plan__alt-date {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.add-plan__alt-date em {
+  color: var(--veg-text);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.add-plan__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.add-plan__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.add-plan__badge:empty {
+  display: none;
+}
+
+.add-plan__badge.is-today {
+  color: white;
+  background: var(--color-primary);
+}
+
+.add-plan__badge.is-past {
+  color: var(--color-text-muted);
+  background: #ece5dc;
+}
+
+.add-plan__badge.is-veg {
+  color: var(--veg-text);
+  background: var(--veg-bg-strong);
+}
+
+.add-plan__slot {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.add-plan__slot-body {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 64px;
+  flex-direction: column;
+  gap: 4px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  padding: 7px 8px;
+  color: var(--color-text);
+  background: white;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.add-plan__slot:hover .add-plan__slot-body {
+  border-color: #cdbba7;
+}
+
+.add-plan__slot input:checked + .add-plan__slot-body {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.add-plan__slot input:focus-visible + .add-plan__slot-body {
+  box-shadow: var(--focus-ring);
+}
+
+.add-plan__slot input:disabled + .add-plan__slot-body {
+  border-color: #e6ddd2;
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.add-plan__slot:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.add-plan__meal-name {
+  color: #5b4e42;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add-plan__planned {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.add-plan__dish {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-plan__dish img {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  padding: 1px;
+  object-fit: contain;
+  background: #f3ece4;
+}
+
+.add-plan__dish > span {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.add-plan__more {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 0 8px;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.add-plan__empty {
+  color: #8a8077;
+  font-size: 12px;
+}
+
+.add-plan__check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--color-primary);
+}
+
+.add-plan__slot input:checked + .add-plan__slot-body .add-plan__check {
+  display: grid;
+}
+
+/* ---------- Thông báo trong hộp thoại ---------- */
+/* Nằm ngoài vùng cuộn để lý do không lưu được luôn hiện ngay phía trên nút lưu. */
+.add-plan__alerts {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--color-border);
+  padding: 10px 20px 0;
+  background: #fffdfa;
+}
+
+.add-plan__message {
+  margin: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.add-plan__message.is-warning {
+  border: 1px solid var(--veg-border);
+  color: var(--veg-text);
+  background: var(--veg-bg);
+}
+
+.add-plan__message.is-info {
+  color: #5b4e42;
+  background: #f5eee6;
+}
+
+.add-plan__message.is-error {
+  color: #9b2c1f;
+  background: #fdeceb;
+}
+
+.add-plan__message button {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Thanh lưu ---------- */
+.add-plan__alerts + .add-plan__foot {
+  border-top: 0;
+}
+
+.add-plan__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--color-border);
+  padding: 12px 20px;
+  background: #fffdfa;
+}
+
+.add-plan__summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.add-plan__summary svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.add-plan__foot .button {
+  flex: none;
+}
+
+/* ---------- Điện thoại: tấm trượt từ đáy ---------- */
+@media (max-width: 560px) {
+  .modal-backdrop.add-plan-backdrop {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  .modal.add-plan {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .add-plan__head {
+    padding: 14px 10px 12px 16px;
+  }
+
+  .add-plan__thumbs img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .add-plan__body {
+    padding: 12px 14px 14px;
+  }
+
+  .add-plan__toolbar {
+    justify-content: space-between;
+  }
+
+  .add-plan__day {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .add-plan__day-head {
+    flex-flow: row wrap;
+    align-items: baseline;
+    grid-column: 1 / -1;
+    gap: 2px 8px;
+    padding: 2px 4px;
+  }
+
+  .add-plan__date {
+    font-size: 15px;
+  }
+
+  .add-plan__badges {
+    margin-left: auto;
+  }
+
+  .add-plan__alerts {
+    padding: 8px 14px 0;
+  }
+
+  .add-plan__foot {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 18px rgb(54 37 24 / 6%);
+  }
+}
+
+/* ---------- Thông báo nổi sau khi lưu ---------- */
+.plan-toast {
+  position: fixed;
+  z-index: 95;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: min(440px, calc(100vw - 24px));
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 10px 10px 10px 14px;
+  color: white;
+  background: #2b211a;
+  box-shadow: 0 14px 36px rgb(34 23 15 / 34%);
+  transform: translateX(-50%);
+  animation: plan-toast-in 200ms ease-out;
+}
+
+@keyframes plan-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+.plan-toast__icon {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  color: #2b211a;
+  background: #8fe0b4;
+}
+
+.plan-toast__body {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 2px;
+}
+
+.plan-toast__body strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.plan-toast__body small {
+  color: #e6d9cc;
+  font-size: 12px;
+}
+
+.plan-toast__link {
+  flex: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: #2b211a;
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.plan-toast__link:focus-visible,
+.plan-toast__close:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.plan-toast__close {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .plan-toast {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
+import { AddToPlanDialog } from '@/components/planner/AddToPlanDialog';
 import { CookedMark } from '@/components/recipes/CookedMark';
 import { RecipeCard } from '@/components/recipes/RecipeCard';
 import { RecipeHeroImage } from '@/components/recipes/RecipeHeroImage';
@@ -57,6 +58,7 @@ function RecipeDetails({ recipe }: { recipe: Recipe }) {
   const servings = chosenServings ?? householdServings ?? recipe.servings;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [planOpen, setPlanOpen] = useState(false);
   const favoritesQuery = useQuery({
     queryKey: favoriteRecipesQueryKey(user?.id),
     queryFn: () => apiRequest<FavoriteRecipe[]>('/favorites'),
@@ -200,12 +202,20 @@ function RecipeDetails({ recipe }: { recipe: Recipe }) {
               <AppIcon name={isFavorite ? 'check' : 'heart'} size={18} />{' '}
               {isFavorite ? t('Đã lưu món') : t('Lưu món')}
             </button>
-            <Link
+            <button
+              aria-haspopup="dialog"
               className="button button--outline"
-              to={`/planner?add=${encodeURIComponent(recipe.slug)}`}
+              onClick={() => setPlanOpen(true)}
+              type="button"
             >
               <AppIcon name="calendar" size={18} /> {t('Thêm vào kế hoạch')}
-            </Link>
+            </button>
+            <AddToPlanDialog
+              onClose={() => setPlanOpen(false)}
+              open={planOpen}
+              recipes={[recipe]}
+              servings={servings}
+            />
             {hasSteps ? <RecipeNarrator narration={narration} segments={narrationScript} /> : null}
             {/* Cùng nhóm nút để "Đánh dấu đã nấu" không lẻ một hàng riêng. */}
             <CookedMark servings={servings} slug={recipe.slug} />

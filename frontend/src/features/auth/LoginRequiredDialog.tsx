@@ -11,13 +11,20 @@ interface LoginRequiredDialogProps {
   onClose: () => void;
   /** Câu mô tả việc cần đăng nhập để làm (ví dụ lưu kế hoạch). */
   description: string;
+  /** Nơi quay lại sau khi đăng nhập; mặc định là trang hiện tại. */
+  returnTo?: string;
 }
 
 /**
  * Hộp thoại giữa màn hình mời đăng nhập khi khách thực hiện thao tác cần tài khoản.
  * Khách vẫn xem và thử trang; chỉ lúc lưu thật mới cần đăng nhập. Sau khi đăng nhập quay lại đúng trang.
  */
-export function LoginRequiredDialog({ description, onClose, open }: LoginRequiredDialogProps) {
+export function LoginRequiredDialog({
+  description,
+  onClose,
+  open,
+  returnTo: returnPath,
+}: LoginRequiredDialogProps) {
   const { t } = useI18n();
   const id = useId();
   const loginRef = useRef<HTMLAnchorElement>(null);
@@ -37,7 +44,7 @@ export function LoginRequiredDialog({ description, onClose, open }: LoginRequire
   }, [onClose, open]);
 
   if (!open) return null;
-  const returnTo = `${window.location.pathname}${window.location.search}`;
+  const returnTo = returnPath ?? `${window.location.pathname}${window.location.search}`;
 
   return (
     <div

@@ -167,6 +167,16 @@ export function numericLunarLabel(lunar: Pick<LunarDate, 'day' | 'month' | 'leap
   return `${lunar.day}/${lunar.month}${lunar.leap ? '*' : ''}`;
 }
 
+/** Giờ hiện tại (0–23) theo giờ Việt Nam. */
+export function vietnamHour(now = new Date()) {
+  const hour = new Intl.DateTimeFormat('en-GB', {
+    timeZone: VIETNAM_TIME_ZONE,
+    hour: '2-digit',
+    hourCycle: 'h23',
+  }).format(now);
+  return Number(hour) % 24;
+}
+
 /** Lấy ngày hiện tại theo giờ Việt Nam. */
 export function vietnamToday(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {

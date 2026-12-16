@@ -9,6 +9,7 @@ import {
   numericLunarLabel,
   shortLunarLabel,
   solarToLunar,
+  vietnamHour,
   vietnamToday,
 } from '@/lib/lunarCalendar';
 
@@ -63,5 +64,12 @@ describe('Vietnamese lunar calendar', () => {
   it('computes today in Vietnam time regardless of the device time zone', () => {
     expect(vietnamToday(new Date('2026-10-19T18:30:00Z'))).toBe('2026-10-20');
     expect(vietnamToday(new Date('2026-10-19T16:59:00Z'))).toBe('2026-10-19');
+  });
+
+  it('computes the hour in Vietnam time, with midnight as 0', () => {
+    expect(vietnamHour(new Date('2026-10-19T18:30:00Z'))).toBe(1);
+    expect(vietnamHour(new Date('2026-10-19T17:00:00Z'))).toBe(0);
+    expect(vietnamHour(new Date('2026-10-19T05:00:00Z'))).toBe(12);
+    expect(vietnamHour(new Date('2026-10-19T16:59:00Z'))).toBe(23);
   });
 });

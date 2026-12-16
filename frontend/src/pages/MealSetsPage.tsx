@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
+import { AddToPlanDialog } from '@/components/planner/AddToPlanDialog';
 import { fitDishPlate, guessDishPlateKind } from '@/components/recipes/dishPlate';
 import { dishImage } from '@/data/dishImages';
 import { describeHomeMeal, resolveHomeMealRecipes } from '@/data/homeMealPresentation';
@@ -13,7 +14,7 @@ import {
   selectHomeMealSuggestions,
 } from '@/data/homeMealSuggestions';
 import { getMealRole, getMealRoleLabel, hasVegetarianMealLabel } from '@/data/mealComposition';
-import { formatMinutes } from '@/data/recipes';
+import { formatMinutes, type Recipe } from '@/data/recipes';
 import { seasonOf } from '@/data/seasonalPicks';
 import { useDefaultServings } from '@/features/account/preferences';
 import { useI18n } from '@/features/i18n/I18nContext';
@@ -36,6 +37,10 @@ export function MealSetsPage() {
   const [refreshCount, setRefreshCount] = useState(0);
   const [recentMealKeys, setRecentMealKeys] = useState(readRecentHomeMealSuggestionKeys);
   const [failedDishImages, setFailedDishImages] = useState<Set<string>>(() => new Set());
+  // Mâm đang được thêm vào kế hoạch; hộp thoại chọn ngày/bữa mở ngay tại trang này.
+  const [planTarget, setPlanTarget] = useState<{ recipes: Recipe[]; servings: number } | null>(
+    null,
+  );
   const allSuggestions = useMemo(
     () => createHomeMealSuggestions(catalog, visitSeed, seasonOf(new Date())),
     [catalog, visitSeed],
@@ -260,8 +265,6 @@ export function MealSetsPage() {
                   t,
                   locale,
                 );
-                const plannerQuery = new URLSearchParams();
-                meal.recipeSlugs.forEach((slug) => plannerQuery.append('add', slug));
 
                 return (
                   <article
@@ -363,12 +366,14 @@ export function MealSetsPage() {
                       </ul>
 
                       <div className="meal-sets-page__actions">
-                        <Link
+                        <button
+                          aria-haspopup="dialog"
                           className="button button--primary"
-                          to={`/planner?${plannerQuery.toString()}`}
+                          onClick={() => setPlanTarget({ recipes: items, servings })}
+                          type="button"
                         >
                           {t('Thêm cả mâm vào kế hoạch')} <AppIcon name="arrow" size={16} />
-                        </Link>
+                        </button>
                         <Link className="button button--outline" to="/random-meal">
                           {t('Ghép mâm khác')}
                         </Link>
@@ -393,6 +398,12 @@ export function MealSetsPage() {
           )}
         </div>
       </section>
+      <AddToPlanDialog
+        onClose={() => setPlanTarget(null)}
+        open={planTarget !== null}
+        recipes={planTarget?.recipes ?? []}
+        servings={planTarget?.servings}
+      />
     </div>
   );
 }

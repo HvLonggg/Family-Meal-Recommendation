@@ -470,6 +470,18 @@ export const en: Record<string, string> = {
   'Các món trong mâm': 'Dishes in this meal',
   'Món lâu nhất: {time}': 'Longest dish: {time}',
   'Thêm cả mâm vào kế hoạch': 'Add the full meal to your plan',
+  // ---------- Hộp thoại thêm vào kế hoạch ----------
+  'Chọn ngày và bữa ăn': 'Choose a day and meal',
+  'Đã qua': 'Past',
+  'Đã có: {names}': 'Already planned: {names}',
+  'Sẽ thêm vào {date} · {meal}': 'Will be added to {date} · {meal}',
+  'Đã thêm vào {date} · {meal}': 'Added to {date} · {meal}',
+  '{count} món đã có sẵn nên không thêm lại.': '{count} already in this meal, not added again.',
+  'Ngày ăn chay chỉ nhận món chay. Không thêm được: {names}. Hãy chọn ngày khác.':
+    'Vegetarian days only take vegetarian dishes. Cannot add: {names}. Please pick another day.',
+  'Món này đã có trong bữa ăn đã chọn.': 'This dish is already in the selected meal.',
+  'Đăng nhập để lưu món vào kế hoạch của bạn. Món và bữa bạn vừa chọn sẽ được giữ lại sau khi đăng nhập.':
+    'Sign in to save dishes to your plan. The dishes and meal you picked will be kept after you sign in.',
   'Không biết hôm nay ăn gì?': 'Not sure what to eat today?',
   'Để vòng quay ghép mâm cơm giúp bạn': 'Let the spinner build a meal for you',
   'Chọn từ 3–6 món theo nhu cầu cân bằng, thanh nhẹ, nhanh gọn hoặc phù hợp cả nhà.':

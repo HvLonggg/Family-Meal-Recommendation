@@ -23,6 +23,21 @@ export function addDaysIso(value: string, days: number) {
   return new Date(Date.UTC(year!, month! - 1, day! + days)).toISOString().slice(0, 10);
 }
 
+/** Ngày YYYY-MM-DD thành Date địa phương lúc 12:00, để định dạng không bị lệch múi giờ. */
+export function isoToLocalDate(value: string) {
+  return new Date(`${value}T12:00:00`);
+}
+
+/** Ngày đầu tuần chứa `value` (YYYY-MM-DD); tuần bắt đầu Thứ Hai hoặc Chủ Nhật. */
+export function weekStartIso(value: string, sundayFirst = false) {
+  return addDaysIso(value, -((isoWeekdayOf(value) + (sundayFirst ? 1 : 0)) % 7));
+}
+
+/** Bảy ngày liên tiếp bắt đầu từ `start`. */
+export function weekDaysIso(start: string) {
+  return Array.from({ length: 7 }, (_, index) => addDaysIso(start, index));
+}
+
 export function isVegetarianRecipe(recipe: Pick<Recipe, 'category' | 'tags'>) {
   return recipe.category === 'Món chay' || recipe.tags.includes('Món chay');
 }

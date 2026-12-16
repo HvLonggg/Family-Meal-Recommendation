@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.modules.assistant import tips, traits
+from app.modules.assistant import pantry, tips, traits
 from app.modules.assistant.phrases import SUGGESTIONS, TEXT, TOPIC_TEXT, Language
 from app.modules.assistant.profile import topic_reply
 from app.modules.assistant.warm_cache import StaleWhileRevalidate
@@ -58,6 +58,8 @@ class RecipeEntry:
     prep_steps: tuple[str, ...] = ()
     steps: tuple[str, ...] = ()
     tips: tuple[str, ...] = ()
+    # Tên nguyên liệu giữ dấu, cùng thứ tự với ``ingredients`` (để nói "cần thêm nước dừa").
+    ingredient_names: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -97,6 +99,10 @@ class Intent:
     dish: str = ""
     # Tên gọi khác người dùng dùng cho món tìm thấy ("thịt kho tàu").
     alias: str = ""
+    # Nguyên liệu người dùng kể là đang có ("nhà còn trứng, cà chua"): gợi ý theo độ phủ.
+    pantry: tuple[pantry.Item, ...] = ()
+    # Người dùng tự đề xuất một món ("mình muốn nấu bánh xèo", "có bò lúc lắc không?").
+    proposed: bool = False
 
 
 @dataclass(slots=True)
@@ -332,6 +338,7 @@ def _build_catalog(session: Session) -> list[RecipeEntry]:
                 prep_steps=tuple(s.content for s in ordered if s.step_type in PREP_STEP_TYPES),
                 steps=tuple(s.content for s in ordered if s.step_type not in PREP_STEP_TYPES),
                 tips=tuple(line.strip() for line in tip_lines if line.strip()),
+                ingredient_names=tuple(item.name for item in recipe.ingredients),
             )
         )
     return entries
@@ -1119,6 +1126,81 @@ def _related(words: list[str], catalog: list[RecipeEntry]) -> list[RecipeEntry]:
     return [entry for _, entry in scored[:3]]
 
 
+# Người dùng tự nêu một món: "mình muốn nấu bánh xèo", "món bò lúc lắc có không?".
+_PROPOSE = (
+    re.compile(
+        r"(?:^| )(?:muon|dinh|thich|them|tinh|thu|can|hoc) (?:hoc )?(?:nau|lam|an)(?: thu)? "
+        r"(?:mon )?(?P<dish>.+)$"
+    ),
+    re.compile(
+        r"^(?:bep viet |kho |trong kho )?co (?:mon |cong thuc )?(?P<dish>.+?) "
+        r"(?:trong kho |khong|ko|k)(?: khong| ko)?$"
+    ),
+    re.compile(r"^(?:ban |minh )?(?:co )?(?:mon )?(?P<dish>.+?) (?:co|duoc) (?:khong|ko|k)$"),
+    re.compile(
+        r"(?:^| )(?:i want to|i d like to|id like to|i wanna|i would like to|let s) "
+        r"(?:cook|make|eat|try) (?P<dish>.+)$"
+    ),
+    re.compile(r"^(?:do you have|have you got) (?:a |the |any )?(?:recipe for )?(?P<dish>.+?)$"),
+)
+_PROPOSE_TAIL = re.compile(
+    r" (?:cho (?:ca nha|gia dinh|nha|\d+ nguoi|be|con|minh|toi|em)|toi nay|hom nay|trua nay|"
+    r"sang nay|cuoi tuan|ngay mai|o nha|nhe|nha|a|di|thu|voi|the nao|nhu the nao|ra sao|"
+    r"duoc khong|co khong|khong|ko|tonight|today|at home|please|recipe|ne|xem|nao)$"
+)
+_PROPOSE_HEAD = re.compile(r"^(?:nau|lam|an|mon|cook|make|a|an|the|some) ")
+_PROPOSE_STOP_TEXT = (
+    "cay ngot chua man nhe ngon re nhanh gion beo lanh nong thanh dam duong de don gian "
+    "mien tay dong hue bac trung nam cho nguoi be con gia dinh ca nha tet tiec sang trua toi "
+    "chieu khuya hom nay mai healthy something food dish ngay it dau mo khong rau cu qua "
+    "voi va dai khach ban an uong nhau lai gi nao j do day sao the nhu bua moi la ngon "
+    "thanh dam something anything good new"
+)
+_PROPOSE_STOP = frozenset(_PROPOSE_STOP_TEXT.split())
+_PROPOSE_REJECT_TEXT = "gi nao j sao the"
+_PROPOSE_REJECT = frozenset(_PROPOSE_REJECT_TEXT.split())
+
+
+def _proposal(text: str) -> list[str]:
+    """Tên món (đã bỏ dấu, tách từ) khi người dùng tự nêu một món cụ thể; [] nếu không phải."""
+    for pattern in _PROPOSE:
+        match = pattern.search(text)
+        if not match:
+            continue
+        dish = match.group("dish")
+        previous = None
+        while previous != dish:
+            previous = dish
+            dish = _PROPOSE_TAIL.sub("", f" {dish}").strip()
+            dish = _PROPOSE_HEAD.sub("", dish).strip()
+        words = dish.split()
+        if not words or len(words) > 6 or _PROPOSE_REJECT & set(words):
+            return []
+        if not [word for word in words if word not in GENERIC_NAME_WORDS | _PROPOSE_STOP]:
+            return []
+        # Chỉ là tên nguyên liệu ("muốn nấu đậu phụ"): để phần gợi ý theo nguyên liệu lo.
+        rest = f" {_fuse(dish)} "
+        for word in sorted(INGREDIENT_WORDS, key=len, reverse=True):
+            rest = rest.replace(f" {_fuse(word)} ", " ")
+        if not [word for word in rest.split() if word not in _PROPOSE_STOP]:
+            return []
+        return words
+    return []
+
+
+def _display(message: str, words: list[str]) -> str:
+    """Cụm tên món theo đúng cách người dùng viết (giữ dấu), viết hoa chữ đầu."""
+    original = tips.words(message)
+    norms = [normalize_search(word) for word in original]
+    size = len(words)
+    phrase = " ".join(words)
+    for start in range(len(norms) - size + 1):
+        if norms[start : start + size] == words:
+            phrase = " ".join(original[start : start + size])
+            break
+    return phrase[:1].upper() + phrase[1:]
+
+
 def _route(
     message: str, text: str, masked: str, intent: Intent, catalog: list[RecipeEntry]
 ) -> Intent:
@@ -1128,6 +1210,20 @@ def _route(
     if _has(text, *GENERAL_KNOWLEDGE) and not _food_related(masked, intent):
         intent.kind = "off_topic"
         return intent
+    proposal = _proposal(text) if not asks_how_to(message) else []
+    if intent.kind in ("recipe", "pick") and proposal:
+        intent.proposed = True
+    if not proposal and not (intent.kind in ("recipe", "pick") and asks_how_to(message)):
+        request = pantry.detect(message, catalog, asks_dishes=dish_ask)
+        if request is not None and (
+            intent.kind not in ("recipe", "pick") or (request.explicit and len(request.items) > 1)
+        ):
+            # "Nhà còn thịt ba chỉ, trứng, cà chua thì nấu gì": xếp món theo nguyên liệu đang có.
+            intent.kind = "suggest"
+            intent.pantry = request.items
+            intent.recipe = None
+            intent.candidates = []
+            return intent
     found = tips.find(message)
     if found and not dish_ask:
         intent.tip = found[0]
@@ -1146,8 +1242,8 @@ def _route(
         return intent
     if intent.kind in ("recipe", "pick", "topic"):
         return intent
-    if asks_how_to(message) and not dish_ask:
-        words = _recipe_core(masked).split()
+    if (asks_how_to(message) and not dish_ask) or proposal:
+        words = proposal or _recipe_core(masked).split()
         if words:
             contains = [
                 entry
@@ -1155,15 +1251,21 @@ def _route(
                 if all(word in entry.name_norm.split() for word in words)
                 or any(all(word in alias.split() for word in words) for alias in entry.alias_norms)
             ]
-            if 0 < len(contains) <= 3:
+            if contains and (len(contains) <= 3 or proposal):
+                # Nhiều kiểu cùng tên ("bánh xèo" Nam Bộ, miền Tây…): đưa ba kiểu gọn nhất.
+                contains = sorted(contains, key=lambda entry: len(entry.name_norm))[:3]
                 intent.kind = "pick" if len(contains) > 1 else "recipe"
                 intent.candidates = contains if len(contains) > 1 else []
                 intent.recipe = contains[0] if len(contains) == 1 else None
+                intent.proposed = bool(proposal)
                 return intent
             if not contains:
                 intent.kind = "unknown_dish"
-                intent.dish = _dish_phrase(message, " ".join(words))
+                intent.dish = (
+                    _display(message, words) if proposal else _dish_phrase(message, " ".join(words))
+                )
                 intent.candidates = _related(words, catalog)
+                intent.proposed = bool(proposal)
                 return intent
     for diet, phrases in DIETS.items():
         if _has(text, *phrases):
@@ -1812,28 +1914,230 @@ def _tip_reply(intent: Intent, catalog: list[RecipeEntry], rng: random.Random) -
     )
 
 
-def _unknown_dish_reply(intent: Intent, language: Language) -> EngineReply:
-    """Món kho chưa có: nói thật, không đoán định lượng, không chèn món ngẫu nhiên."""
+def fresh(options: tuple[str, ...] | list[str], previous: str, rng: random.Random) -> str:
+    """Chọn một câu khác với câu mở đầu/câu hỏi của lượt trước để lời thoại không lặp lại."""
+    previous_norm = _norm(previous)
+
+    def stem(option: str) -> str:
+        return _norm(option.split("{", 1)[0])[:24]
+
+    unused = [option for option in options if not stem(option) or stem(option) not in previous_norm]
+    return rng.choice(unused or list(options))
+
+
+def _join(labels: list[str] | tuple[str, ...], language: Language) -> str:
+    items = list(dict.fromkeys(labels))
+    if len(items) <= 1:
+        return "".join(items)
+    joiner = " và " if language == "vi" else " and "
+    return ", ".join(items[:-1]) + joiner + items[-1]
+
+
+PROPOSED_OPENERS: dict[Language, tuple[str, ...]] = {
+    "vi": ("Có chứ! ", "Có ngay đây, ", "Kho Bếp Việt có món này nè: ", "Chọn chuẩn đó! "),
+    "en": ("Yes, we have it! ", "Good pick! ", "It's in the catalog: "),
+}
+PROPOSED_PICK: dict[Language, tuple[str, ...]] = {
+    "vi": (
+        "Bếp Việt có mấy kiểu cho món này, bạn muốn thử kiểu nào?",
+        "Món này kho có vài phiên bản, bạn chọn kiểu nào?",
+        "Có luôn, còn có mấy kiểu để chọn nữa:",
+    ),
+    "en": ("We have a few versions — which one do you fancy?", "A few takes on that one:"),
+}
+SUBMIT_ACTION: dict[Language, dict[str, str]] = {
+    "vi": {"label": "Đề xuất món này cho Bếp Việt", "to": "/submit-recipe"},
+    "en": {"label": "Suggest this dish to Bếp Việt", "to": "/submit-recipe"},
+}
+_UNKNOWN_OPENERS: dict[Language, tuple[str, ...]] = {
+    "vi": (
+        "Tiếc ghê, **{dish}** chưa có trong kho công thức Bếp Việt.",
+        "Mình tìm kỹ rồi, **{dish}** hiện chưa có trong kho Bếp Việt.",
+        "**{dish}** nghe hấp dẫn đó, nhưng món này chưa có trong kho Bếp Việt.",
+    ),
+    "en": (
+        "**{dish}** isn't in the Bếp Việt recipe catalog yet.",
+        "I looked — **{dish}** isn't in our catalog yet.",
+    ),
+}
+
+
+def _unknown_dish_reply(
+    intent: Intent, language: Language, rng: random.Random, previous: str = ""
+) -> EngineReply:
+    """Món kho chưa có: nói thật, không đoán định lượng, chỉ gợi ý món thật sự gần giống."""
     dish = intent.dish or ("Món này" if language == "vi" else "That dish")
     related = intent.candidates
     actions = [
         {"label": "Xem kho món" if language == "vi" else "Browse recipes", "to": "/recipes"},
-        {"label": "Đề xuất món" if language == "vi" else "Submit a recipe", "to": "/submit-recipe"},
+        SUBMIT_ACTION[language],
     ]
+    lead = fresh(_UNKNOWN_OPENERS[language], previous, rng).format(dish=dish)
     if language == "en":
         near = f" Closest in our catalog: {_names(related, language)}." if related else ""
         content = (
-            f"**{dish}** isn't in the Bếp Việt recipe catalog yet, so I won't guess amounts "
-            f"for you.{near} You can browse the catalog or submit the recipe for the team to add."
+            f"{lead} I can't look it up right now, so I won't guess amounts for you.{near} "
+            "Ask me again a bit later and I'll fetch a proper method — or submit the recipe so "
+            "the team can add it."
         )
         return EngineReply(content=content, recipes=related, actions=actions, intent=intent)
-    near = f" Trong kho có món gần giống: {_names(related, language)}." if related else ""
+    near = (
+        f"\n\nTrong kho có món gần giống, bạn xem thử: {_names(related, language)}."
+        if related
+        else ""
+    )
     content = (
-        f"**{dish}** hiện chưa có trong kho công thức của Bếp Việt, và lúc này mình chưa tra cứu "
-        f"được nguồn bên ngoài nên không muốn đưa định lượng phỏng đoán.{near} Bạn có thể xem các "
-        "món đang có trong Kho món, hoặc gửi công thức qua **Đề xuất món** để đội ngũ bổ sung."
+        f"{lead} Lúc này mình chưa tra cứu được nguồn bên ngoài nên không muốn đưa định lượng "
+        f"phỏng đoán.{near}\n\nBạn hỏi lại sau ít phút để mình tra cách làm, hoặc nếu nhà có "
+        "công thức ngon thì gửi qua **Đề xuất món** cho đội ngũ bổ sung nhé."
     )
     return EngineReply(content=content, recipes=related, actions=actions, intent=intent)
+
+
+# ---------------------------------------------------------------------------
+# Gợi ý theo nguyên liệu đang có.
+# ---------------------------------------------------------------------------
+_PANTRY_OPENERS: dict[Language, tuple[str, ...]] = {
+    "vi": (
+        "Có {items} là nấu được mấy món này rồi:",
+        "Với {items}, mình thấy hợp nhất là:",
+        "Tận dụng {items} thì thử mấy món này nhé:",
+        "Nguyên liệu vậy là đủ xoay xở ngon lành:",
+        "Từ {items}, mình chọn giúp mấy món:",
+    ),
+    "en": (
+        "With {items}, these work well:",
+        "Here's what I'd cook with {items}:",
+        "Good haul! A few ideas:",
+    ),
+}
+_PANTRY_QUESTIONS: dict[Language, tuple[str, ...]] = {
+    "vi": (
+        "Bạn thích món mặn ăn với cơm hay món canh cho nhẹ bụng?",
+        "Nhà mình mấy người ăn, để mình tính khẩu phần giúp?",
+        "Bạn muốn mình chỉ cách nấu món nào trước?",
+        "Còn rau gì nữa không, mình ghép thêm một món canh cho đủ bữa?",
+    ),
+    "en": (
+        "Want the steps for one of these?",
+        "How many people are eating?",
+        "Got any greens too? I can add a soup.",
+    ),
+}
+_PANTRY_READY: dict[Language, tuple[str, ...]] = {
+    "vi": ("không phải mua thêm gì ngoài gia vị cơ bản", "đủ nguyên liệu chính rồi"),
+    "en": ("nothing else to buy beyond basic seasonings", "you already have the main bits"),
+}
+_PANTRY_WEAK: dict[Language, str] = {
+    "vi": (
+        "Kho Bếp Việt chưa có nhiều món dùng trọn chừng này nguyên liệu. Khi trợ lý AI sẵn sàng, "
+        "mình có thể gợi ý thêm món ngoài kho kèm cách làm — bạn hỏi lại sau chút nhé."
+    ),
+    "en": (
+        "Our catalog doesn't have many dishes that use all of these. When the AI assistant is "
+        "available I can suggest dishes from outside the catalog with a short method — try "
+        "asking again a bit later."
+    ),
+}
+
+
+def pantry_matches(intent: Intent, catalog: list[RecipeEntry]) -> list[pantry.Match]:
+    """Món trong kho xếp theo độ phủ nguyên liệu người dùng có (đã lọc kiêng/dị ứng/chế độ ăn)."""
+    pool = _filtered(
+        replace(intent, include=[], categories=intent.categories & {"Món chay"}),
+        catalog,
+        strict=False,
+    )
+    if "Món tráng miệng" not in intent.categories:
+        pool = [entry for entry in pool if entry.category != "Món tráng miệng"]
+    excluded = [keyword for word in intent.exclude for keyword in _keywords(word)]
+    items = [
+        item
+        for item in intent.pantry
+        if not any(_has(_fuse(item.norm), _fuse(keyword)) for keyword in excluded)
+    ]
+    return pantry.rank(items, pool)
+
+
+def pick_pantry(matches: list[pantry.Match], limit: int = 3) -> list[pantry.Match]:
+    """Món tốt nhất trước; các món sau ưu tiên dùng tới nguyên liệu chưa được dùng."""
+    if not matches:
+        return []
+    # Không độn thêm món kém xa món tốt nhất (thiếu gần hết nguyên liệu).
+    head = [match for match in matches[:12] if match.score >= matches[0].score - 0.9]
+    picks = [head[0]]
+    covered = set(head[0].used)
+    while len(picks) < min(limit, len(head)):
+        rest = [match for match in head if match not in picks]
+        novel = next(
+            (
+                match
+                for match in rest
+                if set(match.used) - covered and match.score >= head[0].score - 0.6
+            ),
+            None,
+        )
+        chosen = novel or rest[0]
+        picks.append(chosen)
+        covered |= set(chosen.used)
+    return picks
+
+
+def pantry_weak(matches: list[pantry.Match], items: tuple[pantry.Item, ...]) -> bool:
+    """Kho có ít hơn hai món nấu được ngay/chỉ thiếu ít thứ, hoặc có nguyên liệu chính của người
+    dùng ("cá hồi") không món tốt nào dùng tới."""
+    good = [match for match in matches[:8] if match.good]
+    used = {label for match in good for label in match.used}
+    mains = [item.label for item in items if not pantry.is_staple(item.norm)]
+    return len(good) < 2 or any(label not in used for label in mains)
+
+
+def _pantry_reply(
+    intent: Intent,
+    catalog: list[RecipeEntry],
+    language: Language,
+    rng: random.Random,
+    previous: str,
+) -> EngineReply:
+    matches = pantry_matches(intent, catalog)
+    picks = pick_pantry(matches)
+    labels = [item.label for item in intent.pantry if not pantry.is_staple(item.norm)]
+    items = _join(labels[:4], language) or ("mấy nguyên liệu này" if language == "vi" else "those")
+    question = fresh(_PANTRY_QUESTIONS[language], previous, rng)
+    if not picks:
+        content = (
+            f"Mình chưa thấy món nào trong kho Bếp Việt dùng {items}. {_PANTRY_WEAK['vi']}"
+            if language == "vi"
+            else f"I couldn't find a catalog dish that uses {items}. {_PANTRY_WEAK['en']}"
+        )
+        return EngineReply(content=content, suggestions=SUGGESTIONS[language][:3], intent=intent)
+    lines = [fresh(_PANTRY_OPENERS[language], previous, rng).format(items=items)]
+    for match in picks:
+        used = _join(match.used, language)
+        if match.missing:
+            extra = ", ".join(match.missing[:3])
+            if len(match.missing) > 3:
+                more = len(match.missing) - 3
+                extra += f" và {more} thứ nữa" if language == "vi" else f" and {more} more"
+            need = f"cần thêm {extra}" if language == "vi" else f"you'd need {extra}"
+        else:
+            need = rng.choice(_PANTRY_READY[language])
+        uses = f"dùng {used}" if language == "vi" else f"uses your {used}"
+        lines.append(f"- **{match.entry.name}** — {uses}; {need}.")
+    if pantry_weak(matches, intent.pantry):
+        lines += ["", _PANTRY_WEAK[language]]
+    lines += ["", question]
+    suggestions = (
+        [f"Cách nấu {match.entry.name}" for match in picks[:2]] + ["Gợi ý cả mâm cơm"]
+        if language == "vi"
+        else [f"How to cook {match.entry.name}" for match in picks[:2]] + ["Build a full meal"]
+    )
+    return EngineReply(
+        content="\n".join(lines),
+        recipes=[match.entry for match in picks],
+        suggestions=suggestions,
+        intent=intent,
+    )
 
 
 # Món đắt hoặc cầu kỳ không hợp thực đơn tiết kiệm hằng ngày.
@@ -1962,8 +2266,11 @@ def reply(
     rng: random.Random | None = None,
     preferences: Preferences | None = None,
     hints: bool = True,
+    previous: str = "",
 ) -> EngineReply:
-    """``hints=False``: bỏ lời mời "bấm vào món/đổi món" để hội thoại không lặp lại gợi ý."""
+    """``hints=False``: bỏ lời mời "bấm vào món/đổi món" để hội thoại không lặp lại gợi ý.
+
+    ``previous``: câu trả lời ngay trước đó, để câu mở đầu/câu hỏi lượt này không lặp lại."""
     rng = rng or random.Random()
     combined = f"{message}\n{attachment_text}".strip()
     intent = parse_intent(combined, catalog)
@@ -1986,7 +2293,10 @@ def reply(
         return _tip_reply(intent, catalog, rng)
 
     if intent.kind == "unknown_dish":
-        return _unknown_dish_reply(intent, language)
+        return _unknown_dish_reply(intent, language, rng, previous)
+
+    if intent.kind == "suggest" and intent.pantry:
+        return _pantry_reply(intent, catalog, language, rng, previous)
 
     if intent.kind == "plan":
         return _plan_reply(intent, catalog, language, avoid=avoid or set(), rng=rng)
@@ -1997,10 +2307,12 @@ def reply(
 
     if intent.kind == "recipe" and intent.recipe:
         entry = intent.recipe
-        ingredients = ", ".join(sorted(set(entry.ingredients))[:8])
+        mains = [label for _, label in pantry.main_ingredients(entry)]
+        ingredients = ", ".join(mains[:6] or sorted(set(entry.ingredients))[:8])
+        opener = fresh(PROPOSED_OPENERS[language], previous, rng) if intent.proposed else ""
         if language == "vi":
             content = (
-                f"**{entry.name}** — {entry.excerpt}\n\n"
+                f"{opener}**{entry.name}** — {entry.excerpt}\n\n"
                 f"- Thời gian: khoảng {entry.minutes} phút · độ khó {entry.difficulty.lower()}\n"
                 f"- Khẩu phần gốc: {entry.servings} người\n"
                 f"- Nguyên liệu chính: {ingredients}\n\n"
@@ -2009,7 +2321,7 @@ def reply(
             suggestions = [f"Món ăn kèm với {entry.name}", "Món khác tương tự", "Gợi ý cả mâm cơm"]
         else:
             content = (
-                f"**{entry.name}** — {entry.excerpt}\n\n"
+                f"{opener}**{entry.name}** — {entry.excerpt}\n\n"
                 f"- Time: about {entry.minutes} min\n- Serves {entry.servings}\n\n"
                 "Open the recipe for step-by-step instructions and read-aloud mode."
             )
@@ -2017,11 +2329,14 @@ def reply(
         return EngineReply(content=content, recipes=[entry], suggestions=suggestions, intent=intent)
 
     if intent.kind == "pick" and intent.candidates:
-        lead = (
-            "Có vài món trùng tên bạn nhắc, bạn muốn xem món nào?"
-            if language == "vi"
-            else "A few dishes match that name — which one?"
-        )
+        if intent.proposed:
+            lead = fresh(PROPOSED_PICK[language], previous, rng)
+        else:
+            lead = (
+                "Có vài món trùng tên bạn nhắc, bạn muốn xem món nào?"
+                if language == "vi"
+                else "A few dishes match that name — which one?"
+            )
         return EngineReply(
             content=f"{lead} {_names(intent.candidates, language)}.",
             recipes=intent.candidates,

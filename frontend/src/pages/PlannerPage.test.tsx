@@ -91,13 +91,13 @@ function jsonResponse(payload: unknown, status = 200) {
   });
 }
 
-function renderPlanner() {
+function renderPlanner(path = '/') {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[path]}>
         <PlannerPage />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -323,6 +323,25 @@ describe('planner page', () => {
     );
     expect(screen.getAllByRole('button', { name: /^Thêm món vào / }).length).toBeGreaterThan(0);
     expect(window.localStorage.getItem('bep-viet:planner-view-mode')).toBe('edit');
+  });
+
+  it('opens the add dialog from an ?add= link with the requested dishes, day and meal', async () => {
+    renderPlanner('/planner?add=test-dish-2&add=test-dish-4&date=2026-12-18&meal=lunch');
+
+    const dialog = await screen.findByRole('dialog', { name: 'Chọn món cho bữa ăn' });
+    expect(within(dialog).getByDisplayValue('2026-12-18')).toBeInTheDocument();
+    expect(within(dialog).getByRole('combobox')).toHaveValue('lunch');
+    const selected = within(dialog).getByRole('region', { name: 'Món đã chọn' });
+    expect(within(selected).getByText('Món kiểm thử 3')).toBeInTheDocument();
+    expect(within(selected).getByText('Món kiểm thử 5')).toBeInTheDocument();
+  });
+
+  it('defaults an ?add= link without day and meal to today dinner and ignores bad values', async () => {
+    renderPlanner('/planner?add=test-dish-2&date=tomorrow&meal=supper');
+
+    const dialog = await screen.findByRole('dialog', { name: 'Chọn món cho bữa ăn' });
+    expect(within(dialog).getByDisplayValue(vietnamToday())).toBeInTheDocument();
+    expect(within(dialog).getByRole('combobox')).toHaveValue('dinner');
   });
 
   it('lets guests try the calendar and asks them to sign in only when saving a meal', async () => {

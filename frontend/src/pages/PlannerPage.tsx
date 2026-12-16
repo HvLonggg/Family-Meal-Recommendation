@@ -68,6 +68,8 @@ import {
   vegetarianOverrides,
   vegetarianRulesFrom,
 } from '@/features/planner/plannerCalendar';
+import { readPlannerDeepLink } from '@/features/planner/addToPlan';
+import { invalidatePlannerQueries } from '@/features/planner/plannerCache';
 import { PlannerHistoryCalendar } from '@/features/planner/PlannerHistoryCalendar';
 import { PlannerWeekOverview } from '@/features/planner/PlannerWeekOverview';
 import {
@@ -338,14 +340,7 @@ export function PlannerPage() {
     enabled: shoppingOpen && Boolean(user),
   });
 
-  const invalidatePlanner = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['planner-items', user?.id] }),
-      queryClient.invalidateQueries({ queryKey: plannerHistoryQueryKey(user?.id) }),
-      queryClient.invalidateQueries({ queryKey: ['planner-meal-history', user?.id] }),
-      queryClient.invalidateQueries({ queryKey: ['planner-history-days', user?.id] }),
-      queryClient.invalidateQueries({ queryKey: ['planner-shopping', user?.id] }),
-    ]);
+  const invalidatePlanner = () => invalidatePlannerQueries(queryClient, user?.id);
 
   const addMutation = useMutation({
     mutationFn: addPlanMeal,
@@ -625,12 +620,15 @@ export function PlannerPage() {
     setSelectedSlugs(slugs);
   };
 
-  const requestedToken = JSON.stringify([...new Set(searchParams.getAll('add').filter(Boolean))]);
+  // ?add=slug&add=slug[&date=YYYY-MM-DD&meal=dinner]: liên kết mở sẵn hộp thoại thêm món
+  // (khách đăng nhập xong quay lại đây với đúng món, ngày và bữa đã chọn).
+  const requestedLink = readPlannerDeepLink(searchParams);
+  const requestedToken = requestedLink.slugs.length ? JSON.stringify(requestedLink) : '';
   const [handledAddToken, setHandledAddToken] = useState<string | null>(null);
   // Mở hộp thoại từ liên kết ?add=… ngay trong lúc render (mẫu "điều chỉnh state theo props"),
   // tránh setState đồng bộ trong effect; effect bên dưới chỉ xóa tham số khỏi URL.
-  if (requestedToken !== '[]' && requestedToken !== handledAddToken && user) {
-    const requestedSlugs = JSON.parse(requestedToken) as string[];
+  if (requestedToken !== '' && requestedToken !== handledAddToken && user) {
+    const requestedSlugs = requestedLink.slugs;
     const requestedRecipes = requestedSlugs
       .map((slug) => catalogBySlug.get(slug))
       .filter((recipe): recipe is Recipe => Boolean(recipe));
@@ -644,7 +642,7 @@ export function PlannerPage() {
     setVisibleCount(recipeBatchSize);
     setServings(defaultServings);
     setVegetarianFilter(null);
-    setAddTarget({ date: today, mealType: 'dinner' });
+    setAddTarget({ date: requestedLink.date ?? today, mealType: requestedLink.meal ?? 'dinner' });
     if (missingCount && overflowCount) {
       setFeedback(
         t('Đã bỏ {missing} món không còn trong kho và giữ tối đa {limit} món.', {
@@ -668,7 +666,7 @@ export function PlannerPage() {
       setFeedback('');
     }
   }
-  const addTokenHandled = requestedToken !== '[]' && requestedToken === handledAddToken;
+  const addTokenHandled = requestedToken !== '' && requestedToken === handledAddToken;
   useEffect(() => {
     if (addTokenHandled) setSearchParams({}, { replace: true });
   }, [addTokenHandled, setSearchParams]);
