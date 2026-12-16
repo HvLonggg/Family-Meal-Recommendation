@@ -1,4 +1,4 @@
-import { recipeMinutes, type Recipe } from '@/data/recipes';
+import { recipeActiveMinutes, type Recipe } from '@/data/recipes';
 import {
   describeMealComposition,
   getMealRole,
@@ -216,7 +216,7 @@ export function createHomeMealSuggestions(
     if (seenCombinations.has(combinationKey)) return [];
     seenCombinations.add(combinationKey);
 
-    const time = Math.max(...mealRecipes.map(recipeMinutes));
+    const time = Math.max(...mealRecipes.map(recipeActiveMinutes));
     // Tên mâm theo món chính, kể cả khi mâm được ghép quanh món canh hoặc món rau.
     const mainName = mealRecipes[0]!.name;
     return [

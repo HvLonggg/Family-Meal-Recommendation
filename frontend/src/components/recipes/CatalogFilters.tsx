@@ -122,7 +122,7 @@ function QuickFacetGroup({
             type="button"
           >
             <AppIcon name={selected.includes(option.id) ? 'check' : 'plus'} size={15} />
-            {t(option.label)}
+            <span className="catalog-filters__quick-chip-label">{t(option.label)}</span>
           </button>
         ))}
         {hiddenCount > 0 || expanded ? (
@@ -157,7 +157,9 @@ export function CatalogFilters({
   const { t } = useI18n();
   const id = useId();
   const activeId = useId();
+  const quickId = useId();
   const [open, setOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
   const [showAllActive, setShowAllActive] = useState(false);
   const ingredientOptions = ingredientGroups.flatMap(({ options }) => options);
   const active = [
@@ -205,7 +207,26 @@ export function CatalogFilters({
           </button>
         ) : null}
       </div>
-      <div className="catalog-filters__quick" aria-label={t('Bộ lọc nhanh')} role="group">
+      <button
+        aria-controls={quickId}
+        aria-expanded={quickOpen}
+        className="catalog-filters__quick-toggle"
+        onClick={() => setQuickOpen((current) => !current)}
+        type="button"
+      >
+        <span>{t('Bộ lọc nhanh')}</span>
+        {ingredients.length + methods.length > 0 ? (
+          <span className="catalog-filters__count">{ingredients.length + methods.length}</span>
+        ) : null}
+        <AppIcon name="chevron" size={16} />
+      </button>
+      <div
+        aria-label={t('Bộ lọc nhanh')}
+        className="catalog-filters__quick"
+        data-compact-collapsed={!quickOpen}
+        id={quickId}
+        role="group"
+      >
         {ingredientGroups.map((group) => (
           <QuickFacetGroup
             group={group}

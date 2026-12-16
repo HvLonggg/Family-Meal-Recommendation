@@ -1,4 +1,4 @@
-import { recipeMinutes, type Recipe } from '@/data/recipes';
+import { recipeActiveMinutes, type Recipe } from '@/data/recipes';
 import { recipeSearchRank } from '@/data/recipeSearch';
 import {
   getCatalogCategory,
@@ -355,11 +355,11 @@ export function sortCatalogRecipes(
   return [...recipes].sort((a, b) => {
     const rank =
       sort === 'quick'
-        ? recipeMinutes(a) - recipeMinutes(b)
+        ? recipeActiveMinutes(a) - recipeActiveMinutes(b)
         : sort === 'easy'
-          ? difficulty(a) - difficulty(b) || recipeMinutes(a) - recipeMinutes(b)
+          ? difficulty(a) - difficulty(b) || recipeActiveMinutes(a) - recipeActiveMinutes(b)
           : sort === 'few-ingredients'
-            ? ingredientCount(a) - ingredientCount(b) || recipeMinutes(a) - recipeMinutes(b)
+            ? ingredientCount(a) - ingredientCount(b) || recipeActiveMinutes(a) - recipeActiveMinutes(b)
             : sort === 'relevant'
               ? (relevance.get(b) ?? 0) - (relevance.get(a) ?? 0)
               : 0;

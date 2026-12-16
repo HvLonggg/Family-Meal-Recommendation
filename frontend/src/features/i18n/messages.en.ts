@@ -393,6 +393,8 @@ export const en: Record<string, string> = {
   'Ảnh chụp có giấy phép mở': 'Openly licensed photo',
   'Ảnh minh họa của Bếp Việt': 'Bep Viet illustration',
   'Tổng thời gian': 'Total time',
+  'Thời gian thao tác': 'Active preparation and cooking time',
+  'Tổng thời gian gồm chờ: {duration}': 'Total time including waiting: {duration}',
   'Độ khó': 'Difficulty',
   'Khẩu phần gốc': 'Base servings',
   'Đã lưu món': 'Saved',
@@ -2252,6 +2254,7 @@ export const en: Record<string, string> = {
   'Khớp từ khóa nhất': 'Best keyword match',
   'Bộ lọc món ăn': 'Dish filters',
   'Bộ lọc nhanh': 'Quick filters',
+  'Danh sách món ăn': 'Recipe list',
   'Chọn theo khẩu vị': 'Find your favourites',
   'Có thể chọn nhiều trong mỗi nhóm': 'Choose one or more options in each group',
   'Trong cùng nhóm khớp một lựa chọn; các nhóm kết hợp với nhau.':

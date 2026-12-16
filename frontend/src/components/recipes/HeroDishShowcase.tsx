@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
-import { formatMinutes, getRecipe, recipeMinutes, recipes, type Recipe } from '@/data/recipes';
+import { formatMinutes, getRecipe, recipeActiveMinutes, recipes, type Recipe } from '@/data/recipes';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { useRecipeCatalogReady } from '@/features/i18n/recipeContent';
 import { fitDishCutout } from '@/lib/fitDishCutout';
@@ -151,7 +151,7 @@ export function HeroDishShowcase() {
           <AppIcon name="clock" />
         </span>
         <div className="hero-float__swap" key={dish.slug}>
-          <strong>{formatMinutes(recipeMinutes(dish), t)}</strong>
+          <strong>{formatMinutes(recipeActiveMinutes(dish), t)}</strong>
           <small>{t('Khẩu phần {count} người', { count: dish.servings })}</small>
         </div>
       </div>

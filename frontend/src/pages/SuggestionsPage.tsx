@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 import { AppIcon } from '@/components/common/AppIcon';
 import { RecipeCard } from '@/components/recipes/RecipeCard';
-import { recipeMinutes, recipes, type Recipe } from '@/data/recipes';
+import { recipeActiveMinutes, recipeMinutes, recipes, type Recipe } from '@/data/recipes';
 import { dietaryConflicts, useUserPreferences } from '@/features/account/preferences';
 import type { UserPreferences } from '@/features/auth/types';
 import { useI18n } from '@/features/i18n/I18nContext';
@@ -26,7 +26,7 @@ const options: SuggestionOption[] = [
     matches: (recipe, preferences) =>
       dietaryConflicts(recipe, preferences.dietary_tags).length === 0 &&
       (!preferences.max_cooking_minutes ||
-        recipeMinutes(recipe) <= preferences.max_cooking_minutes) &&
+        recipeActiveMinutes(recipe) <= preferences.max_cooking_minutes) &&
       (!preferences.preferred_regions.length ||
         preferences.preferred_regions.some(
           (region) => recipe.region === region || recipe.regions?.includes(region),
@@ -36,7 +36,7 @@ const options: SuggestionOption[] = [
     id: 'quick',
     label: 'Dưới 30 phút',
     description: 'Món nấu nhanh cho ngày bận rộn.',
-    matches: (recipe) => recipeMinutes(recipe) <= 30,
+    matches: (recipe) => recipeActiveMinutes(recipe) <= 30,
   },
   {
     id: 'greens',

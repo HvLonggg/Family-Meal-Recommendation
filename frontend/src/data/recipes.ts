@@ -690,8 +690,12 @@ export function setRecipeDictionary(next: RecipeDictionary | null) {
   publishCatalog();
 }
 
+export function recipeActiveMinutes(recipe: Recipe) {
+  return recipe.prepMinutes + recipe.cookMinutes;
+}
+
 export function recipeMinutes(recipe: Recipe) {
-  return recipe.prepMinutes + recipe.cookMinutes + (recipe.passiveMinutes ?? 0);
+  return recipeActiveMinutes(recipe) + (recipe.passiveMinutes ?? 0);
 }
 
 type FormatText = (text: string, vars?: Record<string, string | number>) => string;

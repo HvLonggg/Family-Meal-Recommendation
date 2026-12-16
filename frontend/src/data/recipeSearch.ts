@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { getRecipeCatalog, recipeMinutes, type Recipe } from '@/data/recipes';
+import { getRecipeCatalog, recipeActiveMinutes, type Recipe } from '@/data/recipes';
 import {
   accentKey,
   FUZZY_MIN_LENGTH,
@@ -423,7 +423,7 @@ function parseRecipeQuery(query: string): RecipeQuery {
     if (facet === 'easy') {
       filters.push((item) => ['de', 'easy'].includes(normalizeSearchText(item.difficulty)));
     }
-    if (facet === 'quick') filters.push((item) => recipeMinutes(item) <= 30);
+    if (facet === 'quick') filters.push((item) => recipeActiveMinutes(item) <= 30);
   }
 
   const regionMatch = remainingQuery.match(
@@ -444,7 +444,7 @@ function parseRecipeQuery(query: string): RecipeQuery {
   const timeMatch = remainingQuery.match(TIME_QUERY_PATTERN);
   if (timeMatch) {
     const maxMinutes = Number(timeMatch[1]);
-    filters.push((item) => recipeMinutes(item) <= maxMinutes);
+    filters.push((item) => recipeActiveMinutes(item) <= maxMinutes);
     remainingQuery = remainingQuery.replace(timeMatch[0], ' ').replace(/\s+/g, ' ').trim();
     remainingQuery = remainingQuery
       .split(' ')
@@ -555,10 +555,8 @@ type SearchIndex = {
   vocabularyKeys: Set<string>;
   /** Chỉ tên nguyên liệu: dùng cho một từ kiểu nguyên liệu khi các từ còn lại khớp tên. */
   ingredient: SearchField;
-  /** Nguyên liệu, thẻ, loại món: dùng khi từ khóa chỉ có một từ (“gà”). */
+  /** Từ vựng phụ để giới hạn ứng viên ở bước dò gần; không khớp trực tiếp. */
   broad: SearchField;
-  broadNorms: Set<string>;
-  broadKeys: Set<string>;
   /** Nguyên liệu, thẻ, loại món, vùng miền: chỉ khớp khi cả cụm nằm liền trong một mục. */
   phrases: SearchField[];
 };
@@ -668,8 +666,6 @@ function recipeSearchIndex(recipe: Recipe): SearchIndex {
     vocabularyKeys: new Set(),
     ingredient: searchField(ingredientNames.join(' · ')),
     broad,
-    broadNorms: new Set(broad.norms),
-    broadKeys: new Set(broad.keys),
     phrases: [
       ...ingredientTexts,
       recipe.region,
@@ -779,10 +775,8 @@ function fieldHasPhrase(field: SearchField, terms: QueryTerm[], tier: Tier) {
   return false;
 }
 
-function broadHasTerm(index: SearchIndex, term: QueryTerm, tier: Tier) {
-  if (tier === 0)
-    return term.exact ? index.broadKeys.has(term.key) : index.broadNorms.has(term.norm);
-  return termInField(term, index.broad, tier, true, 1);
+function ingredientHasTerm(index: SearchIndex, term: QueryTerm, tier: Tier) {
+  return termInField(term, index.ingredient, tier, true, 1);
 }
 
 type TextMatch = 'name' | 'alias' | 'mixed' | 'phrase' | 'ingredient';
@@ -822,7 +816,7 @@ function textMatchAt(
   if (index.aliases.some((field) => fieldHasTerms(field, terms, tier))) return 'alias';
   // Khớp qua nguyên liệu/thẻ không dùng tiền tố đang gõ dở: tránh “gà ran” → “Cơm rang”.
   if (terms.length === 1 && !namesOnly) {
-    return broadHasTerm(index, terms[0]!, tier) ? 'ingredient' : null;
+    return ingredientHasTerm(index, terms[0]!, tier) ? 'ingredient' : null;
   }
   if (usesPrefix(tier) || terms.length === 1) return null;
   for (let skip = 0; skip < terms.length; skip += 1) {
