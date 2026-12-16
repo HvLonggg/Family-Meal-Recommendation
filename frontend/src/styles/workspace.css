@@ -4497,3 +4497,24 @@ html[data-reduce-motion='true'] *::after {
     display: none;
   }
 }
+
+/* Popup chung: rộng hơn trên laptop; trên điện thoại vừa khít màn hình, không tràn ngang. */
+@media (min-width: 1024px) {
+  .modal {
+    width: min(880px, 92vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+    overflow-x: hidden;
+    border-radius: 20px;
+  }
+
+  .modal :where(p, h2, h3, strong, span, li, label) {
+    overflow-wrap: anywhere;
+  }
+}

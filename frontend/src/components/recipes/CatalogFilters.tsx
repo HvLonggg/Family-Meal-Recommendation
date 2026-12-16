@@ -73,70 +73,6 @@ function FacetGroup({
   );
 }
 
-function QuickFacetGroup({
-  group,
-  selected,
-  onToggle,
-  limit,
-}: {
-  group: { id: string; label: string; options: CatalogFacetOption[] };
-  selected: string[];
-  onToggle: (id: string) => void;
-  limit: number;
-}) {
-  const { t } = useI18n();
-  const id = useId();
-  const [expanded, setExpanded] = useState(false);
-  const priority =
-    group.id === 'protein'
-      ? ['pork', 'chicken', 'duck', 'muscovy', 'goose', 'fish', 'seafood', 'shrimp', 'beef']
-      : [];
-  const options = [...group.options].sort((a, b) => {
-    const left = priority.indexOf(a.id);
-    const right = priority.indexOf(b.id);
-    const leftRank = left < 0 ? Number.MAX_SAFE_INTEGER : left;
-    const rightRank = right < 0 ? Number.MAX_SAFE_INTEGER : right;
-    return leftRank - rightRank;
-  });
-  const visibleOptions = expanded
-    ? options
-    : options.filter((option, index) => index < limit || selected.includes(option.id));
-  const hiddenCount = options.length - visibleOptions.length;
-
-  if (!options.length) return null;
-
-  return (
-    <div aria-label={t(group.label)} className="catalog-filters__quick-group" role="group">
-      <span className="catalog-filters__quick-label">{t(group.label)}</span>
-      <div className="catalog-filters__quick-options" id={id}>
-        {visibleOptions.map((option) => (
-          <button
-            aria-pressed={selected.includes(option.id)}
-            className="catalog-filters__quick-chip"
-            key={option.id}
-            onClick={() => onToggle(option.id)}
-            type="button"
-          >
-            <AppIcon name={selected.includes(option.id) ? 'check' : 'plus'} size={15} />
-            {t(option.label)}
-          </button>
-        ))}
-        {hiddenCount > 0 || expanded ? (
-          <button
-            aria-controls={id}
-            aria-expanded={expanded}
-            className="catalog-filters__quick-more"
-            onClick={() => setExpanded((current) => !current)}
-            type="button"
-          >
-            {expanded ? t('Thu gọn') : t('Xem thêm ({count})', { count: hiddenCount })}
-          </button>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
 export function CatalogFilters({
   ingredientGroups,
   methodOptions,
@@ -200,23 +136,6 @@ export function CatalogFilters({
             {t('Xóa bộ lọc ({count})', { count })}
           </button>
         ) : null}
-      </div>
-      <div className="catalog-filters__quick" aria-label={t('Bộ lọc nhanh')} role="group">
-        {ingredientGroups.map((group) => (
-          <QuickFacetGroup
-            group={group}
-            key={group.id}
-            limit={group.id === 'protein' ? 9 : 5}
-            onToggle={(value) => onToggleFacet('ingredients', value)}
-            selected={ingredients}
-          />
-        ))}
-        <QuickFacetGroup
-          group={{ id: 'methods', label: 'Cách chế biến', options: methodOptions }}
-          limit={5}
-          onToggle={(value) => onToggleFacet('methods', value)}
-          selected={methods}
-        />
       </div>
       {count > 0 ? (
         <div className="catalog-filters__active" aria-label={t('Bộ lọc đang chọn')} role="group">

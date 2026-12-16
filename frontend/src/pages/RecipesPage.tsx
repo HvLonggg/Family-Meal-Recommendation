@@ -17,7 +17,7 @@ import {
   type CatalogFacetOption,
   type CatalogSort,
 } from '@/data/recipeCatalogFilters';
-import { recipeMinutes } from '@/data/recipes';
+import { recipeActiveMinutes } from '@/data/recipes';
 import {
   matchesRecipeRegion,
   matchesRecipeSearch,
@@ -115,7 +115,7 @@ export function RecipesPage() {
   const { isPersonal, preferences } = useUserPreferences();
   const canPersonalize =
     isPersonal && (preferences.dietary_tags.length > 0 || preferences.max_cooking_minutes > 0);
-  const resultsRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
   const categoriesRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const strip = categoriesRef.current;
@@ -223,7 +223,7 @@ export function RecipesPage() {
           (!fitMe ||
             !canPersonalize ||
             ((!preferences.max_cooking_minutes ||
-              recipeMinutes(recipe) <= preferences.max_cooking_minutes) &&
+              recipeActiveMinutes(recipe) <= preferences.max_cooking_minutes) &&
               dietaryConflicts(recipe, preferences.dietary_tags).length === 0)),
       ),
       sort,
@@ -370,13 +370,17 @@ export function RecipesPage() {
         return next;
       });
     }
-    resultsRef.current?.scrollIntoView?.({
-      block: 'start',
-      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        resultsRef.current?.scrollIntoView?.({
+          block: 'start',
+          behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        });
+        resultsRef.current?.focus({ preventScroll: true });
+      });
     });
-    resultsRef.current?.focus({ preventScroll: true });
   };
 
   return (
@@ -436,7 +440,7 @@ export function RecipesPage() {
               ))}
             </div>
           </aside>
-          <div className="catalog-content" ref={resultsRef} tabIndex={-1}>
+          <div className="catalog-content">
             <div className="catalog-results">
               <div>
                 <span>
@@ -529,6 +533,9 @@ export function RecipesPage() {
                 onClear={clearFilters}
               />
             ) : null}
+            <h3 className="catalog-list-start" ref={resultsRef} tabIndex={-1}>
+              {t('Danh sách món ăn')}
+            </h3>
             {favoritesLoading ? (
               <div className="catalog-collection-state" role="status">
                 <span className="button__spinner" aria-hidden="true" />

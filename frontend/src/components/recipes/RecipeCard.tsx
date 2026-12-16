@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { AppIcon } from '@/components/common/AppIcon';
 import { CatalogSkeletonCard } from '@/components/recipes/CatalogGate';
 import { useRecipeImagePrefetch } from '@/components/recipes/useRecipeImagePrefetch';
-import { formatMinutes, recipeMinutes, type Recipe } from '@/data/recipes';
+import { formatMinutes, recipeActiveMinutes, type Recipe } from '@/data/recipes';
 import { useAuth } from '@/features/auth/AuthContext';
 import { loginHref } from '@/features/auth/landing';
 import { favoriteRecipesQueryKey, type FavoriteRecipe } from '@/features/favorites/favoritesApi';
@@ -101,7 +101,7 @@ function LoadedRecipeCard({ recipe, eager = false }: RecipeCardProps) {
       <div className="recipe-card__body">
         <div className="recipe-card__meta">
           <span>
-            <AppIcon name="clock" size={16} /> {formatMinutes(recipeMinutes(recipe), t)}
+            <AppIcon name="clock" size={16} /> {formatMinutes(recipeActiveMinutes(recipe), t)}
           </span>
           <span>
             <AppIcon name="chef" size={16} /> {t(recipe.difficulty)}

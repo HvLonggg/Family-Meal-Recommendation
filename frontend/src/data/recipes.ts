@@ -698,8 +698,12 @@ export function setRecipeDictionary(next: RecipeDictionary | null) {
   publishCatalog();
 }
 
+export function recipeActiveMinutes(recipe: Recipe) {
+  return recipe.prepMinutes + recipe.cookMinutes;
+}
+
 export function recipeMinutes(recipe: Recipe) {
-  return recipe.prepMinutes + recipe.cookMinutes + (recipe.passiveMinutes ?? 0);
+  return recipeActiveMinutes(recipe) + (recipe.passiveMinutes ?? 0);
 }
 
 /** Có ít nhất một bước làm: mới vào bếp / nghe hướng dẫn giọng nói được. */
@@ -714,7 +718,7 @@ export const hasRecipeTime = (recipe: Recipe) => recipeMinutes(recipe) > 0;
 
 /** Nấu xong trong `maxMinutes`; món chưa rõ thời gian không được coi là món nhanh. */
 export const isQuickRecipe = (recipe: Recipe, maxMinutes = 30) =>
-  hasRecipeTime(recipe) && recipeMinutes(recipe) <= maxMinutes;
+  hasRecipeTime(recipe) && recipeActiveMinutes(recipe) <= maxMinutes;
 
 type FormatText = (text: string, vars?: Record<string, string | number>) => string;
 

@@ -652,3 +652,36 @@
     bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
+
+/* Máy tính (≥ 1024px): hộp thoại rộng và chữ lớn hơn một chút để đọc lịch tuần thoải mái. */
+@media (min-width: 1024px) {
+  .modal.add-plan {
+    width: min(860px, 92vw);
+  }
+
+  .add-plan__title h2 {
+    font-size: 21px;
+  }
+
+  .add-plan__date {
+    font-size: 18px;
+  }
+
+  .add-plan__body {
+    padding: 18px 26px 20px;
+  }
+}
+
+/* Điện thoại: không để chữ dài hay ảnh món làm tràn ngang tấm trượt. */
+@media (max-width: 560px) {
+  .modal.add-plan,
+  .add-plan__body {
+    overflow-x: hidden;
+  }
+
+  .add-plan__day > *,
+  .add-plan__slot {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -15,6 +15,7 @@ import {
   hasRecipeSteps,
   ingredientAmount,
   RECIPE_PLACEHOLDER_IMAGE,
+  recipeActiveMinutes,
   recipeMinutes,
   recipes,
   type Recipe,
@@ -161,8 +162,15 @@ function RecipeDetails({ recipe }: { recipe: Recipe }) {
           <div className="recipe-facts">
             <span>
               <AppIcon name="clock" />
-              <strong>{formatMinutes(recipeMinutes(recipe), t)}</strong>
-              <small>{t('Tổng thời gian')}</small>
+              <strong>{formatMinutes(recipeActiveMinutes(recipe), t)}</strong>
+              <small>{t('Thời gian thao tác')}</small>
+              {(recipe.passiveMinutes ?? 0) > 0 ? (
+                <small>
+                  {t('Tổng thời gian gồm chờ: {duration}', {
+                    duration: formatMinutes(recipeMinutes(recipe), t),
+                  })}
+                </small>
+              ) : null}
             </span>
             <span>
               <AppIcon name="chef" />

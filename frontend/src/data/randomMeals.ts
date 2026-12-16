@@ -1,7 +1,13 @@
 import fruitPlatterImage from '@/assets/recipes/trai-cay-trang-mieng.jpg';
 import { getMealRole, getMealRoleLabel, hasVegetarianMealLabel } from '@/data/mealComposition';
 import { estimateRecipeNutrition } from '@/data/nutritionEstimate';
-import { getRecipe, isQuickRecipe, recipeMinutes, recipes, type Recipe } from '@/data/recipes';
+import {
+  getRecipe,
+  isQuickRecipe,
+  recipeActiveMinutes,
+  recipes,
+  type Recipe,
+} from '@/data/recipes';
 import { normalizeSearchText } from '@/lib/search';
 
 export type MealRole = 'main' | 'soup' | 'vegetable' | 'vegetarian' | 'side' | 'dessert';
@@ -91,7 +97,7 @@ function fromRecipe(
     image: recipe.image,
     imageAlt: recipe.imageAlt,
     href: `/recipes/${recipe.slug}`,
-    minutes: recipeMinutes(recipe),
+    minutes: recipeActiveMinutes(recipe),
     profiles,
     ...nutrition,
   };
@@ -194,7 +200,7 @@ export function getRandomDishCatalog(): RandomDish[] {
           name: recipe.name,
           image: recipe.image,
           imageAlt: recipe.imageAlt,
-          minutes: recipeMinutes(recipe),
+          minutes: recipeActiveMinutes(recipe),
         }
       : dish;
   });
