@@ -1,0 +1,4840 @@
+{
+    "batch": 124,
+    "description": "17 ứng viên món chay quen thuộc; ảnh minh họa đã có cho đa số món, riêng biến tấu đậu hũ cà chua nấm đang chờ ảnh khớp; công thức còn chờ thử bếp.",
+    "recipes": [
+        {
+            "id": "BV913",
+            "slug": "nam-kho-me",
+            "name": "Nấm kho me chay",
+            "aliases": [
+                "Nấm kho me",
+                "Nấm kho sốt me chay"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 18,
+            "passive_time": 8,
+            "description": "Nấm đùi gà và nấm bào ngư kho cùng nước me chua dịu, nước tương và boa-rô. Sốt sánh nhẹ, thấm vào nấm, dùng với cơm nóng.",
+            "finished_dish": "Nấm mềm nhưng còn nguyên miếng, mặt nấm bóng và sốt me mặn ngọt chua dịu.",
+            "serving": "Dọn nóng cùng cơm trắng và rau luộc; rưới phần sốt còn lại lên cơm.",
+            "tips": [
+                "Xào nấm đến khi săn rồi mới thêm sốt để nấm giữ độ dai, không ra quá nhiều nước."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món kho"
+            ],
+            "main_ingredient": [
+                "nấm đùi gà",
+                "nấm bào ngư",
+                "me"
+            ],
+            "cooking_method": [
+                "kho"
+            ],
+            "search_terms": [
+                "Nấm kho me chay",
+                "Nấm kho me",
+                "Nấm kho sốt me chay",
+                "nấm đùi gà",
+                "nấm bào ngư",
+                "me"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Nấm kho me chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 41 phút gồm 15 phút chuẩn bị, 18 phút nấu và 8 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau luộc",
+                "Dưa leo"
+            ],
+            "ingredients": [
+                {
+                    "name": "Nấm đùi gà",
+                    "quantity": 200,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Lau sạch, cắt lát dày.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm bào ngư",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tách cụm, cắt miếng vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Me vắt",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Ngâm với nước nóng rồi lọc lấy nước cốt.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước nóng",
+                    "quantity": 100,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng để dằm me.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm từ ít vì độ mặn mỗi loại khác nhau.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Điều chỉnh theo độ chua của me.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng để xào boa-rô và nấm.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Ngâm me trong nước nóng, dằm nhẹ rồi lọc lấy nước cốt. Làm sạch các loại nấm, cắt vừa ăn; băm boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu, phi boa-rô vừa thơm rồi cho nấm vào đảo trên lửa vừa đến khi nấm săn."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Thêm nước me, nước tương, đường và khoảng 60 ml nước. Hạ lửa, kho 8–10 phút, thỉnh thoảng đảo nhẹ đến khi sốt áo quanh nấm."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=r73Su8cTc8A",
+                    "publisher": "Diệu Pháp Âm",
+                    "title": "Món chay 217 - Nấm kho me",
+                    "use": "Đối chiếu tên món và cách kho nấm với me; định lượng được Bếp Việt biên soạn.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 41,
+            "time_unit": "minute",
+            "width": 482,
+            "height": 362,
+            "recipe_family": "nam-kho-me",
+            "keywords": [
+                "Nấm kho me chay",
+                "Nấm kho me",
+                "Nấm kho sốt me chay",
+                "nấm đùi gà",
+                "nấm bào ngư",
+                "me",
+                "kho",
+                "king oyster mushrooms",
+                "oyster mushrooms",
+                "tamarind",
+                "Braise"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món kho"
+                ],
+                "main_ingredient": [
+                    "nấm đùi gà",
+                    "nấm bào ngư",
+                    "me"
+                ],
+                "cooking_method": [
+                    "kho"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 18,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau luộc",
+                    "Dưa leo"
+                ],
+                "keywords": [
+                    "Nấm kho me chay",
+                    "Nấm kho me",
+                    "Nấm kho sốt me chay",
+                    "nấm đùi gà",
+                    "nấm bào ngư",
+                    "me",
+                    "kho",
+                    "king oyster mushrooms",
+                    "oyster mushrooms",
+                    "tamarind",
+                    "Braise"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/nam-kho-me-960.webp",
+                    "page_url": "https://www.youtube.com/watch?v=r73Su8cTc8A",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 482,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Nấm kho me chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 1; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV914",
+            "slug": "canh-bi-do-rong-bien",
+            "name": "Canh bí đỏ rong biển chay",
+            "aliases": [
+                "Canh bí đỏ nấu rong biển",
+                "Canh rong biển bí đỏ"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 18,
+            "passive_time": 5,
+            "description": "Bí đỏ bùi ngọt nấu trong nước dùng rau củ, thêm rong biển và nấm kim châm ở cuối để giữ vị thanh và kết cấu vừa mềm.",
+            "finished_dish": "Bí đỏ chín mềm, nước canh trong ngọt, rong biển nở vừa và nấm còn độ giòn nhẹ.",
+            "serving": "Múc ra tô, dùng nóng trong bữa cơm chay cùng đậu hũ hoặc món rau xào.",
+            "tips": [
+                "Cho rong biển vào sau cùng và chỉ nấu vừa nở để món canh không bị nát."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món canh"
+            ],
+            "main_ingredient": [
+                "bí đỏ",
+                "rong biển",
+                "nấm kim châm"
+            ],
+            "cooking_method": [
+                "nấu"
+            ],
+            "search_terms": [
+                "Canh bí đỏ rong biển chay",
+                "Canh bí đỏ nấu rong biển",
+                "Canh rong biển bí đỏ",
+                "bí đỏ",
+                "rong biển",
+                "nấm kim châm"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Canh bí đỏ rong biển chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 35 phút gồm 12 phút chuẩn bị, 18 phút nấu và 5 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu hũ sốt cà chua chay",
+                "Rau xào"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bí đỏ",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, bỏ hạt, cắt miếng đều.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Rong biển khô",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Ngâm mềm theo hướng dẫn trên bao bì, rửa nhanh và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Nấm kim châm",
+                    "quantity": 120,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt bỏ gốc, tách nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 900,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Chọn loại không có thành phần động vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào bí.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa miệng; kiểm tra nhãn sản phẩm.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Ngâm rong biển đến khi mềm rồi để ráo. Cắt bí đỏ, sơ chế nấm kim châm và boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho bí đỏ vào đảo nhẹ cùng chút hạt nêm trong 2 phút."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đổ nước dùng vào, nấu lửa vừa đến khi bí gần mềm. Thêm nấm kim châm và rong biển, nấu thêm 2–3 phút rồi nêm lại."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://monngonmoingay.com/canh-bi-do-rong-bien/",
+                    "publisher": "Món Ngon Mỗi Ngày",
+                    "title": "Canh bí đỏ rong biển",
+                    "use": "Đối chiếu nguyên liệu, trình tự nấu bí và thời điểm cho rong biển.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 35,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "canh-bi-do-rong-bien",
+            "keywords": [
+                "Canh bí đỏ rong biển chay",
+                "Canh bí đỏ nấu rong biển",
+                "Canh rong biển bí đỏ",
+                "bí đỏ",
+                "rong biển",
+                "nấm kim châm",
+                "nấu",
+                "pumpkin",
+                "seaweed",
+                "enoki mushrooms",
+                "Simmer"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món canh"
+                ],
+                "main_ingredient": [
+                    "bí đỏ",
+                    "rong biển",
+                    "nấm kim châm"
+                ],
+                "cooking_method": [
+                    "nấu"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 18,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu hũ sốt cà chua chay",
+                    "Rau xào"
+                ],
+                "keywords": [
+                    "Canh bí đỏ rong biển chay",
+                    "Canh bí đỏ nấu rong biển",
+                    "Canh rong biển bí đỏ",
+                    "bí đỏ",
+                    "rong biển",
+                    "nấm kim châm",
+                    "nấu",
+                    "pumpkin",
+                    "seaweed",
+                    "enoki mushrooms",
+                    "Simmer"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/canh-bi-do-rong-bien-960.webp",
+                    "page_url": "https://monngonmoingay.com/canh-bi-do-rong-bien/",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Canh bí đỏ rong biển chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 2; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV915",
+            "slug": "canh-chua-dau-hu-chay",
+            "name": "Canh chua đậu hũ chay",
+            "aliases": [
+                "Canh chua chay đậu hũ",
+                "Canh chua chay miền Nam"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 18,
+            "passive_time": 5,
+            "description": "Đậu hũ, dứa, cà chua và đậu bắp tạo nên nồi canh chua chay có vị me dịu, ngọt thanh từ rau củ, hợp dùng trong bữa cơm gia đình.",
+            "finished_dish": "Nước canh chua ngọt cân bằng; đậu hũ nguyên miếng, đậu bắp chín tới và rau củ còn màu tươi.",
+            "serving": "Dọn nóng với cơm trắng; thêm rau thơm và ớt riêng để mỗi người tự điều chỉnh.",
+            "tips": [
+                "Nêm nước me từng chút một để giữ vị chua dịu, không lấn át vị ngọt của dứa."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món canh"
+            ],
+            "main_ingredient": [
+                "đậu hũ",
+                "cà chua",
+                "dứa",
+                "đậu bắp"
+            ],
+            "cooking_method": [
+                "nấu"
+            ],
+            "search_terms": [
+                "Canh chua đậu hũ chay",
+                "Canh chua chay đậu hũ",
+                "Canh chua chay miền Nam",
+                "đậu hũ",
+                "cà chua",
+                "dứa",
+                "đậu bắp"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Canh chua đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 38 phút gồm 15 phút chuẩn bị, 18 phút nấu và 5 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau muống xào chao chay",
+                "Đậu hũ kho"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu hũ chiên",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt miếng vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Cà chua",
+                    "quantity": 200,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Bổ múi cau.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dứa",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "fruit",
+                    "notes": "Gọt sạch, cắt lát.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Đậu bắp",
+                    "quantity": 120,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, cắt xéo.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Bạc hà",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tước vỏ, bóp nhẹ với chút muối rồi rửa sạch.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Me vắt",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dằm với nước nóng, lọc bỏ bã.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 1000,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Có thể thay bằng nước dùng rau củ.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm theo độ chua của me và dứa.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn để bảo đảm không có thành phần động vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                },
+                {
+                    "name": "Ngò gai",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rửa sạch, thái nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 10
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Dằm me với nước nóng rồi lọc lấy nước cốt. Cắt đậu hũ, cà chua, dứa, đậu bắp và sơ chế bạc hà."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun nước dùng với cà chua và dứa khoảng 5 phút để ra vị ngọt. Thêm nước me, đường và hạt nêm chay."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho đậu bắp và bạc hà vào nấu đến khi vừa chín; thêm đậu hũ, đun sôi nhẹ 2 phút. Nêm lại, tắt bếp và rắc ngò gai."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://yummyday.vn/canh-chua-chay-1051",
+                    "publisher": "YummyDay",
+                    "title": "Cách nấu canh chua chay thanh mát thơm ngon",
+                    "use": "Đối chiếu nhóm nguyên liệu chay, vị me-dứa và cách nấu rau củ.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 38,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "canh-chua-dau-hu-chay",
+            "keywords": [
+                "Canh chua đậu hũ chay",
+                "Canh chua chay đậu hũ",
+                "Canh chua chay miền Nam",
+                "đậu hũ",
+                "cà chua",
+                "dứa",
+                "đậu bắp",
+                "nấu",
+                "tofu",
+                "tomatoes",
+                "pineapple",
+                "okra",
+                "Simmer"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món canh"
+                ],
+                "main_ingredient": [
+                    "đậu hũ",
+                    "cà chua",
+                    "dứa",
+                    "đậu bắp"
+                ],
+                "cooking_method": [
+                    "nấu"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 18,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau muống xào chao chay",
+                    "Đậu hũ kho"
+                ],
+                "keywords": [
+                    "Canh chua đậu hũ chay",
+                    "Canh chua chay đậu hũ",
+                    "Canh chua chay miền Nam",
+                    "đậu hũ",
+                    "cà chua",
+                    "dứa",
+                    "đậu bắp",
+                    "nấu",
+                    "tofu",
+                    "tomatoes",
+                    "pineapple",
+                    "okra",
+                    "Simmer"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/canh-chua-dau-hu-chay-960.webp",
+                    "page_url": "https://yummyday.vn/canh-chua-chay-1051",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Canh chua đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 3; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "excluded",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Ứng viên trùng món BV345 trong kho hiện tại; giữ bản ghi tham khảo, không nhập vào danh mục.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            },
+            "catalog_sync_status": "excluded",
+            "catalog_sync_note": "Excluded from catalog sync: duplicate of BV345"
+        },
+        {
+            "id": "BV916",
+            "slug": "mien-xao-rau-cu-chay",
+            "name": "Miến xào rau củ chay",
+            "aliases": [
+                "Miến xào rau nấm chay",
+                "Miến dong xào rau củ"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 12,
+            "passive_time": 12,
+            "description": "Miến dai xào nhanh với cà rốt, đậu que, cần tây và nấm hương. Gia vị chay vừa phải giúp món có vị đậm đà mà không nặng.",
+            "finished_dish": "Sợi miến tơi, không bết; rau củ vừa chín và nấm thơm, gia vị bám đều.",
+            "serving": "Dùng nóng như món chính nhẹ hoặc ăn kèm các món chay khác.",
+            "tips": [
+                "Ngâm miến vừa mềm, để thật ráo và đảo nhanh tay để sợi miến không nát."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "miến",
+                "cà rốt",
+                "đậu que",
+                "nấm hương"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Miến xào rau củ chay",
+                "Miến xào rau nấm chay",
+                "Miến dong xào rau củ",
+                "miến",
+                "cà rốt",
+                "đậu que",
+                "nấm hương"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Miến xào rau củ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 39 phút gồm 15 phút chuẩn bị, 12 phút nấu và 12 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Đậu hũ chiên",
+                "Canh bí đỏ rong biển chay",
+                "Rau sống"
+            ],
+            "ingredients": [
+                {
+                    "name": "Miến đậu xanh khô",
+                    "quantity": 180,
+                    "unit": "g",
+                    "role": "staple",
+                    "notes": "Ngâm nước đến khi vừa mềm, cắt ngắn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đậu que",
+                    "quantity": 120,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tước xơ, cắt khúc.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nấm hương",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Ngâm mềm nếu dùng nấm khô, thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Cần tây",
+                    "quantity": 60,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt khúc ngắn.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Dầu hào chay",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn thành phần.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng để xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Ngâm miến đến khi mềm vừa, để ráo và cắt ngắn. Ngâm nấm hương nếu dùng loại khô; thái sợi các loại rau củ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho nấm và rau củ vào xào nhanh 3–4 phút; thêm chút nước nếu chảo khô."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho miến, nước tương và dầu hào chay vào, đảo nhẹ đến khi miến mềm và thấm vị. Nếm lại rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://kingfoodmart.com/bai-viet/cong-thuc-nau-an/mien-xao-rau-nam-chay",
+                    "publisher": "Kingfoodmart",
+                    "title": "Miến xào rau nấm chay",
+                    "use": "Đối chiếu nhóm rau củ, nấm, cách ngâm miến và xào hoàn thiện.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 39,
+            "time_unit": "minute",
+            "width": 482,
+            "height": 362,
+            "recipe_family": "mien-xao-rau-cu-chay",
+            "keywords": [
+                "Miến xào rau củ chay",
+                "Miến xào rau nấm chay",
+                "Miến dong xào rau củ",
+                "miến",
+                "cà rốt",
+                "đậu que",
+                "nấm hương",
+                "xào",
+                "glass noodles",
+                "carrot",
+                "green beans",
+                "shiitake mushrooms",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "miến",
+                    "cà rốt",
+                    "đậu que",
+                    "nấm hương"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Đậu hũ chiên",
+                    "Canh bí đỏ rong biển chay",
+                    "Rau sống"
+                ],
+                "keywords": [
+                    "Miến xào rau củ chay",
+                    "Miến xào rau nấm chay",
+                    "Miến dong xào rau củ",
+                    "miến",
+                    "cà rốt",
+                    "đậu que",
+                    "nấm hương",
+                    "xào",
+                    "glass noodles",
+                    "carrot",
+                    "green beans",
+                    "shiitake mushrooms",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/mien-xao-rau-cu-chay-960.webp",
+                    "page_url": "https://kingfoodmart.com/bai-viet/cong-thuc-nau-an/mien-xao-rau-nam-chay",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 482,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Miến xào rau củ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 4; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV917",
+            "slug": "bun-tron-dau-hu-chay",
+            "name": "Bún trộn đậu hũ chay",
+            "aliases": [
+                "Bún đậu hũ trộn rau củ",
+                "Bún trộn chay đậu hũ"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Bún tươi ăn cùng đậu hũ áp chảo, rau sống, dưa leo và cà rốt; nước trộn chua ngọt nhẹ giúp món gọn vị, dễ ăn cho bữa trưa.",
+            "finished_dish": "Bún tơi, rau giòn mát, đậu hũ vàng cạnh và nước trộn vừa vị, không làm món quá ướt.",
+            "serving": "Chia bún và rau vào tô, xếp đậu hũ lên trên, rưới nước trộn ngay trước khi ăn.",
+            "tips": [
+                "Để rau và bún ráo nước trước khi trộn; thêm nước sốt từ từ để giữ món tơi."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món bún"
+            ],
+            "main_ingredient": [
+                "bún tươi",
+                "đậu hũ",
+                "dưa leo",
+                "rau sống"
+            ],
+            "cooking_method": [
+                "trộn"
+            ],
+            "search_terms": [
+                "Bún trộn đậu hũ chay",
+                "Bún đậu hũ trộn rau củ",
+                "Bún trộn chay đậu hũ",
+                "bún tươi",
+                "đậu hũ",
+                "dưa leo",
+                "rau sống"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Bún trộn đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 27 phút gồm 15 phút chuẩn bị, 12 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Chả giò chay",
+                "Canh rau ngót nấu đậu hũ chay",
+                "Trà tắc"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bún tươi",
+                    "quantity": 600,
+                    "unit": "g",
+                    "role": "staple",
+                    "notes": "Trụng nhanh nếu bún lạnh, để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Đậu hũ chiên",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Thấm khô, cắt miếng vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Xà lách",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, để ráo, cắt nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dưa leo",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Bỏ ruột nếu nhiều hạt, thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Bào sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Giá đỗ",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, để thật ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Rau thơm",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rửa sạch, cắt vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Dùng làm nền nước trộn.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Tạo vị chua nhẹ.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong nước trộn.",
+                    "scaling_rule": "linear",
+                    "sequence": 10
+                },
+                {
+                    "name": "Nước cốt chanh",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Thêm theo khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 11
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Áp chảo đậu.",
+                    "scaling_rule": "linear",
+                    "sequence": 12
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa và để ráo rau sống, thái dưa leo và cà rốt. Pha nước tương với giấm, đường và nước cốt chanh, khuấy tan."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng chảo với chút dầu, áp chảo đậu hũ đến khi hai mặt vàng nhẹ."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Chia bún, rau sống và giá vào tô. Xếp đậu hũ lên trên, rưới nước trộn vừa đủ và dùng ngay."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.dienmayxanh.com/vao-bep/2-cach-lam-bun-tron-chay-thom-ngon-don-gian-thanh-dam-cho-bua-08509",
+                    "publisher": "Điện máy XANH",
+                    "title": "2 cách làm bún trộn chay thơm ngon đơn giản thanh đạm",
+                    "use": "Đối chiếu cách kết hợp bún, đậu hũ, rau sống và nước trộn.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 27,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "bun-tron-dau-hu-chay",
+            "keywords": [
+                "Bún trộn đậu hũ chay",
+                "Bún đậu hũ trộn rau củ",
+                "Bún trộn chay đậu hũ",
+                "bún tươi",
+                "đậu hũ",
+                "dưa leo",
+                "rau sống",
+                "trộn",
+                "fresh rice vermicelli",
+                "tofu",
+                "cucumber",
+                "fresh greens",
+                "Toss"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món bún"
+                ],
+                "main_ingredient": [
+                    "bún tươi",
+                    "đậu hũ",
+                    "dưa leo",
+                    "rau sống"
+                ],
+                "cooking_method": [
+                    "trộn"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Chả giò chay",
+                    "Canh rau ngót nấu đậu hũ chay",
+                    "Trà tắc"
+                ],
+                "keywords": [
+                    "Bún trộn đậu hũ chay",
+                    "Bún đậu hũ trộn rau củ",
+                    "Bún trộn chay đậu hũ",
+                    "bún tươi",
+                    "đậu hũ",
+                    "dưa leo",
+                    "rau sống",
+                    "trộn",
+                    "fresh rice vermicelli",
+                    "tofu",
+                    "cucumber",
+                    "fresh greens",
+                    "Toss"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/bun-tron-dau-hu-chay-960.webp",
+                    "page_url": "https://www.dienmayxanh.com/vao-bep/2-cach-lam-bun-tron-chay-thom-ngon-don-gian-thanh-dam-cho-bua-08509",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Bún trộn đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 5; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV918",
+            "slug": "dau-hu-xao-sa-ot-chay",
+            "name": "Đậu hũ xào sả ớt chay",
+            "aliases": [
+                "Đậu hũ sả ớt chay",
+                "Đậu phụ xào sả ớt chay"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 18,
+            "passive_time": 5,
+            "description": "Đậu hũ vàng cạnh được đảo cùng sả thơm, ớt và nước tương. Món chay đậm vị, cay nhẹ, hợp với cơm nóng trong ngày bận rộn.",
+            "finished_dish": "Đậu hũ giữ miếng, mặt ngoài vàng nhẹ, sả thơm và gia vị bám đều mà không khô.",
+            "serving": "Dọn nóng cùng cơm trắng và canh rau; giảm ớt nếu dùng cho trẻ nhỏ.",
+            "tips": [
+                "Thấm khô đậu trước khi chiên để hạn chế bắn dầu và giúp mặt đậu vàng đều."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "đậu hũ",
+                "sả",
+                "ớt"
+            ],
+            "cooking_method": [
+                "chiên",
+                "xào"
+            ],
+            "search_terms": [
+                "Đậu hũ xào sả ớt chay",
+                "Đậu hũ sả ớt chay",
+                "Đậu phụ xào sả ớt chay",
+                "đậu hũ",
+                "sả",
+                "ớt"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu hũ xào sả ớt chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 35 phút gồm 12 phút chuẩn bị, 18 phút nấu và 5 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh rau ngót nấu đậu hũ chay",
+                "Dưa leo"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu hũ trắng",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Thấm khô, cắt khối vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Sả",
+                    "quantity": 35,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bỏ lớp già, băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Ớt đỏ",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Băm nhỏ, gia giảm theo khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Băm nhỏ; dùng thay hành tỏi.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm từ ít đến vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cân vị mặn của nước tương.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn thành phần.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Bột nghệ",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Tạo màu nhẹ, có thể bỏ qua.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng lượng vừa đủ để chiên và xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Thấm khô đậu hũ rồi cắt khối. Băm sả, boa-rô và ớt; pha nước tương với đường và hạt nêm chay."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Chiên đậu hũ với lửa vừa đến khi các mặt vàng nhạt, gắp ra để ráo."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Chắt bớt dầu, phi boa-rô và sả với lửa nhỏ đến khi thơm. Thêm ớt và hỗn hợp gia vị, cho đậu hũ vào đảo nhẹ 2–3 phút rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://chayviet.net/mon-chay/dau-hu-xao-sa-ot-chay/",
+                    "publisher": "Chay Việt",
+                    "title": "Đậu hũ xào sả ớt chay: cách làm từng bước",
+                    "use": "Đối chiếu cách chiên đậu và áo gia vị sả ớt chay.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 35,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "dau-hu-xao-sa-ot-chay",
+            "keywords": [
+                "Đậu hũ xào sả ớt chay",
+                "Đậu hũ sả ớt chay",
+                "Đậu phụ xào sả ớt chay",
+                "đậu hũ",
+                "sả",
+                "ớt",
+                "chiên",
+                "xào",
+                "tofu",
+                "lemongrass",
+                "chili",
+                "Pan-fry",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "đậu hũ",
+                    "sả",
+                    "ớt"
+                ],
+                "cooking_method": [
+                    "chiên",
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 18,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh rau ngót nấu đậu hũ chay",
+                    "Dưa leo"
+                ],
+                "keywords": [
+                    "Đậu hũ xào sả ớt chay",
+                    "Đậu hũ sả ớt chay",
+                    "Đậu phụ xào sả ớt chay",
+                    "đậu hũ",
+                    "sả",
+                    "ớt",
+                    "chiên",
+                    "xào",
+                    "tofu",
+                    "lemongrass",
+                    "chili",
+                    "Pan-fry",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-hu-xao-sa-ot-chay-960.webp",
+                    "page_url": "https://chayviet.net/mon-chay/dau-hu-xao-sa-ot-chay/",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu hũ xào sả ớt chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 6; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "excluded",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Ứng viên trùng món BV370 trong kho hiện tại; giữ bản ghi tham khảo, không nhập vào danh mục.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            },
+            "catalog_sync_status": "excluded",
+            "catalog_sync_note": "Excluded from catalog sync: duplicate of BV370"
+        },
+        {
+            "id": "BV919",
+            "slug": "canh-bau-nau-nam-chay",
+            "name": "Canh bầu nấu nấm chay",
+            "aliases": [
+                "Canh bầu nấm chay",
+                "Canh bầu nấu nấm rơm"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 15,
+            "passive_time": 0,
+            "description": "Bầu non và nấm rơm nấu nhanh trong nước dùng rau củ, vị ngọt tự nhiên, nhẹ bụng và hợp với bữa cơm chay hằng ngày.",
+            "finished_dish": "Bầu trong vừa chín, nấm mềm mọng, nước canh thơm và không bị nêm quá đậm.",
+            "serving": "Múc ra tô, rắc ngò rí và tiêu; ăn nóng cùng cơm trắng.",
+            "tips": [
+                "Chỉ nấu bầu đến khi vừa trong để giữ độ mềm giòn và vị ngọt."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món canh"
+            ],
+            "main_ingredient": [
+                "bầu",
+                "nấm rơm"
+            ],
+            "cooking_method": [
+                "nấu"
+            ],
+            "search_terms": [
+                "Canh bầu nấu nấm chay",
+                "Canh bầu nấm chay",
+                "Canh bầu nấu nấm rơm",
+                "bầu",
+                "nấm rơm"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Canh bầu nấu nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 27 phút gồm 12 phút chuẩn bị, 15 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu hũ kho",
+                "Rau muống xào chao chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bầu non",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, bỏ ruột già nếu có, cắt lát.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm rơm",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt bỏ gốc bẩn, rửa nhanh và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 800,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Chọn loại không có thành phần động vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào nấm.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa miệng.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Ngò rí",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rửa sạch, thái nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Gọt bầu, cắt lát vừa ăn. Sơ chế nấm rơm, thái boa-rô và ngò rí."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho nấm vào xào khoảng 2–3 phút. Thêm bầu và đảo nhẹ thêm 1–2 phút."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đổ nước dùng vào, đun đến khi sôi rồi hạ lửa nấu vừa đủ cho bầu trong. Nêm hạt nêm chay, rắc ngò rí và tiêu rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-bau-chay-thom-ngon-thanh-dam-cho-ngay-chay-14764",
+                    "publisher": "Điện máy XANH",
+                    "title": "Canh bầu nấu nấm chay",
+                    "use": "Đối chiếu nguyên liệu, sơ chế và thứ tự xào nấm-bầu trước khi nấu canh.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 27,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "canh-bau-nau-nam-chay",
+            "keywords": [
+                "Canh bầu nấu nấm chay",
+                "Canh bầu nấm chay",
+                "Canh bầu nấu nấm rơm",
+                "bầu",
+                "nấm rơm",
+                "nấu",
+                "bottle gourd",
+                "straw mushrooms",
+                "Simmer"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món canh"
+                ],
+                "main_ingredient": [
+                    "bầu",
+                    "nấm rơm"
+                ],
+                "cooking_method": [
+                    "nấu"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 15,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu hũ kho",
+                    "Rau muống xào chao chay"
+                ],
+                "keywords": [
+                    "Canh bầu nấu nấm chay",
+                    "Canh bầu nấm chay",
+                    "Canh bầu nấu nấm rơm",
+                    "bầu",
+                    "nấm rơm",
+                    "nấu",
+                    "bottle gourd",
+                    "straw mushrooms",
+                    "Simmer"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/canh-bau-nau-nam-chay-960.webp",
+                    "page_url": "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-bau-chay-thom-ngon-thanh-dam-cho-ngay-chay-14764",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Canh bầu nấu nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 9; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV920",
+            "slug": "canh-dau-hu-nam-he-chay",
+            "name": "Canh đậu hũ nấm hẹ chay",
+            "aliases": [
+                "Canh hẹ đậu hũ nấm chay",
+                "Canh nấm hẹ đậu phụ"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 10,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Đậu hũ non, nấm rơm và hẹ nấu trong nước dùng rau củ tạo nên bát canh thanh nhẹ, thơm dịu, dễ kết hợp với các món chay kho hoặc xào.",
+            "finished_dish": "Nước canh trong, nấm chín mềm, đậu hũ còn nguyên khối và hẹ vừa xanh vừa thơm.",
+            "serving": "Dùng nóng trong bữa cơm chay, nêm thêm nước tương tại bàn nếu cần.",
+            "tips": [
+                "Cho hẹ vào cuối và không đun lâu để giữ màu xanh, mùi thơm."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món canh"
+            ],
+            "main_ingredient": [
+                "đậu hũ non",
+                "nấm rơm",
+                "hẹ"
+            ],
+            "cooking_method": [
+                "nấu"
+            ],
+            "search_terms": [
+                "Canh đậu hũ nấm hẹ chay",
+                "Canh hẹ đậu hũ nấm chay",
+                "Canh nấm hẹ đậu phụ",
+                "đậu hũ non",
+                "nấm rơm",
+                "hẹ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Canh đậu hũ nấm hẹ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 22 phút gồm 10 phút chuẩn bị, 12 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Nấm kho me chay",
+                "Rau xào"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu hũ non",
+                    "quantity": 350,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt khối nhẹ tay.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm rơm",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Làm sạch, cắt đôi nếu nấm lớn.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Hẹ",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, cắt khúc 3–4 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 1000,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng nước dùng chay hoặc nước lọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Gừng",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái lát mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa miệng.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Thêm tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm sạch nấm và hẹ. Cắt đậu hũ thành khối vừa ăn, tránh làm vỡ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun sôi nước dùng với gừng và hạt nêm chay. Cho nấm vào nấu 3 phút, sau đó nhẹ nhàng thả đậu hũ vào."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nấu lửa vừa thêm khoảng 4 phút cho đậu nóng đều. Cho hẹ vào, đảo nhẹ và nấu thêm 1–2 phút; nêm lại rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://mmbonappetit.com/canh-he-dau-phu-chay/",
+                    "publisher": "MM Bon Appétit",
+                    "title": "Canh hẹ đậu phụ nấm chay",
+                    "use": "Đối chiếu công thức thuần chay, nguyên liệu và thời điểm cho hẹ.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 22,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "canh-dau-hu-nam-he-chay",
+            "keywords": [
+                "Canh đậu hũ nấm hẹ chay",
+                "Canh hẹ đậu hũ nấm chay",
+                "Canh nấm hẹ đậu phụ",
+                "đậu hũ non",
+                "nấm rơm",
+                "hẹ",
+                "nấu",
+                "silken tofu",
+                "straw mushrooms",
+                "garlic chives",
+                "Simmer"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món canh"
+                ],
+                "main_ingredient": [
+                    "đậu hũ non",
+                    "nấm rơm",
+                    "hẹ"
+                ],
+                "cooking_method": [
+                    "nấu"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Nấm kho me chay",
+                    "Rau xào"
+                ],
+                "keywords": [
+                    "Canh đậu hũ nấm hẹ chay",
+                    "Canh hẹ đậu hũ nấm chay",
+                    "Canh nấm hẹ đậu phụ",
+                    "đậu hũ non",
+                    "nấm rơm",
+                    "hẹ",
+                    "nấu",
+                    "silken tofu",
+                    "straw mushrooms",
+                    "garlic chives",
+                    "Simmer"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/canh-dau-hu-nam-he-chay-960.webp",
+                    "page_url": "https://mmbonappetit.com/canh-he-dau-phu-chay/",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Canh đậu hũ nấm hẹ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 8; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV921",
+            "slug": "canh-rau-ngot-dau-hu-chay",
+            "name": "Canh rau ngót nấu đậu hũ chay",
+            "aliases": [
+                "Canh rau ngót đậu phụ chay",
+                "Canh ngót nấu nấm đậu hũ"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Rau ngót vò nhẹ, nấu cùng nấm và đậu hũ non cho vị ngọt thanh tự nhiên. Món canh quen thuộc được điều chỉnh theo cách nấu chay nhẹ vị.",
+            "finished_dish": "Lá rau ngót xanh mềm, nước canh thơm ngọt từ nấm, đậu hũ nóng mà không vỡ.",
+            "serving": "Múc ra tô ngay sau khi tắt bếp, dùng với cơm trắng và món kho chay.",
+            "tips": [
+                "Cho rau ngót vào sau cùng và chỉ nấu vừa mềm để rau không sẫm màu hoặc có vị chát."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món canh"
+            ],
+            "main_ingredient": [
+                "rau ngót",
+                "đậu hũ non",
+                "nấm rơm"
+            ],
+            "cooking_method": [
+                "nấu"
+            ],
+            "search_terms": [
+                "Canh rau ngót nấu đậu hũ chay",
+                "Canh rau ngót đậu phụ chay",
+                "Canh ngót nấu nấm đậu hũ",
+                "rau ngót",
+                "đậu hũ non",
+                "nấm rơm"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Canh rau ngót nấu đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 24 phút gồm 12 phút chuẩn bị, 12 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Nấm kho me chay",
+                "Đậu hũ xào sả ớt chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Rau ngót",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tuốt lá, bỏ cọng già, vò nhẹ.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm rơm",
+                    "quantity": 120,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Làm sạch, cắt đôi nếu lớn.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đậu hũ non",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt khối vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 900,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng nước dùng chay hoặc nước lọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Gừng",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái lát hoặc đập dập.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào nấm.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn thành phần.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Tuốt và rửa rau ngót, vò nhẹ cho lá hơi dập. Làm sạch nấm, cắt đậu hũ thành khối."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi gừng với dầu, cho nấm vào xào 2 phút đến khi thơm. Thêm nước dùng, đun sôi và nêm muối cùng hạt nêm chay."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Thả đậu hũ vào nấu nhẹ khoảng 3 phút. Cho rau ngót vào sau cùng, nấu 1–2 phút đến khi lá xanh mềm rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://chayviet.net/mon-chay/canh-rau-ngot-chay/",
+                    "publisher": "Chay Việt",
+                    "title": "Canh rau ngót chay: cách làm từng bước",
+                    "use": "Đối chiếu cách vò rau, xào nấm, thêm đậu hũ và thời gian nấu rau ngót.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 24,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "canh-rau-ngot-dau-hu-chay",
+            "keywords": [
+                "Canh rau ngót nấu đậu hũ chay",
+                "Canh rau ngót đậu phụ chay",
+                "Canh ngót nấu nấm đậu hũ",
+                "rau ngót",
+                "đậu hũ non",
+                "nấm rơm",
+                "nấu",
+                "sweet leaf bush greens",
+                "silken tofu",
+                "straw mushrooms",
+                "Simmer"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món canh"
+                ],
+                "main_ingredient": [
+                    "rau ngót",
+                    "đậu hũ non",
+                    "nấm rơm"
+                ],
+                "cooking_method": [
+                    "nấu"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Nấm kho me chay",
+                    "Đậu hũ xào sả ớt chay"
+                ],
+                "keywords": [
+                    "Canh rau ngót nấu đậu hũ chay",
+                    "Canh rau ngót đậu phụ chay",
+                    "Canh ngót nấu nấm đậu hũ",
+                    "rau ngót",
+                    "đậu hũ non",
+                    "nấm rơm",
+                    "nấu",
+                    "sweet leaf bush greens",
+                    "silken tofu",
+                    "straw mushrooms",
+                    "Simmer"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/canh-rau-ngot-dau-hu-chay-960.webp",
+                    "page_url": "https://chayviet.net/mon-chay/canh-rau-ngot-chay/",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Canh rau ngót nấu đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg1, ô 9; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV922",
+            "slug": "dau-hu-sot-ca-chua-nam-rom-chay",
+            "name": "Đậu hũ sốt cà chua nấm chay",
+            "aliases": [
+                "Đậu phụ sốt cà chua nấm rơm chay",
+                "Đậu hũ rim cà chua với nấm rơm"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 18,
+            "passive_time": 0,
+            "description": "Đậu hũ vàng nhẹ được rim cùng cà chua chín và nấm rơm mềm thơm. Nước sốt chua dịu, bám đều quanh đậu, tạo món chay gọn nhẹ ăn cùng cơm nóng.",
+            "finished_dish": "Miếng đậu giữ nguyên hình, nấm rơm mềm vừa và sốt cà chua sánh nhẹ, không loãng.",
+            "serving": "Dọn nóng, rắc hành boa-rô hoặc rau mùi; dùng kèm cơm trắng và rau luộc.",
+            "tips": [
+                "Nấu cà chua đến khi mềm hẳn trước khi cho đậu vào để sốt bám đều."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món sốt"
+            ],
+            "main_ingredient": [
+                "đậu hũ",
+                "cà chua",
+                "nấm"
+            ],
+            "cooking_method": [
+                "chiên",
+                "sốt"
+            ],
+            "search_terms": [
+                "Đậu hũ sốt cà chua nấm chay",
+                "Đậu phụ sốt cà chua nấm rơm chay",
+                "Đậu hũ rim cà chua với nấm rơm",
+                "đậu hũ",
+                "cà chua",
+                "nấm"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Ảnh Bếp Việt của đậu hũ sốt cà chua; phần nấm rơm trong biến tấu chưa hiển thị rõ.",
+            "time_note": "Khoảng 30 phút gồm 12 phút chuẩn bị, 18 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau muống luộc",
+                "Canh bí đỏ rong biển chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu hũ trắng",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Thấm khô, cắt miếng vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Cà chua chín",
+                    "quantity": 300,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái hạt lựu hoặc múi cau nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Nấm rơm",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Làm sạch, bổ đôi.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cân vị chua của cà chua.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng chiên đậu và nấu sốt.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Thấm khô và cắt đậu hũ. Cắt cà chua, làm sạch nấm và băm boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Chiên đậu hũ với lửa vừa đến khi vàng nhẹ hai mặt, gắp ra. Dùng chảo đó phi boa-rô rồi cho cà chua vào xào đến khi mềm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Thêm nấm, nước tương, đường và hạt nêm chay cùng khoảng 100 ml nước. Nấu sốt 5 phút, cho đậu vào rim nhẹ thêm 5–7 phút rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dau-hu-sot-ca-chua-chay-don-gian-de-lam-cho-bua-com-10227",
+                    "publisher": "Điện máy XANH",
+                    "title": "Đậu hũ sốt cà chua chay",
+                    "use": "Đối chiếu phiên bản chay với đậu hũ, cà chua, nấm và gia vị chay.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 30,
+            "time_unit": "minute",
+            "width": 1600,
+            "height": 900,
+            "recipe_family": "dau-hu-sot-ca-chua-nam-rom-chay",
+            "keywords": [
+                "Đậu hũ sốt cà chua nấm chay",
+                "Đậu phụ sốt cà chua nấm rơm chay",
+                "Đậu hũ rim cà chua với nấm rơm",
+                "đậu hũ",
+                "cà chua",
+                "nấm",
+                "chiên",
+                "sốt"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món sốt"
+                ],
+                "main_ingredient": [
+                    "đậu hũ",
+                    "cà chua",
+                    "nấm"
+                ],
+                "cooking_method": [
+                    "chiên",
+                    "sốt"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 18,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau muống luộc",
+                    "Canh bí đỏ rong biển chay"
+                ],
+                "keywords": [
+                    "Đậu hũ sốt cà chua nấm chay",
+                    "Đậu phụ sốt cà chua nấm rơm chay",
+                    "Đậu hũ rim cà chua với nấm rơm",
+                    "đậu hũ",
+                    "cà chua",
+                    "nấm",
+                    "chiên",
+                    "sốt"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-hu-sot-ca-chua-nam-rom-chay-960.webp",
+                    "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-dau-hu-sot-ca-chua-chay-don-gian-de-lam-cho-bua-com-10227",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh minh họa do Bếp Việt tạo và lưu trong thư viện dự án; được dùng lại vì khớp món.",
+                    "width": 1600,
+                    "height": 900,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Ảnh Bếp Việt của đậu hũ sốt cà chua; phần nấm rơm trong biến tấu chưa hiển thị rõ.",
+                    "verified_dish_match": false,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "Ảnh đậu hũ sốt cà chua từ thư viện Bếp Việt; nấm rơm không thấy rõ nên giữ ngoài catalog đến khi có ảnh khớp."
+                }
+            ],
+            "editorial": {
+                "status": "excluded",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "The mushroom version is a distinct candidate, but its current image only shows tomato tofu; hold from catalog sync until a matching image is available.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            },
+            "catalog_sync_status": "excluded",
+            "catalog_sync_note": "Excluded from catalog sync: held: existing base recipe and no clearly matching mushroom image"
+        },
+        {
+            "id": "BV923",
+            "slug": "cu-cai-trang-kho-nam-chay",
+            "name": "Củ cải trắng kho nấm chay",
+            "aliases": [
+                "Củ cải kho nấm chay",
+                "Rau củ kho chay với nấm"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 25,
+            "passive_time": 0,
+            "description": "Củ cải trắng, nấm và đậu hũ kho nhỏ lửa trong nước tương. Củ cải ngấm vị, nấm thơm, tạo món mặn chay giản dị để ăn cùng cơm.",
+            "finished_dish": "Củ cải mềm nhưng không nát, nấm thấm nước kho và phần sốt còn lại sánh nhẹ.",
+            "serving": "Dọn nóng trong nồi nhỏ hoặc đĩa sâu lòng, ăn cùng cơm trắng và rau luộc.",
+            "tips": [
+                "Cắt củ cải miếng đều để chín cùng lúc; kho lửa nhỏ và chừa lại ít nước sốt."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món kho"
+            ],
+            "main_ingredient": [
+                "củ cải trắng",
+                "nấm",
+                "đậu hũ"
+            ],
+            "cooking_method": [
+                "kho"
+            ],
+            "search_terms": [
+                "Củ cải trắng kho nấm chay",
+                "Củ cải kho nấm chay",
+                "Rau củ kho chay với nấm",
+                "củ cải trắng",
+                "nấm",
+                "đậu hũ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Củ cải trắng kho nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 40 phút gồm 15 phút chuẩn bị, 25 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau luộc",
+                "Canh rau ngót nấu đậu hũ chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Củ cải trắng",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, cắt miếng dày vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm hương",
+                    "quantity": 120,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Ngâm mềm nếu dùng loại khô, cắt đôi.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đậu hũ chiên",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt miếng vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt khoanh dày.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm từ từ.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cân vị mặn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 250,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng nước dùng chay hoặc nước lọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 12,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào boa-rô.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Ngâm mềm nấm khô nếu dùng, để ráo. Gọt và cắt củ cải, cà rốt; cắt đậu hũ và boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho nấm, củ cải, cà rốt và đậu hũ vào đảo nhẹ. Nêm nước tương và đường."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Thêm nước dùng vừa xâm xấp, đun sôi rồi hạ lửa, đậy hé nắp và kho 18–20 phút đến khi củ cải mềm. Nếm lại và tắt bếp khi sốt còn sánh."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://adidaphat.net/pdffiles/TuyetKy500monanchay.pdf#page=14",
+                    "publisher": "Tuyệt Kỹ 500 Công Thức Nấu Ăn Chay",
+                    "title": "Rau củ kho chay",
+                    "use": "Đối chiếu nhóm củ cải, nấm, đậu hũ và cách kho nước tương; công thức Bếp Việt tập trung củ cải và nấm.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 40,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "cu-cai-trang-kho-nam-chay",
+            "keywords": [
+                "Củ cải trắng kho nấm chay",
+                "Củ cải kho nấm chay",
+                "Rau củ kho chay với nấm",
+                "củ cải trắng",
+                "nấm",
+                "đậu hũ",
+                "kho",
+                "daikon radish",
+                "mushrooms",
+                "tofu",
+                "Braise"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món kho"
+                ],
+                "main_ingredient": [
+                    "củ cải trắng",
+                    "nấm",
+                    "đậu hũ"
+                ],
+                "cooking_method": [
+                    "kho"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 25,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau luộc",
+                    "Canh rau ngót nấu đậu hũ chay"
+                ],
+                "keywords": [
+                    "Củ cải trắng kho nấm chay",
+                    "Củ cải kho nấm chay",
+                    "Rau củ kho chay với nấm",
+                    "củ cải trắng",
+                    "nấm",
+                    "đậu hũ",
+                    "kho",
+                    "daikon radish",
+                    "mushrooms",
+                    "tofu",
+                    "Braise"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/cu-cai-trang-kho-nam-chay-960.webp",
+                    "page_url": "https://adidaphat.net/pdffiles/TuyetKy500monanchay.pdf#page=14",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Củ cải trắng kho nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 2; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV924",
+            "slug": "su-su-xao-dau-hu-chay",
+            "name": "Su su xào đậu hũ chay",
+            "aliases": [
+                "Su su xào đậu phụ",
+                "Đậu hũ xào su su"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Su su thái sợi xào nhanh với đậu hũ vàng nhẹ, nêm nước tương vừa phải để giữ vị ngọt tự nhiên và độ giòn của rau.",
+            "finished_dish": "Su su chín tới, còn độ giòn; đậu hũ vàng nhẹ, gia vị thấm đều mà không ra nhiều nước.",
+            "serving": "Dùng nóng với cơm trắng, có thể thêm tiêu xay khi dọn.",
+            "tips": [
+                "Xào su su ở lửa lớn và không đậy nắp để rau giữ độ giòn."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "su su",
+                "đậu hũ"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Su su xào đậu hũ chay",
+                "Su su xào đậu phụ",
+                "Đậu hũ xào su su",
+                "su su",
+                "đậu hũ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Su su xào đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 24 phút gồm 12 phút chuẩn bị, 12 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh chua đậu hũ chay",
+                "Dưa leo"
+            ],
+            "ingredients": [
+                {
+                    "name": "Su su",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, bỏ hạt, thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Đậu hũ trắng",
+                    "quantity": 200,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt thanh, áp chảo vàng nhẹ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 60,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 18,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Gọt su su, bỏ hạt rồi thái sợi. Thái cà rốt và boa-rô; cắt đậu hũ thành thanh."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Áp chảo đậu hũ với một phần dầu đến khi vàng nhẹ rồi gắp ra. Phi boa-rô trong chảo."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho su su và cà rốt vào xào lửa lớn 3–4 phút. Nêm nước tương, hạt nêm chay; cho đậu hũ trở lại, đảo đều đến khi rau chín tới."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/25763881",
+                    "publisher": "Cookpad",
+                    "title": "Su su xào đậu hũ",
+                    "use": "Đối chiếu cách kết hợp su su với đậu hũ và cách xào món.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 24,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "su-su-xao-dau-hu-chay",
+            "keywords": [
+                "Su su xào đậu hũ chay",
+                "Su su xào đậu phụ",
+                "Đậu hũ xào su su",
+                "su su",
+                "đậu hũ",
+                "xào",
+                "chayote",
+                "tofu",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "su su",
+                    "đậu hũ"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh chua đậu hũ chay",
+                    "Dưa leo"
+                ],
+                "keywords": [
+                    "Su su xào đậu hũ chay",
+                    "Su su xào đậu phụ",
+                    "Đậu hũ xào su su",
+                    "su su",
+                    "đậu hũ",
+                    "xào",
+                    "chayote",
+                    "tofu",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/su-su-xao-dau-hu-chay-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/25763881",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Su su xào đậu hũ chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 3; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV925",
+            "slug": "dau-que-xao-nam-chay",
+            "name": "Đậu que xào nấm chay",
+            "aliases": [
+                "Đậu cô ve xào nấm chay",
+                "Đậu que xào nấm đùi gà"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 15,
+            "cook_time": 10,
+            "passive_time": 0,
+            "description": "Đậu que xanh giòn xào cùng nấm đùi gà và cà rốt, áo lớp sốt chay mỏng. Chần rau trước giúp món chín đều mà vẫn giữ màu đẹp.",
+            "finished_dish": "Đậu que chín tới, xanh giòn; nấm săn, cà rốt mềm nhẹ và sốt bóng vừa.",
+            "serving": "Dọn nóng như món rau trong mâm cơm chay, ăn cùng cơm và món canh thanh.",
+            "tips": [
+                "Chần đậu que và cà rốt ngắn rồi để ráo; xào nấm riêng để món không bị nhiều nước."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "đậu que",
+                "nấm đùi gà",
+                "cà rốt"
+            ],
+            "cooking_method": [
+                "luộc",
+                "xào"
+            ],
+            "search_terms": [
+                "Đậu que xào nấm chay",
+                "Đậu cô ve xào nấm chay",
+                "Đậu que xào nấm đùi gà",
+                "đậu que",
+                "nấm đùi gà",
+                "cà rốt"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu que xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 25 phút gồm 15 phút chuẩn bị, 10 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh bầu nấu nấm chay",
+                "Đậu hũ kho"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu que",
+                    "quantity": 350,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tước xơ, cắt khúc 4 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm đùi gà",
+                    "quantity": 200,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái lát vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt que mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dầu hào chay",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn thành phần.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 12,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng lượng vừa phải.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Bột năng",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "thickener",
+                    "notes": "Hòa với 30 ml nước.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Tước xơ, cắt đậu que; thái cà rốt và nấm. Chần đậu que cùng cà rốt khoảng 2 phút rồi để ráo."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Xào nấm với một nửa dầu đến khi săn, gắp ra. Thêm dầu còn lại, cho đậu que và cà rốt vào đảo nhanh 2 phút."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho nấm trở lại, thêm nước tương, dầu hào chay và hạt nêm. Rưới bột năng đã hòa nước, đảo đến khi sốt áo đều rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://resfood.vn/dau-que-xao-nam-chay",
+                    "publisher": "ResFood",
+                    "title": "Đậu que xào nấm chay",
+                    "use": "Đối chiếu định lượng tham khảo, cách chần đậu và xào nấm riêng.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 25,
+            "time_unit": "minute",
+            "width": 482,
+            "height": 362,
+            "recipe_family": "dau-que-xao-nam-chay",
+            "keywords": [
+                "Đậu que xào nấm chay",
+                "Đậu cô ve xào nấm chay",
+                "Đậu que xào nấm đùi gà",
+                "đậu que",
+                "nấm đùi gà",
+                "cà rốt",
+                "luộc",
+                "xào",
+                "green beans",
+                "king oyster mushrooms",
+                "carrot",
+                "Blanch",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "đậu que",
+                    "nấm đùi gà",
+                    "cà rốt"
+                ],
+                "cooking_method": [
+                    "luộc",
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 10,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh bầu nấu nấm chay",
+                    "Đậu hũ kho"
+                ],
+                "keywords": [
+                    "Đậu que xào nấm chay",
+                    "Đậu cô ve xào nấm chay",
+                    "Đậu que xào nấm đùi gà",
+                    "đậu que",
+                    "nấm đùi gà",
+                    "cà rốt",
+                    "luộc",
+                    "xào",
+                    "green beans",
+                    "king oyster mushrooms",
+                    "carrot",
+                    "Blanch",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-que-xao-nam-chay-960.webp",
+                    "page_url": "https://resfood.vn/dau-que-xao-nam-chay",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 482,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu que xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 4; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV926",
+            "slug": "nam-rom-bap-non-dau-ha-lan-chay",
+            "name": "Nấm rơm, bắp non hầm đậu Hà Lan chay",
+            "aliases": [
+                "Nấm rơm xào bắp non chay",
+                "Nấm rơm bắp non đậu Hà Lan"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 15,
+            "passive_time": 0,
+            "description": "Nấm rơm, bắp non và đậu Hà Lan om nhanh trong phần sốt rau củ sánh nhẹ. Món nhiều màu, có vị ngọt tự nhiên, hợp ăn cùng cơm.",
+            "finished_dish": "Nấm mềm mọng, bắp non chín giòn nhẹ, đậu Hà Lan xanh và phần sốt vừa sánh.",
+            "serving": "Dọn nóng cùng cơm trắng; rắc chút tiêu trước khi ăn.",
+            "tips": [
+                "Cho rau củ vào theo độ lâu chín; giữ lửa nhỏ khi hầm để nấm không bị dai."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "nấm rơm",
+                "bắp non",
+                "đậu Hà Lan"
+            ],
+            "cooking_method": [
+                "xào",
+                "hầm"
+            ],
+            "search_terms": [
+                "Nấm rơm, bắp non hầm đậu Hà Lan chay",
+                "Nấm rơm xào bắp non chay",
+                "Nấm rơm bắp non đậu Hà Lan",
+                "nấm rơm",
+                "bắp non",
+                "đậu Hà Lan"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Nấm rơm, bắp non hầm đậu Hà Lan chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 27 phút gồm 12 phút chuẩn bị, 15 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu hũ chiên",
+                "Canh rau ngót nấu đậu hũ chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Nấm rơm",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa nhanh, để ráo; bổ đôi nấm lớn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Bắp non",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, chẻ đôi theo chiều dọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đậu Hà Lan",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tước xơ nếu dùng quả tươi.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 60,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái lát mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Gừng",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Dầu hào chay",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Nước dùng rau củ",
+                    "quantity": 180,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng nước dùng chay hoặc nước lọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Bột năng",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "thickener",
+                    "notes": "Hòa với 20 ml nước.",
+                    "scaling_rule": "linear",
+                    "sequence": 9
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 10
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm sạch nấm, chẻ bắp non, thái cà rốt và gừng. Hòa bột năng với nước."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Xào gừng với dầu đến khi thơm. Cho bắp non và cà rốt vào đảo 2 phút; thêm nấm, đậu Hà Lan và nước dùng."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nêm nước tương và dầu hào chay, đậy hé nắp hầm lửa nhỏ khoảng 7–8 phút đến khi rau củ vừa mềm. Rưới bột năng, đảo nhẹ cho sốt sánh rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.erct.com/2-ThoVan/LeHuuPhuoc/ThucDonCacMonChayTap%203.pdf#page=16",
+                    "publisher": "Thực Đơn Các Món Chay",
+                    "title": "Nấm rơm, bắp non hầm đậu Hà Lan",
+                    "use": "Đối chiếu nguyên liệu và cách hầm nhanh nấm rơm, bắp non cùng đậu Hà Lan.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 27,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "nam-rom-bap-non-dau-ha-lan-chay",
+            "keywords": [
+                "Nấm rơm, bắp non hầm đậu Hà Lan chay",
+                "Nấm rơm xào bắp non chay",
+                "Nấm rơm bắp non đậu Hà Lan",
+                "nấm rơm",
+                "bắp non",
+                "đậu Hà Lan",
+                "xào",
+                "hầm",
+                "straw mushrooms",
+                "baby corn",
+                "green peas",
+                "Stir-fry",
+                "Stew"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "nấm rơm",
+                    "bắp non",
+                    "đậu Hà Lan"
+                ],
+                "cooking_method": [
+                    "xào",
+                    "hầm"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 15,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu hũ chiên",
+                    "Canh rau ngót nấu đậu hũ chay"
+                ],
+                "keywords": [
+                    "Nấm rơm, bắp non hầm đậu Hà Lan chay",
+                    "Nấm rơm xào bắp non chay",
+                    "Nấm rơm bắp non đậu Hà Lan",
+                    "nấm rơm",
+                    "bắp non",
+                    "đậu Hà Lan",
+                    "xào",
+                    "hầm",
+                    "straw mushrooms",
+                    "baby corn",
+                    "green peas",
+                    "Stir-fry",
+                    "Stew"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/nam-rom-bap-non-dau-ha-lan-chay-960.webp",
+                    "page_url": "https://www.erct.com/2-ThoVan/LeHuuPhuoc/ThucDonCacMonChayTap%203.pdf#page=16",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Nấm rơm, bắp non hầm đậu Hà Lan chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 5; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV927",
+            "slug": "bap-cai-xao-nam-chay",
+            "name": "Bắp cải xào nấm chay",
+            "aliases": [
+                "Bắp cải xào nấm hương",
+                "Bắp cải xào nấm đậu hũ chay"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 10,
+            "passive_time": 8,
+            "description": "Bắp cải thái sợi xào nhanh cùng nấm hương, cà rốt và đậu hũ. Nấm thơm, rau ngọt và vẫn giữ độ giòn nhẹ sau khi chín.",
+            "finished_dish": "Bắp cải mềm vừa, nấm thơm, đậu hũ vàng và rau củ không bị nhũn.",
+            "serving": "Dùng nóng với cơm trắng; có thể rắc tiêu hoặc boa-rô phi.",
+            "tips": [
+                "Không đậy nắp khi xào và đảo nhanh để bắp cải không ra nhiều nước."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "bắp cải",
+                "nấm hương",
+                "đậu hũ"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Bắp cải xào nấm chay",
+                "Bắp cải xào nấm hương",
+                "Bắp cải xào nấm đậu hũ chay",
+                "bắp cải",
+                "nấm hương",
+                "đậu hũ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Bắp cải xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 30 phút gồm 12 phút chuẩn bị, 10 phút nấu và 8 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh chua đậu hũ chay",
+                "Đậu hũ sốt cà chua chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bắp cải",
+                    "quantity": 300,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái miếng vừa, rửa và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm hương khô",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Ngâm mềm, cắt lát.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đậu hũ trắng",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "protein",
+                    "notes": "Cắt lát, áp chảo vàng nhẹ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 80,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Thái sợi.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Ngâm nấm hương đến khi mềm, cắt lát. Thái bắp cải và cà rốt; áp chảo nhẹ đậu hũ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho nấm và đậu hũ vào đảo 2 phút. Thêm cà rốt và bắp cải."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Xào lửa lớn 3–4 phút, nêm nước tương và hạt nêm chay; đảo đến khi bắp cải vừa mềm thì tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/6240694",
+                    "publisher": "Cookpad",
+                    "title": "Bắp cải xào nấm hương chay",
+                    "use": "Đối chiếu nhóm bắp cải, nấm hương, đậu hũ và cách xào.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 30,
+            "time_unit": "minute",
+            "width": 483,
+            "height": 362,
+            "recipe_family": "bap-cai-xao-nam-chay",
+            "keywords": [
+                "Bắp cải xào nấm chay",
+                "Bắp cải xào nấm hương",
+                "Bắp cải xào nấm đậu hũ chay",
+                "bắp cải",
+                "nấm hương",
+                "đậu hũ",
+                "xào",
+                "cabbage",
+                "shiitake mushrooms",
+                "tofu",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "bắp cải",
+                    "nấm hương",
+                    "đậu hũ"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 10,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh chua đậu hũ chay",
+                    "Đậu hũ sốt cà chua chay"
+                ],
+                "keywords": [
+                    "Bắp cải xào nấm chay",
+                    "Bắp cải xào nấm hương",
+                    "Bắp cải xào nấm đậu hũ chay",
+                    "bắp cải",
+                    "nấm hương",
+                    "đậu hũ",
+                    "xào",
+                    "cabbage",
+                    "shiitake mushrooms",
+                    "tofu",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/bap-cai-xao-nam-chay-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/6240694",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 483,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Bắp cải xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 6; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV928",
+            "slug": "ca-tim-xao-nam-chay",
+            "name": "Cà tím xào nấm chay",
+            "aliases": [
+                "Cà tím xào nấm bào ngư",
+                "Cà tím xào nấm rơm"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 12,
+            "cook_time": 12,
+            "passive_time": 5,
+            "description": "Cà tím mềm ngọt xào cùng nấm và boa-rô, nêm nước tương vừa phải để giữ vị tự nhiên, tạo món rau đậm đà mà không nặng.",
+            "finished_dish": "Cà tím chín mềm nhưng không nát, nấm săn và gia vị bám đều.",
+            "serving": "Dọn nóng cùng cơm trắng; thêm tiêu xay khi vừa tắt bếp.",
+            "tips": [
+                "Ngâm cà tím đã cắt trong nước muối loãng rồi để ráo để hạn chế thâm."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "cà tím",
+                "nấm",
+                "boa-rô"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Cà tím xào nấm chay",
+                "Cà tím xào nấm bào ngư",
+                "Cà tím xào nấm rơm",
+                "cà tím",
+                "nấm",
+                "boa-rô"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Cà tím xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 29 phút gồm 12 phút chuẩn bị, 12 phút nấu và 5 phút ngâm nguyên liệu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh bầu nấu nấm chay",
+                "Đậu hũ chiên"
+            ],
+            "ingredients": [
+                {
+                    "name": "Cà tím",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Cắt miếng vừa, ngâm nước muối loãng rồi để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nấm bào ngư",
+                    "quantity": 180,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tách sợi hoặc cắt lát.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Kiểm tra nhãn.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 40,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Thêm nếu chảo khô.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Cắt cà tím, ngâm nước muối loãng khoảng 5 phút rồi để ráo. Sơ chế nấm và băm boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Phi boa-rô với dầu, cho nấm vào xào đến khi săn. Thêm cà tím và đảo đều."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nêm nước tương, hạt nêm chay và chút nước. Đậy hé nắp, nấu lửa vừa đến khi cà tím mềm, đảo nhẹ và tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://chayngonhungphat.com/chia-se-cach-lam-mon-chay-tu-ca-tim-don-gian-ngon-com",
+                    "publisher": "Chay Ngon Hưng Phát",
+                    "title": "Cà tím xào nấm chay",
+                    "use": "Đối chiếu nguyên liệu và trình tự xào nấm trước, cà tím sau.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 29,
+            "time_unit": "minute",
+            "width": 482,
+            "height": 362,
+            "recipe_family": "ca-tim-xao-nam-chay",
+            "keywords": [
+                "Cà tím xào nấm chay",
+                "Cà tím xào nấm bào ngư",
+                "Cà tím xào nấm rơm",
+                "cà tím",
+                "nấm",
+                "boa-rô",
+                "xào",
+                "eggplant",
+                "mushrooms",
+                "leek",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "cà tím",
+                    "nấm",
+                    "boa-rô"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 12,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh bầu nấu nấm chay",
+                    "Đậu hũ chiên"
+                ],
+                "keywords": [
+                    "Cà tím xào nấm chay",
+                    "Cà tím xào nấm bào ngư",
+                    "Cà tím xào nấm rơm",
+                    "cà tím",
+                    "nấm",
+                    "boa-rô",
+                    "xào",
+                    "eggplant",
+                    "mushrooms",
+                    "leek",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/ca-tim-xao-nam-chay-960.webp",
+                    "page_url": "https://chayngonhungphat.com/chia-se-cach-lam-mon-chay-tu-ca-tim-don-gian-ngon-com",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn chỉ dùng để biên tập công thức.",
+                    "width": 482,
+                    "height": 362,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Cà tím xào nấm chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet veg2, ô 7; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Công thức Bếp Việt được biên soạn từ nguồn tham khảo; chưa thử bếp, cần kiểm chứng định lượng, thời gian và khẩu vị trước khi phát hành.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV929",
+            "slug": "rau-muong-xao-chao-chay",
+            "name": "Rau muống xào chao chay",
+            "aliases": [
+                "Rau muống xào chao",
+                "Rau muống chao chay"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món chay",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Khoảng 4 phần ăn gia đình; điều chỉnh món ăn kèm theo khẩu phần thực tế.",
+            "prep_time": 10,
+            "cook_time": 10,
+            "passive_time": 0,
+            "description": "Rau muống chần nhanh rồi xào với chao tán mịn và boa-rô thơm. Vị béo mặn đặc trưng của chao quyện thân rau giòn xanh, ăn rất hợp cơm.",
+            "finished_dish": "Rau xanh, giòn nhẹ, chao bám đều thân rau và không đọng nhiều nước.",
+            "serving": "Dùng nóng với cơm trắng; nêm chao từ ít đến vừa vì mỗi loại có độ mặn khác nhau.",
+            "tips": [
+                "Chần rau vừa tái, để ráo kỹ rồi xào nhanh trên lửa lớn để rau không nhũn."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món gia đình",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "rau muống",
+                "chao",
+                "boa-rô"
+            ],
+            "cooking_method": [
+                "chần",
+                "xào"
+            ],
+            "search_terms": [
+                "Rau muống xào chao chay",
+                "Rau muống xào chao",
+                "Rau muống chao chay",
+                "rau muống",
+                "chao",
+                "boa-rô"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Rau muống xào chao chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+            "time_note": "Khoảng 20 phút gồm 10 phút chuẩn bị, 10 phút nấu; thời gian thay đổi theo kích cỡ nguyên liệu và thiết bị. Công thức biên tập chưa nấu thử.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh bí đỏ rong biển chay",
+                "Đậu hũ sốt cà chua chay"
+            ],
+            "ingredients": [
+                {
+                    "name": "Rau muống",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Nhặt bỏ lá già, cắt khúc 5–7 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Chao",
+                    "quantity": 40,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Tán nhuyễn; kiểm tra thành phần phù hợp chế độ ăn chay.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Boa-rô",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước tương",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Tùy chọn, gia giảm theo độ mặn của chao.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cân vị mặn.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng phi thơm và xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng tùy khẩu vị.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Nhặt và rửa rau muống, cắt khúc. Tán nhuyễn chao với chút nước ấm, đường và nước tương nếu dùng; băm boa-rô."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Chần rau trong nước sôi khoảng 30–45 giây, vớt ra để ráo. Làm nóng dầu, phi boa-rô đến khi thơm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho rau vào xào lửa lớn 1–2 phút. Thêm chao, đảo nhanh cho bám đều; nếm lại, rắc tiêu và tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.dienmayxanh.com/vao-bep/cach-lam-rau-muong-xao-chao-chay-thom-ngon-la-mieng-thanh-dam-10534",
+                    "publisher": "Điện máy XANH",
+                    "title": "Rau muống xào chao chay",
+                    "use": "Đối chiếu nguyên liệu, cách chần và thứ tự xào rau với chao.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 20,
+            "time_unit": "minute",
+            "width": 1600,
+            "height": 900,
+            "recipe_family": "rau-muong-xao-chao-chay",
+            "keywords": [
+                "Rau muống xào chao chay",
+                "Rau muống xào chao",
+                "Rau muống chao chay",
+                "rau muống",
+                "chao",
+                "boa-rô",
+                "chần",
+                "xào",
+                "water spinach",
+                "fermented tofu",
+                "leek",
+                "Blanch",
+                "Stir-fry"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món gia đình",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "rau muống",
+                    "chao",
+                    "boa-rô"
+                ],
+                "cooking_method": [
+                    "chần",
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 10,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh bí đỏ rong biển chay",
+                    "Đậu hũ sốt cà chua chay"
+                ],
+                "keywords": [
+                    "Rau muống xào chao chay",
+                    "Rau muống xào chao",
+                    "Rau muống chao chay",
+                    "rau muống",
+                    "chao",
+                    "boa-rô",
+                    "chần",
+                    "xào",
+                    "water spinach",
+                    "fermented tofu",
+                    "leek",
+                    "Blanch",
+                    "Stir-fry"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu; nêm gia vị từ ít đến vừa."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút để vừa khẩu vị."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/rau-muong-xao-chao-chay-960.webp",
+                    "page_url": "https://www.dienmayxanh.com/vao-bep/cach-lam-rau-muong-xao-chao-chay-thom-ngon-la-mieng-thanh-dam-10534",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh minh họa do Bếp Việt tạo và lưu trong thư viện dự án; được dùng lại vì khớp món.",
+                    "width": 1600,
+                    "height": 900,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Rau muống xào chao chay được bày trọn vẹn trên đĩa hoặc tô sứ, ảnh minh họa riêng cho Bếp Việt, nền trong suốt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "Ảnh cutout đúng món đã có trong thư viện Bếp Việt; dùng lại biến thể trong suốt 480/960/1600."
+                }
+            ],
+            "editorial": {
+                "status": "excluded",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Ứng viên trùng món BV136 trong kho hiện tại; giữ bản ghi tham khảo, không nhập vào danh mục.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            },
+            "catalog_sync_status": "excluded",
+            "catalog_sync_note": "Excluded from catalog sync: duplicate of BV136"
+        }
+    ]
+}

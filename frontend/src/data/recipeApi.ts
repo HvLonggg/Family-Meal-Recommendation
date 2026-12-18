@@ -157,7 +157,7 @@ export function adaptRecipe(item: ApiRecipe, idToSlug: Map<string, string>): Rec
       .filter((step) => step.step_type === 'thuc_hien')
       .map((step) => step.content),
     serving: item.serving,
-    finishedDish: content.finished_dish,
+    finishedDish: content.finished_dish ?? fallback?.finishedDish,
     tip: item.tip,
     tips: content.tips ?? [item.tip],
     tags: Array.isArray(content.tags)

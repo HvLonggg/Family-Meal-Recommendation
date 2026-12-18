@@ -1,0 +1,4220 @@
+{
+    "batch": 125,
+    "description": "16 ứng viên món ăn kèm cơm nhà, ảnh minh họa Bếp Việt đã tạo; các công thức còn chờ thử bếp trước phát hành.",
+    "recipes": [
+        {
+            "id": "BV930",
+            "slug": "cai-ngot-xao-toi",
+            "name": "Cải ngọt xào tỏi",
+            "aliases": [
+                "Cải ngọt xào tỏi xanh"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 7,
+            "passive_time": 0,
+            "description": "Cải ngọt vừa chín tới, còn giòn nhẹ, quyện mùi tỏi phi thơm. Món rau làm nhanh, ăn cùng cơm và các món kho hoặc chiên.",
+            "finished_dish": "Lá cải xanh, cọng vừa mềm nhưng còn độ giòn; tỏi thơm, không sém đắng.",
+            "serving": "Gắp cải ra đĩa, rưới phần tỏi và dầu còn lại trong chảo. Dùng nóng với cơm.",
+            "tips": [
+                "Để cải thật ráo sau khi rửa để chảo không bị nhiều nước.",
+                "Xào cọng trước, lá sau; dừng khi cọng vừa mềm để cải không nhũn."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "cải ngọt",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Cải ngọt xào tỏi",
+                "Cải ngọt xào tỏi xanh",
+                "cải ngọt",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Cải ngọt xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Cá kho",
+                "Đậu phụ chiên"
+            ],
+            "ingredients": [
+                {
+                    "name": "Cải ngọt",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Nhặt bỏ lá úa, rửa sạch và để ráo; cọng to có thể chẻ dọc.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, đập dập rồi băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng dầu thực vật để phi tỏi.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm ban đầu; điều chỉnh sau khi cải vừa chín.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Một lượng nhỏ giúp dịu vị, có thể bỏ.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Nhặt cải, rửa kỹ từng bẹ và để ráo. Tách phần cọng dày khỏi lá để cho vào chảo theo thứ tự."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Bóc vỏ tỏi, đập dập rồi băm nhỏ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun nóng dầu ở lửa vừa. Cho tỏi vào đảo khoảng 20–30 giây, vừa dậy mùi thì thêm cọng cải."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đảo cọng cải khoảng 2 phút, cho lá vào cùng muối và đường. Xào nhanh thêm 2–3 phút đến khi lá vừa xẹp và cọng mềm giòn; tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/3531724",
+                    "publisher": "Cookpad",
+                    "title": "Cải Ngọt Xào Tỏi",
+                    "use": "Đối chiếu tên món và cách phi tỏi trước khi xào cải; định lượng và lời hướng dẫn được Bếp Việt biên tập lại.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 17,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "cai-ngot-xao-toi",
+            "keywords": [
+                "Cải ngọt xào tỏi",
+                "Cải ngọt xào tỏi xanh",
+                "Garlic Stir-Fried Chinese Flowering Cabbage",
+                "Chinese flowering cabbage with garlic",
+                "cải ngọt",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "cải ngọt",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 7,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Cá kho",
+                    "Đậu phụ chiên"
+                ],
+                "keywords": [
+                    "Cải ngọt xào tỏi",
+                    "Cải ngọt xào tỏi xanh",
+                    "cải ngọt",
+                    "tỏi",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/cai-ngot-xao-toi-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/3531724",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Cải ngọt xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 1; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV931",
+            "slug": "cai-thia-xao-dau-hao",
+            "name": "Cải thìa xào dầu hào",
+            "aliases": [
+                "Cải bẹ ngọt xào dầu hào tỏi",
+                "Cải chíp xào dầu hào"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 8,
+            "passive_time": 0,
+            "description": "Cải thìa xào nhanh với tỏi và dầu hào, thân rau vẫn xanh giòn còn lớp sốt mỏng bám nhẹ. Món rau đậm đà vừa phải, hợp dùng cùng cơm nhà.",
+            "finished_dish": "Bẹ cải vừa mềm, lá xanh không nhũn; dầu hào phủ một lớp bóng mỏng, tỏi thơm mà không cháy.",
+            "serving": "Dọn nóng cùng cơm trắng và món kho hoặc món hấp; dùng ngay khi cải còn giòn.",
+            "tips": [
+                "Để cải ráo nước trước khi xào để chảo không bị hạ nhiệt.",
+                "Chẻ dọc bẹ lớn và nêm dầu hào vừa tay vì gia vị này đã có vị mặn."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "cải thìa",
+                "tỏi",
+                "dầu hào"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Cải thìa xào dầu hào",
+                "Cải bẹ ngọt xào dầu hào tỏi",
+                "Cải chíp xào dầu hào",
+                "cải thìa",
+                "tỏi",
+                "dầu hào"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Cải thìa xào dầu hào bày trọn vẹn trên đĩa sứ; ảnh minh họa riêng của Bếp Việt.",
+            "time_note": "Khoảng 18 phút: 10 phút sơ chế và 8 phút nấu; thời gian có thể thay đổi theo kích thước bẹ cải và bếp.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Cá kho",
+                "Thịt rim"
+            ],
+            "ingredients": [
+                {
+                    "name": "Cải thìa",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tách bẹ, rửa sạch, để ráo; chẻ dọc bẹ lớn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dầu hào",
+                    "quantity": 24,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Có thể dùng dầu hào chay nếu muốn món thuần chay.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 30,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm ít trước, điều chỉnh sau khi nếm.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Tùy chọn.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Tách bẹ cải thìa, rửa kỹ và để ráo. Chẻ dọc phần bẹ dày để rau chín đều."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Băm tỏi. Khuấy dầu hào, nước lọc và hạt nêm thành phần sốt; nếm nhẹ vì dầu hào đã mặn."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun sôi nồi nước nhỏ, chần cải khoảng 1 phút rồi vớt ra để ráo. Bước này giúp rau chín đều và giữ màu xanh."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Làm nóng dầu trên chảo, phi tỏi 20–30 giây đến khi thơm. Cho cải vào xào lửa lớn khoảng 2 phút."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Rưới sốt dầu hào, đảo nhanh thêm 1–2 phút cho rau vừa chín và lớp sốt bám mỏng. Rắc tiêu nếu thích rồi dọn nóng."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.heinz.com.vn/blogs/news/cai-thia-xao-dau-hao-heinz",
+                    "publisher": "Heinz Việt Nam",
+                    "title": "Cải thìa xào dầu hào",
+                    "use": "Đối chiếu nguyên liệu cải thìa, tỏi, dầu hào và trình tự chần nhanh rồi xào lửa lớn; Bếp Việt biên tập lại định lượng và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 18,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "cai-thia-xao-dau-hao",
+            "keywords": [
+                "Cải thìa xào dầu hào",
+                "Cải bẹ ngọt xào dầu hào tỏi",
+                "Cải chíp xào dầu hào",
+                "cải thìa",
+                "tỏi",
+                "dầu hào",
+                "Món rau",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "cải thìa",
+                    "tỏi",
+                    "dầu hào"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 8,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Cá kho",
+                    "Thịt rim"
+                ],
+                "keywords": [
+                    "Cải thìa xào dầu hào",
+                    "Cải bẹ ngọt xào dầu hào tỏi",
+                    "Cải chíp xào dầu hào",
+                    "cải thìa",
+                    "tỏi",
+                    "dầu hào",
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/cai-thia-xao-dau-hao-960.webp",
+                    "page_url": "https://www.heinz.com.vn/blogs/news/cai-thia-xao-dau-hao-heinz",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Cải thìa xào dầu hào bày trọn vẹn trên đĩa sứ; ảnh minh họa riêng của Bếp Việt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 2; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Ứng viên món mới có nguồn tham khảo riêng; công thức đã biên tập, chưa thử bếp.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV932",
+            "slug": "dau-bap-luoc-cham-nuoc-mam-toi-ot",
+            "name": "Đậu bắp luộc chấm nước mắm tỏi ớt",
+            "aliases": [
+                "Đậu bắp luộc xốt tỏi ớt"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 8,
+            "cook_time": 6,
+            "passive_time": 0,
+            "description": "Đậu bắp luộc vừa chín, giữ màu xanh và độ giòn, rưới nước mắm pha tỏi ớt chua ngọt dịu. Món rau dân dã, ăn cùng cơm và món kho rất hợp.",
+            "finished_dish": "Đậu bắp xanh, chín vừa và không nhũn; nước mắm tỏi ớt bám nhẹ, cân bằng mặn, chua và ngọt.",
+            "serving": "Bổ dọc đậu bắp sau khi luộc, xếp ra đĩa rồi rưới nước mắm tỏi ớt. Dùng khi còn ấm hoặc để nguội nhẹ.",
+            "tips": [
+                "Để nguyên cuống trong lúc luộc, cắt sau khi vớt để đậu bắp ít tiết nhớt.",
+                "Pha nước mắm trước và nếm lại; có thể giảm ớt hoặc bỏ hạt để vị cay nhẹ."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món ăn kèm",
+                "Món luộc"
+            ],
+            "main_ingredient": [
+                "đậu bắp",
+                "nước mắm",
+                "tỏi",
+                "ớt tươi"
+            ],
+            "cooking_method": [
+                "luộc"
+            ],
+            "search_terms": [
+                "Đậu bắp luộc chấm nước mắm tỏi ớt",
+                "Đậu bắp luộc xốt tỏi ớt",
+                "đậu bắp",
+                "nước mắm",
+                "tỏi",
+                "ớt tươi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu bắp luộc chấm nước mắm tỏi ớt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Cá kho",
+                "Đậu hũ kho"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu bắp",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Chọn quả non, chắc; rửa sạch và để nguyên cuống khi luộc.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nước mắm",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "dipping",
+                    "notes": "Pha nước chấm, điều chỉnh theo độ mặn của loại đang dùng.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 2
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhuyễn.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Ớt tươi",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Băm nhỏ, giảm lượng hoặc bỏ hạt nếu muốn ít cay.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "acid",
+                    "notes": "Thêm vị chua dịu; có thể thay bằng nước cốt chanh.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong nước mắm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                },
+                {
+                    "name": "Dầu mè",
+                    "quantity": 5,
+                    "unit": "ml",
+                    "role": "dipping",
+                    "notes": "Tạo hương nhẹ, có thể bỏ.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 7
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Pha loãng nước chấm vừa miệng.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cho vào nước luộc.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 9
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 1200,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng để luộc đậu bắp.",
+                    "scaling_rule": "linear",
+                    "sequence": 10
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa đậu bắp, để nguyên cuống và để ráo. Băm tỏi, ớt; khuấy nước mắm, giấm, đường, dầu mè và nước lọc đến khi đường tan."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nếm nước chấm; điều chỉnh độ chua ngọt hoặc lượng ớt theo khẩu vị."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun sôi nồi nước với muối. Thả đậu bắp vào luộc 4–6 phút, tùy kích cỡ, đến khi xanh và vừa mềm khi xiên thử."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Vớt đậu bắp, để ráo và cắt bỏ cuống khi nguội bớt. Bổ dọc quả, xếp lên đĩa rồi rưới nước mắm tỏi ớt."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/15187794",
+                    "publisher": "Cookpad",
+                    "title": "Đậu bắp luộc xốt tỏi ớt",
+                    "use": "Đối chiếu cách luộc nguyên cuống và phối nước mắm, tỏi, ớt cùng vị chua ngọt; Bếp Việt biên tập lại định lượng, cách dùng và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 14,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "dau-bap-luoc-cham-nuoc-mam-toi-ot",
+            "keywords": [
+                "Đậu bắp luộc chấm nước mắm tỏi ớt",
+                "Đậu bắp luộc xốt tỏi ớt",
+                "Boiled Okra with Garlic Chili Fish Sauce",
+                "Vietnamese boiled okra with garlic chili dressing",
+                "đậu bắp",
+                "nước mắm",
+                "tỏi",
+                "ớt tươi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món luộc"
+                ],
+                "main_ingredient": [
+                    "đậu bắp",
+                    "nước mắm",
+                    "tỏi",
+                    "ớt tươi"
+                ],
+                "cooking_method": [
+                    "luộc"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 8,
+                "cook_time": 6,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Cá kho",
+                    "Đậu hũ kho"
+                ],
+                "keywords": [
+                    "Đậu bắp luộc chấm nước mắm tỏi ớt",
+                    "Đậu bắp luộc xốt tỏi ớt",
+                    "đậu bắp",
+                    "nước mắm",
+                    "tỏi",
+                    "ớt tươi",
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món luộc"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-bap-luoc-cham-nuoc-mam-toi-ot-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/15187794",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu bắp luộc chấm nước mắm tỏi ớt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 3; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV933",
+            "slug": "muop-xao-gia-do",
+            "name": "Mướp xào giá đỗ",
+            "aliases": [
+                "Mướp hương xào giá"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 7,
+            "passive_time": 0,
+            "description": "Mướp hương mềm ngọt vừa tới, xào nhanh với giá đỗ còn giòn và hành thơm. Món rau thanh nhẹ, dùng chay được và không cần nêm nếm cầu kỳ.",
+            "finished_dish": "Mướp mềm nhưng còn nguyên miếng, giá đỗ vừa chín và không ra nhiều nước; vị ngọt tự nhiên là chính.",
+            "serving": "Gắp mướp và giá ra đĩa, rắc hành lá. Ăn nóng cùng cơm trắng.",
+            "tips": [
+                "Để ráo giá trước khi xào để món không ra nhiều nước.",
+                "Cho giá vào sau cùng và chỉ đảo nhanh; xào quá lâu sẽ làm giá teo và mềm."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "mướp hương",
+                "giá đỗ"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Mướp xào giá đỗ",
+                "Mướp hương xào giá",
+                "mướp hương",
+                "giá đỗ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Mướp xào giá đỗ bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu phụ chiên",
+                "Canh rau"
+            ],
+            "ingredients": [
+                {
+                    "name": "Mướp hương",
+                    "quantity": 350,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt bỏ phần vỏ già, rửa sạch rồi thái lát xéo dày khoảng 1 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Giá đỗ",
+                    "quantity": 200,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Nhặt sạch, rửa nhẹ và để thật ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Hành tím",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Hành lá",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rửa sạch, thái nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng dầu thực vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa phải; có thể thay bằng muối.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Điều chỉnh sau khi nếm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 7
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Gọt mướp, rửa sạch và thái lát xéo dày khoảng 1 cm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nhặt giá đỗ, rửa nhẹ, để ráo; băm hành tím và thái hành lá."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun nóng dầu, phi hành tím cho thơm. Cho mướp vào đảo 3–4 phút đến khi vừa mềm và tiết chút nước."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Nêm hạt nêm chay và muối. Thêm giá đỗ, đảo nhanh thêm 1–2 phút; rắc hành lá rồi tắt bếp khi giá vừa trong."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/14913590",
+                    "publisher": "Cookpad",
+                    "title": "Mướp xào giá đỗ",
+                    "use": "Đối chiếu nguyên liệu mướp, giá và cách làm món xào chay; Bếp Việt biên tập lại định lượng, thời gian và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 17,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "muop-xao-gia-do",
+            "keywords": [
+                "Mướp xào giá đỗ",
+                "Mướp hương xào giá",
+                "Loofah Stir-Fried with Mung Bean Sprouts",
+                "Fragrant loofah with bean sprouts",
+                "mướp hương",
+                "giá đỗ"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "mướp hương",
+                    "giá đỗ"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 7,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu phụ chiên",
+                    "Canh rau"
+                ],
+                "keywords": [
+                    "Mướp xào giá đỗ",
+                    "Mướp hương xào giá",
+                    "mướp hương",
+                    "giá đỗ",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/muop-xao-gia-do-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/14913590",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Mướp xào giá đỗ bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 4; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV934",
+            "slug": "bap-cai-xao-trung",
+            "name": "Bắp cải xào trứng",
+            "aliases": [
+                "Bắp cải xào trứng gà"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 8,
+            "passive_time": 0,
+            "description": "Sợi bắp cải mềm giòn áo quanh trứng tơi thơm, thêm chút tiêu cho vị ấm nhẹ. Món xào nhanh, dễ ăn và có thể dùng như món rau kèm cơm.",
+            "finished_dish": "Bắp cải vừa mềm, trứng chín tơi thành miếng nhỏ; món khô ráo, thơm hành và tiêu.",
+            "serving": "Xúc ra đĩa khi còn nóng, rắc thêm chút tiêu. Dùng cùng cơm và canh.",
+            "tips": [
+                "Thái bắp cải thành sợi vừa để rau chín nhanh và đều.",
+                "Cho trứng vào khi bắp cải gần mềm, đảo vừa đủ để trứng chín mà không khô."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món ăn kèm",
+                "Món xào",
+                "Món trứng"
+            ],
+            "main_ingredient": [
+                "bắp cải",
+                "trứng gà"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Bắp cải xào trứng",
+                "Bắp cải xào trứng gà",
+                "bắp cải",
+                "trứng gà"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Bắp cải xào trứng bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Canh rau ngót",
+                "Đậu phụ sốt cà chua"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bắp cải",
+                    "quantity": 450,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Bỏ lá già, rửa sạch và thái sợi rộng khoảng 1 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Trứng gà",
+                    "quantity": 3,
+                    "unit": "quả",
+                    "role": "protein",
+                    "notes": "Đập vào bát, đánh tan nhẹ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Hành tím",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, thái mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng để phi hành và xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm từ từ vì trứng và rau cần lượng vừa phải.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Rắc sau cùng, gia giảm theo khẩu vị.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Bỏ lá già của bắp cải, rửa sạch, để ráo rồi thái sợi vừa ăn."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đập trứng vào bát và đánh tan nhẹ; thái mỏng hành tím."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu, phi hành tím đến khi thơm. Cho bắp cải vào đảo 4–5 phút đến khi bắt đầu mềm, nêm muối."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Gạt bắp cải sang một bên chảo, đổ trứng vào khoảng trống. Khi trứng vừa se và chín hoàn toàn, đảo chung với rau, rắc tiêu rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/24058710",
+                    "publisher": "Cookpad",
+                    "title": "Bắp cải xào trứng",
+                    "use": "Đối chiếu tổ hợp bắp cải, trứng và trình tự xào rau trước, thêm trứng sau; Bếp Việt biên tập lại định lượng và cách làm.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 18,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "bap-cai-xao-trung",
+            "keywords": [
+                "Bắp cải xào trứng",
+                "Bắp cải xào trứng gà",
+                "Cabbage Stir-Fried with Egg",
+                "Stir-fried cabbage and eggs",
+                "bắp cải",
+                "trứng gà"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào",
+                    "Món trứng"
+                ],
+                "main_ingredient": [
+                    "bắp cải",
+                    "trứng gà"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 8,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Canh rau ngót",
+                    "Đậu phụ sốt cà chua"
+                ],
+                "keywords": [
+                    "Bắp cải xào trứng",
+                    "Bắp cải xào trứng gà",
+                    "bắp cải",
+                    "trứng gà",
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào",
+                    "Món trứng"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/bap-cai-xao-trung-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/24058710",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Bắp cải xào trứng bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 5; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV935",
+            "slug": "dua-chuot-tron-chua-ngot",
+            "name": "Dưa chuột trộn chua ngọt",
+            "aliases": [
+                "Gỏi dưa chuột chua ngọt",
+                "Dưa leo trộn giấm đường"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 0,
+            "passive_time": 10,
+            "description": "Dưa chuột mát giòn thấm nước trộn chua dịu, ngọt nhẹ và thơm tỏi. Trộn nhanh trước bữa ăn để món giữ được độ tươi, dùng cân vị cho mâm cơm nhiều món đậm đà.",
+            "finished_dish": "Miếng dưa chuột còn giòn, bám lớp nước trộn mỏng; vị chua ngọt dịu, không đọng nhiều nước.",
+            "serving": "Gắp dưa ra đĩa, rắc ớt hoặc mè rang nếu thích. Dùng ngay sau khi trộn.",
+            "tips": [
+                "Dưa chuột nên để ráo trước khi trộn để nước sốt không bị loãng.",
+                "Nếu muốn giòn hơn, để dưa trong ngăn mát rồi mới pha và trộn nước sốt."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món trộn"
+            ],
+            "main_ingredient": [
+                "dưa chuột"
+            ],
+            "cooking_method": [
+                "trộn"
+            ],
+            "search_terms": [
+                "Dưa chuột trộn chua ngọt",
+                "Gỏi dưa chuột chua ngọt",
+                "Dưa leo trộn giấm đường",
+                "dưa chuột"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Dưa chuột trộn chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Thịt kho",
+                "Đậu hũ chiên"
+            ],
+            "ingredients": [
+                {
+                    "name": "Dưa chuột",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, bỏ hai đầu và thái lát chéo vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "acid",
+                    "notes": "Pha cùng đường và muối làm nước trộn.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong giấm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 3
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Dùng lượng nhỏ để cân vị.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhuyễn.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Ớt tươi",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Bỏ hạt, thái lát mỏng; có thể bỏ nếu không ăn cay.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa dưa chuột, để ráo rồi thái lát chéo khoảng 0,5 cm. Băm tỏi, thái ớt mỏng nếu dùng."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Khuấy giấm gạo, đường và muối đến khi tan; trộn tỏi vào nước sốt."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Cho dưa chuột vào tô, rưới nước trộn và đảo nhẹ. Để 10 phút cho vị thấm, đảo thêm một lần rồi nếm lại."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Gắp ra đĩa, thêm ớt nếu muốn và dùng ngay để dưa còn giòn."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/15577443",
+                    "publisher": "Cookpad",
+                    "title": "Gỏi Dưa Chuột Chua Cay",
+                    "use": "Đối chiếu cách trộn dưa chuột với vị chua ngọt và dùng như món ăn kèm; Bếp Việt giảm độ cay và biên tập thành phần, định lượng.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 20,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 341,
+            "recipe_family": "dua-chuot-tron-chua-ngot",
+            "keywords": [
+                "Dưa chuột trộn chua ngọt",
+                "Gỏi dưa chuột chua ngọt",
+                "Dưa leo trộn giấm đường",
+                "Sweet-and-Sour Cucumber Salad",
+                "Vietnamese sweet and sour cucumber salad",
+                "dưa chuột"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món trộn"
+                ],
+                "main_ingredient": [
+                    "dưa chuột"
+                ],
+                "cooking_method": [
+                    "trộn"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 0,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Thịt kho",
+                    "Đậu hũ chiên"
+                ],
+                "keywords": [
+                    "Dưa chuột trộn chua ngọt",
+                    "Gỏi dưa chuột chua ngọt",
+                    "Dưa leo trộn giấm đường",
+                    "dưa chuột",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món trộn"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dua-chuot-tron-chua-ngot-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/15577443",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 341,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Dưa chuột trộn chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 6; WebP 480/960 giữ alpha. Bản nguồn 512x341px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV936",
+            "slug": "ca-rot-ngam-chua-ngot",
+            "name": "Cà rốt ngâm chua ngọt",
+            "aliases": [
+                "Cà rốt chua ngọt",
+                "Dưa cà rốt ngâm giấm đường"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 15,
+            "cook_time": 5,
+            "passive_time": 240,
+            "description": "Cà rốt thái sợi ngâm trong nước giấm đường dịu, giữ độ giòn và màu cam tươi. Món chua ngọt có thể chuẩn bị trước, ăn kèm cơm tấm, bún hoặc món kho.",
+            "finished_dish": "Sợi cà rốt thấm vị chua ngọt nhẹ, còn giòn và không mềm nhũn; nước ngâm trong, không có mùi lạ.",
+            "serving": "Dùng kẹp sạch gắp cà rốt ra đĩa nhỏ. Giữ phần còn lại ngập trong nước ngâm và bảo quản lạnh.",
+            "tips": [
+                "Dụng cụ và hũ ngâm cần sạch, khô; để nước giấm đường nguội hẳn trước khi rót.",
+                "Thời gian ngâm có thể thay đổi theo độ dày sợi; nếm thử sau vài giờ và giữ lạnh."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món ngâm"
+            ],
+            "main_ingredient": [
+                "cà rốt"
+            ],
+            "cooking_method": [
+                "ngâm"
+            ],
+            "search_terms": [
+                "Cà rốt ngâm chua ngọt",
+                "Cà rốt chua ngọt",
+                "Dưa cà rốt ngâm giấm đường",
+                "cà rốt"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Cà rốt ngâm chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm tấm",
+                "Bún thịt nướng",
+                "Thịt kho"
+            ],
+            "ingredients": [
+                {
+                    "name": "Cà rốt",
+                    "quantity": 350,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, rửa sạch và bào sợi dày vừa để giữ độ giòn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 60,
+                    "unit": "ml",
+                    "role": "acid",
+                    "notes": "Dùng pha nước ngâm; chọn giấm ăn có nhãn rõ ràng.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 120,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Đun cùng đường và để nguội trước khi rót.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 50,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong nước ngâm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm lượng vừa để cân vị.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa sạch hũ thủy tinh và dụng cụ, để ráo hoàn toàn. Gọt cà rốt, bào thành sợi đều, không quá mỏng."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đun nước với đường và muối cho tan. Tắt bếp, cho giấm vào rồi để hỗn hợp nguội hẳn."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Cho cà rốt vào hũ sạch, rót nước ngâm đã nguội cho ngập. Đậy kín và để trong ngăn mát ít nhất 4 giờ cho vị thấm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Dùng dụng cụ sạch lấy lượng vừa ăn; tiếp tục giữ cà rốt ngập nước ngâm và bảo quản lạnh."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/7414254",
+                    "publisher": "Cookpad",
+                    "title": "Cà rốt chua ngọt",
+                    "use": "Đối chiếu cách bào cà rốt và pha nước ngâm giấm đường; Bếp Việt chuẩn hóa định lượng, thời gian và hướng dẫn bảo quản lạnh.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 260,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 342,
+            "recipe_family": "ca-rot-ngam-chua-ngot",
+            "keywords": [
+                "Cà rốt ngâm chua ngọt",
+                "Cà rốt chua ngọt",
+                "Dưa cà rốt ngâm giấm đường",
+                "Quick-Pickled Carrots",
+                "Vietnamese sweet and sour pickled carrot",
+                "cà rốt"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món ngâm"
+                ],
+                "main_ingredient": [
+                    "cà rốt"
+                ],
+                "cooking_method": [
+                    "ngâm"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 15,
+                "cook_time": 5,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm tấm",
+                    "Bún thịt nướng",
+                    "Thịt kho"
+                ],
+                "keywords": [
+                    "Cà rốt ngâm chua ngọt",
+                    "Cà rốt chua ngọt",
+                    "Dưa cà rốt ngâm giấm đường",
+                    "cà rốt",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món ngâm"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/ca-rot-ngam-chua-ngot-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/7414254",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 342,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Cà rốt ngâm chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 7; WebP 480/960 giữ alpha. Bản nguồn 512x342px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV937",
+            "slug": "gia-do-xao-he",
+            "name": "Giá đỗ xào hẹ",
+            "aliases": [
+                "Giá xào hẹ",
+                "Giá đỗ xào lá hẹ chay"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 5,
+            "passive_time": 0,
+            "description": "Giá đỗ giòn ngọt gặp hẹ thơm nhẹ, đảo nhanh cùng tỏi và chút nước tương. Món rau chay giản dị, dùng nóng để giữ độ giòn và màu xanh tươi.",
+            "finished_dish": "Giá vừa chín hoàn toàn nhưng vẫn giòn, hẹ xanh mềm; chảo ráo, tỏi thơm và vị nêm nhẹ.",
+            "serving": "Xúc ra đĩa ngay sau khi tắt bếp, dùng nóng cùng cơm và món mặn.",
+            "tips": [
+                "Rửa giá và hẹ kỹ dưới vòi nước sạch, để ráo trước khi nấu; không dùng giá sống hoặc còn tái.",
+                "Làm nóng chảo và đảo nhanh; nêm nước tương gần cuối để giá không tiết nhiều nước."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "giá đỗ",
+                "hẹ",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Giá đỗ xào hẹ",
+                "Giá xào hẹ",
+                "Giá đỗ xào lá hẹ chay",
+                "giá đỗ",
+                "hẹ",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Giá đỗ xào hẹ bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu hũ chiên sả",
+                "Canh bí xanh"
+            ],
+            "ingredients": [
+                {
+                    "name": "Giá đỗ",
+                    "quantity": 300,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Nhặt bỏ vỏ đỗ, rửa kỹ dưới vòi nước sạch và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Hẹ",
+                    "quantity": 150,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, để ráo rồi cắt khúc khoảng 4 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 12,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, đập dập và băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Ớt khô",
+                    "quantity": 1,
+                    "unit": "quả",
+                    "role": "seasoning",
+                    "notes": "Bẻ nhỏ để tạo vị cay nhẹ; có thể bỏ.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng dầu thực vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước tương chay",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm ở cuối, điều chỉnh theo độ mặn.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 5,
+                    "unit": "ml",
+                    "role": "acid",
+                    "notes": "Thêm một chút để cân vị, có thể bỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Giúp vị tròn hơn; không cần cho nhiều.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 8
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm nhẹ theo khẩu vị.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 9
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Nhặt giá, bỏ vỏ đỗ còn sót và rửa thật kỹ dưới vòi nước sạch; để ráo."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Rửa hẹ, cắt khúc khoảng 4 cm. Bóc vỏ, băm tỏi; bẻ nhỏ ớt khô nếu dùng."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun nóng chảo với dầu. Hạ lửa vừa, cho tỏi và ớt khô vào đảo khoảng 20–30 giây đến khi thơm, tránh để cháy."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho giá và hẹ vào, tăng lửa lớn rồi đảo liên tục khoảng 2 phút. Thêm nước tương, giấm, đường và muối; tiếp tục xào 1–2 phút đến khi giá chín nóng đều, không còn sống hoặc tái. Dọn ngay."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://kienthuc.net.vn/meo-xao-gia-do-gion-ngon-dai-bo-ma-khong-can-co-thit-post698023.html",
+                    "publisher": "Báo Tri thức & Cuộc sống (Kiến Thức)",
+                    "title": "Mẹo xào giá đỗ giòn ngon, đại bổ mà không cần có thịt",
+                    "use": "Đối chiếu cách kết hợp giá và hẹ, sơ chế, phi tỏi cùng gia vị rồi xào nhanh trên lửa lớn; Bếp Việt điều chỉnh thành phần cay, định lượng và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 15,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 342,
+            "recipe_family": "gia-do-xao-he",
+            "keywords": [
+                "Giá đỗ xào hẹ",
+                "Giá xào hẹ",
+                "Giá đỗ xào lá hẹ chay",
+                "Mung Bean Sprouts Stir-Fried with Garlic Chives",
+                "Vietnamese bean sprouts and chives stir-fry",
+                "giá đỗ",
+                "hẹ",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "giá đỗ",
+                    "hẹ",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 5,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu hũ chiên sả",
+                    "Canh bí xanh"
+                ],
+                "keywords": [
+                    "Giá đỗ xào hẹ",
+                    "Giá xào hẹ",
+                    "Giá đỗ xào lá hẹ chay",
+                    "giá đỗ",
+                    "hẹ",
+                    "tỏi",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/gia-do-xao-he-960.webp",
+                    "page_url": "https://kienthuc.net.vn/meo-xao-gia-do-gion-ngon-dai-bo-ma-khong-can-co-thit-post698023.html",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 342,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Giá đỗ xào hẹ bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 8; WebP 480/960 giữ alpha. Bản nguồn 512x342px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV938",
+            "slug": "dau-hu-chien-sa",
+            "name": "Đậu hũ chiên sả giòn",
+            "aliases": [
+                "Đậu phụ chiên sả",
+                "Đậu hũ rán rắc sả"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 15,
+            "passive_time": 0,
+            "description": "Đậu hũ được chiên vàng rồi đảo nhanh với sả phi thơm. Miếng đậu giòn cạnh, mềm bên trong, vị sả nổi bật mà không cay, hợp bữa cơm gọn nhẹ.",
+            "finished_dish": "Đậu hũ vàng đều, sả thơm bám quanh miếng đậu, không ngấm nhiều dầu.",
+            "serving": "Dùng nóng với cơm trắng và chén nước tương; có thể thêm ớt riêng cho người ăn cay.",
+            "tips": [
+                "Thấm khô đậu trước khi chiên để dầu không bắn và lớp ngoài dễ vàng.",
+                "Chiên sả riêng sau khi lấy đậu ra, giữ lửa vừa và đảo liên tục để sả vàng thơm mà không cháy."
+            ],
+            "dish_type": [
+                "Món chay",
+                "Món ăn kèm",
+                "Món chiên"
+            ],
+            "main_ingredient": [
+                "đậu hũ",
+                "sả"
+            ],
+            "cooking_method": [
+                "chiên"
+            ],
+            "search_terms": [
+                "Đậu hũ chiên sả giòn",
+                "Đậu phụ chiên sả",
+                "Đậu hũ rán rắc sả",
+                "đậu hũ",
+                "sả"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu hũ chiên sả giòn bày trọn vẹn trên đĩa sứ; ảnh minh họa riêng của Bếp Việt.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau luộc",
+                "Canh chua"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu hũ",
+                    "quantity": 600,
+                    "unit": "g",
+                    "role": "tofu",
+                    "notes": "Thấm khô, cắt miếng vuông vừa ăn.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Sả",
+                    "quantity": 35,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bỏ bẹ già, rửa sạch, thái lát rồi băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 300,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Lượng dầu tham khảo để chiên trong chảo nhỏ; có thể dùng ít hơn nếu chiên áp chảo.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước tương chay",
+                    "quantity": 25,
+                    "unit": "ml",
+                    "role": "dipping",
+                    "notes": "Dùng chấm, thêm ớt tươi nếu thích.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Hạt nêm chay",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm sả sau khi phi, có thể thay bằng muối.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Rắc nhẹ vào sả nếu thích.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Thấm khô đậu hũ, cắt thành miếng vuông vừa ăn. Rửa sả, bỏ bẹ già, băm nhỏ."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Chuẩn bị chén nước tương để chấm; nếu dùng ớt, rửa sạch và thái lát."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu trong chảo sâu. Chiên đậu từng mẻ ở lửa vừa đến khi các mặt vàng đều; vớt ra để ráo trên giấy thấm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Chắt bớt dầu, giữ lại khoảng 1 muỗng canh. Cho sả vào đảo lửa vừa đến khi thơm và vàng nhạt; nêm hạt nêm chay, tiêu."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Cho đậu trở lại chảo, đảo nhẹ để sả bám đều rồi tắt bếp. Dùng nóng."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/13620633",
+                    "publisher": "Cookpad",
+                    "title": "Đậu hũ chiên sả",
+                    "use": "Đối chiếu cách chiên đậu và hoàn thiện với sả thơm; Bếp Việt biên tập lại định lượng, trình tự và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 25,
+            "time_unit": "minute",
+            "width": 512,
+            "height": 342,
+            "recipe_family": "dau-hu-chien-sa",
+            "keywords": [
+                "Đậu hũ chiên sả giòn",
+                "Đậu phụ chiên sả",
+                "Đậu hũ rán rắc sả",
+                "đậu hũ",
+                "sả",
+                "Món chay",
+                "Món ăn kèm",
+                "Món chiên"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món chiên"
+                ],
+                "main_ingredient": [
+                    "đậu hũ",
+                    "sả"
+                ],
+                "cooking_method": [
+                    "chiên"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 15,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau luộc",
+                    "Canh chua"
+                ],
+                "keywords": [
+                    "Đậu hũ chiên sả giòn",
+                    "Đậu phụ chiên sả",
+                    "Đậu hũ rán rắc sả",
+                    "đậu hũ",
+                    "sả",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món chiên"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-hu-chien-sa-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/13620633",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 512,
+                    "height": 342,
+                    "orientation": "landscape",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu hũ chiên sả giòn bày trọn vẹn trên đĩa sứ; ảnh minh họa riêng của Bếp Việt.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side1, ô 9; WebP 480/960 giữ alpha. Bản nguồn 512x342px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Món đậu chiên sả giòn, không rim sốt và không dùng ớt; khác với món đậu hũ sả ớt đã có trong kho.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV939",
+            "slug": "dau-phu-tam-hanh",
+            "name": "Đậu phụ tẩm hành",
+            "aliases": [
+                "Đậu hũ tẩm hành hoa",
+                "Đậu phụ rán tẩm hành"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Đậu phụ rán vàng được phủ lớp hành lá thơm dịu và chút nước mắm pha vừa miệng. Bên ngoài hơi giòn, bên trong mềm nóng, ăn cùng cơm và rau luộc rất đưa cơm.",
+            "finished_dish": "Đậu vàng cạnh, bên trong nóng mềm; hành lá vừa chín thơm, nước tẩm thấm mỏng chứ không ngập đĩa.",
+            "serving": "Xếp đậu ra đĩa, rưới hành và nước tẩm lên từng miếng. Dùng khi còn nóng.",
+            "tips": [
+                "Thấm khô đậu trước khi rán để bề mặt vàng đẹp và hạn chế bắn dầu.",
+                "Pha nước tẩm trước; chỉ nhúng nhanh hành vào dầu nóng để hành mềm thơm mà vẫn xanh."
+            ],
+            "dish_type": [
+                "Món ăn kèm",
+                "Món mặn",
+                "Món chiên"
+            ],
+            "main_ingredient": [
+                "đậu phụ",
+                "hành lá"
+            ],
+            "cooking_method": [
+                "chiên"
+            ],
+            "search_terms": [
+                "Đậu phụ tẩm hành",
+                "Đậu hũ tẩm hành hoa",
+                "Đậu phụ rán tẩm hành",
+                "đậu phụ",
+                "hành lá"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu phụ tẩm hành bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Rau muống luộc",
+                "Canh rau"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu phụ",
+                    "quantity": 600,
+                    "unit": "g",
+                    "role": "tofu",
+                    "notes": "Thấm khô và cắt miếng dày khoảng 2 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Hành lá",
+                    "quantity": 50,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rửa sạch, để ráo và thái nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Hành tím",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, thái lát mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 250,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Lượng tham khảo để rán; điều chỉnh theo kích thước chảo.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước mắm",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Pha cùng đường và nước lọc, điều chỉnh theo độ mặn.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Hòa tan trong nước mắm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng pha nước tẩm hành.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Rắc nhẹ trước khi dọn.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Thấm khô đậu phụ, cắt miếng dày khoảng 2 cm. Thái nhỏ hành lá, thái lát hành tím."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Khuấy nước mắm, đường và nước lọc cho tan. Cho hành lá vào bát chịu nhiệt để sẵn."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu, rán đậu ở lửa vừa đến khi hai mặt vàng. Gắp ra để ráo dầu."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Chắt bớt dầu, để lại khoảng 1 muỗng canh rồi phi hành tím đến khi thơm. Rưới dầu hành nóng lên bát hành lá, khuấy nhẹ cho hành vừa mềm."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Nhúng nhanh từng miếng đậu vào hỗn hợp nước mắm hoặc rưới đều lên trên; rắc tiêu và dùng ngay."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/3241228",
+                    "publisher": "Cookpad",
+                    "title": "Đậu hũ (đậu phụ) tẩm hành hoa",
+                    "use": "Đối chiếu cách rán đậu rồi tẩm hành lá và gia vị; Bếp Việt biên tập lại lượng gia vị, trình tự và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 22,
+            "time_unit": "minute",
+            "width": 405,
+            "height": 431,
+            "recipe_family": "dau-phu-tam-hanh",
+            "keywords": [
+                "Đậu phụ tẩm hành",
+                "Đậu hũ tẩm hành hoa",
+                "Đậu phụ rán tẩm hành",
+                "Vietnamese Scallion-Coated Fried Tofu",
+                "Fried tofu with scallion oil",
+                "đậu phụ",
+                "hành lá"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món ăn kèm",
+                    "Món mặn",
+                    "Món chiên"
+                ],
+                "main_ingredient": [
+                    "đậu phụ",
+                    "hành lá"
+                ],
+                "cooking_method": [
+                    "chiên"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Rau muống luộc",
+                    "Canh rau"
+                ],
+                "keywords": [
+                    "Đậu phụ tẩm hành",
+                    "Đậu hũ tẩm hành hoa",
+                    "Đậu phụ rán tẩm hành",
+                    "đậu phụ",
+                    "hành lá",
+                    "Món ăn kèm",
+                    "Món mặn",
+                    "Món chiên"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-phu-tam-hanh-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/3241228",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 405,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu phụ tẩm hành bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 1; WebP 480/960 giữ alpha. Bản nguồn 405x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "excluded",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Ứng viên trùng món BV250 trong kho hiện tại; giữ bản ghi tham khảo, không nhập vào danh mục.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            },
+            "catalog_sync_status": "excluded",
+            "catalog_sync_note": "Excluded from catalog sync: duplicate of BV250"
+        },
+        {
+            "id": "BV940",
+            "slug": "bong-cai-xanh-hap-cham-sot-toi",
+            "name": "Bông cải xanh hấp chấm sốt tỏi",
+            "aliases": [
+                "Súp lơ xanh hấp chấm sốt tỏi"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 8,
+            "passive_time": 0,
+            "description": "Bông cải xanh hấp vừa chín, giữ màu tươi và độ giòn nhẹ; ăn cùng sốt tỏi nước tương thơm mặn ngọt. Món rau gọn nhẹ, tiện thêm vào bữa cơm.",
+            "finished_dish": "Bông cải xanh chín tới, vẫn giữ dáng và sắc xanh; sốt tỏi sánh nhẹ, không quá mặn hoặc cay.",
+            "serving": "Xếp bông cải ra đĩa, để chén sốt tỏi riêng bên cạnh để chấm.",
+            "tips": [
+                "Cắt bông cải thành nhánh đều để chín cùng lúc.",
+                "Không hấp quá lâu; kiểm tra bằng đầu dao ở phần cuống dày nhất."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món hấp"
+            ],
+            "main_ingredient": [
+                "bông cải xanh",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "hấp"
+            ],
+            "search_terms": [
+                "Bông cải xanh hấp chấm sốt tỏi",
+                "Súp lơ xanh hấp chấm sốt tỏi",
+                "bông cải xanh",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Bông cải xanh hấp chấm sốt tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu hũ chiên sả",
+                "Cá hấp"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bông cải xanh",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Tách thành nhánh vừa ăn, rửa sạch và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Nước tương chay",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "dipping",
+                    "notes": "Dùng làm nền cho sốt chấm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 2
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 10,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhuyễn.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "oil",
+                    "notes": "Dùng phi thơm tỏi.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 5,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong sốt.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Dầu hào chay",
+                    "quantity": 10,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Tạo vị đậm; có thể thay bằng thêm nước tương.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng pha sốt.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                },
+                {
+                    "name": "Ớt tươi",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Thái lát, có thể bỏ nếu không ăn cay.",
+                    "scaling_rule": "linear",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Tách bông cải thành nhánh đều, rửa sạch dưới vòi nước và để ráo. Băm tỏi, thái ớt nếu dùng."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Khuấy nước tương, dầu hào chay, đường và nước lọc trong chén nhỏ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun sôi nước trong nồi hấp. Xếp bông cải vào xửng, hấp khoảng 5–7 phút đến khi cuống vừa mềm nhưng nhánh vẫn chắc."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Làm nóng dầu trong chảo nhỏ, cho tỏi vào đảo nhanh đến khi thơm. Rót hỗn hợp sốt vào, đun lăn tăn 1 phút cho tan đường rồi tắt bếp."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Dọn bông cải cùng sốt tỏi riêng để chấm; dùng khi còn ấm."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/13086004",
+                    "publisher": "Cookpad",
+                    "title": "Bông cải xanh hấp chấm sốt cay",
+                    "use": "Đối chiếu cách hấp bông cải và phục vụ cùng sốt chấm; Bếp Việt điều chỉnh sốt thành phiên bản tỏi dịu, biên tập lại lượng và cách nấu.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 18,
+            "time_unit": "minute",
+            "width": 405,
+            "height": 431,
+            "recipe_family": "bong-cai-xanh-hap-cham-sot-toi",
+            "keywords": [
+                "Bông cải xanh hấp chấm sốt tỏi",
+                "Súp lơ xanh hấp chấm sốt tỏi",
+                "Steamed Broccoli with Garlic Soy Dip",
+                "Broccoli with garlic dipping sauce",
+                "bông cải xanh",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món hấp"
+                ],
+                "main_ingredient": [
+                    "bông cải xanh",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "hấp"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 8,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu hũ chiên sả",
+                    "Cá hấp"
+                ],
+                "keywords": [
+                    "Bông cải xanh hấp chấm sốt tỏi",
+                    "Súp lơ xanh hấp chấm sốt tỏi",
+                    "bông cải xanh",
+                    "tỏi",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món hấp"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/bong-cai-xanh-hap-cham-sot-toi-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/13086004",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 405,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Bông cải xanh hấp chấm sốt tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 2; WebP 480/960 giữ alpha. Bản nguồn 405x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV941",
+            "slug": "dau-que-xao-toi",
+            "name": "Đậu que xào tỏi",
+            "aliases": [
+                "Đậu cô ve xào tỏi"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 7,
+            "passive_time": 0,
+            "description": "Đậu que xanh giòn xào nhanh với tỏi, nêm chút nước mắm cho vị đậm vừa. Món rau quen thuộc, dễ ghép cùng thịt kho, cá rán hoặc bữa cơm ngày thường.",
+            "finished_dish": "Đậu que xanh bóng, chín nóng đều nhưng còn độ giòn; tỏi thơm, không cháy.",
+            "serving": "Gắp đậu ra đĩa, dùng nóng với cơm. Có thể thêm tiêu xay trước khi ăn.",
+            "tips": [
+                "Tước xơ ở hai bên và cắt khúc đều nhau để chín đồng đều.",
+                "Nếu đậu còn cứng, thêm một thìa nước và đậy nắp khoảng 1 phút rồi mở ra xào cạn."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "đậu que",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Đậu que xào tỏi",
+                "Đậu cô ve xào tỏi",
+                "đậu que",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Đậu que xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Thịt kho trứng",
+                "Canh rau"
+            ],
+            "ingredients": [
+                {
+                    "name": "Đậu que",
+                    "quantity": 450,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Bẻ bỏ hai đầu, tước xơ nếu có, rửa sạch và cắt khúc 4–5 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng để phi tỏi.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước mắm",
+                    "quantity": 12,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm từ từ vì độ mặn tùy loại nước mắm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Thêm vào nếu cần giúp đậu mềm đều.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Rắc nhẹ khi dọn.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 6
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Bẻ bỏ hai đầu đậu que, tước xơ hai bên nếu có, rửa sạch và cắt khúc 4–5 cm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Bóc vỏ tỏi, băm nhỏ."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu, cho tỏi vào đảo khoảng 20–30 giây đến khi thơm."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho đậu que vào xào lửa vừa-lớn khoảng 4–5 phút. Thêm nước mắm và đảo đều; nếu đậu còn cứng, thêm chút nước rồi đậy nắp 1 phút."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Mở nắp, đảo đến khi nước cạn và đậu chín xanh, còn giòn. Rắc tiêu và dọn nóng."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/1241487",
+                    "publisher": "Cookpad",
+                    "title": "Đậu que xào tỏi",
+                    "use": "Đối chiếu cách sơ chế đậu que, phi tỏi và xào nhanh đến khi đậu đổi màu; Bếp Việt biên tập lại định lượng và cách diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 17,
+            "time_unit": "minute",
+            "width": 406,
+            "height": 431,
+            "recipe_family": "dau-que-xao-toi",
+            "keywords": [
+                "Đậu que xào tỏi",
+                "Đậu cô ve xào tỏi",
+                "Garlic Stir-Fried Green Beans",
+                "Green beans with garlic",
+                "đậu que",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "đậu que",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 7,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Thịt kho trứng",
+                    "Canh rau"
+                ],
+                "keywords": [
+                    "Đậu que xào tỏi",
+                    "Đậu cô ve xào tỏi",
+                    "đậu que",
+                    "tỏi",
+                    "Món rau",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dau-que-xao-toi-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/1241487",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 406,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Đậu que xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 3; WebP 480/960 giữ alpha. Bản nguồn 406x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV942",
+            "slug": "bi-xanh-luoc",
+            "name": "Bí xanh luộc",
+            "aliases": [
+                "Bí đao luộc"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 8,
+            "cook_time": 8,
+            "passive_time": 0,
+            "description": "Bí xanh luộc chín mềm tới, vị thanh mát tự nhiên, ăn kèm cơm và chấm chút nước mắm hoặc nước tương. Món rau ít thao tác, hợp những ngày muốn bữa cơm nhẹ nhàng.",
+            "finished_dish": "Miếng bí trong nhẹ, mềm vừa nhưng không nát; giữ được dáng và vị thanh.",
+            "serving": "Vớt bí ra đĩa, dùng cùng chén nước tương chay nếu thích. Có thể giữ lại nước luộc làm canh nếu chưa nêm quá mặn.",
+            "tips": [
+                "Chọn quả bí còn chắc; bí già nên bỏ phần ruột xốp.",
+                "Cắt miếng dày vừa và kiểm tra bằng đầu đũa để dừng luộc đúng lúc."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món luộc"
+            ],
+            "main_ingredient": [
+                "bí xanh"
+            ],
+            "cooking_method": [
+                "luộc"
+            ],
+            "search_terms": [
+                "Bí xanh luộc",
+                "Bí đao luộc",
+                "bí xanh"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Bí xanh luộc bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Cá kho",
+                "Thịt rim"
+            ],
+            "ingredients": [
+                {
+                    "name": "Bí xanh",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, bỏ ruột già nếu có, rửa sạch và cắt miếng dày khoảng 1.5 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Cho vào nước luộc để bí đậm vị nhẹ.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 2
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 1200,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Dùng để luộc; có thể giữ lại làm canh.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước tương chay",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "dipping",
+                    "notes": "Dùng làm nước chấm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Ớt tươi",
+                    "quantity": 2,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Thái lát, có thể bỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Gọt vỏ bí xanh, bổ dọc và bỏ phần ruột già nếu xốp. Rửa sạch, cắt miếng dày đều."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Đun sôi nước với muối. Cho bí vào luộc 6–8 phút, thử bằng đầu đũa; khi xuyên qua được nhưng miếng bí vẫn chắc thì vớt ra."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Xếp bí lên đĩa. Dùng nóng hoặc để nguội nhẹ, ăn cùng nước tương chay; có thể thêm vài lát ớt."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/8493766",
+                    "publisher": "Cookpad",
+                    "title": "Bí xanh luộc",
+                    "use": "Đối chiếu cách chọn và sơ chế bí, luộc trong nước sôi đến khi vừa mềm; Bếp Việt biên tập lượng gia vị và dấu hiệu chín.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 16,
+            "time_unit": "minute",
+            "width": 405,
+            "height": 431,
+            "recipe_family": "bi-xanh-luoc",
+            "keywords": [
+                "Bí xanh luộc",
+                "Bí đao luộc",
+                "Boiled Winter Melon",
+                "Vietnamese boiled wax gourd",
+                "bí xanh"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món luộc"
+                ],
+                "main_ingredient": [
+                    "bí xanh"
+                ],
+                "cooking_method": [
+                    "luộc"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 8,
+                "cook_time": 8,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Cá kho",
+                    "Thịt rim"
+                ],
+                "keywords": [
+                    "Bí xanh luộc",
+                    "Bí đao luộc",
+                    "bí xanh",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món luộc"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/bi-xanh-luoc-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/8493766",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 405,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Bí xanh luộc bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 4; WebP 480/960 giữ alpha. Bản nguồn 405x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV943",
+            "slug": "mang-tay-xao-toi",
+            "name": "Măng tây xào tỏi",
+            "aliases": [
+                "Măng tây xào tỏi đơn giản"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 8,
+            "cook_time": 7,
+            "passive_time": 0,
+            "description": "Măng tây xanh thơm được xào nhanh với tỏi, giữ độ giòn và vị ngọt nhẹ. Món rau thanh, dễ ghép với cơm, trứng hoặc các món cá.",
+            "finished_dish": "Thân măng xanh bóng, vừa chín giòn; tỏi thơm dịu, không sém.",
+            "serving": "Xếp măng ra đĩa, rưới phần tỏi và dầu thơm trong chảo. Dùng khi còn nóng.",
+            "tips": [
+                "Bẻ bỏ phần gốc già, dai; nếu thân to, cắt xéo để nhanh chín.",
+                "Đảo trên chảo nóng trong thời gian ngắn để măng không mềm nhũn."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "măng tây",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Măng tây xào tỏi",
+                "Măng tây xào tỏi đơn giản",
+                "măng tây",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Măng tây xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Trứng chiên",
+                "Cá áp chảo"
+            ],
+            "ingredients": [
+                {
+                    "name": "Măng tây",
+                    "quantity": 400,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, bẻ bỏ phần gốc dai và cắt khúc 4–5 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ô liu",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Có thể thay bằng dầu ăn thường.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 3,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa miệng.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Tiêu xay",
+                    "quantity": 1,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Rắc nhẹ trước khi dọn.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Thêm một chút nếu cần giúp măng chín đều.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa măng tây, bẻ bỏ phần gốc dai rồi cắt khúc vừa ăn. Bóc vỏ và băm nhỏ tỏi."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu trong chảo, cho tỏi vào đảo khoảng 20 giây đến khi dậy mùi."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Cho măng tây vào xào lửa vừa-lớn khoảng 4–5 phút, đảo đều. Nêm muối, tiêu; nếu thân còn cứng, thêm chút nước và đậy nắp khoảng 1 phút."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Mở nắp, đảo nhanh cho nước cạn rồi tắt bếp khi măng vừa chín giòn."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/1380979",
+                    "publisher": "Cookpad",
+                    "title": "Măng tây xào tỏi",
+                    "use": "Đối chiếu cách bỏ gốc già, phi tỏi và xào măng tây nhanh; Bếp Việt biên tập lại định lượng, cách nêm và diễn đạt.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 15,
+            "time_unit": "minute",
+            "width": 405,
+            "height": 431,
+            "recipe_family": "mang-tay-xao-toi",
+            "keywords": [
+                "Măng tây xào tỏi",
+                "Măng tây xào tỏi đơn giản",
+                "Garlic Stir-Fried Asparagus",
+                "Asparagus with garlic",
+                "măng tây",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "măng tây",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 8,
+                "cook_time": 7,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Trứng chiên",
+                    "Cá áp chảo"
+                ],
+                "keywords": [
+                    "Măng tây xào tỏi",
+                    "Măng tây xào tỏi đơn giản",
+                    "măng tây",
+                    "tỏi",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/mang-tay-xao-toi-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/1380979",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 405,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Măng tây xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 5; WebP 480/960 giữ alpha. Bản nguồn 405x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV944",
+            "slug": "dua-gia-muoi-chua-ngot",
+            "name": "Dưa giá muối chua ngọt",
+            "aliases": [
+                "Dưa giá cà rốt hẹ",
+                "Giá đỗ muối chua ngọt"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 20,
+            "cook_time": 5,
+            "passive_time": 180,
+            "description": "Giá đỗ giòn, cà rốt và hẹ quyện nước ngâm giấm đường dịu, tạo món chua ngọt ăn kèm thịt luộc hoặc món kho. Ngâm trước bữa vài giờ để rau thấm mà vẫn tươi giòn.",
+            "finished_dish": "Giá vẫn giòn, cà rốt và hẹ giữ màu; vị chua ngọt hài hòa, không quá gắt và không có mùi lạ.",
+            "serving": "Dùng đũa sạch gắp dưa giá ra đĩa, để ráo bớt nước ngâm. Bảo quản phần còn lại trong ngăn mát.",
+            "tips": [
+                "Rửa và để ráo kỹ các loại rau; hũ ngâm cần sạch, khô.",
+                "Để nước ngâm nguội rồi mới rót vào rau; giữ dưa ngập trong nước và dùng dụng cụ sạch."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món muối chua"
+            ],
+            "main_ingredient": [
+                "giá đỗ",
+                "cà rốt",
+                "hẹ"
+            ],
+            "cooking_method": [
+                "muối chua",
+                "ngâm"
+            ],
+            "search_terms": [
+                "Dưa giá muối chua ngọt",
+                "Dưa giá cà rốt hẹ",
+                "Giá đỗ muối chua ngọt",
+                "giá đỗ",
+                "cà rốt",
+                "hẹ"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Dưa giá muối chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Thịt luộc",
+                "Thịt kho",
+                "Cơm trắng"
+            ],
+            "ingredients": [
+                {
+                    "name": "Giá đỗ",
+                    "quantity": 250,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Nhặt sạch, rửa kỹ dưới vòi nước sạch và để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Cà rốt",
+                    "quantity": 100,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Gọt vỏ, rửa sạch và thái sợi nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Hẹ",
+                    "quantity": 50,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, để ráo và cắt khúc 4 cm.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Hành tím",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, thái lát mỏng.",
+                    "scaling_rule": "linear",
+                    "sequence": 4
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 300,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Đun sôi rồi để nguội để pha nước ngâm.",
+                    "scaling_rule": "linear",
+                    "sequence": 5
+                },
+                {
+                    "name": "Giấm gạo",
+                    "quantity": 30,
+                    "unit": "ml",
+                    "role": "acid",
+                    "notes": "Dùng pha nước ngâm chua ngọt.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 20,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Khuấy tan trong nước ngâm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 7
+                },
+                {
+                    "name": "Muối",
+                    "quantity": 6,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Nêm vào phần nước ngâm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 8
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Nhặt, rửa kỹ giá đỗ rồi để ráo. Gọt cà rốt, thái sợi; rửa hẹ, cắt khúc và thái lát hành tím."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đun sôi nước với muối và đường cho tan, để nguội hoàn toàn rồi mới khuấy giấm vào."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Trộn nhẹ giá, cà rốt, hẹ và hành tím, cho vào hũ sạch. Rót nước ngâm nguội vào cho rau vừa ngập."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Đậy hũ và để trong ngăn mát khoảng 3 giờ cho vị thấm. Dùng dụng cụ sạch lấy phần vừa ăn; giữ phần còn lại lạnh và ngập nước ngâm."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/6143912",
+                    "publisher": "Cookpad",
+                    "title": "Dưa giá",
+                    "use": "Đối chiếu thành phần giá, cà rốt, hẹ và nước ngâm giấm đường, thời gian ngâm; Bếp Việt chuẩn hóa định lượng và hướng dẫn giữ lạnh.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 205,
+            "time_unit": "minute",
+            "width": 406,
+            "height": 431,
+            "recipe_family": "dua-gia-muoi-chua-ngot",
+            "keywords": [
+                "Dưa giá muối chua ngọt",
+                "Dưa giá cà rốt hẹ",
+                "Giá đỗ muối chua ngọt",
+                "Vietnamese Sweet-and-Sour Pickled Bean Sprouts",
+                "Pickled mung bean sprouts with carrot and chives",
+                "giá đỗ",
+                "cà rốt",
+                "hẹ"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món muối chua"
+                ],
+                "main_ingredient": [
+                    "giá đỗ",
+                    "cà rốt",
+                    "hẹ"
+                ],
+                "cooking_method": [
+                    "muối chua",
+                    "ngâm"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 20,
+                "cook_time": 5,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Thịt luộc",
+                    "Thịt kho",
+                    "Cơm trắng"
+                ],
+                "keywords": [
+                    "Dưa giá muối chua ngọt",
+                    "Dưa giá cà rốt hẹ",
+                    "Giá đỗ muối chua ngọt",
+                    "giá đỗ",
+                    "cà rốt",
+                    "hẹ",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món muối chua"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/dua-gia-muoi-chua-ngot-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/6143912",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 406,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Dưa giá muối chua ngọt bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 6; WebP 480/960 giữ alpha. Bản nguồn 406x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        },
+        {
+            "id": "BV945",
+            "slug": "ca-tim-xao-toi",
+            "name": "Cà tím xào tỏi",
+            "aliases": [
+                "Cà tím xào tỏi mè"
+            ],
+            "region": [
+                "Ba miền"
+            ],
+            "province": [],
+            "category": "Món ăn kèm",
+            "meal_type": [
+                "bữa trưa",
+                "bữa tối"
+            ],
+            "difficulty": "Dễ",
+            "servings": 4,
+            "serving_basis": "Món dùng chung cho 4 người trong mâm cơm; bắt đầu với lượng gia vị đã ghi rồi nêm lại theo khẩu vị.",
+            "prep_time": 10,
+            "cook_time": 12,
+            "passive_time": 0,
+            "description": "Cà tím mềm mượt, thấm vị tỏi thơm và chút nước tương, điểm mè rang bùi nhẹ. Món chay dễ nấu, hợp ăn cùng cơm nóng và rau luộc.",
+            "finished_dish": "Cà tím mềm tới, không nát hoặc khô; nước sốt bám nhẹ quanh miếng, mè rang thơm.",
+            "serving": "Xúc cà tím ra đĩa, rắc mè rang và hành lá nếu có. Dùng nóng cùng cơm.",
+            "tips": [
+                "Thái cà tím thành miếng đều và xào ngay sau khi cắt để hạn chế thâm.",
+                "Đảo nhẹ tay; nếu chảo khô trước khi cà mềm, thêm từng thìa nước thay vì thêm nhiều dầu."
+            ],
+            "dish_type": [
+                "Món rau",
+                "Món chay",
+                "Món ăn kèm",
+                "Món xào"
+            ],
+            "main_ingredient": [
+                "cà tím",
+                "tỏi"
+            ],
+            "cooking_method": [
+                "xào"
+            ],
+            "search_terms": [
+                "Cà tím xào tỏi",
+                "Cà tím xào tỏi mè",
+                "cà tím",
+                "tỏi"
+            ],
+            "spicy_level": 0,
+            "image_alt": "Cà tím xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+            "time_note": "Thời gian chuẩn bị và nấu là thao tác chủ động; thời gian ngâm hoặc chờ nguội ghi riêng. Kích cỡ nguyên liệu và thiết bị có thể làm thay đổi thời gian.",
+            "suggested_pairings": [
+                "Cơm trắng",
+                "Đậu phụ kho",
+                "Rau muống luộc"
+            ],
+            "ingredients": [
+                {
+                    "name": "Cà tím",
+                    "quantity": 500,
+                    "unit": "g",
+                    "role": "vegetable",
+                    "notes": "Rửa sạch, cắt khúc vừa ăn; nếu chưa nấu ngay, ngâm nước muối loãng rồi để ráo.",
+                    "scaling_rule": "linear",
+                    "sequence": 1
+                },
+                {
+                    "name": "Tỏi",
+                    "quantity": 15,
+                    "unit": "g",
+                    "role": "aromatic",
+                    "notes": "Bóc vỏ, đập dập và băm nhỏ.",
+                    "scaling_rule": "linear",
+                    "sequence": 2
+                },
+                {
+                    "name": "Dầu ăn",
+                    "quantity": 15,
+                    "unit": "ml",
+                    "role": "frying_oil",
+                    "notes": "Dùng dầu thực vật.",
+                    "scaling_rule": "linear",
+                    "sequence": 3
+                },
+                {
+                    "name": "Nước tương chay",
+                    "quantity": 20,
+                    "unit": "ml",
+                    "role": "seasoning",
+                    "notes": "Nêm vừa miệng; có thể thay bằng nước tương thường.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 4
+                },
+                {
+                    "name": "Đường",
+                    "quantity": 4,
+                    "unit": "g",
+                    "role": "seasoning",
+                    "notes": "Làm dịu vị mặn, có thể gia giảm.",
+                    "scaling_rule": "taste_adjusted",
+                    "sequence": 5
+                },
+                {
+                    "name": "Nước lọc",
+                    "quantity": 45,
+                    "unit": "ml",
+                    "role": "liquid",
+                    "notes": "Thêm từng ít để cà tím mềm mà không phải dùng nhiều dầu.",
+                    "scaling_rule": "linear",
+                    "sequence": 6
+                },
+                {
+                    "name": "Mè rang",
+                    "quantity": 8,
+                    "unit": "g",
+                    "role": "garnish",
+                    "notes": "Rắc lên món sau khi xào.",
+                    "scaling_rule": "linear",
+                    "sequence": 7
+                }
+            ],
+            "preparation_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Rửa cà tím, cắt khúc đều khoảng 3–4 cm. Nếu chưa xào ngay, ngâm trong nước muối loãng rồi để ráo."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Bóc vỏ và băm tỏi; khuấy nước tương với đường và nước lọc."
+                }
+            ],
+            "cooking_steps": [
+                {
+                    "step": 1,
+                    "instruction": "Làm nóng dầu ở lửa vừa, cho tỏi vào đảo nhanh đến khi thơm. Thêm cà tím, đảo cho các mặt áo dầu."
+                },
+                {
+                    "step": 2,
+                    "instruction": "Rót hỗn hợp nước tương vào, đậy nắp và om nhẹ 5–7 phút; mở nắp đảo vài lần, thêm từng thìa nước nếu chảo khô."
+                },
+                {
+                    "step": 3,
+                    "instruction": "Khi cà tím mềm nhưng vẫn giữ miếng, mở nắp đảo cạn sốt, rắc mè rang rồi tắt bếp."
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://cookpad.com/vn/cong-thuc/23928024",
+                    "publisher": "Cookpad",
+                    "title": "Cà tím xào tỏi",
+                    "use": "Đối chiếu thành phần cà tím, tỏi và cách xào nêm gia vị; Bếp Việt biên tập lại định lượng và hướng dẫn để món mềm mà không cần nhiều dầu.",
+                    "accessed_at": "2026-12-18",
+                    "type": "editorial_reference"
+                }
+            ],
+            "total_time": 22,
+            "time_unit": "minute",
+            "width": 405,
+            "height": 431,
+            "recipe_family": "ca-tim-xao-toi",
+            "keywords": [
+                "Cà tím xào tỏi",
+                "Cà tím xào tỏi mè",
+                "Garlic Stir-Fried Eggplant",
+                "Vietnamese eggplant and garlic stir-fry",
+                "cà tím",
+                "tỏi"
+            ],
+            "tags": {
+                "region": [
+                    "Ba miền"
+                ],
+                "province": [],
+                "meal_type": [
+                    "bữa trưa",
+                    "bữa tối"
+                ],
+                "dish_type": [
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ],
+                "main_ingredient": [
+                    "cà tím",
+                    "tỏi"
+                ],
+                "cooking_method": [
+                    "xào"
+                ],
+                "difficulty": "Dễ",
+                "prep_time": 10,
+                "cook_time": 12,
+                "servings": 4,
+                "spicy_level": 0,
+                "suitable_for_family_meal": true,
+                "suggested_pairings": [
+                    "Cơm trắng",
+                    "Đậu phụ kho",
+                    "Rau muống luộc"
+                ],
+                "keywords": [
+                    "Cà tím xào tỏi",
+                    "Cà tím xào tỏi mè",
+                    "cà tím",
+                    "tỏi",
+                    "Món rau",
+                    "Món chay",
+                    "Món ăn kèm",
+                    "Món xào"
+                ]
+            },
+            "scaling": {
+                "base_servings": 4,
+                "targets": [
+                    {
+                        "servings": 2,
+                        "main_factor": 0.5,
+                        "seasoning_start_factor": 0.5,
+                        "instruction": "Giảm một nửa nguyên liệu chính; nêm gia vị từ từ rồi điều chỉnh."
+                    },
+                    {
+                        "servings": 4,
+                        "main_factor": 1,
+                        "seasoning_start_factor": 1,
+                        "instruction": "Dùng lượng nguyên liệu cơ sở cho bốn phần."
+                    },
+                    {
+                        "servings": 6,
+                        "main_factor": 1.5,
+                        "seasoning_start_factor": 1.25,
+                        "instruction": "Tăng nguyên liệu chính; nêm gia vị từng chút và chia mẻ nếu chảo chật."
+                    }
+                ]
+            },
+            "media": [
+                {
+                    "image_url": "/images/recipes/edited/ca-tim-xao-toi-960.webp",
+                    "page_url": "https://cookpad.com/vn/cong-thuc/23928024",
+                    "source": "Bếp Việt",
+                    "author": "Bếp Việt",
+                    "license": null,
+                    "rights_status": "project",
+                    "rights_note": "Ảnh được tạo riêng cho Bếp Việt; nguồn tham khảo chỉ dùng để biên tập công thức.",
+                    "width": 405,
+                    "height": 431,
+                    "orientation": "portrait",
+                    "preferred_width_met": true,
+                    "alt_text": "Cà tím xào tỏi bày trọn vẹn trên đĩa sứ; ảnh minh họa Bếp Việt tạo riêng.",
+                    "verified_dish_match": true,
+                    "visual_review_date": "2026-12-18",
+                    "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet side2, ô 7; WebP 480/960 giữ alpha. Bản nguồn 405x431px; bản 960px được nội suy, không phải ảnh 4K."
+                }
+            ],
+            "editorial": {
+                "status": "editorial_draft",
+                "production_ready": false,
+                "test_cook_status": "not_tested",
+                "variant_note": "Nội dung được Bếp Việt biên tập dựa trên nguồn tham khảo; chưa thử bếp, ảnh đang chờ tạo.",
+                "seed_recipe": null,
+                "reviewed_at": "2026-12-18",
+                "needs": [
+                    "Thử bếp để xác nhận định lượng, thời gian và khẩu vị."
+                ]
+            }
+        }
+    ]
+}

@@ -246,12 +246,16 @@ def read_curated_recipe_batches(
         for recipe in catalog.get("data", [])
         if recipe.get("catalog_id")
     }
+    candidate_ids: list[str] = []
     for source in sorted(directory.glob("batch_*.json")):
         payload = json.loads(source.read_text(encoding="utf-8"))
         batch = payload.get("recipes", [])
         if not batch:
             raise ValueError(f"{source.name}: batch must contain at least one recipe.")
         for recipe in batch:
+            candidate_ids.append(recipe.get("id"))
+            if recipe.get("catalog_sync_status") == "excluded":
+                continue
             if recipe.get("catalog_sync_status") != "identity_conflict":
                 items.append(recipe)
                 continue
@@ -262,13 +266,14 @@ def read_curated_recipe_batches(
                 )
             items.append(current)
 
+    expected = [f"BV{i:03}" for i in range(331, 331 + len(candidate_ids))]
+    if candidate_ids != expected:
+        raise ValueError("Curated recipe batches must use unique sequential IDs starting at BV331.")
     if not items:
         return []
-
     ids = [item.get("id") for item in items]
-    expected = [f"BV{i:03}" for i in range(331, 331 + len(items))]
-    if ids != expected:
-        raise ValueError("Curated recipe batches must use unique sequential IDs starting at BV331.")
+    if len(ids) != len(set(ids)):
+        raise ValueError("Curated batches contain duplicate catalog IDs after exclusions.")
     slugs = [recipe_slug(item) for item in items]
     if len(set(slugs)) != len(slugs):
         raise ValueError("Curated recipe batches contain duplicate slugs.")
