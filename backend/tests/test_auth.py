@@ -85,25 +85,25 @@ def test_registration_otp_routes_are_removed(client: TestClient) -> None:
     assert client.post("/api/v1/auth/register/verify-code", json=payload).status_code == 404
 
 
-def test_email_login_and_remember_controls_cookie(client: TestClient) -> None:
+def test_email_login_always_sets_a_persistent_cookie(client: TestClient) -> None:
     register_user(client)
-    email_login = client.post(
-        "/api/v1/auth/login",
-        json={"email": "lan.nguyen@example.com", "password": "Test-Only-No-Login-2026!"},
-    )
-    assert email_login.status_code == 200
-    assert "max-age" not in email_login.headers["set-cookie"].lower()
-
-    remembered = client.post(
-        "/api/v1/auth/login",
-        json={
-            "email": "lan.nguyen@example.com",
-            "password": "Test-Only-No-Login-2026!",
-            "remember_me": True,
-        },
-    )
-    assert remembered.status_code == 200
-    assert "max-age=2592000" in remembered.headers["set-cookie"].lower()
+    for extra in ({}, {"remember_me": False}, {"remember_me": True}):
+        login = client.post(
+            "/api/v1/auth/login",
+            json={
+                "email": "lan.nguyen@example.com",
+                "password": "Test-Only-No-Login-2026!",
+                **extra,
+            },
+        )
+        assert login.status_code == 200
+        cookie = login.headers["set-cookie"].lower()
+        # 180 ngày: không còn cookie phiên bị xóa khi đóng app/tắt máy.
+        assert "max-age=15552000" in cookie
+        assert "expires=" in cookie
+        assert "httponly" in cookie
+        assert "samesite=lax" in cookie
+        assert "path=/api/v1/auth" in cookie
 
 
 def test_phone_auth_endpoints_are_removed(client: TestClient) -> None:

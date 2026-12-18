@@ -109,13 +109,20 @@ function vegetarianSummary(preferences: Partial<UserPreferences>, t: Translate) 
     const names = rules.weekdays.map((day) => t(WEEKDAY_NAMES[day] ?? ''));
     parts.push(t('{days} hằng tuần', { days: names.join(', ') }));
   }
+  const lunar = rules.calendar === 'lunar';
   if (rules.monthDays.length) {
-    parts.push(t('ngày {days} hằng tháng', { days: rules.monthDays.join(', ') }));
+    const days = rules.monthDays.join(', ');
+    parts.push(
+      lunar ? t('ngày {days} âm lịch hằng tháng', { days }) : t('ngày {days} hằng tháng', { days }),
+    );
   }
   if (parts.length && rules.months.length) {
-    parts.push(t('tháng {months}', { months: rules.months.join(', ') }));
+    const months = rules.months.join(', ');
+    parts.push(lunar ? t('tháng {months} âm lịch', { months }) : t('tháng {months}', { months }));
   }
-  if (rules.lunarDays) parts.push(t('mùng 1 và rằm âm lịch'));
+  if (rules.lunarDays) {
+    parts.push(lunar ? t('mùng 1 và rằm âm lịch') : t('ngày 1 và 15 dương lịch'));
+  }
   return parts.join('; ');
 }
 

@@ -3,7 +3,7 @@ import hmac
 import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import status
 from sqlalchemy import delete, func, select, update
@@ -102,7 +102,6 @@ class SessionTokens:
     access_token: str
     access_expires_in: int
     refresh_token: str
-    remembered: bool
 
 
 def utc_now() -> datetime:
@@ -131,29 +130,34 @@ def ensure_active_user(user: User) -> None:
 
 
 def create_session_tokens(
-    session: Session, user: User, *, remember_me: bool = False
+    session: Session, user: User, *, family_id: UUID | None = None
 ) -> SessionTokens:
+    """Tạo access token + refresh token mới. Đăng nhập luôn bền: mọi phiên đều sống đủ
+    `refresh_token_expire_days` và được gia hạn mỗi lần xoay vòng (sliding), chỉ kết thúc khi người
+    dùng đăng xuất, đổi mật khẩu hoặc bỏ app quá thời hạn đó.
+
+    `family_id` để trống thì đây là lần đăng nhập mới (family mới); xoay vòng truyền family cũ vào.
+    """
     settings = get_settings()
     access_token, access_expires_in = create_access_token(
         user_id=user.id, role=user.role, auth_version=user.auth_version
     )
     refresh_token = generate_secret_token()
-    user.last_login_at = utc_now()
-    refresh_expiration = (
-        utc_now() + timedelta(days=settings.refresh_token_expire_days)
-        if remember_me
-        else utc_now() + timedelta(hours=settings.session_expire_hours)
-    )
+    now = utc_now()
+    user.last_login_at = now
+    session_id = uuid4()
     session.add(
         RefreshSession(
+            id=session_id,
+            family_id=family_id or session_id,
             user_id=user.id,
             token_hash=token_digest(refresh_token),
-            expires_at=refresh_expiration,
-            remembered=remember_me,
+            expires_at=now + timedelta(days=settings.refresh_token_expire_days),
+            remembered=True,
         )
     )
     session.commit()
-    return SessionTokens(access_token, access_expires_in, refresh_token, remember_me)
+    return SessionTokens(access_token, access_expires_in, refresh_token)
 
 
 def register_email_account(
@@ -197,11 +201,6 @@ def register_email_account(
     return user
 
 
-# Hai tab cùng làm mới gần như đồng thời sẽ gửi cùng một cookie cũ: trong khoảng ân hạn này
-# chỉ từ chối, không coi là token bị đánh cắp.
-REFRESH_REUSE_GRACE_SECONDS = 30
-
-
 def _as_utc(value: datetime) -> datetime:
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value
 
@@ -217,7 +216,38 @@ def _was_rotated(refresh_session: RefreshSession) -> bool:
     return _as_utc(refresh_session.expires_at) == _as_utc(refresh_session.revoked_at)
 
 
+def _family_is_alive(session: Session, family_id: UUID) -> bool:
+    """Family còn ít nhất một refresh token chưa bị thu hồi và chưa hết hạn."""
+    alive = session.scalar(
+        select(RefreshSession.id)
+        .where(
+            RefreshSession.family_id == family_id,
+            RefreshSession.revoked_at.is_(None),
+            RefreshSession.expires_at > utc_now(),
+        )
+        .limit(1)
+    )
+    return alive is not None
+
+
+def revoke_session_family(session: Session, family_id: UUID) -> None:
+    """Thu hồi mọi refresh token còn hiệu lực của một lần đăng nhập (chưa commit)."""
+    session.execute(
+        update(RefreshSession)
+        .where(RefreshSession.family_id == family_id, RefreshSession.revoked_at.is_(None))
+        .values(revoked_at=utc_now())
+    )
+
+
 def rotate_refresh_token(session: Session, raw_token: str) -> tuple[User, SessionTokens]:
+    """Đổi refresh token lấy cặp token mới (sliding: hạn tính lại từ lúc này).
+
+    Token vừa bị xoay mà bị gửi lại trong `refresh_reuse_grace_seconds` (hai tab làm mới cùng lúc,
+    hoặc phản hồi trước bị mất giữa đường) thì cấp thêm một token mới cùng family, miễn là phiên
+    chưa bị đăng xuất/thu hồi. Quá khoảng ân hạn thì coi là bị đánh cắp: thu hồi family đó
+    (không đụng tới các thiết bị khác) và vô hiệu mọi access token đang chạy.
+    """
+    invalid = InvalidTokenError("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.")
     # Khóa dòng để hai request song song không cùng đổi một token lấy hai phiên mới.
     refresh_session = session.scalar(
         select(RefreshSession)
@@ -225,40 +255,48 @@ def rotate_refresh_token(session: Session, raw_token: str) -> tuple[User, Sessio
         .with_for_update()
     )
     if refresh_session is None:
-        raise InvalidTokenError("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.")
+        raise invalid
     if _was_rotated(refresh_session):
+        grace = timedelta(seconds=get_settings().refresh_reuse_grace_seconds)
         revoked_at = _as_utc(refresh_session.revoked_at)  # type: ignore[arg-type]
-        if utc_now() - revoked_at > timedelta(seconds=REFRESH_REUSE_GRACE_SECONDS):
-            # Token đã được thay thế mà vẫn bị dùng lại: dấu hiệu bị đánh cắp. Thu hồi mọi phiên
-            # (kể cả access token đang hiệu lực) để kẻ giữ token mới cũng bị đăng xuất.
+        if utc_now() - revoked_at > grace:
+            # Token đã được thay thế mà vẫn bị dùng lại: dấu hiệu bị đánh cắp. Thu hồi family và
+            # access token đang hiệu lực (thiết bị khác chỉ gặp một lần 401 rồi tự gia hạn lại).
             owner = session.get(User, refresh_session.user_id)
             if owner is not None:
-                revoke_all_sessions(session, owner)
-                session.commit()
-        raise InvalidTokenError("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.")
-    if refresh_session.revoked_at is not None or is_expired(refresh_session.expires_at):
-        raise InvalidTokenError("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.")
+                owner.auth_version += 1
+            revoke_session_family(session, refresh_session.family_id)
+            session.commit()
+            raise invalid
+        if not _family_is_alive(session, refresh_session.family_id):
+            # Đã đăng xuất/đổi mật khẩu ngay sau lần xoay vòng: không cho "sống lại".
+            raise invalid
+    elif refresh_session.revoked_at is not None or is_expired(refresh_session.expires_at):
+        raise invalid
 
     user = session.get(User, refresh_session.user_id)
     if user is None:
         raise InvalidTokenError("Không tìm thấy tài khoản của phiên đăng nhập.")
     ensure_active_user(user)
-    rotated_at = utc_now()
-    refresh_session.revoked_at = rotated_at
-    refresh_session.expires_at = rotated_at
-    session.flush()
-    return user, create_session_tokens(session, user, remember_me=refresh_session.remembered)
+    if refresh_session.revoked_at is None:
+        rotated_at = utc_now()
+        refresh_session.revoked_at = rotated_at
+        refresh_session.expires_at = rotated_at
+        session.flush()
+    return user, create_session_tokens(session, user, family_id=refresh_session.family_id)
 
 
 def revoke_refresh_token(session: Session, raw_token: str | None) -> None:
+    """Đăng xuất: thu hồi cả family của token (mọi tab cùng trình duyệt), giữ thiết bị khác."""
     if not raw_token:
         return
     refresh_session = session.scalar(
         select(RefreshSession).where(RefreshSession.token_hash == token_digest(raw_token))
     )
-    if refresh_session is not None and refresh_session.revoked_at is None:
-        refresh_session.revoked_at = utc_now()
-        session.commit()
+    if refresh_session is None:
+        return
+    revoke_session_family(session, refresh_session.family_id)
+    session.commit()
 
 
 def reset_password(session: Session, *, raw_token: str, new_password: str) -> None:
@@ -569,6 +607,8 @@ def complete_email_change(
         queue_security_email(session, user, event="email_change")
     user.email = challenge.email
     user.email_verified_at = utc_now()
+    # Email bảo mật bắt buộc: xác nhận tới địa chỉ MỚI (email cũ đã được báo ở trên).
+    queue_security_email(session, user, event="email_change_new")
     # Định danh mật khẩu dùng email làm khóa; đổi theo để email cũ có thể đăng ký lại.
     session.execute(
         update(AuthIdentity)

@@ -34,7 +34,7 @@ export function AlarmSetup({
       <AppIcon name="bell" size={18} />
       <span>
         {state === 'push'
-          ? t('Chuông sẽ báo cả khi bạn tắt màn hình.')
+          ? t('Chuông sẽ báo cả khi bạn tắt màn hình hoặc chuyển sang ứng dụng khác.')
           : state === 'local'
             ? t(
                 'Chuông báo khi ứng dụng còn mở. Trình duyệt hoặc máy chủ chưa hỗ trợ thông báo đẩy nên khi khóa máy có thể không kêu.',
@@ -42,7 +42,9 @@ export function AlarmSetup({
             : state === 'granted'
               ? t('Bấm "Bật chuông" để nhận chuông cả khi bạn khóa màn hình.')
               : state === 'denied'
-                ? t('Bạn đã chặn thông báo. Mở cài đặt trang web của trình duyệt để cho phép lại.')
+                ? t(
+                    'Bạn đã chặn thông báo. Mở Cài đặt → Ứng dụng → Bếp Việt (hoặc Chrome) → Thông báo để bật lại.',
+                  )
                 : t('Cho phép thông báo để chuông kêu cả khi bạn tắt màn hình.')}
       </span>
       {state === 'default' || state === 'granted' ? (

@@ -72,6 +72,10 @@ Luật lượt lời:
 - Chốt lượt sau kết quả cuối + 1,1 giây im lặng; 2,2 giây nếu câu dừng ở từ nối/từ đệm ("và",
   "rồi", "là", "mà", "thì", "ừm", "à"… — "xong rồi", "được rồi" không tính); chỉ có kết quả tạm
   (Safari) thì chốt sau 2,6 giây.
+- Ghép kết quả nhận dạng bằng `mergeTranscripts` (Chrome Android trả kết quả tích lũy/lặp lại:
+  "hẹn", "hẹn giờ", "hẹn giờ 10 phút" → chỉ giữ bản đủ nhất); nhận diện bị ngắt khi mới có kết quả
+  tạm vẫn giữ phần đã nghe. Câu nghe được ngay sau khi nói (≤ 4 giây) mà chỉ là một đoạn ≥ 4 từ
+  trong lời vừa đọc thì coi là tiếng loa vọng lại và bỏ qua (`isOwnEcho`).
 - Bán song công: khi đang nghĩ/nói chỉ nghe từ khóa dừng (`isBargeInStop`/`isStopSpeaking`), bỏ qua
   tiếng của chính mình lọt vào micro; nói "dừng lại" → im ngay, nghe tiếp.
 - Nói xong tự nghe tiếp. Nhận diện tự dừng/`no-speech`/`network`/`aborted` → khởi động lại có giãn

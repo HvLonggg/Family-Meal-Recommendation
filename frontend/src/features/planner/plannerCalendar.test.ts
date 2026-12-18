@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   addDaysIso,
+  calendarDayMonth,
   formatDayMonth,
   formatLunarRange,
   isVegetarianRecipe,
   isoWeekdayOf,
+  matchesVegetarianRule,
   nextVegetarianDays,
   nextLunarFastingDay,
   resolveVegetarianDay,
@@ -78,7 +80,7 @@ describe('planner calendar helpers', () => {
       resolveVegetarianDay(
         '2026-09-25',
         new Map(),
-        vegetarianRulesFrom({ vegetarian_lunar_days: true }),
+        vegetarianRulesFrom({ vegetarian_lunar_days: true, calendar_mode: 'lunar' }),
       ).source,
     ).toBe('lunar');
     expect(nextVegetarianDays('2026-11-28', rules, 2)).toEqual(['2026-11-30', '2026-12-07']);
@@ -130,5 +132,115 @@ describe('fasting days follow the active calendar', () => {
     const rules = { ...base, lunarDays: false, calendar: 'solar' as const };
     expect(resolveVegetarianDay('2026-12-01', new Map(), rules).vegetarian).toBe(false);
     expect(resolveVegetarianDay('2026-12-15', new Map(), rules).vegetarian).toBe(false);
+  });
+});
+
+describe('fixed vegetarian days follow the calendar mode', () => {
+  const rulesFor = (
+    calendar_mode: 'solar' | 'lunar',
+    extra: Parameters<typeof vegetarianRulesFrom>[0] = {},
+  ) => vegetarianRulesFrom({ calendar_mode, ...extra });
+  const marked = (value: string, rules: ReturnType<typeof vegetarianRulesFrom>) =>
+    resolveVegetarianDay(value, new Map(), rules);
+
+  it('reads chosen days as Gregorian days in solar mode', () => {
+    const rules = rulesFor('solar', { vegetarian_month_days: [15] });
+    expect(marked('2026-09-15', rules)).toEqual({ vegetarian: true, source: 'rule' });
+    // 25/9/2026 là rằm tháng Tám âm lịch nhưng không phải ngày 15 dương.
+    expect(marked('2026-09-25', rules).vegetarian).toBe(false);
+  });
+
+  it('reads the same chosen days as lunar days in lunar mode', () => {
+    const rules = rulesFor('lunar', { vegetarian_month_days: [15] });
+    expect(marked('2026-09-25', rules)).toEqual({ vegetarian: true, source: 'rule' });
+    expect(marked('2026-09-15', rules).vegetarian).toBe(false);
+  });
+
+  it('defaults to the solar calendar like the server when the mode is missing', () => {
+    const rules = vegetarianRulesFrom({ vegetarian_month_days: [15] });
+    expect(rules.calendar).toBe('solar');
+    expect(marked('2026-09-15', rules).vegetarian).toBe(true);
+  });
+
+  it('filters chosen months by the lunar month, treating a leap month like its twin', () => {
+    // 2025 nhuận tháng 6: 25/6 là mùng 1 tháng 6, 25/7 là mùng 1 tháng 6 nhuận, 23/8 là mùng 1 tháng 7.
+    const lunar = rulesFor('lunar', { vegetarian_month_days: [1], vegetarian_months: [6] });
+    expect(marked('2025-06-25', lunar).vegetarian).toBe(true);
+    expect(marked('2025-07-25', lunar).vegetarian).toBe(true);
+    expect(marked('2025-08-23', lunar).vegetarian).toBe(false);
+    expect(marked('2025-06-01', lunar).vegetarian).toBe(false);
+    const solar = rulesFor('solar', { vegetarian_month_days: [1], vegetarian_months: [6] });
+    expect(marked('2025-06-01', solar).vegetarian).toBe(true);
+    expect(marked('2025-07-01', solar).vegetarian).toBe(false);
+    expect(marked('2025-06-25', solar).vegetarian).toBe(false);
+  });
+
+  it('keeps weekday rules independent of the calendar but filtered by its months', () => {
+    for (const mode of ['solar', 'lunar'] as const) {
+      const rules = rulesFor(mode, { vegetarian_weekdays: [0] });
+      expect(marked('2026-11-30', rules).vegetarian).toBe(true); // Thứ Hai
+      expect(marked('2026-12-01', rules).vegetarian).toBe(false); // Thứ Ba
+    }
+    // 30/11/2026 là mùng 1 tháng 10 âm lịch.
+    expect(
+      marked('2026-11-30', rulesFor('lunar', { vegetarian_weekdays: [0], vegetarian_months: [10] }))
+        .vegetarian,
+    ).toBe(true);
+    expect(
+      marked('2026-11-30', rulesFor('lunar', { vegetarian_weekdays: [0], vegetarian_months: [11] }))
+        .vegetarian,
+    ).toBe(false);
+  });
+
+  it('only matches the 30th on days that exist in the lunar month', () => {
+    const rules = rulesFor('lunar', { vegetarian_month_days: [30] });
+    const matched: string[] = [];
+    for (let offset = 0; offset < 365; offset += 1) {
+      const day = addDaysIso('2026-01-01', offset);
+      if (matchesVegetarianRule(day, rules)) matched.push(day);
+    }
+    expect(matched.length).toBeGreaterThan(0);
+    expect(matched.length).toBeLessThan(13);
+    for (const day of matched) expect(calendarDayMonth(day, 'lunar').day).toBe(30);
+  });
+
+  it('skips solar days that a month does not have', () => {
+    const rules = rulesFor('solar', { vegetarian_month_days: [29, 30, 31] });
+    expect(matchesVegetarianRule('2026-02-28', rules)).toBe(false);
+    expect(matchesVegetarianRule('2026-03-31', rules)).toBe(true);
+    expect(matchesVegetarianRule('2026-04-28', rules)).toBe(false);
+    expect(matchesVegetarianRule('2026-04-30', rules)).toBe(true);
+    // Ranh giới năm: 31/12 dương, và mùng 1 Tết âm lịch rơi vào tháng 2 dương.
+    expect(matchesVegetarianRule('2026-12-31', rules)).toBe(true);
+    expect(
+      matchesVegetarianRule('2026-02-17', rulesFor('lunar', { vegetarian_month_days: [1] })),
+    ).toBe(true);
+    expect(
+      matchesVegetarianRule('2026-02-16', rulesFor('lunar', { vegetarian_month_days: [1] })),
+    ).toBe(false);
+  });
+
+  it('marks the 1st and 15th by the active calendar and finds the next ones', () => {
+    const lunar = rulesFor('lunar', { vegetarian_lunar_days: true });
+    expect(marked('2026-09-25', lunar).source).toBe('lunar');
+    expect(marked('2026-12-01', lunar).vegetarian).toBe(false);
+    const solar = rulesFor('solar', { vegetarian_lunar_days: true });
+    expect(marked('2026-12-01', solar).source).toBe('lunar');
+    expect(marked('2026-09-25', solar).vegetarian).toBe(false);
+    expect(
+      nextVegetarianDays('2026-09-20', rulesFor('lunar', { vegetarian_month_days: [15] }), 1),
+    ).toEqual(['2026-09-25']);
+    expect(
+      nextVegetarianDays('2026-09-20', rulesFor('solar', { vegetarian_month_days: [15] }), 1),
+    ).toEqual(['2026-10-15']);
+  });
+
+  it('lets a manual mark override the calendar rule in both modes', () => {
+    const overrides = vegetarianOverrides([{ day: '2026-09-25', is_vegetarian: false }]);
+    const lunar = rulesFor('lunar', { vegetarian_month_days: [15] });
+    expect(resolveVegetarianDay('2026-09-25', overrides, lunar)).toEqual({
+      vegetarian: false,
+      source: 'manual',
+    });
   });
 });

@@ -38,7 +38,8 @@ export function CookTimerTray({
               </span>
               <span className="cook-timer__text">
                 <strong title={timer.label}>{timer.label}</strong>
-                <span className="cook-timer__clock">
+                {/* Chuông đang kêu: đọc ngay cho trình đọc màn hình (role=alert). */}
+                <span className="cook-timer__clock" role={ringing ? 'alert' : undefined}>
                   {ringing ? t('Hết giờ!') : formatClock((timer.dueAt - now) / 1000)}
                 </span>
               </span>

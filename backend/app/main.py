@@ -15,6 +15,7 @@ from app.modules.assistant.service import warm_up as warm_up_assistant
 from app.modules.auth.email import run_security_email_worker
 from app.modules.cooking.service import run_cook_timer_worker
 from app.modules.cooking.webpush import push_enabled
+from app.modules.notifications.service import run_notification_worker
 from app.modules.planner.email_reminders import run_meal_plan_reminder_worker
 
 
@@ -38,6 +39,11 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         if push_enabled() and settings.app_env != "test"
         else None
     )
+    # Hộp thông báo + Web Push theo lịch (nhắc bữa, nhắc tuần, tin mới). Khi máy chủ ngủ,
+    # GitHub Actions gọi /internal/notifications/dispatch để chạy bù.
+    notification_worker = (
+        asyncio.create_task(run_notification_worker()) if settings.app_env != "test" else None
+    )
     if settings.app_env != "test":
         # Nạp sẵn dữ liệu cho Chú Rồng rồi đồng bộ kho tri thức RAG ở nền; lỗi không chặn khởi động.
         with suppress(Exception):
@@ -49,7 +55,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             email_worker.cancel()
             with suppress(asyncio.CancelledError):
                 await email_worker
-        for worker in (meal_plan_worker, cook_timer_worker):
+        for worker in (meal_plan_worker, cook_timer_worker, notification_worker):
             if worker is not None:
                 worker.cancel()
                 with suppress(asyncio.CancelledError):

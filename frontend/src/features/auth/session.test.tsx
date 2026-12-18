@@ -14,6 +14,7 @@ import { apiRequest, setAccessToken, setSessionHandlers } from '@/lib/api/client
 const authState = vi.hoisted(() => ({
   isLoading: false,
   sessionExpired: false,
+  sessionStalled: false,
   user: null as null | { role: string },
 }));
 
@@ -60,6 +61,7 @@ afterEach(() => {
   setAccessToken(null);
   authState.user = null;
   authState.sessionExpired = false;
+  authState.sessionStalled = false;
 });
 
 describe('ProtectedRoute', () => {
@@ -74,6 +76,13 @@ describe('ProtectedRoute', () => {
     authState.sessionExpired = true;
     renderAt('/recipes');
     expect(screen.getByText(/notice=Phiên đăng nhập đã hết hạn/)).toBeInTheDocument();
+  });
+
+  it('waits instead of sending a signed-in user to the login page when the server is unreachable', () => {
+    authState.sessionStalled = true;
+    renderAt('/recipes');
+    expect(screen.getByText(/Chưa kết nối được máy chủ/)).toBeInTheDocument();
+    expect(screen.queryByText(/^login from/)).not.toBeInTheDocument();
   });
 
   it('shows the page once signed in', () => {
@@ -165,6 +174,55 @@ describe('apiRequest session renewal', () => {
 
     await expect(apiRequest('/planner/items')).rejects.toBe(networkDown);
     expect(expired).not.toHaveBeenCalled();
+  });
+
+  it('does not renew or sign out on a business 401 such as a wrong confirmation password', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(jsonResponse(401, { code: 'INVALID_CREDENTIALS', message: 'wrong' }));
+    vi.stubGlobal('fetch', fetchMock);
+    setAccessToken('live-token');
+    const refresh = vi.fn().mockResolvedValue(true);
+    const expired = vi.fn();
+    setSessionHandlers({ refresh, expired });
+
+    await expect(apiRequest('/account/delete', { method: 'DELETE' })).rejects.toMatchObject({
+      code: 'INVALID_CREDENTIALS',
+      status: 401,
+    });
+    expect(refresh).not.toHaveBeenCalled();
+    expect(expired).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries with the new token without renewing again when another request already did', async () => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const fetchMock = vi
+      .fn()
+      .mockImplementationOnce(async () => {
+        await gate;
+        return jsonResponse(401, { code: 'INVALID_TOKEN', message: 'expired' });
+      })
+      .mockResolvedValueOnce(jsonResponse(200, { ok: true }));
+    vi.stubGlobal('fetch', fetchMock);
+    setAccessToken('old-token');
+    const refresh = vi.fn().mockResolvedValue(true);
+    setSessionHandlers({ refresh, expired: vi.fn() });
+
+    const pending = apiRequest('/planner/items');
+    // Trong lúc yêu cầu còn bay, nơi khác đã gia hạn xong.
+    setAccessToken('new-token');
+    release();
+    await expect(pending).resolves.toEqual({ ok: true });
+    expect(refresh).not.toHaveBeenCalled();
+    const retryHeaders = (fetchMock.mock.calls[1]?.[1] as RequestInit).headers as Record<
+      string,
+      string
+    >;
+    expect(retryHeaders.Authorization).toBe('Bearer new-token');
   });
 
   it('does not renew on sign-in errors such as a wrong password', async () => {

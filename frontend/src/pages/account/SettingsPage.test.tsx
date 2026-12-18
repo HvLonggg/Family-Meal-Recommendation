@@ -216,6 +216,45 @@ describe('SettingsPage', () => {
     await waitFor(() => expect(updateUser).toHaveBeenCalled());
   });
 
+  it('reads the chosen vegetarian days in the calendar mode and relabels the picker', async () => {
+    vi.mocked(savePreferences).mockImplementation((preferences: UserPreferences) =>
+      Promise.resolve(preferences),
+    );
+    renderSettings('Thông báo');
+    const panel = within(screen.getByRole('region', { name: 'Ngày ăn chay' }));
+
+    // Dương lịch: ngày 1–31, nhãn "Ngày N".
+    expect(panel.getByText('Ngày cố định trong tháng (dương lịch)')).toBeInTheDocument();
+    expect(panel.getByRole('button', { name: 'Ngày 31' })).toBeInTheDocument();
+    expect(panel.queryByRole('button', { name: 'Mùng 1' })).not.toBeInTheDocument();
+    fireEvent.click(panel.getByRole('button', { name: 'Ngày 31' }));
+    fireEvent.click(panel.getByRole('button', { name: 'Ngày 15' }));
+    expect(panel.getByText('Áp dụng: ngày 15 và 31 hằng tháng')).toBeInTheDocument();
+
+    // Chuyển sang âm lịch: ngày 1–30, "Mùng 1…10" rồi "Ngày N âm lịch"; ngày 31 không còn.
+    fireEvent.click(panel.getByRole('button', { name: 'Tính ngày chay theo âm lịch' }));
+    expect(panel.getByText('Ngày cố định trong tháng (âm lịch)')).toBeInTheDocument();
+    expect(panel.getByRole('button', { name: 'Mùng 1' })).toBeInTheDocument();
+    expect(panel.getByRole('button', { name: 'Mùng 10' })).toBeInTheDocument();
+    expect(panel.getByRole('button', { name: 'Ngày 30 âm lịch' })).toBeInTheDocument();
+    expect(panel.queryByRole('button', { name: 'Ngày 31' })).not.toBeInTheDocument();
+    expect(panel.queryByRole('button', { name: 'Ngày 31 âm lịch' })).not.toBeInTheDocument();
+    expect(panel.getByRole('button', { name: 'Ngày 15 âm lịch' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(panel.getByText('Áp dụng: ngày 15 âm lịch hằng tháng')).toBeInTheDocument();
+    // Nút "Lịch hiển thị chính" ở mục Kế hoạch dùng chung một thiết lập.
+    expect(screen.getByRole('button', { name: 'Âm lịch' })).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(panel.getByRole('button', { name: 'Mùng 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu cài đặt' }));
+    await waitFor(() => expect(savePreferences).toHaveBeenCalledTimes(1));
+    const saved = vi.mocked(savePreferences).mock.calls[0]![0];
+    expect(saved.calendar_mode).toBe('lunar');
+    expect(saved.vegetarian_month_days).toEqual([1, 15]);
+  });
+
   it('offers the data download as a printable PDF report only', async () => {
     vi.mocked(exportAccountData).mockResolvedValue({
       profile: {

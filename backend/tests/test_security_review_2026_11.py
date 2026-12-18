@@ -34,7 +34,7 @@ def _user(session: Session, email: str = EMAIL) -> User:
     return user
 
 
-def _age_revocation(session: Session, raw_token: str, seconds: int = 120) -> None:
+def _age_revocation(session: Session, raw_token: str, seconds: int = 180) -> None:
     """Giả lập token đã bị thu hồi/xoay từ `seconds` giây trước (vượt khoảng ân hạn)."""
     record = session.scalar(
         select(RefreshSession).where(RefreshSession.token_hash == token_digest(raw_token))
@@ -47,29 +47,33 @@ def _age_revocation(session: Session, raw_token: str, seconds: int = 120) -> Non
     session.commit()
 
 
-def test_reused_rotated_refresh_token_revokes_every_session(
+def test_reused_rotated_refresh_token_revokes_only_its_own_family(
     client: TestClient, database_session_factory: sessionmaker[Session]
 ) -> None:
     register_and_login(client, EMAIL)
     with database_session_factory() as session:
         user = _user(session)
+        other_device = create_session_tokens(session, user)
         first = create_session_tokens(session, user)
         _, second = rotate_refresh_token(session, first.refresh_token)
         version_before = user.auth_version
 
-        # Trong khoảng ân hạn (hai tab làm mới cùng lúc): chỉ từ chối, phiên mới vẫn dùng được.
-        with pytest.raises(InvalidTokenError):
-            rotate_refresh_token(session, first.refresh_token)
+        # Trong khoảng ân hạn (hai tab làm mới cùng lúc): cấp phiên mới cùng family, không thu hồi.
+        _, replay = rotate_refresh_token(session, first.refresh_token)
         _, third = rotate_refresh_token(session, second.refresh_token)
         assert _user(session).auth_version == version_before
 
-        # Quá ân hạn mà token cũ vẫn bị dùng lại: coi là bị đánh cắp, thu hồi toàn bộ.
+        # Quá ân hạn mà token cũ vẫn bị dùng lại: coi là bị đánh cắp, thu hồi cả chuỗi đó.
         _age_revocation(session, first.refresh_token)
         with pytest.raises(InvalidTokenError):
             rotate_refresh_token(session, first.refresh_token)
-        with pytest.raises(InvalidTokenError):
-            rotate_refresh_token(session, third.refresh_token)
+        for token in (replay, third):
+            with pytest.raises(InvalidTokenError):
+                rotate_refresh_token(session, token.refresh_token)
+        # Access token đang chạy bị vô hiệu, nhưng thiết bị khác vẫn gia hạn được trong im lặng.
         assert _user(session).auth_version == version_before + 1
+        rotated_user, _ = rotate_refresh_token(session, other_device.refresh_token)
+        assert rotated_user.id == user.id
 
 
 def test_logged_out_token_reuse_does_not_sign_out_other_devices(

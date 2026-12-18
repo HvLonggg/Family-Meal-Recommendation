@@ -379,69 +379,162 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// --- Web Push: chuông hẹn giờ khi vào bếp ------------------------------------------------
+// --- Web Push: chuông hẹn giờ, nhắc bữa ăn, nhắc kế hoạch tuần, tin mới ---------------------
+// Máy chủ gửi { kind, title, body, tag, url, timer_id?, action_token?, image? } (xem
+// backend/app/modules/notifications/push.py). Thông báo gọn: tiêu đề ngắn, một câu nội dung,
+// logo thương hiệu, biểu tượng đơn sắc trên thanh trạng thái.
 
-const ACTIONS = [
-  { action: 'done', title: 'Xong rồi' },
+const ICON = '/images/brand/icon-192.png';
+const BADGE = '/icons/notification-badge.png';
+const TIMER_ACTIONS = [
+  { action: 'done', title: 'Tắt chuông' },
   { action: 'snooze', title: 'Thêm 5 phút' },
 ];
+// Chuông hết giờ: ba nhịp rõ; nhắc thường: một nhịp nhẹ.
+const TIMER_VIBRATION = [240, 120, 240, 120, 480];
+const SOFT_VIBRATION = [120, 80, 120];
+const KINDS = ['cook-timer', 'meal-reminder', 'weekly-plan', 'announcement'];
 
-function safeUrl(value) {
-  // Chỉ mở trang vào bếp của chính ứng dụng.
-  return typeof value === 'string' && value.startsWith('/cook') && !value.startsWith('//')
+function safeUrl(value, fallback) {
+  // Chỉ mở trang nội bộ của chính ứng dụng (không mở link ngoài, không gọi /api).
+  return typeof value === 'string' &&
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    !value.startsWith('/api') &&
+    !value.includes('\\')
     ? value
-    : '/cook';
+    : fallback;
+}
+
+function pathOf(client) {
+  try {
+    return new URL(client.url).pathname;
+  } catch {
+    return '';
+  }
+}
+
+function notificationFor(data) {
+  const kind = KINDS.includes(data.kind)
+    ? data.kind
+    : data.timer_id
+      ? 'cook-timer'
+      : 'announcement';
+  const timer = kind === 'cook-timer';
+  const url = safeUrl(data.url, timer ? '/cook' : '/');
+  const title = (typeof data.title === 'string' && data.title.trim()) || 'Bếp Việt';
+  const options = {
+    body: typeof data.body === 'string' ? data.body : '',
+    tag: typeof data.tag === 'string' && data.tag ? data.tag : `bep-viet-${kind}`,
+    renotify: true,
+    requireInteraction: timer,
+    silent: false,
+    vibrate: timer ? TIMER_VIBRATION : SOFT_VIBRATION,
+    icon: ICON,
+    badge: BADGE,
+    lang: 'vi',
+    timestamp: Date.now(),
+    data: {
+      kind,
+      url,
+      timer_id: typeof data.timer_id === 'string' ? data.timer_id : undefined,
+      action_token: typeof data.action_token === 'string' ? data.action_token : undefined,
+    },
+  };
+  if (timer) options.actions = TIMER_ACTIONS;
+  else
+    options.actions = [
+      { action: 'open', title: kind === 'announcement' ? 'Xem ngay' : 'Mở kế hoạch' },
+    ];
+  const image = safeUrl(data.image, '');
+  if (image && !timer) options.image = image;
+  return { kind, title, options };
 }
 
 self.addEventListener('push', (event) => {
-  let data = {};
+  let data;
   try {
     data = event.data ? event.data.json() : {};
   } catch {
     data = {};
   }
-  const url = safeUrl(data.url);
+  const { kind, title, options } = notificationFor(data || {});
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      const visible = windows.filter((client) => client.visibilityState === 'visible');
-      // Trang đang mở trên màn hình đã tự đổ chuông: chỉ báo cho trang, không hiện trùng.
-      if (visible.length) {
-        for (const client of visible) {
-          client.postMessage({ type: 'cook-timer-due', timerId: data.timer_id });
+      // Hộp thông báo trong ứng dụng tải lại ngay khi có tin mới.
+      for (const client of windows) client.postMessage({ type: 'notification-received', kind });
+      if (kind === 'cook-timer') {
+        // Trang vào bếp đang hiện trên màn hình đã tự đổ chuông: chỉ báo cho trang, không hiện trùng.
+        const cooking = windows.filter(
+          (client) => client.visibilityState === 'visible' && pathOf(client) === '/cook',
+        );
+        if (cooking.length) {
+          for (const client of cooking) {
+            client.postMessage({ type: 'cook-timer-due', timerId: options.data.timer_id });
+          }
+          return;
         }
-        return;
       }
-      await self.registration.showNotification(data.title || '⏰ Hết giờ rồi!', {
-        body: data.body || 'Đến giờ kiểm tra món rồi.',
-        tag: data.tag || 'cook-timer',
-        renotify: true,
-        requireInteraction: true,
-        vibrate: [400, 200, 400, 200, 400],
-        icon: '/images/brand/icon-192.png',
-        badge: '/images/brand/icon-192.png',
-        data: { url, timer_id: data.timer_id },
-        actions: ACTIONS,
-      });
+      await self.registration.showNotification(title, options);
     })(),
   );
 });
 
+/** Tắt/hoãn chuông ngay từ thông báo, không cần mở ứng dụng (khóa chỉ dùng cho chuông này). */
+async function timerActionOnServer(data, action) {
+  if (!data.timer_id || !data.action_token) return false;
+  try {
+    const response = await fetch(
+      `/api/v1/cooking/timers/${encodeURIComponent(data.timer_id)}/notification-action`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, token: data.action_token }),
+        credentials: 'omit',
+      },
+    );
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const data = event.notification.data || {};
-  const action = event.action === 'done' || event.action === 'snooze' ? event.action : 'open';
-  const base = safeUrl(data.url);
+  const kind = data.kind || (data.timer_id ? 'cook-timer' : 'announcement');
+  const timerAction =
+    kind === 'cook-timer' && (event.action === 'done' || event.action === 'snooze')
+      ? event.action
+      : null;
+  const base = safeUrl(data.url, kind === 'cook-timer' ? '/cook' : '/');
   const target = new URL(base, self.location.origin);
-  if (data.timer_id) target.searchParams.set('timer', data.timer_id);
-  if (action !== 'open') target.searchParams.set('timerAction', action);
+  if (kind === 'cook-timer' && data.timer_id) target.searchParams.set('timer', data.timer_id);
+  if (timerAction) target.searchParams.set('timerAction', timerAction);
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      const cooking = windows.find((client) => new URL(client.url).pathname === '/cook');
-      if (cooking) {
-        cooking.postMessage({ type: 'cook-timer-action', timerId: data.timer_id, action });
-        await cooking.focus();
+      if (kind === 'cook-timer') {
+        const cooking = windows.find((client) => pathOf(client) === '/cook');
+        if (cooking) {
+          cooking.postMessage({
+            type: 'cook-timer-action',
+            timerId: data.timer_id,
+            action: timerAction || 'open',
+          });
+          // Nút "Tắt chuông"/"Thêm 5 phút" xử lý ngay ở nền, không bật ứng dụng lên.
+          if (!timerAction) await cooking.focus();
+          return;
+        }
+        if (timerAction && (await timerActionOnServer(data, timerAction))) return;
+      }
+      const same = windows.find((client) => pathOf(client) === target.pathname);
+      if (same && !timerAction) {
+        await same.focus();
+        if ('navigate' in same && same.url !== target.href) {
+          await same.navigate(target.href).catch(() => undefined);
+        }
         return;
       }
       await self.clients.openWindow(target.pathname + target.search);

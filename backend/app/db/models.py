@@ -18,6 +18,7 @@ from app.modules.auth.models import (
 )
 from app.modules.cooking.models import UserCookLog, UserCookTimer, UserPushSubscription
 from app.modules.favorites.models import UserFavoriteRecipe
+from app.modules.notifications.models import Announcement, UserNotification
 from app.modules.planner.models import (
     MealPlanEmailReminder,
     UserMealPlanEvent,
@@ -57,4 +58,6 @@ __all__ = [
     "UserCookLog",
     "UserCookTimer",
     "UserPushSubscription",
+    "UserNotification",
+    "Announcement",
 ]

@@ -99,6 +99,9 @@ class RefreshSession(Base):
     user_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
+    # Mọi token sinh ra từ một lần đăng nhập (qua các lần xoay vòng) chung một family: đăng xuất
+    # hay phát hiện dùng lại token cũ chỉ thu hồi đúng chuỗi này, không đụng thiết bị khác.
+    family_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), index=True, default=uuid4)
     token_hash: Mapped[str] = mapped_column(String(64), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

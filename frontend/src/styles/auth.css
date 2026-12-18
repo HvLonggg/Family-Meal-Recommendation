@@ -333,7 +333,7 @@ body,
 .auth-form__between {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-top: -2px;
   font-size: 13.5px;

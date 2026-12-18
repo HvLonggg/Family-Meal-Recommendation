@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import hmac
 import logging
+import os
+import time
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
+import httpx
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, joinedload, sessionmaker
 
+from app.core.config import get_settings
 from app.modules.cooking import webpush
 from app.modules.cooking.models import UserCookLog, UserCookTimer, UserPushSubscription
 from app.modules.cooking.schemas import CookLogCreate, CookStats, TimerCreate
@@ -304,13 +310,65 @@ def delete_subscription(session: Session, *, user_id: UUID, endpoint: str) -> No
     session.commit()
 
 
+# Nút "Thêm 5 phút" trên thông báo (service worker gửi lên khi không có trang bếp nào mở).
+NOTIFICATION_SNOOZE_SECONDS = 300
+# Lỗi mạng tạm thời: thử đẩy lại ở các chu kỳ sau trong khoảng này rồi mới bỏ.
+PUSH_RETRY_WINDOW = timedelta(seconds=90)
+# Còn chuông sắp kêu thì tự gọi địa chỉ công khai của máy chủ để Render Free không cho ngủ.
+KEEP_AWAKE_HORIZON = timedelta(hours=6)
+KEEP_AWAKE_EVERY_SECONDS = 240
+
+
+def _action_key() -> bytes:
+    secret = get_settings().jwt_secret.get_secret_value().encode("utf-8")
+    return hmac.new(secret, b"bep-viet:cook-timer-action:v1", hashlib.sha256).digest()
+
+
+def timer_action_token(timer_id: UUID, user_id: UUID) -> str:
+    """Khóa chỉ dùng được cho đúng một chuông: tắt/hoãn ngay từ thông báo, không cần đăng nhập."""
+    digest = hmac.new(_action_key(), f"{timer_id.hex}:{user_id.hex}".encode(), hashlib.sha256)
+    return base64.urlsafe_b64encode(digest.digest()[:18]).decode("ascii")
+
+
+def notification_action(session: Session, *, timer_id: UUID, token: str, action: str) -> None:
+    timer = session.get(UserCookTimer, timer_id)
+    if timer is None or not hmac.compare_digest(
+        token.encode("utf-8"), timer_action_token(timer.id, timer.user_id).encode("ascii")
+    ):
+        raise CookingError(404, "Không tìm thấy chuông hẹn giờ.")
+    if action == "snooze":
+        timer.status = "running"
+        timer.due_at = _now() + timedelta(seconds=NOTIFICATION_SNOOZE_SECONDS)
+        timer.notified_at = None
+    else:
+        timer.status = "done"
+    session.commit()
+
+
+def _duration_text(seconds: float) -> str:
+    minutes = max(1, round(seconds / 60))
+    if minutes < 60:
+        return f"{minutes} phút"
+    hours, rest = divmod(minutes, 60)
+    return f"{hours} giờ {rest} phút" if rest else f"{hours} giờ"
+
+
+def _as_utc(value: datetime) -> datetime:
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
 def timer_message(timer: UserCookTimer) -> dict[str, str]:
     separator = "&" if "?" in timer.return_path else "?"
+    elapsed = (_as_utc(timer.due_at) - _as_utc(timer.started_at)).total_seconds()
     return {
-        "title": "⏰ Hết giờ rồi!",
-        "body": f"{timer.label} — bấm để xác nhận xong hoặc hẹn thêm.",
+        "kind": "cook-timer",
+        "title": f"Hết giờ · {timer.label}"[:120],
+        "body": (
+            f"Đã đủ {_duration_text(elapsed)}. Kiểm tra món rồi tắt chuông, hoặc hẹn thêm 5 phút."
+        ),
         "tag": f"cook-timer-{timer.id}",
         "timer_id": str(timer.id),
+        "action_token": timer_action_token(timer.id, timer.user_id),
         "url": f"{timer.return_path}{separator}timer={timer.id}",
     }
 
@@ -318,7 +376,12 @@ def timer_message(timer: UserCookTimer) -> dict[str, str]:
 def dispatch_due_timers(
     now: datetime | None = None, session_factory: sessionmaker[Session] | None = None
 ) -> int:
-    """Đẩy thông báo cho các chuông đến hạn; trả về số chuông đã xử lý."""
+    """Đẩy thông báo cho các chuông đến hạn; trả về số chuông đã xử lý.
+
+    Trạng thái nằm trong CSDL nên máy chủ khởi động lại (deploy, Render ngủ dậy) chỉ cần chạy
+    hàm này là gửi bù các chuông đã đến hạn trong 1 giờ qua. Bộ lập lịch trong máy chủ và lượt
+    cron có chạy trùng cũng không gửi hai lần (khóa dòng SKIP LOCKED trên PostgreSQL).
+    """
     from app.db.session import SessionLocal
 
     factory = session_factory or SessionLocal
@@ -337,11 +400,10 @@ def dispatch_due_timers(
                 )
                 .order_by(UserCookTimer.due_at)
                 .limit(100)
+                .with_for_update(skip_locked=True)
             )
         )
         for timer in timers:
-            # Đánh dấu trước khi gửi: lỗi mạng không làm chuông bị đẩy lặp lại liên tục.
-            timer.notified_at = now
             subscriptions = list(
                 session.scalars(
                     select(UserPushSubscription).where(
@@ -350,25 +412,80 @@ def dispatch_due_timers(
                 )
             )
             message = timer_message(timer)
+            delivered = False
+            transient = False
             for subscription in subscriptions:
                 target = webpush.PushTarget(
                     subscription.endpoint, subscription.p256dh, subscription.auth
                 )
                 try:
-                    webpush.send(target, message)
+                    if webpush.send(target, message):
+                        delivered = True
+                    else:
+                        transient = True
                 except webpush.PushGoneError:
                     session.delete(subscription)
+            # Lỗi mạng tạm thời: để chu kỳ sau (5 giây) thử lại, nhưng không quá 90 giây.
+            if transient and not delivered and now - _as_utc(timer.due_at) < PUSH_RETRY_WINDOW:
+                continue
+            timer.notified_at = now
             handled += 1
         session.commit()
     return handled
 
 
+def keep_awake_url() -> str | None:
+    """Địa chỉ /livez công khai của chính máy chủ (Render tự đặt RENDER_EXTERNAL_URL)."""
+    base = (get_settings().public_api_url or os.environ.get("RENDER_EXTERNAL_URL") or "").strip()
+    if not base.startswith("https://"):
+        return None
+    return f"{base.rstrip('/')}{get_settings().api_v1_prefix}/livez"
+
+
+def has_upcoming_timers(session: Session, now: datetime) -> bool:
+    return (
+        session.scalar(
+            select(UserCookTimer.id)
+            .where(
+                UserCookTimer.status == "running",
+                UserCookTimer.notified_at.is_(None),
+                UserCookTimer.due_at <= now + KEEP_AWAKE_HORIZON,
+                UserCookTimer.due_at >= now - STALE_TIMER,
+            )
+            .limit(1)
+        )
+        is not None
+    )
+
+
+def keep_awake_if_needed(session_factory: sessionmaker[Session] | None = None) -> bool:
+    """Render Free ngủ sau 15 phút không có request từ ngoài: còn chuông chờ kêu thì tự gọi
+    địa chỉ công khai (đi qua proxy của Render nên được tính là có người dùng)."""
+    from app.db.session import SessionLocal
+
+    url = keep_awake_url()
+    if url is None:
+        return False
+    with (session_factory or SessionLocal)() as session:
+        if not has_upcoming_timers(session, _now()):
+            return False
+    try:
+        httpx.get(url, timeout=10)
+    except httpx.HTTPError:
+        return False
+    return True
+
+
 async def run_cook_timer_worker() -> None:
     import asyncio
 
+    last_ping = 0.0
     while True:
         try:
             await asyncio.to_thread(dispatch_due_timers)
+            if time.monotonic() - last_ping >= KEEP_AWAKE_EVERY_SECONDS:
+                last_ping = time.monotonic()
+                await asyncio.to_thread(keep_awake_if_needed)
         except Exception as exc:  # Giữ vòng lặp sống khi một chu kỳ lỗi.
             logger.error("Cook timer dispatch failed (%s).", type(exc).__name__)
         await asyncio.sleep(5)

@@ -33,6 +33,7 @@ from app.modules.auth.service import (
 )
 from app.modules.cooking.models import UserCookLog, UserCookTimer, UserPushSubscription
 from app.modules.favorites.models import UserFavoriteRecipe
+from app.modules.notifications.models import Announcement, UserNotification
 from app.modules.planner.models import (
     MealPlanEmailReminder,
     UserMealPlanEvent,
@@ -88,6 +89,7 @@ def delete_user_account(session: Session, *, user_id: UUID) -> None:
         UserCookLog,
         UserCookTimer,
         UserPushSubscription,
+        UserNotification,
         UserFavoriteRecipe,
         UserMealPlanEvent,
         MealPlanEmailReminder,
@@ -113,6 +115,9 @@ def delete_user_account(session: Session, *, user_id: UUID) -> None:
         delete(Article).where(Article.author_id == user_id, Article.status != "published")
     )
     session.execute(update(Article).where(Article.author_id == user_id).values(author_id=None))
+    session.execute(
+        update(Announcement).where(Announcement.created_by == user_id).values(created_by=None)
+    )
     session.execute(
         update(AssistantKnowledgeDocument)
         .where(AssistantKnowledgeDocument.created_by == user_id)

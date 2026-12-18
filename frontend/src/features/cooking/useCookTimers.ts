@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { getServerTimers, saveServerTimer, updateServerTimer } from '@/features/cooking/cookingApi';
+import {
+  closeTimerNotification,
+  installAudioUnlock,
+  resumeRinging,
+  scheduleTimerNotification,
+} from '@/features/cooking/alarm';
+import {
+  getServerTimers,
+  saveServerTimer,
+  updateServerTimer,
+  type ServerTimer,
+} from '@/features/cooking/cookingApi';
 import { foldVietnamese } from '@/features/cooking/durations';
 
 /**
@@ -13,6 +24,8 @@ export type CookTimer = {
   recipeSlug: string;
   startedAt: number;
   dueAt: number;
+  /** Máy chủ đã nhận chuông này (để biết chuông biến mất trên máy chủ là đã tắt ở nơi khác). */
+  synced?: boolean;
 };
 
 export const isRinging = (timer: CookTimer, now: number) => timer.dueAt <= now;
@@ -109,6 +122,47 @@ function newId() {
       );
 }
 
+/**
+ * Gộp danh sách chuông máy chủ vào máy: chuông mới từ thiết bị khác được thêm, giờ hẹn theo máy
+ * chủ (đã hoãn từ nút trên thông báo), chuông đã đồng bộ mà máy chủ không còn (đã tắt ở thông
+ * báo hoặc thiết bị khác) thì bỏ. Chuông chưa kịp đồng bộ (mất mạng) được giữ nguyên.
+ */
+export function mergeServerTimers(current: CookTimer[], remote: ServerTimer[]): CookTimer[] {
+  const byId = new Map(remote.map((timer) => [timer.id, timer]));
+  const kept: CookTimer[] = [];
+  for (const timer of current) {
+    const server = byId.get(timer.id);
+    if (!server) {
+      if (!timer.synced) kept.push(timer);
+      continue;
+    }
+    byId.delete(timer.id);
+    const dueAt = Date.parse(server.due_at);
+    kept.push({ ...timer, synced: true, dueAt: Number.isFinite(dueAt) ? dueAt : timer.dueAt });
+  }
+  const added = [...byId.values()].map<CookTimer>((timer) => ({
+    id: timer.id,
+    label: timer.label,
+    recipeSlug: timer.recipe_slug,
+    startedAt: Date.parse(timer.started_at),
+    dueAt: Date.parse(timer.due_at),
+    synced: true,
+  }));
+  const next = [...kept, ...added];
+  const same =
+    next.length === current.length &&
+    next.every((timer, index) => {
+      const before = current[index]!;
+      return (
+        timer.id === before.id && timer.dueAt === before.dueAt && timer.synced === before.synced
+      );
+    });
+  return same ? current : next;
+}
+
+/** Lấy lại danh sách máy chủ khi quay lại ứng dụng, không quá một lần mỗi chừng này. */
+const RESYNC_MS = 10_000;
+
 type Options = {
   returnPath: string;
   onRing: (timer: CookTimer) => void;
@@ -122,6 +176,7 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
   const onRingRef = useRef(onRing);
   const timersRef = useRef(timers);
   const rung = useRef(new Set<string>());
+  const lastSync = useRef(0);
 
   useEffect(() => {
     onRingRef.current = onRing;
@@ -136,8 +191,34 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
     });
   }, []);
 
-  // Đồng hồ chung: so mốc giờ mỗi giây và ngay khi quay lại ứng dụng; chuông nào vừa đến hạn
-  // thì báo đúng một lần (hoãn chuông sẽ cho báo lại).
+  // Mở khóa âm thanh ở lần chạm đầu tiên (kể cả khi trang vừa mở lại từ thông báo).
+  useEffect(() => installAudioUnlock(), []);
+
+  const pull = useCallback(() => {
+    if (!sync) return;
+    lastSync.current = Date.now();
+    getServerTimers()
+      .then((remote) => {
+        const ids = new Set(remote.map((timer) => timer.id));
+        // Chuông đã tắt ở nơi khác: gỡ thông báo hẹn sẵn trên máy này.
+        for (const timer of timersRef.current) {
+          if (timer.synced && !ids.has(timer.id)) {
+            rung.current.delete(timer.id);
+            void closeTimerNotification(timer.id);
+          }
+        }
+        update((current) => mergeServerTimers(current, remote));
+      })
+      .catch(() => undefined);
+  }, [sync, update]);
+
+  // Đồng hồ chung: so mốc giờ tuyệt đối (Date.now) mỗi giây và ngay khi quay lại ứng dụng
+  // (trình duyệt hãm setInterval khi ẩn tab/khóa máy); chuông nào vừa đến hạn thì báo đúng một
+  // lần (hoãn chuông sẽ cho báo lại).
+  const pullRef = useRef(pull);
+  useEffect(() => {
+    pullRef.current = pull;
+  }, [pull]);
   useEffect(() => {
     const tick = () => {
       const current = Date.now();
@@ -149,41 +230,58 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
         }
       }
     };
+    const resume = () => {
+      if (document.visibilityState === 'hidden') return;
+      tick();
+      resumeRinging();
+      if (Date.now() - lastSync.current > RESYNC_MS) pullRef.current();
+    };
+    const onWorkerMessage = (event: MessageEvent<{ type?: string }>) => {
+      if (event.data?.type === 'cook-timer-due') tick();
+    };
     tick();
     const interval = window.setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('focus', resume);
+    window.addEventListener('pageshow', resume);
+    const worker = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined;
+    worker?.addEventListener('message', onWorkerMessage);
     return () => {
       window.clearInterval(interval);
-      document.removeEventListener('visibilitychange', tick);
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('focus', resume);
+      window.removeEventListener('pageshow', resume);
+      worker?.removeEventListener('message', onWorkerMessage);
     };
   }, []);
 
   // Chuông đặt ở thiết bị/tab khác vẫn hiện ở đây.
   useEffect(() => {
-    if (!sync) return;
-    let cancelled = false;
-    getServerTimers()
-      .then((remote) => {
-        if (cancelled) return;
-        update((current) => {
-          const known = new Set(current.map((timer) => timer.id));
-          const added = remote
-            .filter((timer) => !known.has(timer.id))
-            .map<CookTimer>((timer) => ({
-              id: timer.id,
-              label: timer.label,
-              recipeSlug: timer.recipe_slug,
-              startedAt: Date.parse(timer.started_at),
-              dueAt: Date.parse(timer.due_at),
-            }));
-          return added.length ? [...current, ...added] : current;
-        });
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [sync, update]);
+    pull();
+  }, [pull]);
+
+  const markSynced = useCallback(
+    (id: string) =>
+      update((current) =>
+        current.map((timer) =>
+          timer.id === id && !timer.synced ? { ...timer, synced: true } : timer,
+        ),
+      ),
+    [update],
+  );
+
+  const notifyLater = useCallback(
+    (timer: CookTimer) => {
+      const separator = returnPath.includes('?') ? '&' : '?';
+      void scheduleTimerNotification({
+        id: timer.id,
+        label: timer.label,
+        url: `${returnPath}${separator}timer=${timer.id}`,
+        dueAt: timer.dueAt,
+      });
+    },
+    [returnPath],
+  );
 
   const start = useCallback(
     (label: string, seconds: number, recipeSlug: string) => {
@@ -197,6 +295,7 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
       };
       setNow(at);
       update((current) => [...current, timer].slice(-MAX_TIMERS));
+      notifyLater(timer);
       if (sync) {
         void saveServerTimer({
           id: timer.id,
@@ -204,11 +303,13 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
           recipe_slug: recipeSlug,
           seconds,
           return_path: returnPath,
-        }).catch(() => undefined);
+        })
+          .then(() => markSynced(timer.id))
+          .catch(() => undefined);
       }
       return timer;
     },
-    [returnPath, sync, update],
+    [markSynced, notifyLater, returnPath, sync, update],
   );
 
   const snooze = useCallback(
@@ -221,9 +322,11 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
           timer.id === id ? { ...timer, dueAt: at + seconds * 1000 } : timer,
         ),
       );
+      const timer = timersRef.current.find((item) => item.id === id);
+      if (timer) notifyLater({ ...timer, dueAt: at + seconds * 1000 });
       if (sync) void updateServerTimer(id, 'snooze', seconds).catch(() => undefined);
     },
-    [sync, update],
+    [notifyLater, sync, update],
   );
 
   /** Đổi thời gian còn lại của chuông (thêm/bớt/đổi thành), giữ trong 5 giây..24 giờ. */
@@ -243,6 +346,7 @@ export function useCookTimers({ returnPath, onRing, sync = true }: Options) {
     (id: string, action: 'done' | 'cancel' = 'done') => {
       rung.current.delete(id);
       update((current) => current.filter((timer) => timer.id !== id));
+      void closeTimerNotification(id);
       if (sync) void updateServerTimer(id, action).catch(() => undefined);
     },
     [sync, update],

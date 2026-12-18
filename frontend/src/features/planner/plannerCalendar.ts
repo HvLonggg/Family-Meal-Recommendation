@@ -49,16 +49,21 @@ export function vegetarianOverrides(...lists: (VegetarianDayMark[] | undefined)[
   return overrides;
 }
 
+export type VegetarianCalendar = 'solar' | 'lunar';
+
 /**
  * Lịch ăn chay cố định trong Cài đặt.
  * `weekdays` theo ISO: 0 = Thứ Hai … 6 = Chủ Nhật (khác `Date.getDay()` của JS).
- * `months` rỗng = áp dụng mọi tháng; ngày/tháng đều theo dương lịch.
+ * `months` rỗng = áp dụng mọi tháng.
+ * `monthDays` và `months` là số ngày/tháng của lịch đang dùng (`calendar`): dương lịch thì hiểu là
+ * ngày 1–31 / tháng 1–12 Gregorian, âm lịch thì hiểu là ngày 1–30 / tháng 1–12 âm (tháng nhuận tính
+ * như tháng cùng số). `weekdays` không phụ thuộc lịch.
  */
 export interface VegetarianRules {
   /** Tự đánh dấu ngày 1 và 15 theo lịch đang dùng (dương: ngày 1/15; âm: mùng 1/rằm). */
   lunarDays: boolean;
-  /** Lịch đang dùng; mặc định âm lịch cho tương thích dữ liệu cũ. */
-  calendar?: 'solar' | 'lunar';
+  /** Lịch đang dùng; thiếu thì là dương lịch (cùng mặc định `calendar_mode` của máy chủ). */
+  calendar?: VegetarianCalendar;
   monthDays: number[];
   weekdays: number[];
   months: number[];
@@ -82,12 +87,22 @@ export function vegetarianRulesFrom(preferences: VegetarianPreferenceFields): Ve
     monthDays: preferences.vegetarian_month_days ?? [],
     weekdays: preferences.vegetarian_weekdays ?? [],
     months: preferences.vegetarian_months ?? [],
-    calendar: preferences.calendar_mode === 'solar' ? 'solar' : 'lunar',
+    calendar: preferences.calendar_mode === 'lunar' ? 'lunar' : 'solar',
   };
 }
 
+/** Ngày và tháng của `value` (YYYY-MM-DD) theo lịch đã chọn; âm lịch bỏ qua cờ tháng nhuận. */
+export function calendarDayMonth(value: string, calendar: VegetarianCalendar) {
+  if (calendar === 'lunar') {
+    const lunar = lunarFromIsoDate(value);
+    return { day: lunar.day, month: lunar.month };
+  }
+  const [, month = 1, day = 1] = value.split('-').map(Number);
+  return { day, month };
+}
+
 /** Ngày 1 hoặc 15 theo lịch đang dùng. */
-function isFastingDayIn(value: string, calendar: 'solar' | 'lunar') {
+function isFastingDayIn(value: string, calendar: VegetarianCalendar) {
   if (calendar === 'solar') {
     const day = Number(value.slice(8, 10));
     return day === 1 || day === 15;
@@ -101,12 +116,18 @@ export function isoWeekdayOf(value: string) {
   return (new Date(Date.UTC(year!, month! - 1, day)).getUTCDay() + 6) % 7;
 }
 
-/** Ngày khớp lịch cố định (ngày trong tháng hoặc thứ trong tuần, trong các tháng đã chọn). */
+/**
+ * Ngày khớp lịch cố định (ngày trong tháng hoặc thứ trong tuần, trong các tháng đã chọn).
+ * Ngày/tháng hiểu theo `rules.calendar`; chỉ tính âm lịch khi thật sự cần.
+ */
 export function matchesVegetarianRule(value: string, rules: VegetarianRules) {
   if (!rules.monthDays.length && !rules.weekdays.length) return false;
-  const [, month, day] = value.split('-').map(Number);
-  if (rules.months.length && !rules.months.includes(month!)) return false;
-  return rules.monthDays.includes(day!) || rules.weekdays.includes(isoWeekdayOf(value));
+  if (!rules.months.length && !rules.monthDays.length) {
+    return rules.weekdays.includes(isoWeekdayOf(value));
+  }
+  const { day, month } = calendarDayMonth(value, rules.calendar ?? 'solar');
+  if (rules.months.length && !rules.months.includes(month)) return false;
+  return rules.monthDays.includes(day) || rules.weekdays.includes(isoWeekdayOf(value));
 }
 
 /** Các ngày sắp tới (sau `from`) khớp lịch cố định hoặc mùng 1/rằm, tìm trong khoảng một năm. */
@@ -130,12 +151,12 @@ export function resolveVegetarianDay(
 ): VegetarianState {
   const resolved: VegetarianRules =
     typeof rules === 'boolean'
-      ? { lunarDays: rules, monthDays: [], weekdays: [], months: [] }
+      ? { lunarDays: rules, calendar: 'lunar', monthDays: [], weekdays: [], months: [] }
       : rules;
   const override = overrides.get(value);
   if (override !== undefined) return { vegetarian: override, source: 'manual' };
   if (matchesVegetarianRule(value, resolved)) return { vegetarian: true, source: 'rule' };
-  if (resolved.lunarDays && isFastingDayIn(value, resolved.calendar ?? 'lunar')) {
+  if (resolved.lunarDays && isFastingDayIn(value, resolved.calendar ?? 'solar')) {
     return { vegetarian: true, source: 'lunar' };
   }
   return { vegetarian: false, source: 'none' };

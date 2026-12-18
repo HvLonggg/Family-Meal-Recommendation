@@ -256,19 +256,38 @@ async function rawSend(path: string, init?: RequestInit) {
   }
 }
 
+/**
+ * 401 do access token hỏng/hết hạn (hoặc không có thân JSON, vd. từ proxy). 401 mang mã nghiệp vụ
+ * khác (vd. INVALID_CREDENTIALS khi nhập sai mật khẩu xác nhận) là lỗi bình thường của yêu cầu,
+ * không liên quan phiên: không được gia hạn hay đăng xuất vì nó.
+ */
+async function isSessionFailure(response: Response) {
+  const payload = await errorCode(response);
+  return !payload?.code || payload.code === 'INVALID_TOKEN';
+}
+
 /** Gửi request có xác thực; trả về Response thành công hoặc ném ApiError. */
 async function authorized(path: string, init?: RequestInit): Promise<Response> {
+  const sentWith = accessToken;
   let response = await send(path, init);
 
   // Access token hết hạn (15 phút): gia hạn một lần bằng refresh token rồi gửi lại.
-  if (response.status === 401 && accessToken && sessionHandlers && !isAuthEndpoint(path)) {
-    // refresh() ném lỗi khi không gia hạn được vì mạng/máy chủ (không phải máy chủ từ chối phiên):
-    // lỗi đó đi thẳng ra ngoài, không đăng xuất người dùng.
-    const refreshed = await sessionHandlers.refresh();
+  if (
+    response.status === 401 &&
+    sentWith &&
+    accessToken &&
+    sessionHandlers &&
+    !isAuthEndpoint(path) &&
+    (await isSessionFailure(response))
+  ) {
+    // Yêu cầu khác đã gia hạn xong trong lúc yêu cầu này bay: chỉ cần gửi lại với token mới, không
+    // xoay refresh token thêm lần nữa. Nếu không, refresh() ném lỗi khi không gia hạn được vì
+    // mạng/máy chủ (không phải máy chủ từ chối phiên): lỗi đó đi thẳng ra ngoài, không đăng xuất.
+    const refreshed = accessToken !== sentWith || (await sessionHandlers.refresh());
     if (refreshed) {
       response = await send(path, init);
     }
-    if (!refreshed || response.status === 401) {
+    if ((!refreshed || response.status === 401) && (await isSessionFailure(response))) {
       sessionHandlers.expired();
     }
   }

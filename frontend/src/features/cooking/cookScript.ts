@@ -242,9 +242,44 @@ function backgroundHint(background: boolean, language: Language) {
     : 'Keep the app open so it can ring.';
 }
 
+/** Một dòng nguyên liệu đọc thành câu ngắn có quãng nghỉ: "Cá lóc: 500 g" → "Cá lóc, 500 g." */
+function itemSentence(item: string) {
+  const [name = '', ...rest] = item.split(':');
+  const quantity = rest.join(':').trim();
+  return end(quantity ? `${name.trim()}, ${quantity}` : name.trim());
+}
+
 const vi = {
   /** Lời dẫn ngắn trước bước kế tiếp (có thể rỗng để không lần nào cũng nói). */
-  next: () => vary('next-vi', ['Ok.', 'Tốt lắm.', 'Rồi.', 'Ngon.', '']),
+  next: () => vary('next-vi', ['Dạ.', 'Tốt lắm.', 'Ok nè.', 'Ngon.', '']),
+  /** Đáp ngắn như phụ bếp khi nhận việc ("Dạ.", "Được nè."). */
+  ack: () => vary('ack-vi', ['Dạ.', 'Được nè.', 'Ok bạn.']),
+  /** Tên chuông đọc ra khi chuông tự đặt theo bước (nhãn đầy đủ chỉ hiện trên màn hình). */
+  thisStep: () => 'bước này',
+  noSuchStep: (total: number) =>
+    vary('noSuchStep-vi', [
+      `Món này chỉ có ${total} bước thôi bạn.`,
+      `Ủa, món này có ${total} bước à. Bạn chọn bước khác nhé.`,
+    ]),
+  amount: (name: string, quantity: string) =>
+    quantity
+      ? vary('amount-vi', [
+          `Dạ, ${name} cần ${quantity} nhé.`,
+          `${name} thì ${quantity} bạn nha.`,
+          `Bạn dùng ${name} ${quantity} nhé.`,
+        ])
+      : `${name} thì bạn nêm theo khẩu vị nhé.`,
+  servingsChanged: (count: number) =>
+    vary('servings-vi', [
+      `Dạ, mình đổi sang ${count} người rồi nhé. Định lượng trên màn hình đã tính lại.`,
+      `Ok, giờ mình nấu cho ${count} người. Nguyên liệu đã đổi theo rồi nha.`,
+    ]),
+  servingsSame: (count: number) => `Mình đang tính cho ${count} người rồi nè.`,
+  /** Nhắc ngắn ở bước nguyên liệu khi người dùng chưa xong (không đọc lại cả danh sách dài). */
+  prepReminder: (items: string[]) =>
+    items.length && items.length <= READ_ALL_ITEMS
+      ? `Bạn soạn ${items.map(itemName).join(', ')} nhé.`
+      : 'Bạn cứ soạn đủ nguyên liệu trên màn hình nhé.',
   waiting: (step: string) =>
     join([
       vary('waiting-vi', [
@@ -279,7 +314,7 @@ const vi = {
   timerSet: (duration: string, label: string, background: boolean) =>
     join([
       vary('timerSet-vi', [
-        `Đã hẹn ${duration} cho ${label}.`,
+        `Dạ, mình hẹn ${duration} cho ${label} nhé.`,
         `Ok, mình canh ${duration} cho ${label}.`,
         `Được rồi, ${duration} cho ${label}, tới giờ mình gọi.`,
       ]),
@@ -344,7 +379,7 @@ const vi = {
     ]),
   ingredients: (items: string[]) =>
     items.length
-      ? `${vary('ingredients-vi', ['Nguyên liệu gồm:', 'Bạn cần:', 'Món này cần:'])} ${items.join('; ')}.`
+      ? `${vary('ingredients-vi', ['Dạ, nguyên liệu gồm:', 'Bạn cần nè.', 'Món này cần:'])} ${items.map(itemSentence).join(' ')}`
       : 'Món này chưa có danh sách nguyên liệu, mình bắt đầu luôn nhé.',
   checkIn: () =>
     vary('checkIn-vi', [
@@ -382,6 +417,18 @@ const vi = {
 
 const en: typeof vi = {
   next: () => vary('next-en', ['Okay.', 'Nice.', 'Great.', 'Alright.', '']),
+  ack: () => vary('ack-en', ['Sure.', 'Okay.', 'Got it.']),
+  thisStep: () => 'this step',
+  noSuchStep: (total: number) => `This dish only has ${total} steps.`,
+  amount: (name: string, quantity: string) =>
+    quantity ? `${name}: ${quantity}.` : `${name}: season to taste.`,
+  servingsChanged: (count: number) =>
+    `Okay, now cooking for ${count}. The amounts on screen are updated.`,
+  servingsSame: (count: number) => `We're already cooking for ${count}.`,
+  prepReminder: (items: string[]) =>
+    items.length && items.length <= READ_ALL_ITEMS
+      ? `Get ${items.map(itemName).join(', ')} ready.`
+      : 'Get everything on the screen ready.',
   waiting: (step: string) =>
     join([
       vary('waiting-en', [
@@ -476,7 +523,7 @@ const en: typeof vi = {
     ]),
   ingredients: (items: string[]) =>
     items.length
-      ? `${vary('ingredients-en', ["You'll need:", 'Ingredients:', 'Get these:'])} ${items.join('; ')}.`
+      ? `${vary('ingredients-en', ["You'll need:", 'Ingredients:', 'Get these:'])} ${items.map(itemSentence).join(' ')}`
       : "There's no ingredient list for this dish yet, so let's get started.",
   checkIn: () =>
     vary('checkIn-en', [

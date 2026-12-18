@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 from urllib.parse import urlencode
 from uuid import UUID
@@ -76,12 +77,16 @@ REFRESH_COOKIE_NAME = "bep_viet_refresh"
 OAUTH_STATE_COOKIE_NAME = "bep_viet_oauth_state"
 
 
-def set_refresh_cookie(response: Response, token: str, *, remember_me: bool = False) -> None:
+def set_refresh_cookie(response: Response, token: str) -> None:
+    """Cookie refresh luôn bền (Max-Age + Expires tường minh): không có Max-Age thì là cookie phiên
+    và bị trình duyệt/TWA xóa khi đóng app hoặc tắt máy, buộc đăng nhập lại."""
     settings = get_settings()
+    lifetime = timedelta(days=settings.refresh_token_expire_days)
     response.set_cookie(
         key=REFRESH_COOKIE_NAME,
         value=token,
-        max_age=(settings.refresh_token_expire_days * 24 * 60 * 60) if remember_me else None,
+        max_age=int(lifetime.total_seconds()),
+        expires=datetime.now(UTC) + lifetime,
         httponly=True,
         secure=settings.secure_cookies,
         samesite="lax",
@@ -236,8 +241,9 @@ def login(
         LOGIN_FAILURES_PER_IP.hit(ip_key)
         raise
     LOGIN_FAILURES_PER_EMAIL.reset(email_key)
-    tokens = create_session_tokens(session, user, remember_me=payload.remember_me)
-    set_refresh_cookie(response, tokens.refresh_token, remember_me=tokens.remembered)
+    # `remember_me` chỉ còn để tương thích bản cũ: đăng nhập luôn bền, chỉ đăng xuất mới kết thúc.
+    tokens = create_session_tokens(session, user)
+    set_refresh_cookie(response, tokens.refresh_token)
     return session_response(user, tokens.access_token, tokens.access_expires_in)
 
 
@@ -254,7 +260,7 @@ def refresh(
 
         raise InvalidTokenError("Không tìm thấy phiên đăng nhập.")
     user, tokens = rotate_refresh_token(session, refresh_token)
-    set_refresh_cookie(response, tokens.refresh_token, remember_me=tokens.remembered)
+    set_refresh_cookie(response, tokens.refresh_token)
     return session_response(user, tokens.access_token, tokens.access_expires_in)
 
 

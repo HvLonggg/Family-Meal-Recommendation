@@ -45,6 +45,12 @@ services:
       # BEP_VIET_CRON_SECRET. Để trống thì endpoint /internal/* bị tắt.
       - key: BEP_VIET_CRON_SECRET
         sync: false
+      # Web Push (chuông hẹn giờ khi khóa máy, nhắc bữa ăn, tin mới): khóa riêng VAPID base64url.
+      # Tạo: python -c "from app.modules.cooking.webpush import generate_private_key as g; print(g())"
+      - key: BEP_VIET_WEB_PUSH_VAPID_PRIVATE_KEY
+        sync: false
+      - key: BEP_VIET_WEB_PUSH_SUBJECT
+        sync: false # mailto:<email hỗ trợ>
       # Trình duyệt -> Vercel (rewrite /api) -> Render: hai proxy nối IP vào X-Forwarded-For.
       - key: BEP_VIET_TRUSTED_PROXY_HOPS
         value: "2"

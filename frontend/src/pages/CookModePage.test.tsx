@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getRecipe } from '@/data/recipes';
@@ -61,6 +61,17 @@ vi.mock('@/features/account/preferences', async (importActual) => ({
 
 const PLAN_ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const recipe = getRecipe('canh-chua-ca')!;
+const otherRecipe = getRecipe('rau-muong-xao-toi')!;
+
+// Đổi món khi đang ở chế độ vào bếp (giống mở món khác từ thông báo/trợ lý).
+function NavProbe() {
+  const navigate = useNavigate();
+  return (
+    <button hidden onClick={() => void navigate('/cook?dish=rau-muong-xao-toi:2')} type="button">
+      test-switch-dish
+    </button>
+  );
+}
 
 // --- Micro và giọng đọc giả ----------------------------------------------------------------
 class FakeRecognition implements RecognitionLike {
@@ -178,6 +189,7 @@ function renderCook(path = `/cook?dish=canh-chua-ca:2:${PLAN_ID}`) {
     <QueryClientProvider client={client}>
       <I18nProvider>
         <MemoryRouter initialEntries={[path]}>
+          <NavProbe />
           <Routes>
             <Route element={<CookModePage />} path="/cook" />
             <Route element={<p>planner page</p>} path="/planner" />
@@ -214,6 +226,10 @@ beforeEach(() => {
   api.saveServerTimer.mockResolvedValue({});
   api.updateServerTimer.mockResolvedValue({});
   api.logCooked.mockResolvedValue({ id: 'log-1' });
+  // Không để lời trả lời "Once" của test trước rơi sang test sau.
+  api.askCompanion.mockReset();
+  assistant.sendAssistantMessage.mockReset();
+  assistant.streamAssistantMessage.mockReset();
   api.askCompanion.mockResolvedValue(companion('', 'none'));
   assistant.streamAssistantMessage.mockImplementation(
     (_payload: ChatPayload, { onDelta }: { onDelta: (text: string) => void }) => {
@@ -394,7 +410,7 @@ describe('CookModePage', () => {
 
     // Mất mạng: vẫn hiểu câu lệnh cơ bản.
     api.askCompanion.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    await userSays('làm ơn đọc lại bước này giùm mình với nhé');
+    await userSays('lúc nãy ồn quá, bạn đọc lại giúp mình bước đang làm với');
     await waitFor(() => expect(lastSpeech()).toContain(recipe.preparation[1]!.slice(0, 20)));
     expect(assistant.streamAssistantMessage).not.toHaveBeenCalled();
   });
@@ -755,6 +771,99 @@ describe('CookModePage', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('does what natural Vietnamese commands ask, several at once, without the AI', async () => {
+    renderCook('/cook?dish=canh-chua-ca:2');
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nấu' }));
+    await waitFor(() => expect(lastSpeech()).toContain(recipe.name));
+    const all = [...recipe.preparation, ...recipe.cooking];
+
+    // Hai việc trong một câu: hẹn giờ rồi sang bước, nói gộp một lần.
+    await userSays('Rồng ơi hẹn 10 phút rồi qua bước tiếp nhé');
+    await waitFor(() => expect(lastSpeech()).toContain('bước 1 trên'));
+    expect(lastSpeech()).toContain('10 phút cho bước này');
+    expect(screen.getByRole('heading', { name: all[0] })).toBeInTheDocument();
+    expect(api.saveServerTimer).toHaveBeenCalledWith(expect.objectContaining({ seconds: 600 }));
+
+    // Nhảy bước bằng số đọc chữ.
+    await userSays('chuyển sang bước ba');
+    await waitFor(() => expect(screen.getByRole('heading', { name: all[2] })).toBeInTheDocument());
+    await waitFor(() => expect(lastSpeech()).toContain(all[2]!.slice(0, 20)));
+
+    // Hỏi định lượng: trả lời từ danh sách nguyên liệu.
+    const item = recipe.ingredients
+      .flatMap((group) => group.items)
+      .find((entry) => /^[\p{L} ]+$/u.test(entry.name))!;
+    await userSays(`cần bao nhiêu ${item.name.toLowerCase()}`);
+    await waitFor(() => expect(lastSpeech()).toContain(item.name));
+
+    // Đổi khẩu phần giữ nguyên bước đang nấu.
+    await userSays('nấu cho 4 người');
+    await waitFor(() => expect(lastSpeech()).toContain('4 người'));
+    expect(screen.getByRole('heading', { name: all[2] })).toBeInTheDocument();
+
+    expect(api.askCompanion).not.toHaveBeenCalled();
+    expect(assistant.streamAssistantMessage).not.toHaveBeenCalled();
+  });
+
+  it('hands off-topic chat to the dragon instead of brushing it off', async () => {
+    renderCook('/cook?dish=canh-chua-ca:2');
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nấu' }));
+    await waitFor(() => expect(lastSpeech()).toContain(recipe.name));
+
+    api.askCompanion.mockResolvedValueOnce({
+      ...companion('', 'none'),
+      handled: false,
+      off_topic: true,
+    });
+    await userSays('kể chuyện cười đi');
+    await waitFor(() => expect(lastSpeech()).toContain('Dùng thêm cà chua'));
+    expect(assistant.streamAssistantMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'kể chuyện cười đi',
+        mode: 'voice',
+        context: expect.objectContaining({ recipe_slug: 'canh-chua-ca' }) as unknown,
+      }),
+      expect.anything(),
+    );
+  });
+
+  it('switching to another dish silences the old one and ignores its late replies', async () => {
+    let answer: (reply: CompanionReply) => void = () => undefined;
+    renderCook('/cook?dish=canh-chua-ca:2');
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nấu' }));
+    await waitFor(() => expect(lastSpeech()).toContain(recipe.name));
+    fireEvent.click(screen.getByRole('button', { name: /Xong, bước tiếp/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Xong, bước tiếp/ }));
+
+    api.askCompanion.mockImplementationOnce(
+      () =>
+        new Promise<CompanionReply>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    await userSays('ok mình chuẩn bị đủ đồ rồi đó');
+    await waitFor(() => expect(api.askCompanion).toHaveBeenCalledTimes(1));
+
+    ttsCancel.mockClear();
+    fireEvent.click(screen.getByText('test-switch-dish'));
+    // Món mới: phiên mới từ đầu, không mang tiến độ/giọng đọc của món cũ.
+    expect(await screen.findByRole('heading', { name: otherRecipe.name })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Bắt đầu nấu' })).toBeInTheDocument();
+    expect(ttsCancel).toHaveBeenCalled();
+
+    spoken = [];
+    await act(async () => {
+      answer(companion('Giỏi quá!', 'next'));
+      await Promise.resolve();
+    });
+    expect(lastSpeech()).not.toContain('Giỏi quá');
+    expect(screen.queryByText('Giỏi quá!')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu nấu' }));
+    await waitFor(() => expect(lastSpeech()).toContain(otherRecipe.name));
+    expect(lastSpeech()).not.toContain(recipe.name);
   });
 
   it('explains how to start when no dish is selected', () => {

@@ -23,6 +23,7 @@ from app.modules.cooking.schemas import (
     PushSubscriptionIn,
     RecipeCookSummary,
     TimerCreate,
+    TimerNotificationAction,
     TimerResponse,
     TimerUpdate,
 )
@@ -158,6 +159,23 @@ def update_timer(
     except service.CookingError as error:
         raise _fail(error) from None
     return TimerResponse.model_validate(timer)
+
+
+@router.post(
+    "/timers/{timer_id}/notification-action",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Stop or snooze a timer from its system notification (no login; per-timer token)",
+)
+def timer_notification_action(
+    timer_id: UUID, payload: TimerNotificationAction, session: DbSession
+) -> Response:
+    try:
+        service.notification_action(
+            session, timer_id=timer_id, token=payload.token, action=payload.action
+        )
+    except service.CookingError as error:
+        raise _fail(error) from None
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/push", response_model=PushConfig, summary="Web Push configuration")

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from app.modules.account.preferences import UserPreferences, read_preferences
+from app.modules.account.vegetarian import is_vegetarian_day
 from app.modules.assistant import engine, memory
 from app.modules.auth.models import User
 from app.modules.recipes.search import normalize_search
@@ -93,13 +94,8 @@ def _uses_household_size(settings: UserPreferences) -> bool:
 
 
 def _vegetarian_today(settings: UserPreferences, now: datetime | None) -> bool:
-    today = engine.vietnam_now(now)
-    if settings.vegetarian_months and today.month not in settings.vegetarian_months:
-        return False
-    return (
-        today.weekday() in settings.vegetarian_weekdays
-        or today.day in settings.vegetarian_month_days
-    )
+    # Cùng quy tắc với lịch kế hoạch: số ngày/tháng hiểu theo lịch đang dùng (dương hoặc âm).
+    return is_vegetarian_day(settings, engine.vietnam_now(now).date())
 
 
 def _members(settings: UserPreferences) -> tuple[int, int, int]:
@@ -281,9 +277,19 @@ def describe(
         lines.append(f"Ăn chay vào: {names}." if vi else f"Vegetarian days: {names}.")
     if settings.vegetarian_month_days:
         days = ", ".join(str(day) for day in settings.vegetarian_month_days)
-        lines.append(
-            f"Ăn chay các ngày {days} hằng tháng." if vi else f"Vegetarian on days {days} monthly."
-        )
+        lunar = settings.calendar_mode == "lunar"
+        if vi:
+            lines.append(
+                f"Ăn chay các ngày {days} âm lịch hằng tháng."
+                if lunar
+                else f"Ăn chay các ngày {days} hằng tháng."
+            )
+        else:
+            lines.append(
+                f"Vegetarian on lunar days {days} monthly."
+                if lunar
+                else f"Vegetarian on days {days} monthly."
+            )
     if settings.spice_level != "medium":
         lines.append(
             f"Khẩu vị cay: {SPICE_LABELS[settings.spice_level]}."

@@ -22,6 +22,7 @@ import { adminDestinationFor } from '@/features/admin/adminRouting';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useI18n } from '@/features/i18n/I18nContext';
 import { InstallAppButton } from '@/features/pwa/InstallAppButton';
+import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { useRouteDocumentMeta } from '@/features/seo/usePageMeta';
 
 interface MenuLink {
@@ -86,7 +87,7 @@ const navClass = ({ isActive }: { isActive: boolean }, extra = '') =>
   `nav-link${extra ? ` ${extra}` : ''}${isActive ? ' is-active' : ''}`;
 
 export function PublicLayout() {
-  const { isLoading, logout, user } = useAuth();
+  const { isLoading, logout, sessionStalled, user } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
@@ -222,6 +223,8 @@ export function PublicLayout() {
           {/* Điện thoại/máy tính bảng: VI/EN nằm ngay trên thanh header, cạnh nút trình đơn.
               Desktop ẩn bản này và dùng bản trong cụm hành động của thanh điều hướng. */}
           <InstallAppButton className="site-header__install" variant="compact" />
+          {/* Hộp thông báo (nhắc bữa, nhắc kế hoạch tuần, tin mới) khi đã đăng nhập. */}
+          <NotificationBell />
           <LanguageSwitcher className="site-header__language" compact />
           <button
             aria-controls="site-nav"
@@ -314,7 +317,7 @@ export function PublicLayout() {
 
             <div className="site-nav__actions">
               <LanguageSwitcher className="site-nav__language" />
-              {isLoading ? (
+              {isLoading || (sessionStalled && !user) ? (
                 <span aria-hidden="true" className="user-chip-skeleton" />
               ) : user && menuOpen ? (
                 // Menu di động: liên kết tài khoản (có Cài đặt) bày thẳng ra, không ẩn sau nút thả xuống.

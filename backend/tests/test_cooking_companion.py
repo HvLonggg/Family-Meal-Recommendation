@@ -74,7 +74,8 @@ def test_companion_understands_and_returns_a_safe_action(
     }
     # AI thấy đủ bối cảnh: bước đang làm, chuông đang kêu, giờ Việt Nam, lời người dùng.
     prompt = seen["prompt"]
-    assert "3. [cooking] Ninh xương cá với lửa nhỏ 30 phút. ← ĐANG LÀM" in prompt
+    assert "- Bước 2 [cooking]: Ninh xương cá với lửa nhỏ 30 phút. ← ĐANG LÀM" in prompt
+    assert "- Chuẩn bị nguyên liệu [ingredients]: Canh chua cá" in prompt
     assert "Ngâm me: ĐANG KÊU" in prompt
     assert "<thoi_diem>" in prompt
     assert "<loi_nguoi_dung>nhắc mình khi ninh xong nhé</loi_nguoi_dung>" in prompt
@@ -84,7 +85,10 @@ def test_companion_understands_and_returns_a_safe_action(
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [
-        ({"action": "goto", "step": 2}, {"type": "goto", "step": 1, "seconds": None}),
+        # "Bước 2" như người dùng thấy = vị trí 2 trong danh sách (sau bước nguyên liệu).
+        ({"action": "goto", "step": 2}, {"type": "goto", "step": 2, "seconds": None}),
+        ({"action": "goto", "step": 1}, {"type": "goto", "step": 1, "seconds": None}),
+        ({"action": "goto", "step": 3}, {"type": "none", "step": None, "seconds": None}),
         ({"action": "goto", "step": 99}, {"type": "none", "step": None, "seconds": None}),
         ({"action": "set_timer", "seconds": 2}, {"type": "none", "step": None, "seconds": None}),
         ({"action": "set_timer"}, {"type": "none", "step": None, "seconds": None}),
@@ -118,7 +122,18 @@ def test_companion_redirects_off_topic_and_falls_back_without_ai(
         },
     )
     data = client.post(URL, json=body("tối qua đội nào thắng?"), headers=headers).json()
-    assert data["handled"] and data["off_topic"] and data["action"]["type"] == "none"
+    # Ngoài lề: không tự né bằng câu chung chung; máy khách chuyển cho Chú Rồng trò chuyện.
+    assert data == {**data, "handled": False, "off_topic": True, "reply": ""}
+    assert data["action"]["type"] == "none"
+
+    # Câu hỏi về món (calo, thay nguyên liệu) vẫn do phụ bếp trả lời.
+    fake_ai(
+        monkeypatch,
+        {"reply": "Dạ, mỗi chén khoảng 120 calo nhé.", "action": "none", "topic": "cooking"},
+    )
+    data = client.post(URL, json=body("món này bao nhiêu calo"), headers=headers).json()
+    assert data["handled"] and not data["off_topic"]
+    assert data["reply"] == "Dạ, mỗi chén khoảng 120 calo nhé."
 
     fake_ai(monkeypatch, None)  # AI tắt hoặc lỗi
     assert client.post(URL, json=body("xong rồi"), headers=headers).json() == {

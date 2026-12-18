@@ -346,6 +346,39 @@ describe('AddToPlanDialog', () => {
     expect(confirm).toBeEnabled();
   });
 
+  it('marks fixed vegetarian days by the lunar calendar when the user uses it', async () => {
+    // 18/12/2026 là mùng 10 tháng 11 âm lịch: ngày chọn "10" trùng khi dùng âm lịch.
+    mockUser.preferences = {
+      ...DEFAULT_PREFERENCES,
+      calendar_mode: 'lunar',
+      vegetarian_month_days: [10],
+    };
+    renderDialog({ recipes: [pho] });
+    const dialog = await dialogOf();
+    await waitFor(() =>
+      expect(dialog.querySelector('[data-day="2026-12-18"]')).toHaveClass('is-vegetarian'),
+    );
+    expect(dialog.querySelector('[data-day="2026-12-17"]')).not.toHaveClass('is-vegetarian');
+    fireEvent.click(slotRadio(dialog, '2026-12-18', 'bữa tối'));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Phở bò');
+  });
+
+  it('reads the same chosen days as Gregorian days in solar mode', async () => {
+    mockUser.preferences = {
+      ...DEFAULT_PREFERENCES,
+      calendar_mode: 'solar',
+      vegetarian_month_days: [10],
+    };
+    renderDialog({ recipes: [pho] });
+    const dialog = await dialogOf();
+    await screen.findByRole('dialog', { name: 'Thêm vào kế hoạch' });
+    // Không ngày nào trong tuần 14–20/12 là ngày 10 dương lịch.
+    await waitFor(() => expect(dialog.querySelector('[data-day="2026-12-18"]')).not.toBeNull());
+    expect(dialog.querySelector('.is-vegetarian')).toBeNull();
+    fireEvent.click(slotRadio(dialog, '2026-12-18', 'bữa tối'));
+    expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('allows a vegetarian dish on a vegetarian day', async () => {
     vi.mocked(getVegetarianDays).mockResolvedValue([{ day: '2026-12-18', is_vegetarian: true }]);
     renderDialog({ recipes: [dauHu] });

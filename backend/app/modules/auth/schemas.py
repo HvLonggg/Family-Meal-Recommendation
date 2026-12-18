@@ -38,6 +38,7 @@ class AcceptTermsRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+    # Không còn tác dụng: đăng nhập luôn bền. Giữ lại để bản app cũ vẫn gửi được.
     remember_me: bool = False
 
     @field_validator("email")

@@ -194,6 +194,42 @@ export function unspokenRemainder(finalText: string, spokenText: string) {
     .trim();
 }
 
+/**
+ * Ghép các đoạn nhận dạng thành một câu. Chrome trên Android (continuous) hay trả mỗi kết quả là
+ * cả câu tích lũy ("hẹn", "hẹn giờ", "hẹn giờ 10 phút") hoặc lặp lại đoạn trước: chỉ giữ bản đầy
+ * đủ nhất thay vì nối thành "hẹn hẹn giờ hẹn giờ 10 phút".
+ */
+export function mergeTranscripts(parts: readonly string[]) {
+  const out: string[] = [];
+  for (const part of parts) {
+    const text = part.trim();
+    if (!text) continue;
+    const last = out.at(-1);
+    if (last !== undefined) {
+      const before = normalizeSpeech(last);
+      const next = normalizeSpeech(text);
+      if (next.startsWith(before)) {
+        out[out.length - 1] = text;
+        continue;
+      }
+      if (before.startsWith(next) || before.endsWith(next)) continue;
+    }
+    out.push(text);
+  }
+  return out.join(' ');
+}
+
+// Tiếng loa của chính mình lọt vào micro ngay sau khi nói xong: bỏ câu nghe được nếu nó chỉ là
+// một đoạn trong lời vừa đọc (từ 4 từ trở lên, trong vòng vài giây).
+const ECHO_WINDOW_MS = 4000;
+const ECHO_MIN_WORDS = 4;
+
+export function isOwnEcho(heard: string, spoken: string) {
+  const words = normalizeSpeech(heard);
+  if (!words || words.split(' ').length < ECHO_MIN_WORDS) return false;
+  return ` ${normalizeSpeech(stripForSpeech(spoken))} `.includes(` ${words} `);
+}
+
 function isStreamingReply(value: unknown): value is StreamingReply {
   return (
     typeof value === 'object' &&
@@ -236,6 +272,9 @@ export class VoiceConversation {
   private lastResultsLength = 0;
   private carry = '';
   private currentFinal = '';
+  private currentInterim = '';
+  private lastSpoken = '';
+  private lastSpokeAt = 0;
   private failures = 0;
 
   private silenceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -344,6 +383,7 @@ export class VoiceConversation {
     this.discardBefore = this.lastResultsLength;
     this.carry = '';
     this.currentFinal = '';
+    this.currentInterim = '';
     this.echoText = '';
     this.update({ state: 'listening', interimTranscript: '' });
     this.resetIdleTimer();
@@ -384,6 +424,7 @@ export class VoiceConversation {
     this.discardBefore = 0;
     this.lastResultsLength = 0;
     this.currentFinal = '';
+    this.currentInterim = '';
     this.sessionHadResult = false;
     this.sessionStartedAt = Date.now();
     try {
@@ -425,10 +466,12 @@ export class VoiceConversation {
   private handleEnd() {
     this.recognition = null;
     // Lời đã chốt nhưng chưa hết quãng im lặng: giữ lại cho phiên nhận diện kế tiếp.
-    if (this.snapshot.state === 'listening' && this.currentFinal) {
-      this.carry = `${this.carry} ${this.currentFinal}`.trim();
+    // Nhận diện bị ngắt giữa chừng (Android) khi mới có kết quả tạm: giữ cả phần đó.
+    if (this.snapshot.state === 'listening' && (this.currentFinal || this.currentInterim)) {
+      this.carry = mergeTranscripts([this.carry, this.currentFinal, this.currentInterim]);
     }
     this.currentFinal = '';
+    this.currentInterim = '';
     this.discardBefore = 0;
     this.lastResultsLength = 0;
     if (!this.sessionHadResult && Date.now() - this.sessionStartedAt < QUICK_END_MS) {
@@ -469,17 +512,17 @@ export class VoiceConversation {
     this.lastResultsLength = event.results.length;
     this.sessionHadResult = true;
     this.failures = 0;
-    let finalText = '';
-    let interim = '';
+    const finals: string[] = [];
+    const interims: string[] = [];
     for (let index = this.discardBefore; index < event.results.length; index += 1) {
       const result = event.results[index];
       const text = result?.[0]?.transcript?.trim() ?? '';
       if (!text) continue;
-      if (result?.isFinal) finalText += ` ${text}`;
-      else interim += ` ${text}`;
+      if (result?.isFinal) finals.push(text);
+      else interims.push(text);
     }
-    finalText = finalText.trim();
-    interim = interim.trim();
+    const finalText = mergeTranscripts(finals);
+    const interim = mergeTranscripts(interims);
     const { state } = this.snapshot;
     if (state === 'speaking' || state === 'thinking') {
       this.checkBargeIn(`${finalText} ${interim}`.trim());
@@ -487,8 +530,9 @@ export class VoiceConversation {
     }
     if (state !== 'listening') return;
     this.currentFinal = finalText;
-    const heardFinal = `${this.carry} ${finalText}`.trim();
-    const heard = `${heardFinal} ${interim}`.trim();
+    this.currentInterim = interim;
+    const heardFinal = mergeTranscripts([this.carry, finalText]);
+    const heard = mergeTranscripts([heardFinal, interim]);
     if (!heard) return;
     this.update({ interimTranscript: heard });
     this.resetIdleTimer();
@@ -524,7 +568,12 @@ export class VoiceConversation {
     this.discardBefore = this.lastResultsLength;
     this.carry = '';
     this.currentFinal = '';
+    this.currentInterim = '';
     if (!text || !this.active || this.snapshot.state !== 'listening') return;
+    if (Date.now() - this.lastSpokeAt < ECHO_WINDOW_MS && isOwnEcho(text, this.lastSpoken)) {
+      this.update({ interimTranscript: '' });
+      return;
+    }
     const turn = (this.turnId += 1);
     this.update({ lastUserText: text, interimTranscript: '', turnFailed: false });
 
@@ -608,6 +657,7 @@ export class VoiceConversation {
     });
     if (this.active) this.startSpeaking(text, handle.spokenText);
     const result = await handle.done;
+    this.noteSpoken(text);
     if (turn === this.turnId && this.active && this.snapshot.state === 'speaking') this.listen();
     return result;
   }
@@ -651,6 +701,12 @@ export class VoiceConversation {
       queue(buffer.trim());
     }
     await Promise.all(handles.map((handle) => handle.done));
+    this.noteSpoken(spoken);
+  }
+
+  private noteSpoken(text: string) {
+    this.lastSpoken = text;
+    this.lastSpokeAt = Date.now();
   }
 
   // ------------------------------------------------------------------ trạng thái đặc biệt

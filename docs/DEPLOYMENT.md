@@ -116,6 +116,25 @@ Thu hồi quyền tại <https://myaccount.google.com/permissions> sẽ vô hi�
 - Thay thế: cron-job.org gọi cùng URL mỗi 10 phút. Không ping quá dày (giữ dưới hạn mức 750 giờ/tháng của Render Free).
 - Ping chỉ giảm cold start, không đảm bảo SLA; khi có người dùng trả phí hoặc cần ổn định, nâng Render lên gói trả phí.
 
+## 6b. Thông báo đẩy, chuông hẹn giờ và lời nhắc theo lịch
+
+- Render: đặt `BEP_VIET_WEB_PUSH_VAPID_PRIVATE_KEY` (tạo một lần bằng
+  `python -c "from app.modules.cooking.webpush import generate_private_key as g; print(g())"`
+  trong thư mục `backend/`), `BEP_VIET_WEB_PUSH_SUBJECT` (`mailto:<email hỗ trợ>`) và
+  `BEP_VIET_CRON_SECRET`. Thiếu khóa VAPID thì chuông chỉ kêu khi ứng dụng đang mở và lời nhắc
+  chỉ nằm trong hộp thông báo. Đổi khóa làm mọi đăng ký cũ hết hiệu lực.
+- GitHub: secret `BEP_VIET_CRON_SECRET` (cùng giá trị). Workflow `keep-api-warm.yml` gọi
+  `POST /api/v1/internal/notifications/dispatch` mỗi 10 phút trong 6:00–24:00 giờ Việt Nam để
+  chạy bù chuông/nhắc bữa/nhắc tuần/tin mới khi máy chủ vừa ngủ dậy.
+- Trong máy chủ: chuông bếp kiểm tra mỗi 5 giây, lời nhắc mỗi phút; mọi trạng thái nằm trong CSDL
+  (`user_cook_timers`, `user_notifications` có khóa chống trùng) nên khởi động lại không mất.
+  Khi còn chuông sắp kêu, máy chủ tự gọi `RENDER_EXTERNAL_URL` (hoặc `BEP_VIET_PUBLIC_API_URL`)
+  để Render Free không cho ngủ.
+- Giới hạn: 0:00–6:00 không có lượt giữ ấm; nếu máy chủ đã ngủ trước khi chuông được đặt và
+  không còn request nào, chuông đến hạn sẽ được đẩy khi máy chủ thức dậy (trễ tối đa 1 giờ thì
+  vẫn gửi, quá 1 giờ thì bỏ). Âm thanh thông báo trên Android do kênh thông báo của Chrome/TWA
+  quyết định, trang web không đổi được; chuông trong ứng dụng là âm tự tổng hợp.
+
 ## 7. Sao lưu cơ sở dữ liệu Neon
 
 1. **Khôi phục theo thời điểm (PITR)**: Neon giữ lịch sử thay đổi trong một khoảng ngắn tùy gói (kiểm tra trang giá hiện hành). Trong console: *Branches → Restore* hoặc tạo branch từ thời điểm trước sự cố.

@@ -475,8 +475,11 @@ export function PlannerPage() {
     for (const [day, value] of Object.entries(guestVegetarian)) merged.set(day, value);
     return merged;
   }, [guestVegetarian, todayVegetarianQuery.data, vegetarianQuery.data]);
-  // Ngày 1/15 tự đánh dấu theo đúng lịch đang xem (dương hoặc âm).
-  const vegetarianRules = vegetarianRulesFrom({ ...preferences, calendar_mode: calendarMode });
+  // Ngày chay cố định và ngày 1/15 tự đánh dấu đều hiểu theo đúng lịch đang xem (dương hoặc âm).
+  const vegetarianRules = useMemo(
+    () => vegetarianRulesFrom({ ...preferences, calendar_mode: calendarMode }),
+    [calendarMode, preferences],
+  );
   const vegetarianStateOf = (value: string) =>
     resolveVegetarianDay(value, overrides, vegetarianRules);
   const toggleVegetarian = (value: string) => {
@@ -504,11 +507,7 @@ export function PlannerPage() {
     const plannedWeekStart = toDateInputValue(weekStart);
     const planDate = plannedWeekStart === currentWeekStart ? today : plannedWeekStart;
     const scheduledSlugs = new Set(plannedItems.map((item) => item.recipe.slug));
-    const vegetarianToday = resolveVegetarianDay(
-      planDate,
-      overrides,
-      preferences.vegetarian_lunar_days,
-    ).vegetarian;
+    const vegetarianToday = resolveVegetarianDay(planDate, overrides, vegetarianRules).vegetarian;
     const seed = `${plannerVisitSeed}:${plannedWeekStart}:${suggestionRound}:${user?.id ?? 'guest'}`;
     const candidates = createHomeMealSuggestions(catalog, seed, seasonOf(parseLocalDate(today)))
       .filter((meal) => !meal.recipeSlugs.some((slug) => scheduledSlugs.has(slug)))
@@ -528,7 +527,7 @@ export function PlannerPage() {
     overrides,
     plannedItems,
     plannerVisitSeed,
-    preferences.vegetarian_lunar_days,
+    vegetarianRules,
     shownMealKeys,
     suggestionRound,
     today,

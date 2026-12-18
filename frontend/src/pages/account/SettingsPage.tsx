@@ -21,6 +21,7 @@ import { errorMessage } from '@/lib/errors';
 import { formatDisplayDate } from '@/lib/formatDate';
 import { lunarFromIsoDate, vietnamToday } from '@/lib/lunarCalendar';
 import { AllergyField } from '@/pages/account/AllergyField';
+import { AppNotificationSettings } from '@/pages/account/AppNotificationSettings';
 import { HouseholdMembersEditor } from '@/pages/account/HouseholdMembersEditor';
 import { MemoryPanel } from '@/pages/account/MemoryPanel';
 import { VegetarianDaysPanel } from '@/pages/account/VegetarianDaysPanel';
@@ -471,6 +472,8 @@ export function SettingsPage() {
                 label={t('Cập nhật bài đăng của tôi')}
                 onChange={(value) => update('notify_story_updates', value)}
               />
+              {/* Thông báo trong ứng dụng: nhắc bữa, nhắc tuần, tin mới, giờ yên lặng. */}
+              <AppNotificationSettings draft={draft} update={update} />
             </Panel>
             <Panel icon="eye" id="privacy" title={t('Quyền riêng tư')}>
               <Toggle

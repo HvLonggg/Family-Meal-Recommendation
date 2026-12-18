@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
+from app.modules.auth.models import User
 from app.modules.cooking import service, webpush
 from app.modules.cooking.models import UserCookTimer, UserPushSubscription
 from tests.helpers import register_and_login
@@ -351,7 +352,13 @@ def test_due_timer_pushes_notification_and_drops_dead_subscriptions(
     assert endpoint == FCM
     assert message["timer_id"] == timer_id
     assert message["url"] == f"/cook?dish=canh-chua-ca&timer={timer_id}"
-    assert "Hầm xương" in message["body"]
+    assert message["title"] == "Hết giờ · Hầm xương"
+    assert message["kind"] == "cook-timer"
+    assert "1 phút" in message["body"]
+    with database_session_factory() as session:
+        owner = session.scalar(select(User.id).where(User.email == "push@example.com"))
+    assert owner is not None
+    assert message["action_token"] == service.timer_action_token(uuid.UUID(timer_id), owner)
 
     with database_session_factory() as session:
         endpoints = session.scalars(select(UserPushSubscription.endpoint)).all()
@@ -395,3 +402,111 @@ def test_push_disabled_without_vapid_key(
         headers=headers,
     )
     assert response.status_code == 503
+
+
+def _start_timer(client: TestClient, headers: dict[str, str], seconds: int = 60) -> str:
+    timer_id = str(uuid.uuid4())
+    response = client.put(
+        f"{API}/cooking/timers",
+        json={
+            "id": timer_id,
+            "label": "Luộc gà",
+            "recipe_slug": "canh-chua-ca",
+            "seconds": seconds,
+            "return_path": "/cook?dish=canh-chua-ca",
+        },
+        headers=headers,
+    )
+    assert response.status_code == 200, response.text
+    return timer_id
+
+
+@pytest.mark.usefixtures("vapid")
+def test_transient_push_failure_is_retried_then_given_up(
+    client: TestClient,
+    database_session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    headers = register_and_login(client, "retry@example.com")
+    _, p256dh, _, auth = _browser_keys()
+    client.put(
+        f"{API}/cooking/push/subscriptions",
+        json={"endpoint": FCM, "keys": {"p256dh": p256dh, "auth": auth}},
+        headers=headers,
+    )
+    _start_timer(client, headers)
+    attempts: list[int] = []
+    monkeypatch.setattr(webpush, "send", lambda *_args, **_kw: attempts.append(1) and False)
+    due = datetime.now(UTC) + timedelta(seconds=61)
+    # Lỗi mạng: chưa đánh dấu, chu kỳ sau thử lại.
+    assert service.dispatch_due_timers(due, database_session_factory) == 0
+    assert service.dispatch_due_timers(due + timedelta(seconds=5), database_session_factory) == 0
+    # Quá 90 giây sau hạn thì thôi, không đẩy lặp mãi.
+    assert service.dispatch_due_timers(due + timedelta(seconds=120), database_session_factory) == 1
+    assert service.dispatch_due_timers(due + timedelta(seconds=130), database_session_factory) == 0
+    assert len(attempts) == 3
+
+
+def test_restart_reloads_pending_timers_from_database(
+    client: TestClient,
+    database_session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Trạng thái chỉ nằm trong CSDL: tiến trình mới (sau deploy/ngủ dậy) gửi bù chuông đến hạn."""
+    headers = register_and_login(client, "restart@example.com")
+    timer_id = _start_timer(client, headers, seconds=600)
+    sent: list[str] = []
+    monkeypatch.setattr(webpush, "push_enabled", lambda: True)
+    monkeypatch.setattr(
+        webpush, "send", lambda _target, message, **_: sent.append(message["timer_id"]) or True
+    )
+    _, p256dh, _, auth = _browser_keys()
+    with database_session_factory() as session:
+        owner = session.scalar(select(User.id).where(User.email == "restart@example.com"))
+        assert owner is not None
+        session.add(UserPushSubscription(user_id=owner, endpoint=FCM, p256dh=p256dh, auth=auth))
+        session.commit()
+    # Máy chủ "ngủ" 20 phút: lần chạy đầu tiên sau khi thức dậy vẫn đẩy chuông (trễ < 1 giờ).
+    woke = datetime.now(UTC) + timedelta(minutes=20)
+    assert service.dispatch_due_timers(woke, database_session_factory) == 1
+    assert sent == [timer_id]
+
+
+def test_keep_awake_pings_only_while_timers_are_pending(
+    client: TestClient,
+    database_session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    pings: list[str] = []
+    monkeypatch.setenv("BEP_VIET_PUBLIC_API_URL", "https://api.bep.test")
+    get_settings.cache_clear()
+    monkeypatch.setattr(service.httpx, "get", lambda url, **_: pings.append(url))
+    assert service.keep_awake_if_needed(database_session_factory) is False
+    headers = register_and_login(client, "awake@example.com")
+    _start_timer(client, headers, seconds=1800)
+    assert service.keep_awake_if_needed(database_session_factory) is True
+    assert pings == ["https://api.bep.test/api/v1/livez"]
+    get_settings.cache_clear()
+
+
+def test_notification_action_needs_the_timer_token(
+    client: TestClient, database_session_factory: sessionmaker[Session]
+) -> None:
+    headers = register_and_login(client, "action@example.com")
+    timer_id = _start_timer(client, headers)
+    url = f"{API}/cooking/timers/{timer_id}/notification-action"
+    wrong = client.post(url, json={"action": "done", "token": "x" * 24})
+    assert wrong.status_code == 404
+    with database_session_factory() as session:
+        timer = session.get(UserCookTimer, uuid.UUID(timer_id))
+        assert timer is not None
+        token = service.timer_action_token(timer.id, timer.user_id)
+    snoozed = client.post(url, json={"action": "snooze", "token": token})
+    assert snoozed.status_code == 204
+    with database_session_factory() as session:
+        timer = session.get(UserCookTimer, uuid.UUID(timer_id))
+        assert timer is not None and timer.status == "running"
+        due = timer.due_at.replace(tzinfo=UTC) if timer.due_at.tzinfo is None else timer.due_at
+        assert due - datetime.now(UTC) > timedelta(seconds=250)
+    assert client.post(url, json={"action": "done", "token": token}).status_code == 204
+    assert client.get(f"{API}/cooking/timers", headers=headers).json() == []

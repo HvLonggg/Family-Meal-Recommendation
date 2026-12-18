@@ -15,8 +15,9 @@ from datetime import UTC, date, datetime, timedelta
 from email.message import EmailMessage
 from html import escape
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 import httpx
 from sqlalchemy import select
@@ -151,51 +152,81 @@ def describe_delivery_error(exc: BaseException) -> str:
 
 
 def _branded_plain_text(content: str, support_email: str) -> str:
+    settings_url = f"{str(get_settings().frontend_url).rstrip('/')}/account/settings"
     return (
         "BẾP VIỆT\nChọn món ngon, chăm bữa cơm nhà\n\n"
         f"{content.strip()}\n\n"
         "—\nEmail được gửi tự động bởi Bếp Việt.\n"
+        f"Quản lý thông báo: {settings_url}\n"
         f"Hỗ trợ: {support_email}"
     )
 
 
+# Responsive + chống client tự đảo màu: thẻ nội dung luôn nền sáng (chữ đậm, ảnh món giữ màu),
+# chỉ nền ngoài và khoảng đệm co lại trên màn hình hẹp.
+EMAIL_HEAD_STYLE = (
+    "<style>"
+    "body{margin:0!important;padding:0!important;-webkit-text-size-adjust:100%}"
+    "a{color:#9d3e2d}"
+    "@media only screen and (max-width:620px){"
+    ".bv-outer{padding:12px 8px!important}"
+    ".bv-pad{padding-left:18px!important;padding-right:18px!important}"
+    ".bv-logo{width:56px!important;height:56px!important}"
+    "h1{font-size:22px!important}"
+    "}"
+    "</style>"
+)
+
+
 def _branded_html(content: str, support_email: str, preheader: str = DEFAULT_PREHEADER) -> str:
     safe_support_email = escape(support_email, quote=True)
+    settings_url = escape(f"{str(get_settings().frontend_url).rstrip('/')}/account/settings")
+    year = datetime.now(UTC).year
     return (
-        "<!doctype html><html lang='vi'><head><meta charset='utf-8'>"
+        "<!doctype html><html lang='vi' dir='ltr'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1.0'>"
+        "<meta http-equiv='X-UA-Compatible' content='IE=edge'>"
         # Giữ bảng màu sáng: ứng dụng mail ở chế độ tối không tự đảo màu ảnh món và nền thẻ.
         "<meta name='color-scheme' content='light only'>"
         "<meta name='supported-color-schemes' content='light only'>"
-        "<title>Bếp Việt</title></head>"
+        f"<title>Bếp Việt</title>{EMAIL_HEAD_STYLE}</head>"
         "<body style='margin:0;padding:0;background:#f5f0e8;"
-        "font-family:Arial,Helvetica,sans-serif;color:#35251f'>"
-        "<div style='display:none;max-height:0;overflow:hidden;opacity:0'>"
-        f"{escape(preheader)}</div>"
+        'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,'
+        "sans-serif;color:#35251f'>"
+        # Dòng xem trước trong hộp thư; khoảng trắng phía sau để thân thư không lọt vào.
+        "<div style='display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all'>"
+        f"{escape(preheader)}{'&#8199;&#65279;&#847; ' * 40}</div>"
         "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' "
         "style='width:100%;background:#f5f0e8;border-collapse:collapse'>"
-        "<tr><td align='center' style='padding:28px 14px'>"
-        "<table role='presentation' width='600' cellspacing='0' cellpadding='0' "
+        "<tr><td class='bv-outer' align='center' style='padding:28px 14px'>"
+        "<table role='article' aria-roledescription='email' aria-label='Bếp Việt' width='600' "
+        "cellspacing='0' cellpadding='0' "
         "style='width:100%;max-width:600px;background:#ffffff;border:1px solid #eadfd2;"
         "border-radius:18px;border-collapse:separate;overflow:hidden'>"
-        "<tr><td style='padding:20px 26px;background:#fffaf3;border-bottom:1px solid #eee3d7'>"
+        "<tr><td style='height:4px;line-height:4px;font-size:0;background:#b43b2c'>&nbsp;</td></tr>"
+        "<tr><td class='bv-pad' style='padding:18px 26px;background:#fffaf3;"
+        "border-bottom:1px solid #eee3d7'>"
         "<table role='presentation' cellspacing='0' cellpadding='0' "
         "style='border-collapse:collapse'>"
-        "<tr><td valign='middle' style='padding-right:16px'>"
-        f"<img src='cid:{EMAIL_LOGO_CID}' width='76' height='76' alt='Logo Bếp Việt' "
-        "style='display:block;width:76px;height:76px;object-fit:contain;border:0'>"
+        "<tr><td valign='middle' style='padding-right:14px'>"
+        f"<img class='bv-logo' src='cid:{EMAIL_LOGO_CID}' width='64' height='64' "
+        "alt='Bếp Việt' style='display:block;width:64px;height:64px;object-fit:contain;border:0'>"
         "</td><td valign='middle'>"
-        "<div style='font-size:22px;font-weight:700;letter-spacing:.3px;color:#762b21'>"
+        "<div style='font-size:21px;font-weight:700;letter-spacing:.2px;color:#762b21'>"
         "Bếp Việt</div>"
-        "<div style='margin-top:5px;font-size:13px;line-height:1.5;color:#76675d'>"
+        "<div style='margin-top:4px;font-size:13px;line-height:1.5;color:#76675d'>"
         "Chọn món ngon, chăm bữa cơm nhà</div>"
         "</td></tr></table></td></tr>"
-        f"<tr><td style='padding:30px 28px 28px;line-height:1.7;font-size:15px'>{content}</td></tr>"
-        "<tr><td style='padding:18px 28px;background:#fbf8f3;border-top:1px solid #eee3d7;"
-        "font-size:12px;line-height:1.7;color:#76675d'>"
-        "Email được gửi tự động bởi Bếp Việt. Nếu cần hỗ trợ, hãy liên hệ "
+        "<tr><td class='bv-pad' style='padding:30px 28px 28px;line-height:1.7;font-size:15px;"
+        f"color:#35251f'>{content}</td></tr>"
+        "<tr><td class='bv-pad' style='padding:18px 28px 22px;background:#fbf8f3;"
+        "border-top:1px solid #eee3d7;font-size:12px;line-height:1.7;color:#76675d'>"
+        "Email được gửi tự động bởi Bếp Việt. Cần hỗ trợ? Liên hệ "
         f"<a href='mailto:{safe_support_email}' style='color:#9d3e2d;text-decoration:none'>"
-        f"{safe_support_email}</a>."
+        f"{safe_support_email}</a>.<br>"
+        f"<a href='{settings_url}' style='color:#9d3e2d;text-decoration:underline'>"
+        "Quản lý thông báo</a> trong Cài đặt tài khoản."
+        f"<div style='margin-top:8px;color:#9a8b80'>© {year} Bếp Việt</div>"
         "</td></tr></table></td></tr></table></body></html>"
     )
 
@@ -512,66 +543,150 @@ def send_verification_email(*, recipient: str, code: str, purpose: str) -> None:
     )
 
 
-def send_security_notification(*, recipient: str, event: str) -> None:
-    messages = {
-        "registration": (
-            "Chào mừng bạn đến với Bếp Việt",
-            "Tài khoản Bếp Việt của bạn đã được tạo thành công. Chúc bạn có những bữa cơm ngon "
-            "và trải nghiệm thật hữu ích cùng Bếp Việt. "
-            "Mỗi tối Chủ nhật lúc 21:00 (giờ Việt Nam) Bếp Việt sẽ gửi email nhắc bạn lên kế "
-            "hoạch bữa ăn cho tuần mới; bạn có thể tắt nhắc này bất cứ lúc nào trong Cài đặt "
-            "tài khoản.",
-            None,
-        ),
-        "password_reset": (
-            "Mật khẩu Bếp Việt đã được đặt lại",
-            "Mật khẩu tài khoản Bếp Việt vừa được đặt lại sau khi xác minh email. "
-            "Các phiên đăng nhập cũ đã được đăng xuất để bảo vệ tài khoản.",
-            "Nếu bạn không thực hiện thao tác này, hãy đặt lại mật khẩu ngay "
-            "và liên hệ bộ phận hỗ trợ.",
-        ),
-        "email_change": (
-            "Email đăng nhập Bếp Việt đã thay đổi",
-            "Email đăng nhập tài khoản Bếp Việt vừa được đổi sang một địa chỉ mới sau khi "
-            "xác minh mã. Từ nay bạn sẽ đăng nhập và nhận thông báo bằng email mới.",
-            "Nếu bạn không thực hiện thao tác này, hãy liên hệ bộ phận hỗ trợ ngay "
-            "để khôi phục tài khoản.",
-        ),
-        "password_change": (
-            "Mật khẩu Bếp Việt đã thay đổi",
-            "Mật khẩu tài khoản Bếp Việt vừa được thay đổi. Các phiên đăng nhập cũ đã được "
-            "đăng xuất để bảo vệ tài khoản.",
-            "Nếu bạn không thực hiện thao tác này, hãy đặt lại mật khẩu ngay "
-            "và liên hệ bộ phận hỗ trợ.",
-        ),
-    }
-    message = messages.get(event)
+VIETNAM_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+
+# Sự kiện bảo mật: (tiêu đề, nội dung, cảnh báo "không phải bạn?", hành động khi không phải bạn).
+# "recover": nút đặt lại mật khẩu; "support": nút liên hệ hỗ trợ; None: không cần nút.
+SECURITY_EVENTS: dict[str, tuple[str, str, str | None, str | None]] = {
+    "registration": (
+        "Chào mừng bạn đến với Bếp Việt",
+        "Tài khoản Bếp Việt của bạn đã được tạo thành công. Chúc bạn có những bữa cơm ngon "
+        "và trải nghiệm thật hữu ích cùng Bếp Việt. "
+        "Mỗi tối Chủ nhật lúc 21:00 (giờ Việt Nam) Bếp Việt sẽ gửi email nhắc bạn lên kế "
+        "hoạch bữa ăn cho tuần mới; bạn có thể tắt nhắc này bất cứ lúc nào trong Cài đặt "
+        "tài khoản.",
+        None,
+        None,
+    ),
+    "password_reset": (
+        "Mật khẩu Bếp Việt đã được đặt lại",
+        "Mật khẩu tài khoản Bếp Việt vừa được đặt lại sau khi xác minh email. "
+        "Các phiên đăng nhập cũ đã được đăng xuất để bảo vệ tài khoản.",
+        "Nếu bạn không thực hiện thao tác này, hãy đặt lại mật khẩu ngay "
+        "và liên hệ bộ phận hỗ trợ.",
+        "recover",
+    ),
+    "email_change": (
+        "Email đăng nhập Bếp Việt đã thay đổi",
+        "Email đăng nhập tài khoản Bếp Việt vừa được đổi sang một địa chỉ mới sau khi "
+        "xác minh mã. Từ nay bạn sẽ đăng nhập và nhận thông báo bằng email mới; "
+        "địa chỉ này sẽ không nhận thêm email từ tài khoản.",
+        "Nếu bạn không thực hiện thao tác này, hãy liên hệ bộ phận hỗ trợ ngay "
+        "để khôi phục tài khoản.",
+        "support",
+    ),
+    "email_change_new": (
+        "Email này đã được liên kết với Bếp Việt",
+        "Địa chỉ email này vừa được xác minh và trở thành email đăng nhập của một tài khoản "
+        "Bếp Việt. Từ nay bạn dùng email này để đăng nhập, đặt lại mật khẩu và nhận thông báo.",
+        "Nếu bạn không yêu cầu đổi email, hãy liên hệ bộ phận hỗ trợ để được kiểm tra.",
+        "support",
+    ),
+    "password_change": (
+        "Mật khẩu Bếp Việt đã thay đổi",
+        "Mật khẩu tài khoản Bếp Việt vừa được thay đổi. Các phiên đăng nhập cũ đã được "
+        "đăng xuất để bảo vệ tài khoản.",
+        "Nếu bạn không thực hiện thao tác này, hãy đặt lại mật khẩu ngay "
+        "và liên hệ bộ phận hỗ trợ.",
+        "recover",
+    ),
+    "account_deleted": (
+        "Tài khoản Bếp Việt đã được xóa",
+        "Tài khoản Bếp Việt gắn với email này và dữ liệu cá nhân (kế hoạch bữa ăn, món yêu "
+        "thích, lịch sử nấu) đã được xóa vĩnh viễn theo yêu cầu của bạn. Cảm ơn bạn đã đồng "
+        "hành cùng Bếp Việt; bạn luôn có thể đăng ký lại bất cứ lúc nào.",
+        "Nếu bạn không yêu cầu xóa tài khoản, hãy liên hệ bộ phận hỗ trợ ngay.",
+        "support",
+    ),
+}
+
+
+def format_vietnam_time(moment: datetime) -> str:
+    """ "14:05, 18/12/2026 (giờ Việt Nam)"."""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    local = moment.astimezone(VIETNAM_TZ)
+    return f"{local:%H:%M}, {local:%d/%m/%Y} (giờ Việt Nam)"
+
+
+def send_security_notification(
+    *, recipient: str, event: str, occurred_at: datetime | None = None
+) -> None:
+    """Email bảo mật bắt buộc (không thể tắt): mỗi sự kiện một thư, có giờ Việt Nam."""
+    message = SECURITY_EVENTS.get(event)
     if message is None:
         raise EmailDeliveryError("Unknown security email event.")
-    subject, body, security_notice = message
-    safe_body = escape(body)
-    safe_security_notice = escape(security_notice) if security_notice else None
-    plain_text = f"{body}\n"
+    subject, body, security_notice, recovery = message
+    settings = get_settings()
+    site_base = str(settings.frontend_url).rstrip("/")
+    when = format_vietnam_time(occurred_at or datetime.now(UTC))
+    if recovery == "recover":
+        action_url, action_label = f"{site_base}/forgot-password", "Đặt lại mật khẩu"
+    elif recovery == "support":
+        subject_line = quote("Hỗ trợ bảo mật tài khoản Bếp Việt")
+        action_url = f"mailto:{settings.support_email}?subject={subject_line}"
+        action_label = "Liên hệ hỗ trợ"
+    else:
+        action_url, action_label = f"{site_base}/planner", "Bắt đầu lên thực đơn"
+
+    plain_text = f"{body}\n\nThời gian: {when}\nTài khoản: {recipient}\n"
     if security_notice:
-        plain_text += f"\n{security_notice}\n"
+        plain_text += f"\nKhông phải bạn? {security_notice}\n{action_label}: {action_url}\n"
+    elif event == "registration":
+        plain_text += f"\n{action_label}: {action_url}\n"
+
+    details = (
+        "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' "
+        "style='width:100%;margin:20px 0 0;border-collapse:separate;border:1px solid #eee3d7;"
+        "border-radius:12px;background:#fbf8f3;font-size:14px'>"
+        "<tr><td style='padding:10px 16px 4px;color:#76675d'>Thời gian</td>"
+        f"<td align='right' style='padding:10px 16px 4px;color:#35251f'>{escape(when)}</td></tr>"
+        "<tr><td style='padding:4px 16px 10px;color:#76675d'>Tài khoản</td>"
+        "<td align='right' style='padding:4px 16px 10px;color:#35251f;word-break:break-all'>"
+        f"{escape(recipient)}</td></tr></table>"
+    )
+    notice = (
+        "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' "
+        "style='width:100%;margin:20px 0 0;border-collapse:separate;border-radius:12px;"
+        "background:#fff5ed;border:1px solid #f3d9c6'>"
+        "<tr><td style='padding:16px 18px'>"
+        "<div style='margin:0 0 6px;font-size:14px;font-weight:700;color:#82402f'>"
+        "Không phải bạn?</div>"
+        f"<div style='margin:0 0 14px;font-size:14px;line-height:1.6;color:#82402f'>"
+        f"{escape(security_notice)}</div>"
+        f"{_email_button(action_url, action_label)}"
+        "</td></tr></table>"
+        if security_notice
+        else (
+            f"<div style='margin:22px 0 0'>{_email_button(action_url, action_label)}</div>"
+            if event == "registration"
+            else ""
+        )
+    )
+    eyebrow = "CHÀO MỪNG" if event == "registration" else "BẢO MẬT TÀI KHOẢN"
     _send_message(
         recipient=recipient,
         subject=f"{subject} | Bếp Việt",
         text=plain_text,
+        preheader=f"{subject} lúc {when}."[:140],
         html=(
             "<p style='margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:1.2px;"
-            "color:#a74735'>THÔNG BÁO TÀI KHOẢN</p>"
+            f"color:#a74735'>{eyebrow}</p>"
             "<h1 style='margin:0 0 14px;font-size:25px;line-height:1.3;color:#35251f'>"
             f"{escape(subject)}</h1>"
-            f"<p style='margin:0;color:#65574f'>{safe_body}</p>"
-            + (
-                f"<p style='margin:20px 0 0;padding:14px 16px;border-radius:10px;"
-                f"background:#fff5ed;color:#82402f'>{safe_security_notice}</p>"
-                if safe_security_notice
-                else ""
-            )
+            f"<p style='margin:0;color:#65574f'>{escape(body)}</p>"
+            f"{details}{notice}"
         ),
     )
+
+
+def send_account_deleted_email(recipient: str) -> None:
+    """Gửi ngay sau khi xóa tài khoản (không dùng hàng đợi vì dữ liệu người dùng đã bị xóa).
+    Lỗi gửi chỉ được ghi log: tài khoản đã xóa xong, không thể thử lại sau."""
+    try:
+        send_security_notification(recipient=recipient, event="account_deleted")
+    except EmailDeliveryError as exc:
+        logger.warning("Account-deleted email failed (%s).", type(exc).__name__)
 
 
 def send_support_ticket_notification(

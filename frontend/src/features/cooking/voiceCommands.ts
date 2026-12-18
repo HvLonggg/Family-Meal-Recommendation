@@ -31,6 +31,12 @@ export type VoiceCommand =
   | { type: 'ingredients' }
   | { type: 'pause' }
   | { type: 'exit' }
+  /** Nhảy tới bước số `step` của món (đếm như trên màn hình: sơ chế + thực hiện, từ 1). */
+  | { type: 'goto'; step: number | 'first' | 'last' }
+  /** Hỏi định lượng một nguyên liệu: `item` là dòng nguyên liệu khớp ("Muối: 1 muỗng cà phê"). */
+  | { type: 'amount'; item: string }
+  /** Đổi khẩu phần ("nấu cho 6 người"). */
+  | { type: 'servings'; servings: number }
   | { type: 'question'; text: string }
   | { type: 'unknown' };
 
@@ -85,17 +91,36 @@ const PHRASES = {
     'còn bao nhiêu phút',
     'còn bao nhiêu thời gian',
     'mấy phút nữa',
+    'bao lâu nữa',
+    'hết giờ chưa',
+    'còn lâu không',
+    'còn lâu nữa không',
     'how long left',
     'how much time',
     'time left',
   ],
-  exit: ['thoát', 'kết thúc nấu', 'thoát chế độ', 'ra ngoài', 'exit', 'quit cooking'],
+  exit: [
+    'thoát',
+    'kết thúc nấu',
+    'thoát chế độ',
+    'ra ngoài',
+    'dừng nấu',
+    'không nấu nữa',
+    'thôi không nấu',
+    'tắt chế độ nấu',
+    'exit',
+    'quit cooking',
+    'stop cooking',
+  ],
   pause: [
     'tạm dừng',
     'dừng nghe',
     'đừng nghe',
     'im lặng',
     'tắt mic',
+    'tắt micro',
+    'ngừng nghe',
+    'thôi nghe',
     'tắt giọng',
     'stop listening',
     'pause',
@@ -111,6 +136,12 @@ const PHRASES = {
     'sao cơ',
     'hả',
     'nghe không rõ',
+    'chưa nghe rõ',
+    'không nghe rõ',
+    'nói chậm lại',
+    'đọc tiếp',
+    'nói tiếp',
+    'đọc bước này',
     'repeat',
     'say again',
     'say that again',
@@ -121,6 +152,10 @@ const PHRASES = {
     'nguyên liệu',
     'cần những gì',
     'cần gì',
+    'chuẩn bị gì',
+    'cần chuẩn bị',
+    'cần có gì',
+    'đồ cần',
     'thành phần',
     'ingredients',
     'what do i need',
@@ -162,6 +197,10 @@ const PHRASES = {
     'làm tiếp',
     'sang bước',
     'chuyển bước',
+    'qua bước',
+    'bước kế',
+    'bước sau',
+    'tiếp tục',
     'done',
     'finished',
     'next',
@@ -178,6 +217,7 @@ const QUESTION_CUES = [
   'như nào',
   'làm sao',
   'bao nhiêu',
+  'bao lâu',
   'có được không',
   'được không',
   'có nên',
@@ -425,6 +465,7 @@ const LABEL_DROP = [
   'là',
   'thì',
   'xong',
+  'rồi',
   'đang',
   'một',
   'mới',
@@ -713,7 +754,282 @@ export function isFreeQuestion(raw: string) {
   return raw.includes('?') || (words.length >= 3 && has(text, QUESTION_CUES));
 }
 
-export function parseVoiceCommand(raw: string, now: Date = new Date()): VoiceCommand {
+// --- Làm sạch lời nhận dạng -----------------------------------------------------------------
+// Lỗi nhận dạng giọng nói tiếng Việt hay gặp (giọng miền, phụ âm cuối, số + đơn vị dính nhau).
+const END = String.raw`(?=[^\p{L}\p{N}]|$)`;
+const ASR_FIXES: [RegExp, string][] = [
+  [
+    new RegExp(String.raw`(^|\s)(?:song|xông|sông|xog)\s+(?:rồi|dồi|rùi|roi)${END}`, 'gu'),
+    '$1xong rồi',
+  ],
+  [
+    new RegExp(String.raw`(^|\s)(xong|được|đủ|ok|chín|sôi)\s+(?:dồi|rùi|rầu)${END}`, 'gu'),
+    '$1$2 rồi',
+  ],
+  [new RegExp(String.raw`(^|\s)típ${END}`, 'gu'), '$1tiếp'],
+  [new RegExp(String.raw`(\d)\s*(?:phúc|phú|phốt|phít)${END}`, 'gu'), '$1 phút'],
+  [new RegExp(String.raw`(\d)\s*tiến${END}`, 'gu'), '$1 tiếng'],
+  [new RegExp(String.raw`(^|\s)hẹn\s+(?:dờ|giơ|rờ|zờ|dơ)${END}`, 'gu'), '$1hẹn giờ'],
+  [new RegExp(String.raw`(^|\s)độc\s+lại${END}`, 'gu'), '$1đọc lại'],
+  [new RegExp(String.raw`(^|\s)(?:bướt|bướn|bứơc)${END}`, 'gu'), '$1bước'],
+  [new RegExp(String.raw`(^|\s)(?:ô kê|ô kề|ô kế|ô cê|okê|o kê|ô kay|oke)${END}`, 'gu'), '$1ok'],
+  [new RegExp(String.raw`(^|\s)hông${END}`, 'gu'), '$1không'],
+];
+// Lời gọi và từ đệm ở đầu câu ("Rồng ơi", "ờ", "à mà"): bỏ đi trước khi hiểu lệnh.
+const LEAD_FILLER =
+  /^(?:(?:chú\s+|chu\s+)?(?:rồng|rong)(?:\s+(?:ơi|oi))?|(?:bạn|ban|em|anh|chị|chi|phụ bếp|phu bep)\s+(?:ơi|oi)|ê|này|nè|ừm|ừ|ờ|ơ|à mà|à|hừm|um|uh|hey|ok google)(?:[\s,.!]+|$)/u;
+
+/** Câu người dùng sau khi sửa lỗi nhận dạng hay gặp và bỏ lời gọi/từ đệm ở đầu câu. */
+export function cleanUtterance(raw: string) {
+  let text = raw.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+  for (const [pattern, replacement] of ASR_FIXES) text = text.replace(pattern, replacement);
+  for (let guard = 0; guard < 4; guard += 1) {
+    const next = text.replace(LEAD_FILLER, '').trim();
+    if (next === text || !/[\p{L}\p{N}]/u.test(next)) break;
+    text = next;
+  }
+  return text;
+}
+
+// Tiểu từ lịch sự không mang nghĩa lệnh: không tính khi đếm độ dài câu.
+const PARTICLES = new Set([
+  'nhé',
+  'nha',
+  'nhá',
+  'nhe',
+  'nhen',
+  'đi',
+  'ạ',
+  'à',
+  'với',
+  'giúp',
+  'giùm',
+  'dùm',
+  'hộ',
+  'mình',
+  'tôi',
+  'tui',
+  'em',
+  'cho',
+  'bạn',
+  'rồng',
+  'ơi',
+  'làm',
+  'ơn',
+  'cái',
+  'nào',
+  'please',
+]);
+
+/** Số từ mang nghĩa trong câu (bỏ tiểu từ lịch sự, lời gọi) — để quyết định xử lý tại chỗ. */
+export function coreWordCount(raw: string) {
+  const words = normalizeSpeech(cleanUtterance(raw)).split(' ').filter(Boolean);
+  const ascii = isAsciiText(words.join(' '));
+  return words.filter((word) => !inSet(word, PARTICLES, ascii)).length;
+}
+
+// --- Số đọc bằng chữ (bước 3, 6 người) ------------------------------------------------------
+const NUMBER_WORDS: Record<string, number> = {
+  một: 1,
+  mốt: 1,
+  hai: 2,
+  ba: 3,
+  bốn: 4,
+  tư: 4,
+  năm: 5,
+  lăm: 5,
+  sáu: 6,
+  bảy: 7,
+  bẩy: 7,
+  tám: 8,
+  chín: 9,
+  mười: 10,
+  mot: 1,
+  bon: 4,
+  nam: 5,
+  bay: 7,
+  tam: 8,
+  chin: 9,
+  muoi: 10,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  fifteen: 15,
+  twenty: 20,
+};
+const TENS_WORDS = new Set(['mươi', 'chục', 'muoi', 'chuc']);
+
+/** Đọc một số ở vị trí `at` ("3", "ba", "mười hai", "hai mươi"); trả về giá trị và số từ đã dùng. */
+function readNumber(tokens: string[], at: number): { value: number; size: number } | null {
+  const token = tokens[at];
+  if (!token) return null;
+  if (/^\d{1,3}$/.test(token)) return { value: Number(token), size: 1 };
+  const first = NUMBER_WORDS[token];
+  if (first === undefined) return null;
+  const next = tokens[at + 1];
+  const unit = next !== undefined ? NUMBER_WORDS[next] : undefined;
+  if (first === 10) {
+    return unit !== undefined && unit < 10 ? { value: 10 + unit, size: 2 } : { value: 10, size: 1 };
+  }
+  if (first < 10 && next !== undefined && TENS_WORDS.has(next)) {
+    const after = tokens[at + 2];
+    const ones = after !== undefined ? NUMBER_WORDS[after] : undefined;
+    return ones !== undefined && ones < 10
+      ? { value: first * 10 + ones, size: 3 }
+      : { value: first * 10, size: 2 };
+  }
+  return { value: first, size: 1 };
+}
+
+// --- Nhảy tới bước ---------------------------------------------------------------------------
+const STEP_WORDS = new Set(['bước', 'buoc', 'step']);
+const ORDINAL_FILLER = new Set(['số', 'thứ', 'so', 'thu', 'number']);
+const FIRST_WORDS = new Set(['đầu', 'đầu tiên', 'dau', 'first']);
+const LAST_WORDS = new Set(['cuối', 'cuối cùng', 'cuoi', 'last', 'final']);
+
+function gotoCommand(text: string): VoiceCommand | null {
+  const tokens = text.split(' ');
+  const ascii = isAsciiText(text);
+  for (let index = 0; index < tokens.length; index += 1) {
+    if (!STEP_WORDS.has(tokens[index]!)) continue;
+    let at = index + 1;
+    if (ORDINAL_FILLER.has(tokens[at] ?? '')) at += 1;
+    const word = tokens[at] ?? '';
+    // Không dấu: "buoc sau" là "bước sau" (bước kế), không phải bước 6.
+    if (ascii && word === 'sau') continue;
+    if (FIRST_WORDS.has(word)) return { type: 'goto', step: 'first' };
+    if (LAST_WORDS.has(word)) return { type: 'goto', step: 'last' };
+    const number = readNumber(tokens, at);
+    if (number && number.value >= 1 && number.value <= 60) {
+      return { type: 'goto', step: number.value };
+    }
+  }
+  return null;
+}
+
+// --- Khẩu phần -------------------------------------------------------------------------------
+const PEOPLE_WORDS = new Set(['người', 'nguoi', 'suất', 'suat', 'people', 'servings', 'persons']);
+const SERVING_CUES = [
+  'nấu cho',
+  'làm cho',
+  'đổi',
+  'chỉnh',
+  'thành',
+  'khẩu phần',
+  'tăng',
+  'giảm',
+  'lên',
+  'xuống',
+  'cho',
+  'for',
+  'make it',
+  'serves',
+  'change',
+];
+
+function servingsCommand(text: string): VoiceCommand | null {
+  const tokens = text.split(' ');
+  if (!has(text, SERVING_CUES)) return null;
+  for (let index = 1; index < tokens.length; index += 1) {
+    if (!PEOPLE_WORDS.has(tokens[index]!)) continue;
+    // "hai mươi người": thử số dài nhất kết thúc ngay trước "người".
+    for (const size of [3, 2, 1]) {
+      const start = index - size;
+      if (start < 0) continue;
+      const number = readNumber(tokens, start);
+      if (number && number.size === size && number.value >= 1 && number.value <= 30) {
+        return { type: 'servings', servings: number.value };
+      }
+    }
+  }
+  return null;
+}
+
+// --- Định lượng nguyên liệu ------------------------------------------------------------------
+const AMOUNT_CUES = ['bao nhiêu', 'mấy', 'định lượng', 'lượng', 'how much', 'how many'];
+const NOT_AMOUNT = ['calo', 'calories', 'calorie', 'tiền', 'giá', 'phút', 'lâu', 'người', 'bước'];
+
+// Có dấu thì so có dấu ("cá" khác "cà"); câu gõ không dấu thì so bản bỏ dấu.
+const itemKey = (item: string, ascii: boolean) => {
+  const name = normalizeSpeech((item.split(':')[0] ?? '').replace(/\s*\(.*?\)\s*/g, ' '));
+  return ascii ? foldVietnamese(name) : name;
+};
+
+/** "Bao nhiêu muối?", "nước mắm mấy muỗng": dòng nguyên liệu khớp tên, không khớp thì null. */
+function amountCommand(text: string, ingredients: readonly string[]): VoiceCommand | null {
+  if (!ingredients.length || !has(text, AMOUNT_CUES) || has(text, NOT_AMOUNT)) return null;
+  if (has(text, SUBSTITUTE)) return null;
+  const ascii = isAsciiText(text);
+  const folded = ` ${text} `;
+  let best: { item: string; size: number } | null = null;
+  for (const item of ingredients) {
+    const key = itemKey(item, ascii);
+    if (key.length < 2) continue;
+    if (folded.includes(` ${key} `) && (!best || key.length > best.size)) {
+      best = { item, size: key.length };
+    }
+  }
+  if (best) return { type: 'amount', item: best.item };
+  // Nói tắt ("bao nhiêu cá" cho "Cá lóc"): chỉ nhận khi đúng một nguyên liệu bắt đầu như vậy.
+  const words = folded.trim().split(' ');
+  const matches = new Set<string>();
+  for (const word of words) {
+    if (word.length < 2) continue;
+    for (const item of ingredients) {
+      const key = itemKey(item, ascii);
+      if (key === word || key.startsWith(`${word} `)) matches.add(item);
+    }
+  }
+  return matches.size === 1 ? { type: 'amount', item: [...matches][0]! } : null;
+}
+
+// Rõ là muốn sang bước kế / nghe lại bước, kể cả khi nói dạng câu hỏi ("bước tiếp là gì?").
+const NEXT_STRONG = [
+  'bước tiếp',
+  'bước tiếp theo',
+  'bước kế',
+  'bước kế tiếp',
+  'bước sau',
+  'qua bước',
+  'sang bước',
+  'làm gì tiếp',
+  'tiếp theo làm gì',
+  'next step',
+  'what s next',
+];
+const REPEAT_STRONG = [
+  'bước này là gì',
+  'bước này làm gì',
+  'đang làm gì',
+  'đang ở bước nào',
+  'tới bước nào rồi',
+  'đến bước nào rồi',
+  'đang làm tới đâu',
+  'what s this step',
+  'where was i',
+  'where are we',
+];
+
+export type ParseContext = {
+  /** Danh sách nguyên liệu của món đang nấu ("Muối: 1 muỗng cà phê") — để hiểu "bao nhiêu muối". */
+  ingredients?: readonly string[];
+};
+
+export function parseVoiceCommand(
+  input: string,
+  now: Date = new Date(),
+  context: ParseContext = {},
+): VoiceCommand {
+  const raw = cleanUtterance(input);
   const text = normalizeSpeech(raw);
   if (!text) return { type: 'unknown' };
   const words = text.split(' ');
@@ -724,7 +1040,9 @@ export function parseVoiceCommand(raw: string, now: Date = new Date()): VoiceCom
   if (cancel) return cancel;
   if (has(text, PHRASES.stopAlarm)) return { type: 'stopAlarm' };
 
-  const asksQuestion = raw.includes('?') || (words.length >= 3 && has(text, QUESTION_CUES));
+  // "chuẩn bị", "thiết bị": chữ "bị" ở đây không phải dấu hiệu câu hỏi/thay thế.
+  const plain = text.replace(/(^|\s)(chuẩn|thiết|trang|chuan|thiet) (bị|bi)(?=\s|$)/gu, '$1$2$3');
+  const asksQuestion = raw.includes('?') || (words.length >= 3 && has(plain, QUESTION_CUES));
   // "thêm 5 phút cho nồi xương", "bớt 3 phút", "đổi thành 20 phút": chỉnh chuông đang chạy.
   const mode = seconds && !asksQuestion && !has(text, NEW_TIMER) ? adjustMode(text) : null;
   if (mode && seconds) {
@@ -745,18 +1063,109 @@ export function parseVoiceCommand(raw: string, now: Date = new Date()): VoiceCom
   }
   if (has(text, PHRASES.exit)) return { type: 'exit' };
   if (has(text, PHRASES.pause)) return { type: 'pause' };
+  const core = coreWordCount(raw);
+  // "Bước 3 là gì" là đọc bước 3; "bước 3 nấu bao lâu" là câu hỏi.
+  const readCue = has(text, ['là gì', 'làm gì', 'đọc', 'nói', 'xem', 'mở']);
+  if (core <= 6 && !has(text, STRONG_DONE) && (!asksQuestion || readCue)) {
+    const jump = gotoCommand(text);
+    if (jump) return jump;
+  }
+  const servings = !asksQuestion && core <= 9 ? servingsCommand(text) : null;
+  if (servings) return servings;
+  if (core <= 10) {
+    const amount = amountCommand(plain, context.ingredients ?? []);
+    if (amount) return amount;
+  }
   if (has(text, PHRASES.back)) return { type: 'back' };
+  if (core <= 6 && has(text, REPEAT_STRONG)) return { type: 'repeat' };
+  if (core <= 6 && has(text, NEXT_STRONG) && !has(text, ['có', 'không', 'nên', 'bao lâu'])) {
+    return { type: 'done' };
+  }
 
   if (has(text, PHRASES.notDone) || (words.length <= 2 && BARE_NOT_DONE.has(words[0]!))) {
     return { type: 'notDone' };
   }
-  if (!asksQuestion && words.length <= 12 && has(text, PHRASES.repeat)) return { type: 'repeat' };
-  if (words.length <= 12 && has(text, PHRASES.ingredients) && !has(text, SUBSTITUTE)) {
+  if (!asksQuestion && core <= 10 && has(text, PHRASES.repeat)) return { type: 'repeat' };
+  if (core <= 10 && has(text, PHRASES.ingredients) && !has(plain, SUBSTITUTE)) {
     return { type: 'ingredients' };
   }
-  if (!asksQuestion && words.length <= 6 && has(text, PHRASES.done)) return { type: 'done' };
+  if (!asksQuestion && core <= 6 && has(text, PHRASES.done)) return { type: 'done' };
   // Câu dài, tự nhiên nhưng rõ là đã xong ("mình làm xong cái bước này rồi đó").
   if (!asksQuestion && words.length <= 14 && has(text, STRONG_DONE)) return { type: 'done' };
-  if (asksQuestion || words.length >= 4) return { type: 'question', text: raw.trim() };
+  if (asksQuestion || words.length >= 3) return { type: 'question', text: input.trim() };
   return { type: 'unknown' };
+}
+
+// --- Nhiều ý trong một câu ("hẹn 10 phút rồi qua bước tiếp") --------------------------------
+const CLAUSE_BREAKS = new Set(['và', 'va', 'rồi', 'roi', 'xong', 'then', 'and']);
+const CLAUSE_PHRASES = ['sau đó', 'sau do', 'rồi thì', 'xong thì', 'với lại', 'and then'];
+// "xong rồi", "được rồi": "rồi" thuộc vế trước, ngắt câu ngay sau nó.
+const DONE_WORDS = new Set(['xong', 'được', 'đủ', 'ok', 'chín', 'sôi', 'mềm', 'ổn', 'duoc']);
+const NAVIGATION = new Set<VoiceCommand['type']>(['done', 'back', 'goto', 'repeat', 'notDone']);
+const COMBINABLE = new Set<VoiceCommand['type']>([
+  'timer',
+  'timers',
+  'adjustTimer',
+  'cancelTimer',
+  'stopAlarm',
+  'timerStatus',
+  'ingredients',
+  'amount',
+  'servings',
+  ...NAVIGATION,
+]);
+
+function splitClauses(text: string) {
+  let value = ` ${text.replace(/[,;]/g, ' , ').replace(/\s+/g, ' ')} `;
+  for (const phrase of CLAUSE_PHRASES) value = value.replaceAll(` ${phrase} `, ' , ');
+  const tokens = value.split(' ').filter(Boolean);
+  const clauses: string[][] = [[]];
+  tokens.forEach((token, index) => {
+    const current = clauses.at(-1)!;
+    const last = index === tokens.length - 1;
+    if (token === ',') {
+      if (current.length) clauses.push([]);
+      return;
+    }
+    if ((token === 'rồi' || token === 'roi') && DONE_WORDS.has(current.at(-1) ?? '')) {
+      current.push(token);
+      if (!last) clauses.push([]);
+      return;
+    }
+    if ((token === 'xong' && current.length === 0) || !CLAUSE_BREAKS.has(token) || last) {
+      current.push(token);
+      return;
+    }
+    if (current.length) clauses.push([]);
+  });
+  return clauses.map((clause) => clause.join(' ')).filter(Boolean);
+}
+
+/**
+ * Hiểu cả câu thành một hoặc nhiều lệnh theo thứ tự cần làm: "hẹn 10 phút rồi qua bước tiếp" →
+ * [hẹn giờ, sang bước]. Chỉ tách khi MỌI vế đều là lệnh rõ ràng; có vế là câu hỏi thì giữ cả câu.
+ * Việc đổi bước (sang/lùi/nhảy bước) luôn làm sau cùng và chỉ một lần.
+ */
+export function parseVoiceCommands(
+  input: string,
+  now: Date = new Date(),
+  context: ParseContext = {},
+): VoiceCommand[] {
+  const whole = parseVoiceCommand(input, now, context);
+  if (whole.type === 'timers' || whole.type === 'stopSpeaking') return [whole];
+  const clauses = splitClauses(cleanUtterance(input).replace(/[.!?…]+/g, ' '));
+  if (clauses.length < 2) return [whole];
+  const parts = clauses.map((clause) => parseVoiceCommand(clause, now, context));
+  if (parts.some((part) => !COMBINABLE.has(part.type))) return [whole];
+  const unique = parts.filter(
+    (part, index) => !parts.slice(0, index).some((other) => sameCommand(other, part)),
+  );
+  const moves = unique.filter((part) => NAVIGATION.has(part.type));
+  if (moves.length > 1) return [whole];
+  const ordered = [...unique.filter((part) => !NAVIGATION.has(part.type)), ...moves];
+  return ordered.length ? ordered : [whole];
+}
+
+function sameCommand(a: VoiceCommand, b: VoiceCommand) {
+  return JSON.stringify(a) === JSON.stringify(b);
 }

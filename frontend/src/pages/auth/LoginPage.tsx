@@ -15,7 +15,6 @@ import { useI18n } from '@/features/i18n/I18nContext';
 interface LoginForm {
   email: string;
   password: string;
-  rememberMe: boolean;
 }
 
 const REMEMBERED_IDENTIFIER_KEY = 'bep-viet-login-hint-v1';
@@ -73,7 +72,6 @@ export function LoginPage() {
     defaultValues: {
       email: loginState?.email ?? getRememberedIdentifier(),
       password: '',
-      rememberMe: false,
     },
   });
 
@@ -82,17 +80,11 @@ export function LoginPage() {
     setError('');
     setIsSubmitting(true);
     try {
-      await login({
-        email: values.email,
-        password: values.password,
-        remember_me: values.rememberMe,
-      });
+      // Đăng nhập luôn bền: chỉ khi người dùng tự đăng xuất mới phải nhập lại.
+      await login({ email: values.email, password: values.password, remember_me: true });
       try {
-        if (values.rememberMe) {
-          localStorage.setItem(REMEMBERED_IDENTIFIER_KEY, values.email.trim());
-        } else {
-          localStorage.removeItem(REMEMBERED_IDENTIFIER_KEY);
-        }
+        // Chỉ nhớ email (không phải bí mật) để điền sẵn khi cần đăng nhập lại.
+        localStorage.setItem(REMEMBERED_IDENTIFIER_KEY, values.email.trim());
       } catch {
         // Authentication still works when browser storage is disabled.
       }
@@ -157,10 +149,6 @@ export function LoginPage() {
           {...register('password', { required: t('Vui lòng nhập mật khẩu.') })}
         />
         <div className="auth-form__between">
-          <label className="auth-checkbox">
-            <input type="checkbox" {...register('rememberMe')} />
-            <span>{t('Ghi nhớ đăng nhập')}</span>
-          </label>
           <Link to="/forgot-password">{t('Quên mật khẩu?')}</Link>
         </div>
         <Button className="auth-submit" isLoading={isSubmitting} type="submit">

@@ -89,6 +89,13 @@ class TimerUpdate(BaseModel):
     seconds: int | None = Field(default=None, ge=5, le=86_400)
 
 
+class TimerNotificationAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: Literal["done", "snooze"]
+    token: str = Field(min_length=16, max_length=64)
+
+
 class TimerResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

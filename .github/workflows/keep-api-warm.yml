@@ -34,3 +34,20 @@ jobs:
             sleep 10
           done
           echo "::warning::API did not answer /livez after 3 attempts"
+      # Chạy bù thông báo theo lịch (chuông bếp, nhắc bữa, nhắc tuần, tin mới) nếu máy chủ vừa
+      # ngủ dậy. Thiếu secret thì bỏ qua, không làm đỏ workflow giữ ấm.
+      - name: Dispatch scheduled notifications
+        env:
+          CRON_SECRET: ${{ secrets.BEP_VIET_CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "BEP_VIET_CRON_SECRET not set; skipping notification dispatch"
+            exit 0
+          fi
+          status=$(curl --silent --show-error --max-time 70 -o /dev/null -w "%{http_code}" \
+            -X POST -H "X-Cron-Secret: $CRON_SECRET" \
+            "$API_BASE_URL/api/v1/internal/notifications/dispatch" || echo "000")
+          echo "Notification dispatch HTTP $status"
+          if [ "$status" != "200" ]; then
+            echo "::warning::Notification dispatch returned HTTP $status"
+          fi

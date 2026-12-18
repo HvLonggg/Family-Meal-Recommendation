@@ -36,6 +36,18 @@ export interface UserPreferences {
   email_meal_plan_reminders: boolean;
   /** Email nhắc lên kế hoạch tuần mới, gửi 21:00 tối Chủ nhật (giờ Việt Nam). */
   weekly_reminder_email?: boolean;
+  /** Thông báo trong ứng dụng (hộp thư + Web Push); giờ "HH:MM" theo `timezone`. */
+  push_meal_reminders?: boolean;
+  meal_reminder_breakfast?: string;
+  meal_reminder_lunch?: string;
+  meal_reminder_dinner?: string;
+  push_weekly_plan?: boolean;
+  weekly_plan_push_time?: string;
+  push_announcements?: boolean;
+  quiet_hours?: boolean;
+  quiet_hours_start?: string;
+  quiet_hours_end?: string;
+  timezone?: string;
   text_size: 'normal' | 'large';
   reduce_motion: boolean;
   notify_weekly_plan: boolean;

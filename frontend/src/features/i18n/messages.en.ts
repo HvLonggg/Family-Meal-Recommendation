@@ -67,6 +67,8 @@ export const en: Record<string, string> = {
   'Ẩn mật khẩu': 'Hide password',
   'Hiện mật khẩu': 'Show password',
   'Đang khôi phục phiên đăng nhập...': 'Restoring your session...',
+  'Chưa kết nối được máy chủ. Bếp Việt sẽ tự thử lại và giữ nguyên đăng nhập của bạn...':
+    'Could not reach the server. Bếp Việt will retry and keep you signed in...',
   'Đang kiểm tra kết nối API...': 'Checking API connection...',
   'Không thể kết nối API. Hãy kiểm tra backend.': 'Cannot reach the API. Please check the backend.',
   'Nền tảng API đã sẵn sàng': 'API platform is ready',
@@ -2178,14 +2180,47 @@ export const en: Record<string, string> = {
     'On iPhone: tap Share → "Add to Home Screen", then open Bep Viet from there so alarms ring while locked.',
   'Trình duyệt này không hỗ trợ thông báo; chuông chỉ kêu khi ứng dụng đang mở.':
     "This browser doesn't support notifications; alarms only ring while the app is open.",
-  'Chuông sẽ báo cả khi bạn tắt màn hình.': 'Alarms will ring even with the screen off.',
+  'Chuông sẽ báo cả khi bạn tắt màn hình hoặc chuyển sang ứng dụng khác.':
+    'Alarms will ring even with the screen off or while you use another app.',
   'Chuông báo khi ứng dụng còn mở. Trình duyệt hoặc máy chủ chưa hỗ trợ thông báo đẩy nên khi khóa máy có thể không kêu.':
     "Alarms ring while the app is open. Push notifications aren't available in this browser or on the server, so they may not ring while locked.",
-  'Bạn đã chặn thông báo. Mở cài đặt trang web của trình duyệt để cho phép lại.':
-    "Notifications are blocked. Allow them again in your browser's site settings.",
+  'Bạn đã chặn thông báo. Mở Cài đặt → Ứng dụng → Bếp Việt (hoặc Chrome) → Thông báo để bật lại.':
+    'Notifications are blocked. Open Settings → Apps → Bep Viet (or Chrome) → Notifications to allow them again.',
   'Cho phép thông báo để chuông kêu cả khi bạn tắt màn hình.':
     'Allow notifications so alarms ring even with the screen off.',
   'Bật chuông': 'Enable alarms',
+  'Thông báo, {count} chưa đọc': 'Notifications, {count} unread',
+  'Thông báo': 'Notifications',
+  'Đánh dấu đã đọc': 'Mark all as read',
+  'Chưa có thông báo nào. Bếp Việt sẽ nhắc bạn trước mỗi bữa trong kế hoạch.':
+    'No notifications yet. Bep Viet will remind you before each planned meal.',
+  'Thiết bị này đã bật thông báo trên màn hình.': 'Notifications are on for this device.',
+  'Thông báo đang bị chặn. Mở Cài đặt → Ứng dụng → Bếp Việt (hoặc Chrome) → Thông báo để bật lại.':
+    'Notifications are blocked. Open Settings → Apps → Bep Viet (or Chrome) → Notifications to allow them again.',
+  'Trình duyệt này chưa hỗ trợ thông báo; bạn vẫn xem được trong hộp thông báo.':
+    "This browser doesn't support notifications; you can still read them in the inbox.",
+  'Máy chủ chưa bật thông báo đẩy; bạn vẫn xem được trong hộp thông báo.':
+    "Push notifications aren't enabled on the server; you can still read them in the inbox.",
+  'Bật để nhận lời nhắc ngay trên màn hình điện thoại, kể cả khi đã đóng ứng dụng.':
+    'Turn on to get reminders on your phone screen, even when the app is closed.',
+  'Bật trên thiết bị này': 'Turn on for this device',
+  'Nhắc trước mỗi bữa đã có món trong kế hoạch, kèm tên món.':
+    'A reminder before each planned meal, naming the dishes.',
+  'Nhắc bữa ăn trong kế hoạch': 'Planned meal reminders',
+  'Tối thứ Bảy, chỉ khi tuần tới còn bữa chưa có món.':
+    'Saturday evening, only if next week still has empty meals.',
+  'Nhắc chuẩn bị kế hoạch tuần mới': 'Plan-next-week reminder',
+  'Giờ nhắc': 'Reminder time',
+  'Bài viết mới từ Bếp Việt và thông báo cập nhật ứng dụng.':
+    'New articles from Bep Viet and app update announcements.',
+  'Tin mới và cập nhật': 'News and updates',
+  'Trong khung giờ này thông báo chỉ vào hộp thư, không hiện lên màn hình.':
+    'During these hours notifications go to the inbox only, not to your screen.',
+  'Giờ yên lặng': 'Quiet hours',
+  Từ: 'From',
+  Đến: 'Until',
+  'Email bảo mật (đổi mật khẩu, đổi email, xóa tài khoản) luôn được gửi để bảo vệ bạn.':
+    'Security emails (password change, email change, account deletion) are always sent to protect you.',
   'Vào bếp nấu cả {meal} {date}': 'Cook the whole {meal} on {date}',
   'Bỏ đánh dấu đã nấu {name}': 'Unmark {name} as cooked',
   'Đánh dấu đã nấu {name}': 'Mark {name} as cooked',
@@ -2675,7 +2710,23 @@ export const en: Record<string, string> = {
   'Mặc định tắt. Tính theo lịch bạn đang dùng ở Kế hoạch: lịch dương đánh dấu ngày 1 và 15, lịch âm đánh dấu mùng 1 và rằm. Tắt thì không tự đánh dấu.':
     'Off by default. Follows the calendar you use in the planner: the solar calendar marks the 1st and 15th, the lunar calendar marks the lunar 1st and full moon. When off, nothing is marked automatically.',
   'Tự đánh dấu ngày 1 và 15 (mùng 1, rằm)': 'Auto-mark the 1st and 15th',
-  'ngày 1 và 15 theo lịch đang dùng': 'the 1st and 15th of the calendar in use',
+  'ngày 1 và 15 dương lịch': 'the 1st and 15th (solar calendar)',
+  'mùng 1 và rằm (âm lịch)': 'the 1st and 15th of the lunar month',
+  'ngày {days} âm lịch hằng tháng': 'lunar day {days} of every month',
+  'tháng {months} âm lịch': 'lunar months {months}',
+  'Tính ngày theo lịch': 'Count days by calendar',
+  'Tính ngày chay theo dương lịch': 'Use the solar calendar for vegetarian days',
+  'Tính ngày chay theo âm lịch': 'Use the lunar calendar for vegetarian days',
+  'Ngày và tháng bên dưới tính theo dương lịch.':
+    'Days and months below follow the solar calendar.',
+  'Ngày và tháng bên dưới tính theo âm lịch (mùng 1 đến 30). Đây cũng là lịch hiển thị chính của Kế hoạch.':
+    'Days and months below follow the lunar calendar (1st to 30th). This is also the main calendar of the planner.',
+  'Ngày cố định trong tháng (âm lịch)': 'Fixed days of the month (lunar calendar)',
+  'Mùng {day}': 'Lunar day {day}',
+  'Ngày {day} âm lịch': 'Lunar day {day}',
+  'Tháng {month} âm lịch': 'Lunar month {month}',
+  'Tháng âm thiếu (29 ngày) không có ngày 30 nên sẽ bỏ qua ngày đó; tháng nhuận tính như tháng cùng số.':
+    'Short lunar months (29 days) have no 30th and skip it; a leap month counts like the month with the same number.',
   'Tự đánh dấu vì là ngày 1 hoặc 15 theo lịch đang dùng. Bấm để bỏ.':
     'Marked automatically as the 1st or 15th of the calendar in use. Click to remove.',
   'Trình duyệt chưa mở được trang in. Hãy thử lại.':

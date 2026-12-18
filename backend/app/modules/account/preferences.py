@@ -2,6 +2,7 @@
 
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
@@ -20,6 +21,8 @@ Region = Literal["Bắc", "Trung", "Nam"]
 
 APPETITE_FACTORS: dict[str, float] = {"light": 0.8, "normal": 1.0, "big": 1.25}
 ADMIN_ONLY_FIELDS = ("admin_notify_pending", "admin_landing")
+TIME_PATTERN = r"^([01]\d|2[0-3]):[0-5]\d$"
+DEFAULT_TIMEZONE = "Asia/Ho_Chi_Minh"
 
 
 def portion_factor(age: int, appetite: str = "normal") -> float:
@@ -76,6 +79,8 @@ class UserPreferences(BaseModel):
     # Mặc định tắt: chỉ tự đánh dấu mùng 1/rằm khi người dùng tự bật.
     vegetarian_lunar_days: bool = False
     # Lịch ăn chay cố định. Ngày trong tuần theo ISO: 0 = Thứ Hai ... 6 = Chủ Nhật.
+    # Số ngày/tháng chọn hiểu theo `calendar_mode` (dương: ngày 1-31, âm: mùng 1-30); xem
+    # app/modules/account/vegetarian.py.
     vegetarian_month_days: list[int] = Field(default_factory=list, max_length=31)
     vegetarian_weekdays: list[int] = Field(default_factory=list, max_length=7)
     # Rỗng = áp dụng mọi tháng.
@@ -83,6 +88,21 @@ class UserPreferences(BaseModel):
     email_meal_plan_reminders: bool = True
     # Email nhắc lên kế hoạch tuần mới, gửi 21:00 tối Chủ nhật (giờ Việt Nam).
     weekly_reminder_email: bool = True
+    # Thông báo trong ứng dụng (hộp thư + Web Push). Giờ theo múi giờ của người dùng, "HH:MM".
+    push_meal_reminders: bool = True
+    meal_reminder_breakfast: str = Field(default="06:30", pattern=TIME_PATTERN)
+    meal_reminder_lunch: str = Field(default="10:30", pattern=TIME_PATTERN)
+    meal_reminder_dinner: str = Field(default="16:30", pattern=TIME_PATTERN)
+    # Tối thứ Bảy nhắc chuẩn bị kế hoạch tuần mới (chỉ khi tuần tới còn trống/thiếu bữa).
+    push_weekly_plan: bool = True
+    weekly_plan_push_time: str = Field(default="19:00", pattern=TIME_PATTERN)
+    # Tin bài mới và thông báo cập nhật ứng dụng.
+    push_announcements: bool = True
+    # Giờ yên lặng: vẫn lưu vào hộp thông báo nhưng không đẩy lên màn hình.
+    quiet_hours: bool = True
+    quiet_hours_start: str = Field(default="22:00", pattern=TIME_PATTERN)
+    quiet_hours_end: str = Field(default="06:00", pattern=TIME_PATTERN)
+    timezone: str = Field(default=DEFAULT_TIMEZONE, max_length=64)
     text_size: Literal["normal", "large"] = "normal"
     reduce_motion: bool = False
     notify_weekly_plan: bool = True
@@ -107,6 +127,15 @@ class UserPreferences(BaseModel):
         ):
             return {**data, "weekly_reminder_email": False}
         return data
+
+    @field_validator("timezone")
+    @classmethod
+    def valid_timezone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError("Múi giờ không hợp lệ.") from None
+        return value
 
     @field_validator("household_description", "allergies")
     @classmethod

@@ -11,7 +11,7 @@ interface ProtectedRouteProps extends PropsWithChildren {
 }
 
 export function ProtectedRoute({ allow, children }: ProtectedRouteProps) {
-  const { isLoading, sessionExpired, user } = useAuth();
+  const { isLoading, sessionExpired, sessionStalled, user } = useAuth();
   const { t } = useI18n();
   const location = useLocation();
 
@@ -20,6 +20,16 @@ export function ProtectedRoute({ allow, children }: ProtectedRouteProps) {
       <div className="route-loading" role="status">
         <span className="button__spinner" aria-hidden="true" />
         {t('Đang khôi phục phiên đăng nhập...')}
+      </div>
+    );
+  }
+  if (!user && sessionStalled) {
+    // Chưa liên lạc được máy chủ để xác nhận phiên (mất mạng, máy chủ đang khởi động): không đẩy
+    // người đã đăng nhập ra trang đăng nhập; ứng dụng tự thử lại và vào thẳng khi có kết nối.
+    return (
+      <div className="route-loading" role="status">
+        <span className="button__spinner" aria-hidden="true" />
+        {t('Chưa kết nối được máy chủ. Bếp Việt sẽ tự thử lại và giữ nguyên đăng nhập của bạn...')}
       </div>
     );
   }

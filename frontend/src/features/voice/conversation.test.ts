@@ -4,6 +4,8 @@ import {
   endsWithFiller,
   FILLER_SILENCE_MS,
   IDLE_TIMEOUT_MS,
+  isOwnEcho,
+  mergeTranscripts,
   SILENCE_MS,
   takeSentences,
   unspokenRemainder,
@@ -137,6 +139,56 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+});
+
+describe('nhận dạng trên điện thoại (Android)', () => {
+  it('kết quả tích lũy/lặp lại không bị nối thành câu lặp', async () => {
+    const t = setup();
+    t.conversation.start();
+    t.rec().final('hẹn');
+    t.rec().final('hẹn giờ');
+    t.rec().final('hẹn giờ 10 phút');
+    await vi.advanceTimersByTimeAsync(SILENCE_MS + 10);
+    expect(t.onUserTurn).toHaveBeenCalledWith('hẹn giờ 10 phút', expect.any(AbortSignal));
+  });
+
+  it('nhận diện bị ngắt khi mới có kết quả tạm: vẫn giữ phần đã nghe', async () => {
+    const t = setup();
+    t.conversation.start();
+    t.rec().interim('xong');
+    t.rec().end();
+    await vi.advanceTimersByTimeAsync(200);
+    t.rec().final('rồi qua bước tiếp');
+    await vi.advanceTimersByTimeAsync(SILENCE_MS + 10);
+    expect(t.onUserTurn).toHaveBeenCalledWith('xong rồi qua bước tiếp', expect.any(AbortSignal));
+  });
+
+  it('tiếng loa vọng lại ngay sau khi nói xong không thành lượt mới', async () => {
+    const t = setup();
+    t.onUserTurn.mockResolvedValueOnce('Bước 2: phi thơm hành tím rồi cho cà chua vào xào.');
+    t.conversation.start();
+    t.rec().final('đọc bước hai');
+    await vi.advanceTimersByTimeAsync(SILENCE_MS + 10);
+    t.tts.spoken[0]!.finish();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(t.state()).toBe('listening');
+    t.rec().final('cho cà chua vào xào');
+    await vi.advanceTimersByTimeAsync(SILENCE_MS + 10);
+    expect(t.onUserTurn).toHaveBeenCalledTimes(1);
+    // Người dùng nói câu khác thì vẫn nghe bình thường.
+    t.rec().final('xong rồi');
+    await vi.advanceTimersByTimeAsync(SILENCE_MS + 10);
+    expect(t.onUserTurn).toHaveBeenLastCalledWith('xong rồi', expect.any(AbortSignal));
+  });
+
+  it('mergeTranscripts / isOwnEcho', () => {
+    expect(mergeTranscripts(['hẹn', 'hẹn giờ', 'hẹn giờ 10 phút'])).toBe('hẹn giờ 10 phút');
+    expect(mergeTranscripts(['cho mình hỏi', 'món canh chua'])).toBe('cho mình hỏi món canh chua');
+    expect(mergeTranscripts(['xong rồi', 'rồi'])).toBe('xong rồi');
+    expect(isOwnEcho('cho cà chua vào xào', 'Bước 2: cho cà chua vào xào.')).toBe(true);
+    // Câu ngắn trùng lời gợi ý ("xong rồi") là người dùng trả lời, không phải tiếng vọng.
+    expect(isOwnEcho('xong rồi', 'Xong thì nói "xong rồi" nhé.')).toBe(false);
+  });
 });
 
 describe('lượt nói và quãng im lặng', () => {

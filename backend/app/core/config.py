@@ -47,10 +47,14 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     jwt_secret: SecretStr = SecretStr("development-only-secret-change-before-deploying-bep-viet")
     access_token_expire_minutes: int = Field(default=15, ge=5, le=60)
-    refresh_token_expire_days: int = Field(default=30, ge=1, le=90)
+    # Đăng nhập luôn bền: cookie refresh có Max-Age này và được gia hạn mỗi lần dùng (sliding), nên
+    # chỉ hết phiên khi bỏ app quá ngần ấy ngày hoặc khi người dùng tự đăng xuất.
+    refresh_token_expire_days: int = Field(default=180, ge=1, le=365)
+    # Hai tab/yêu cầu làm mới gần như đồng thời, hoặc phản hồi gia hạn bị mất giữa đường, sẽ gửi lại
+    # token vừa bị xoay: trong khoảng này cấp phiên mới thay vì coi là bị đánh cắp.
+    refresh_reuse_grace_seconds: int = Field(default=120, ge=0, le=600)
     password_reset_expire_minutes: int = Field(default=30, ge=10, le=120)
     email_otp_expire_minutes: int = Field(default=5, ge=2, le=15)
-    session_expire_hours: int = Field(default=12, ge=1, le=72)
     oauth_state_expire_minutes: int = Field(default=10, ge=5, le=20)
     # Auto prefers a configured Gmail API account; otherwise it uses configured SMTP.
     email_provider: Literal["auto", "smtp", "gmail_api"] = "auto"
@@ -121,6 +125,9 @@ class Settings(BaseSettings):
     # dạng base64url (32 byte). Không cấu hình thì chuông chỉ kêu trong ứng dụng.
     web_push_vapid_private_key: SecretStr | None = None
     web_push_subject: str | None = None
+    # Địa chỉ công khai của API (https://...onrender.com) để tự giữ máy chủ thức khi còn chuông
+    # hẹn giờ sắp kêu. Để trống thì dùng RENDER_EXTERNAL_URL do Render tự đặt.
+    public_api_url: str | None = None
     # Render Free không có cron: GitHub Actions gọi các endpoint /internal/* kèm khóa này
     # (header X-Cron-Secret). Để trống = tắt hẳn các endpoint đó (trả 503).
     cron_secret: SecretStr | None = None

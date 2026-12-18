@@ -2,7 +2,15 @@ from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    HTTPException,
+    Request,
+    Response,
+    status,
+)
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, undefer
 
@@ -32,6 +40,7 @@ from app.modules.account.schemas import (
 from app.modules.articles.models import Article
 from app.modules.assistant.models import AssistantConversation, AssistantMemory
 from app.modules.auth.dependencies import get_current_user
+from app.modules.auth.email import send_account_deleted_email
 from app.modules.auth.models import AuthIdentity, User
 from app.modules.auth.router import clear_refresh_cookie, request_email_otp_code
 from app.modules.auth.schemas import (
@@ -395,6 +404,7 @@ def request_account_deletion_code(
 def delete_my_account(
     payload: AccountDeleteRequest,
     response: Response,
+    background_tasks: BackgroundTasks,
     current_user: CurrentUser,
     session: DatabaseSession,
 ) -> MessageResponse:
@@ -405,6 +415,10 @@ def delete_my_account(
         challenge_id=payload.challenge_id,
         code=payload.code,
     )
+    deleted_email = current_user.email
     delete_user_account(session, user_id=current_user.id)
     clear_refresh_cookie(response)
+    # Email bảo mật bắt buộc: báo đã xóa tài khoản (gửi sau khi trả lời, lỗi chỉ ghi log).
+    if deleted_email:
+        background_tasks.add_task(send_account_deleted_email, deleted_email)
     return MessageResponse(message="Tài khoản và dữ liệu cá nhân của bạn đã được xóa.")
