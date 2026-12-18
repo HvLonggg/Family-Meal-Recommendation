@@ -1,0 +1,711 @@
+{
+    "batch": 123,
+    "canvas": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG",
+        "background": "transparent"
+    },
+    "native_format": "PNG",
+    "export_master_format": "PNG",
+    "assets": [
+        {
+            "id": "BV896",
+            "slug": "ga-sot-chua-ngot",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 1, subject: Gà sốt chua ngọt; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/ga-sot-chua-ngot.png",
+            "export_master_file": "frontend/public/images/recipes/native/ga-sot-chua-ngot.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/ga-sot-chua-ngot-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/ga-sot-chua-ngot-960.webp",
+                    "pixels": [
+                        960,
+                        721
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://www.dienmayxanh.com/vao-bep/cach-lam-mon-ga-sot-chua-ngot-don-gian-sieu-ngon-mieng-00152",
+            "native_pixels": [
+                482,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                482,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 1; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV897",
+            "slug": "ca-chien-xoc-toi",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 2, subject: Cá chiên xóc tỏi; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/ca-chien-xoc-toi.png",
+            "export_master_file": "frontend/public/images/recipes/native/ca-chien-xoc-toi.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/ca-chien-xoc-toi-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/ca-chien-xoc-toi-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/ca-chien-xoc-toi/",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 2; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV898",
+            "slug": "tom-rang-cu-nen-hung-chanh",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 3, subject: Tôm rang củ nén húng chanh; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/tom-rang-cu-nen-hung-chanh.png",
+            "export_master_file": "frontend/public/images/recipes/native/tom-rang-cu-nen-hung-chanh.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/tom-rang-cu-nen-hung-chanh-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/tom-rang-cu-nen-hung-chanh-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/tom-rang-cu-nen-hung-chanh/",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 3; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV899",
+            "slug": "trung-hap-thit-bam",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 4, subject: Trứng hấp thịt bằm; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/trung-hap-thit-bam.png",
+            "export_master_file": "frontend/public/images/recipes/native/trung-hap-thit-bam.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/trung-hap-thit-bam-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/trung-hap-thit-bam-960.webp",
+                    "pixels": [
+                        960,
+                        721
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://cookez.net/recipe/trung-hap-thit-bam_1FmPwDib",
+            "native_pixels": [
+                482,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                482,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 4; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV900",
+            "slug": "trung-hap-hau-rong-bien",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 5, subject: Trứng hấp hàu rong biển; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/trung-hap-hau-rong-bien.png",
+            "export_master_file": "frontend/public/images/recipes/native/trung-hap-hau-rong-bien.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/trung-hap-hau-rong-bien-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/trung-hap-hau-rong-bien-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/trung-hap-hau-rong-bien/",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 5; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV901",
+            "slug": "suon-non-rim-khom-chua-ngot",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 6, subject: Sườn non rim khóm chua ngọt; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/suon-non-rim-khom-chua-ngot.png",
+            "export_master_file": "frontend/public/images/recipes/native/suon-non-rim-khom-chua-ngot.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/suon-non-rim-khom-chua-ngot-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/suon-non-rim-khom-chua-ngot-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/mon-ngon-moi-ngay-khong-ngan/",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 6; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV902",
+            "slug": "thit-nac-rim-tieu",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 7, subject: Thịt nạc rim tiêu; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/thit-nac-rim-tieu.png",
+            "export_master_file": "frontend/public/images/recipes/native/thit-nac-rim-tieu.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/thit-nac-rim-tieu-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/thit-nac-rim-tieu-960.webp",
+                    "pixels": [
+                        960,
+                        721
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://bepmina.vn/mon-viet/thit-nac-kho-rim/",
+            "native_pixels": [
+                482,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                482,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 7; WebP 480/960 giữ alpha. Bản nguồn 482x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV903",
+            "slug": "thit-rang-mam-tep",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 8, subject: Thịt rang mắm tép; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/thit-rang-mam-tep.png",
+            "export_master_file": "frontend/public/images/recipes/native/thit-rang-mam-tep.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/thit-rang-mam-tep-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/thit-rang-mam-tep-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://bepluaviet.com.vn/vn/14-cong-thuc-nau-an-don-gian-cho-nguoi-moi-bat-dau.html",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 8; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV904",
+            "slug": "muc-xao-can-toi",
+            "status": "excluded_duplicate",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory1), tile 9, subject: Mực xào cần tỏi; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/muc-xao-can-toi.png",
+            "export_master_file": "frontend/public/images/recipes/native/muc-xao-can-toi.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/muc-xao-can-toi-480.webp",
+                    "pixels": [
+                        480,
+                        360
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/muc-xao-can-toi-960.webp",
+                    "pixels": [
+                        960,
+                        720
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://www.bachhoaxanh.com/kinh-nghiem-hay/cach-lam-muc-xao-can-toi-gion-ngon-day-du-dinh-duong-1538932",
+            "native_pixels": [
+                483,
+                362
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                483,
+                362
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory1, ô 9; WebP 480/960 giữ alpha. Bản nguồn 483x362px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18",
+            "catalog_sync_note": "duplicate of BV102"
+        },
+        {
+            "id": "BV905",
+            "slug": "luon-ca-hoi-chien-nuoc-mam",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 1, subject: Lườn cá hồi chiên nước mắm; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/luon-ca-hoi-chien-nuoc-mam.png",
+            "export_master_file": "frontend/public/images/recipes/native/luon-ca-hoi-chien-nuoc-mam.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/luon-ca-hoi-chien-nuoc-mam-480.webp",
+                    "pixels": [
+                        480,
+                        474
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/luon-ca-hoi-chien-nuoc-mam-960.webp",
+                    "pixels": [
+                        960,
+                        949
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/luon-ca-hoi-chien-nuoc-mam/",
+            "native_pixels": [
+                420,
+                415
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                415
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 1; WebP 480/960 giữ alpha. Bản nguồn 420x415px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV906",
+            "slug": "bo-xao-sup-lo",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 2, subject: Bò xào súp lơ; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/bo-xao-sup-lo.png",
+            "export_master_file": "frontend/public/images/recipes/native/bo-xao-sup-lo.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/bo-xao-sup-lo-480.webp",
+                    "pixels": [
+                        480,
+                        474
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/bo-xao-sup-lo-960.webp",
+                    "pixels": [
+                        960,
+                        949
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://www.dienmayxanh.com/vao-bep/cach-lam-bo-xao-sup-lo-bong-cai-xanh-hap-dan-voi-chao-inox-22554",
+            "native_pixels": [
+                420,
+                415
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                415
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 2; WebP 480/960 giữ alpha. Bản nguồn 420x415px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV907",
+            "slug": "trung-cuon-thit-bam-hanh-la",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 3, subject: Trứng cuộn thịt băm hành lá; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/trung-cuon-thit-bam-hanh-la.png",
+            "export_master_file": "frontend/public/images/recipes/native/trung-cuon-thit-bam-hanh-la.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/trung-cuon-thit-bam-hanh-la-480.webp",
+                    "pixels": [
+                        480,
+                        473
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/trung-cuon-thit-bam-hanh-la-960.webp",
+                    "pixels": [
+                        960,
+                        946
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://eva.vn/bep-eva/trung-cuon-thit-hap-la-mieng-ma-sieu-ngon-c162a279282.html",
+            "native_pixels": [
+                421,
+                415
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                421,
+                415
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 3; WebP 480/960 giữ alpha. Bản nguồn 421x415px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV908",
+            "slug": "trung-op-la-sot-mam",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 4, subject: Trứng ốp la sốt mắm; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/trung-op-la-sot-mam.png",
+            "export_master_file": "frontend/public/images/recipes/native/trung-op-la-sot-mam.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/trung-op-la-sot-mam-480.webp",
+                    "pixels": [
+                        480,
+                        475
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/trung-op-la-sot-mam-960.webp",
+                    "pixels": [
+                        960,
+                        951
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://cookpad.com/vn/cong-thuc/15453052",
+            "native_pixels": [
+                420,
+                416
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                416
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 4; WebP 480/960 giữ alpha. Bản nguồn 420x416px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV909",
+            "slug": "ca-doi-kho-ca-chua",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 5, subject: Cá đối kho cà chua; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/ca-doi-kho-ca-chua.png",
+            "export_master_file": "frontend/public/images/recipes/native/ca-doi-kho-ca-chua.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/ca-doi-kho-ca-chua-480.webp",
+                    "pixels": [
+                        480,
+                        475
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/ca-doi-kho-ca-chua-960.webp",
+                    "pixels": [
+                        960,
+                        951
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://agni.vn/recipe/ca-doi-kho-ca-chua",
+            "native_pixels": [
+                420,
+                416
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                416
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 5; WebP 480/960 giữ alpha. Bản nguồn 420x416px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV910",
+            "slug": "ca-basa-kho-to",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 6, subject: Cá basa kho tộ; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/ca-basa-kho-to.png",
+            "export_master_file": "frontend/public/images/recipes/native/ca-basa-kho-to.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/ca-basa-kho-to-480.webp",
+                    "pixels": [
+                        480,
+                        474
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/ca-basa-kho-to-960.webp",
+                    "pixels": [
+                        960,
+                        949
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://cooponline.vn/cong-thuc-nau-an/ca-basa-kho-to-mon-ngon-dan-da-dam-vi-com-nha/",
+            "native_pixels": [
+                421,
+                416
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                421,
+                416
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 6; WebP 480/960 giữ alpha. Bản nguồn 421x416px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV911",
+            "slug": "tom-xao-bong-cai",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 7, subject: Tôm xào bông cải; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/tom-xao-bong-cai.png",
+            "export_master_file": "frontend/public/images/recipes/native/tom-xao-bong-cai.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/tom-xao-bong-cai-480.webp",
+                    "pixels": [
+                        480,
+                        475
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/tom-xao-bong-cai-960.webp",
+                    "pixels": [
+                        960,
+                        951
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/tom-xao-bong-cai/",
+            "native_pixels": [
+                420,
+                416
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                416
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 7; WebP 480/960 giữ alpha. Bản nguồn 420x416px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        },
+        {
+            "id": "BV912",
+            "slug": "thit-heo-xao-sa-nam",
+            "status": "generated",
+            "generation_prompt": "ImageGen 3x3 contact sheet (savory2), tile 8, subject: Thịt heo xào sả nấm; separate photorealistic Vietnamese dish, complete plate, transparent background, no text.",
+            "generated_with": "built-in ImageGen",
+            "native_file": "frontend/public/images/recipes/native/thit-heo-xao-sa-nam.png",
+            "export_master_file": "frontend/public/images/recipes/native/thit-heo-xao-sa-nam.png",
+            "web_variants": [
+                {
+                    "path": "/images/recipes/edited/thit-heo-xao-sa-nam-480.webp",
+                    "pixels": [
+                        480,
+                        475
+                    ],
+                    "has_alpha": true
+                },
+                {
+                    "path": "/images/recipes/edited/thit-heo-xao-sa-nam-960.webp",
+                    "pixels": [
+                        960,
+                        951
+                    ],
+                    "has_alpha": true
+                }
+            ],
+            "verified_dish_match": true,
+            "rights_status": "project",
+            "source_reference": "https://monngonmoingay.com/20-mon-xao-ngon-moi-ngay-don-gian-hap-dan-va-dinh-duong/",
+            "native_pixels": [
+                420,
+                416
+            ],
+            "has_alpha": true,
+            "export_master_pixels": [
+                420,
+                416
+            ],
+            "photo_variant_note": "PNG RGBA riêng từng món, cắt từ sheet savory2, ô 8; WebP 480/960 giữ alpha. Bản nguồn 420x416px; bản 960px được nội suy, không phải ảnh 4K.",
+            "visual_review_date": "2026-12-18"
+        }
+    ]
+}

@@ -294,11 +294,19 @@ if (missingEarlier.length) {
   );
 }
 
+const excludedRecipes = recipes.filter((recipe) => recipe.catalog_sync_status === 'excluded');
+const excludedIds = new Set(excludedRecipes.map((recipe) => recipe.id));
+const excludedSlugs = new Set(excludedRecipes.map((recipe) => recipe.slug));
+snapshot.data = snapshot.data.filter((recipe) => !excludedIds.has(recipe.catalog_id));
+for (const slug of excludedSlugs) {
+  if (!snapshot.data.some((recipe) => recipe.slug === slug)) delete imageRegistry[slug];
+}
+
 let added = 0;
 let updated = 0;
 for (const recipe of recipes) {
   if (syncOnlyIds.size && !syncOnlyIds.has(recipe.id)) continue;
-  if (recipe.catalog_sync_status === 'identity_conflict') continue;
+  if (['identity_conflict', 'excluded'].includes(recipe.catalog_sync_status)) continue;
   mergeTranslation(recipe, sidecars.get(recipe.id) ?? sidecars.get(recipe.slug));
   if (Number(recipe.id.slice(2)) < 496 && !refreshCuratedIds.has(recipe.id)) {
     const media = primaryMedia(recipe);

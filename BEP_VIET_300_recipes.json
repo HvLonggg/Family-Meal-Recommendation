@@ -64092,12 +64092,12 @@
       "difficulty": "Trung bình",
       "servings": 4,
       "serving_basis": "4 người lớn; món cùng cơm là phần dùng chung trong mâm 3–4 món, món bún/cơm/cháo là 4 phần chính.",
-      "prep_time": 20,
-      "cook_time": 75,
-      "passive_time": 480,
-      "total_time": 575,
+      "prep_time": 15,
+      "cook_time": 45,
+      "passive_time": 360,
+      "total_time": 420,
       "time_unit": "minute",
-      "time_note": "Chuẩn bị là thao tác chủ động; thời gian chờ gồm ướp/ngâm/làm lạnh ngoài thao tác. Tổng theo lịch tuần tự, có thể rút ngắn khi làm song song.",
+      "time_note": "Ngâm đậu đỏ 6 giờ là thời gian chờ; chỉ tính một lần. Thời gian nấu khoảng 45 phút, gồm trụng đậu 30 giây–1 phút và ninh 30–35 phút, theo nguồn.",
       "description": "Đậu đỏ mềm bùi hòa cùng bột báng trong, nấu với đường thốt nốt cho vị ngọt sâu và thơm nhẹ. Nước cốt dừa làm bát chè thêm béo, lạc rang điểm lên chút giòn bùi.",
       "ingredients": [
         {
@@ -64180,13 +64180,13 @@
         },
         {
           "step": 2,
-          "instruction": "Vo/rửa đậu đỏ khô; ngâm riêng khoảng 8 giờ, rồi bỏ nước ngâm, để ráo. Thời gian ngâm nằm trong thời gian chờ."
+          "instruction": "Vo/rửa đậu đỏ khô; ngâm khoảng 6 giờ, rồi bỏ nước ngâm, để ráo. Thời gian ngâm tính trong thời gian chờ."
         }
       ],
       "cooking_steps": [
         {
           "step": 1,
-          "instruction": "Ngâm đậu đỏ 8 giờ, bỏ nước ngâm. Đun sôi mạnh ít nhất 10 phút rồi hạ lửa nấu 45–60 phút đến mềm."
+          "instruction": "Dùng đậu đỏ đã ngâm, bỏ nước ngâm. Đun sôi mạnh 30 giây–1 phút rồi hạ lửa nấu 30–35 phút đến mềm."
         },
         {
           "step": 2,
@@ -64256,8 +64256,8 @@
           "nấu chè"
         ],
         "difficulty": "Trung bình",
-        "prep_time": 20,
-        "cook_time": 75,
+      "prep_time": 15,
+      "cook_time": 45,
         "servings": 4,
         "spicy_level": 0,
         "suitable_for_family_meal": false,
@@ -76897,11 +76897,11 @@
       "servings": 4,
       "serving_basis": "4 người lớn; món cùng cơm là phần dùng chung trong mâm 3–4 món, món bún/cơm/cháo là 4 phần chính.",
       "prep_time": 60,
-      "cook_time": 340,
-      "passive_time": 480,
-      "total_time": 880,
+      "cook_time": 300,
+      "passive_time": 360,
+      "total_time": 720,
       "time_unit": "minute",
-      "time_note": "Chuẩn bị là thao tác chủ động; thời gian chờ gồm ướp/ngâm/làm lạnh ngoài thao tác. Tổng theo lịch tuần tự, có thể rút ngắn khi làm song song.",
+      "time_note": "Ngâm nếp 6 giờ là thời gian chờ; ngâm đậu riêng và ướp thịt song song trong khoảng này, không cộng lặp. Thời gian nấu 300 phút theo nguồn, trong đó luộc bánh 4–5 giờ.",
       "description": "Nếp tím nhuộm màu lá cẩm được gói cùng đậu xanh và thịt ba chỉ, thêm nước cốt dừa cho vị béo dịu. Bánh tét dẻo thơm, cắt khoanh sau khi nguội.",
       "ingredients": [
         {
@@ -77041,13 +77041,13 @@
         },
         {
           "step": 5,
-          "instruction": "Vo/rửa gạo nếp, đậu xanh cà vỏ; ngâm riêng khoảng 8 giờ, rồi bỏ nước ngâm, để ráo. Thời gian ngâm nằm trong thời gian chờ."
+          "instruction": "Vo/rửa gạo nếp và đậu xanh cà vỏ; nấu lá cẩm với 700 ml nước khoảng 15 phút, lọc lấy nước màu. Ngâm nếp trong nước lá cẩm khoảng 6 giờ, ngâm đậu riêng đến nở; bỏ nước ngâm, để ráo. Thời gian ngâm tính trong thời gian chờ."
         }
       ],
       "cooking_steps": [
         {
           "step": 1,
-          "instruction": "Ngâm nếp và đậu riêng 6–8 giờ. Nấu lá cẩm với 700 ml nước 15 phút, lọc còn khoảng 300 ml; xào nếp với nước màu, 100 ml cốt dừa và 4 g muối đến ráo."
+          "instruction": "Vớt nếp đã ngâm, để ráo; dùng nước lá cẩm đã nấu và lọc còn khoảng 300 ml. Xào nếp với nước màu, 100 ml cốt dừa và 4 g muối đến ráo."
         },
         {
           "step": 2,
@@ -77121,7 +77121,7 @@
         ],
         "difficulty": "Khó",
         "prep_time": 60,
-        "cook_time": 340,
+      "cook_time": 300,
         "servings": 4,
         "spicy_level": 0,
         "suitable_for_family_meal": true,

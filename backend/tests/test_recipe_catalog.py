@@ -107,5 +107,9 @@ def test_curated_batches_are_read_in_numeric_order() -> None:
     """batch_100 phải đứng sau batch_99 (không theo thứ tự chữ cái) để ID nối tiếp hợp lệ."""
     items = importer.read_curated_recipe_batches()
     ids = [item["id"] for item in items]
-    assert ids == [f"BV{i:03}" for i in range(331, 331 + len(ids))]
+    # Món bị loại (catalog_sync_status="excluded") để lại khoảng trống; importer đã kiểm tra dãy ID
+    # gốc liên tục, ở đây chỉ cần thứ tự tăng dần, không trùng.
+    numbers = [int(item_id[2:]) for item_id in ids]
+    assert numbers[0] == 331
+    assert numbers == sorted(set(numbers))
     assert len(ids) > 470
